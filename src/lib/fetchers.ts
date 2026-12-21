@@ -169,7 +169,7 @@ export async function getVendorMarketplaceProducts(limit = 50) {
         ordering: '-created_at',
         is_vendor: 'true',
         status: 'READY_TO_SHIP'
-    }, 60);
+    }, 36000); // was 60s, which forced /market into 1-minute ISR
 }
 
 export async function getAvailableProducts(limit = 10) {
@@ -205,7 +205,7 @@ export async function getCategories(revalidate = 36000) {
 export async function getCategory(slug: string) {
     try {
         const res = await fetchWithRetry(`${API_BASE_URL}/products/categories/`, {
-            next: { revalidate: 60 }
+            next: { revalidate: 36000 } // was 60s, which forced every category page into 1-minute ISR
         });
         if (!res.ok) {
             throw new Error(`Failed to fetch categories for category lookup: ${res.status} ${res.statusText}`);
@@ -231,7 +231,7 @@ export const getProductWithStatus = cache(async (slug: string): Promise<ProductF
     const url = `${API_BASE_URL}/products/${slug}/`;
     try {
         const res = await fetchWithRetry(url, {
-            next: { revalidate: 86400 }
+            next: { revalidate: 604800 } // price/stock refresh client-side on mount
         });
 
         if (res.status === 404) {
@@ -273,7 +273,7 @@ export async function getProductMetadata(slug: string) {
 
     const url = `${API_BASE_URL}/products/preview/?slug=${slug}`;
     try {
-        const res = await fetchWithRetry(url, { next: { revalidate: 86400 } });
+        const res = await fetchWithRetry(url, { next: { revalidate: 604800 } });
         if (res.status === 404) return null;
         if (!res.ok) {
             throw new Error(`Failed to fetch product metadata preview: ${res.status} ${res.statusText}`);

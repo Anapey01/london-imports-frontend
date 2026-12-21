@@ -6,8 +6,9 @@ import { siteConfig } from '@/config/site';
 import { notFound } from 'next/navigation';
 import { cleanProductName } from '@/lib/format';
 
-// ISR: Revalidate product pages every 24 hours
-export const revalidate = 86400; // 24 hours
+// ISR: 7 days. ProductDetailClient re-fetches price/stock on mount, so the HTML
+// only needs refreshing for name/description/images. 24h made every daily crawl regenerate.
+export const revalidate = 604800;
 
 // Pre-render top 20 products at build time
 export async function generateStaticParams() {

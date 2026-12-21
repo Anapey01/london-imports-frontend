@@ -228,7 +228,7 @@ export default function ProductDetailClient({ initialProduct, slug }: ProductDet
         try {
             processingToastId = showToast('Generating promotional flyer...', 'processing');
             
-            const flyerUrl = `${window.location.origin}/api/og?slug=${product.slug}&t=${Date.now()}`;
+            const flyerUrl = `${window.location.origin}/api/og?slug=${product.slug}` // cached 7 days at the edge; a timestamp here forced a fresh render per click;
             let response = await fetch(flyerUrl);
             
             if (!response.ok) {

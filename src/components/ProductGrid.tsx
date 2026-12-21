@@ -112,7 +112,8 @@ export default function ProductGrid({
     const PAGE_SIZE = 50;
 
     const isDefaultFilterState = !search && !minPrice && !maxPrice && !vendorSlug &&
-        (category === initialCategory) && (status === initialStatus) && (ordering === initialOrdering);
+        (category === initialCategory) && (status === initialStatus) && (ordering === initialOrdering) &&
+        (featured === initialFeatured);
     
     const { 
         data: infiniteData, 
