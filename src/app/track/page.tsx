@@ -26,7 +26,7 @@ import {
     Calendar,
     Clock,
     DollarSign,
-    Sparkles,
+    Flag,
 } from 'lucide-react';
 
 const api = axios.create({
@@ -441,7 +441,7 @@ function TrackOrderContent() {
                             <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-6 sm:p-8 shadow-sm space-y-6">
                                 <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
                                     <div className="flex items-center gap-2.5">
-                                        <Sparkles className="w-4 h-4 text-slate-400" />
+                                        <Flag className="w-4 h-4 text-slate-400" />
                                         <h3 className="text-xs font-mono uppercase tracking-[0.3em] text-slate-700 dark:text-slate-200">
                                             Delivery Milestones
                                         </h3>

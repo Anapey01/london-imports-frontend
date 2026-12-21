@@ -205,7 +205,7 @@ export default function ProductGrid({
     }, [products, isLoading, category, status, search, featured, vendorSlug]);
 
     return (
-        <div className="flex flex-col lg:flex-row gap-16 py-12">
+        <div className="flex flex-col lg:flex-row gap-16 pt-2 pb-12 md:py-12">
             {/* 1. MINIMALIST SIDEBAR (Editorial Pro) */}
             {!hideFilters && (
                 <aside className="hidden lg:block w-72 shrink-0 space-y-16 sticky top-32 self-start max-h-[calc(100vh-160px)] overflow-y-auto no-scrollbar pr-4">
@@ -440,12 +440,13 @@ export default function ProductGrid({
                     </div>
                 ) : products.length > 0 ? (
                     <>
-                        <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16 animate-fade-in">
+                        <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-10 md:gap-x-8 md:gap-y-16 animate-fade-in">
                             {products.map((product: Product, index: number) => (
                                 <ProductCard 
                                     key={product.id} 
                                     product={product} 
                                     priority={index < 6} 
+                                    bare
                                 />
                             ))}
                         </div>

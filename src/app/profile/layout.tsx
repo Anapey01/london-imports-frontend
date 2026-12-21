@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { useAuthStore } from '@/stores/authStore';
@@ -19,7 +19,13 @@ export default function ProfileLayout({
         window.scrollTo(0, 0);
     }, [pathname]);
 
+    // The saved sign-in is only readable after the first client render; deciding
+    // before that sent signed-in shoppers who opened /profile directly to /login.
+    const [ready, setReady] = useState(false);
+    useEffect(() => setReady(true), []);
+
     useEffect(() => {
+        if (!ready) return;
         if (!authLoading && !isAuthenticated) {
             router.push('/login');
             return;
@@ -28,7 +34,7 @@ export default function ProfileLayout({
         if (isAuthenticated) {
             fetchUser();
         }
-    }, [isAuthenticated, authLoading, router, fetchUser]);
+    }, [ready, isAuthenticated, authLoading, router, fetchUser]);
 
     const handleLogout = () => {
         logout();
@@ -65,14 +71,15 @@ export default function ProfileLayout({
             <div className="max-w-6xl mx-auto px-6 relative z-20">
                 <div className="flex flex-col lg:flex-row gap-8 lg:gap-12">
                     {/* Sidebar Anchor */}
-                    <div className={`w-full lg:w-52 shrink-0 ${pathname === '/profile' ? 'block' : 'hidden lg:block'} pt-3 md:pt-8`}>
+                    <div className="w-full lg:w-52 shrink-0 hidden lg:block pt-3 md:pt-8">
                         <div className="sticky top-24">
                             <SidebarNav handleLogout={handleLogout} />
                         </div>
                     </div>
 
                     {/* Operational Viewport */}
-                    <div className={`flex-1 py-4 md:py-8 min-h-0 md:min-h-[600px] ${pathname === '/profile' ? 'hidden lg:block' : 'block'}`}>
+                    {/* On phones /profile is the account hub (see profile/page.tsx) */}
+                    <div className={`flex-1 min-h-0 md:min-h-[600px] ${pathname === '/profile' ? 'py-0 lg:py-8' : 'py-4 md:py-8'}`}>
                         {/* Navigation Node */}
                         {pathname !== '/profile' && (
                             <Link 
@@ -84,7 +91,7 @@ export default function ProfileLayout({
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
                                     </svg>
                                 </div>
-                                <span className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400 group-hover:text-slate-900 transition-colors">Back to Dashboard</span>
+                                <span className="text-[14px] font-medium text-slate-500 group-hover:text-slate-900 transition-colors">Your account</span>
                             </Link>
                         )}
                         <div className="animate-fade-in-up">

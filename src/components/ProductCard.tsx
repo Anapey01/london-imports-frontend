@@ -18,6 +18,8 @@ interface ProductCardProps {
     variant?: 'default' | 'compact';
     hideRating?: boolean;
     hideProgress?: boolean;
+    /** Phones: no card, the product sits straight on the page background */
+    bare?: boolean;
 }
 
 export default function ProductCard({ 
@@ -26,6 +28,7 @@ export default function ProductCard({
     variant = 'default',
     hideRating = false,
     hideProgress = false,
+    bare = false,
 }: ProductCardProps) {
     const [status, setStatus] = useState<'idle' | 'adding' | 'success'>('idle');
     const [imageError, setImageError] = useState(false);
@@ -89,10 +92,10 @@ export default function ProductCard({
     const imageUrl = getImageUrl(product.image);
 
     return (
-        <div className="bg-surface-card border-t border-border-standard pt-6 transition-[border-color,background-color] duration-300 flex flex-col h-full group/card relative">
+        <div className={`bg-surface-card border-t border-border-standard pt-6 transition-[border-color,background-color] duration-300 flex flex-col h-full group/card relative ${bare ? 'max-md:bg-transparent max-md:border-t-0 max-md:pt-0' : ''}`}>
             
             {/* 1. ARCHITECTURAL IMAGE DISPLAY */}
-            <div className="relative overflow-hidden mb-6 aspect-[4/5] bg-surface/30">
+            <div className={`relative overflow-hidden mb-6 aspect-[4/5] bg-surface/30 ${bare ? 'max-md:bg-transparent max-md:mb-3' : ''}`}>
                 <NextLink 
                     href={`/products/${product.slug}`} 
                     className="block h-full"
@@ -105,7 +108,7 @@ export default function ProductCard({
                 >
                     {/* Discreet Badge */}
                     {product.is_discreet && (
-                        <div className="absolute top-4 left-4 z-20">
+                        <div className={`absolute top-4 left-4 z-20 ${bare ? 'max-md:hidden' : ''}`}>
                             <div className="bg-black/60 dark:bg-white/10 backdrop-blur-md border border-white/20 px-3 py-1.5 rounded-full flex items-center gap-2">
                                 <div className="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse" />
                                 <span className="text-[8px] font-black text-white uppercase tracking-[0.2em]">Discreet Packaging</span>
@@ -120,7 +123,7 @@ export default function ProductCard({
                             fill
                             priority={priority}
                             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 20vw"
-                            className="object-contain group-hover/card:scale-110 transition-transform duration-500 ease-out px-4 py-8"
+                            className={`object-contain group-hover/card:scale-110 transition-transform duration-500 ease-out px-4 py-8 ${bare ? 'max-md:px-0 max-md:py-2 max-md:mix-blend-multiply' : ''}`}
                             onError={() => setImageError(true)}
                         />
                     ) : (
@@ -136,7 +139,7 @@ export default function ProductCard({
                         onClick={toggleWishlist}
                         title={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
                         aria-label={isWishlisted ? `Remove ${product.name} from wishlist` : `Add ${product.name} to wishlist`}
-                        className={`w-11 h-11 flex items-center justify-center rounded-full bg-surface-card border border-border-standard shadow-sm transition-all institutional-focus ${isWishlisted ? "text-rose-500" : "text-content-secondary hover:text-content-primary"}`}
+                        className={`w-11 h-11 flex items-center justify-center rounded-full bg-surface-card border border-border-standard shadow-sm transition-all institutional-focus ${bare ? 'max-md:bg-white/70 max-md:border-transparent max-md:shadow-none max-md:backdrop-blur' : ''} ${isWishlisted ? "text-rose-500" : "text-content-secondary hover:text-content-primary"}`}
                         suppressHydrationWarning
                     >
                         <Heart className={`w-3.5 h-3.5 ${isWishlisted ? "fill-current" : ""}`} strokeWidth={2} suppressHydrationWarning />
@@ -146,7 +149,7 @@ export default function ProductCard({
                         disabled={status === 'adding'}
                         title="Add to cart"
                         aria-label={status === 'success' ? `Successfully added ${product.name} to basket` : `Add ${product.name} to basket`}
-                        className={`w-11 h-11 flex items-center justify-center rounded-full border shadow-sm transition-all duration-300 institutional-focus ${status === 'success' ? "bg-brand-emerald border-brand-emerald text-white" : "bg-surface-card border-border-standard text-content-secondary hover:text-content-primary"}`}
+                        className={`w-11 h-11 flex items-center justify-center rounded-full border shadow-sm transition-all duration-300 institutional-focus ${status === 'success' ? "bg-brand-emerald border-brand-emerald text-white" : `bg-surface-card border-border-standard text-content-secondary hover:text-content-primary ${bare ? 'max-md:bg-white/70 max-md:border-transparent max-md:shadow-none max-md:backdrop-blur' : ''}`}`}
                     >
                         {status === 'success' ? (
                             <Check className="w-3.5 h-3.5 animate-in zoom-in duration-300" strokeWidth={3} />
@@ -187,7 +190,7 @@ export default function ProductCard({
                      )}
                 </div>
 
-                <div className={`flex flex-wrap items-baseline justify-between gap-1 pt-2 border-t border-border-standard ${variant === 'compact' ? 'mt-auto' : ''}`}>
+                <div className={`flex flex-wrap items-baseline justify-between gap-1 pt-2 border-t border-border-standard ${bare ? 'max-md:border-slate-900/10' : ''} ${variant === 'compact' ? 'mt-auto' : ''}`}>
                     <div className={`font-semibold text-content-primary tracking-tighter ${variant === 'compact' ? 'text-lg' : 'text-xl sm:text-2xl'}`}>
                         {formatPrice(product.price)}
                     </div>

@@ -11,7 +11,7 @@ import { useRouter } from 'next/navigation';
 import { siteConfig } from '@/config/site';
 import {
     Camera,
-    Sparkles,
+    Search,
     ArrowRight,
     X,
     Briefcase,
@@ -267,7 +267,7 @@ export default function ProductFinderPage() {
                                                 <span className="animate-pulse">Finding Matches in Progress...</span>
                                             ) : (
                                                 <>
-                                                    <Sparkles className="w-4 h-4 text-emerald-400" />
+                                                    <Search className="w-4 h-4 text-emerald-400" />
                                                     Start AI Search
                                                 </>
                                             )}

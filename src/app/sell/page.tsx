@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useTheme } from '@/providers/ThemeProvider';
-import { ArrowRight, Store, Briefcase, LogIn, Check, ShieldCheck, Truck, Sparkles } from 'lucide-react';
+import { ArrowRight, Store, Briefcase, LogIn, Check, ShieldCheck, Truck, MessageCircle } from 'lucide-react';
 
 export default function SellPage() {
     const { theme } = useTheme();
@@ -197,7 +197,7 @@ export default function SellPage() {
                         {/* Feature 3 */}
                         <div className="border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900/60 rounded-xl p-8 shadow-sm">
                             <div className="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-900 dark:text-white mb-6">
-                                <Sparkles className="w-5 h-5" strokeWidth={1.5} />
+                                <MessageCircle className="w-5 h-5" strokeWidth={1.5} />
                             </div>
                             <h4 className="text-lg font-serif font-bold text-slate-900 dark:text-white mb-2">
                                 Miss London Helps You Sell

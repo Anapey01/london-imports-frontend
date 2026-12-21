@@ -16,6 +16,7 @@ import { useQuery } from '@tanstack/react-query';
 import { productsAPI } from '@/lib/api';
 import { siteConfig } from '@/config/site';
 import MobileMenuDrawer from './MobileMenuDrawer';
+import { saveRecentSearch } from '@/lib/recentSearches';
 
 export default function Navbar() {
     const router = useRouter();
@@ -111,7 +112,7 @@ export default function Navbar() {
 
     return (
         <>
-            <nav className={`w-full sticky top-0 z-40 transition-all duration-500 border-b ${isScrolled ? 'bg-surface/90 backdrop-blur-md border-border-standard' : 'bg-surface border-transparent'}`}>
+            <nav className={`home-tint-target w-full sticky top-0 z-40 transition-[border-color] duration-500 border-b ${isScrolled ? 'bg-surface/90 backdrop-blur-md border-border-standard' : 'bg-surface border-transparent'}`}>
                 <div className="max-w-[1800px] mx-auto px-4 md:px-12">
                     {/* Tier 1: Logo & Actions */}
                     <div className="flex justify-between items-center h-16 md:h-24 gap-4 md:gap-12">
@@ -132,10 +133,10 @@ export default function Navbar() {
                                     />
                                 </div>
                                 <div className="flex flex-col leading-none">
-                                    <span className="text-xl md:text-2xl font-serif font-bold tracking-tighter text-content-primary group-hover:italic transition-all duration-700">
+                                    <span className="home-ink text-xl md:text-2xl font-serif font-bold tracking-tighter text-content-primary group-hover:italic transition-all duration-700">
                                         LONDON&apos;S
                                     </span>
-                                    <span className="text-[8px] md:text-[9px] font-bold tracking-[0.3em] uppercase text-brand-emerald italic">Imports</span>
+                                    <span className="home-ink text-[8px] md:text-[9px] font-bold tracking-[0.3em] uppercase text-brand-emerald italic">Imports</span>
                                 </div>
                             </Link>
 
@@ -186,6 +187,7 @@ export default function Navbar() {
                                     
                                     const params: string[] = [];
                                     if (query) {
+                                        saveRecentSearch(query);
                                         params.push(`search=${encodeURIComponent(query)}`);
                                     }
                                     if (selectedCategory) {
@@ -372,7 +374,7 @@ export default function Navbar() {
                                             setMobileMenuOpen(true);
                                         });
                                     }}
-                                    className="md:hidden w-10 h-10 flex items-center justify-center text-content-primary"
+                                    className="home-ink md:hidden w-10 h-10 flex items-center justify-center text-content-primary"
                                     aria-label="Open Mobile Menu"
                                 >
                                     <Menu className="w-6 h-6" strokeWidth={1} />
@@ -381,91 +383,34 @@ export default function Navbar() {
                         </div>
                     </div>
 
-                    {/* Tier 2: Mobile Search (Visible only on mobile and specific pages) */}
+                    {/* Tier 2: Mobile Search (home and shop pages) */}
                     {showMobileSearch && (
-                        <div className="md:hidden pb-4">
-                        <form 
-                            onSubmit={(e) => {
-                                e.preventDefault();
-                                const form = e.currentTarget;
-                                const query = (form.elements.namedItem('search') as HTMLInputElement).value.trim();
-                                
-                                const params: string[] = [];
-                                if (query) {
-                                    params.push(`search=${encodeURIComponent(query)}`);
-                                }
-                                if (selectedCategory) {
-                                    params.push(`category=${encodeURIComponent(selectedCategory)}`);
-                                }
-                                
-                                startTransition(() => {
-                                    router.push(`/products${params.length > 0 ? `?${params.join('&')}` : ''}`);
-                                });
-                            }}
-                            className="w-full relative flex items-center bg-slate-50 dark:bg-slate-900 border border-border-standard rounded-full p-1 focus-within:border-content-primary transition-all"
-                        >
-                            {/* Mobile Category Dropdown */}
-                            <div className="relative flex items-center shrink-0 bg-slate-100 dark:bg-slate-800/80 pl-4 pr-2 -ml-1 -my-1 self-stretch rounded-l-full border-r border-border-standard/80">
-                                <select
-                                    value={selectedCategory}
-                                    onChange={(e) => handleCategoryChange(e.target.value, true)}
-                                    className="bg-transparent text-[11px] font-bold text-content-secondary hover:text-content-primary cursor-pointer pr-4 outline-none border-none appearance-none max-w-[80px] truncate"
-                                    aria-label="Filter by category"
-                                >
-                                    <option value="">All</option>
-                                    {(() => {
-                                        const parents = categories.filter((c: any) => !c.parent && !c.parent_slug);
-                                        if (parents.length === 0) {
-                                            return categories.map((cat: any) => (
-                                                <option key={cat.id || cat.slug} value={cat.slug} className="dark:bg-slate-900 dark:text-white">
-                                                    {cat.name}
-                                                </option>
-                                            ));
-                                        }
-                                        return parents.map((parent: any) => {
-                                            const children = categories.filter((c: any) => c.parent_slug === parent.slug || (c.parent && c.parent === parent.id));
-                                            if (children.length === 0) {
-                                                return (
-                                                    <option key={parent.id || parent.slug} value={parent.slug} className="dark:bg-slate-900 dark:text-white">
-                                                        {parent.name}
-                                                    </option>
-                                                );
-                                            }
-                                            return (
-                                                <optgroup key={parent.id || parent.slug} label={parent.name} className="dark:bg-slate-900 dark:text-white font-bold">
-                                                    <option value={parent.slug} className="font-semibold">{parent.name} (All)</option>
-                                                    {children.map((child: any) => (
-                                                        <option key={child.id || child.slug} value={child.slug} className="font-normal">
-                                                            &nbsp;&nbsp;{child.name}
-                                                        </option>
-                                                    ))}
-                                                </optgroup>
-                                            );
-                                        });
-                                    })()}
-                                </select>
-                                <div className="absolute right-2 pointer-events-none text-content-secondary opacity-60">
-                                    <ChevronDown className="w-3 h-3" />
-                                </div>
-                            </div>
-
-                            <div className="flex-grow flex items-center pl-3 pr-2 py-0.5 min-w-0">
-                                <Search className="w-3.5 h-3.5 text-content-secondary mr-2 opacity-50 shrink-0" strokeWidth={1.5} />
+                        <div className="md:hidden pb-3">
+                            <form
+                                role="search"
+                                onSubmit={(e) => {
+                                    e.preventDefault();
+                                    const query = (e.currentTarget.elements.namedItem('search') as HTMLInputElement).value.trim();
+                                    if (query) saveRecentSearch(query);
+                                    startTransition(() => {
+                                        router.push(query ? `/products?search=${encodeURIComponent(query)}` : '/products');
+                                    });
+                                }}
+                                className="flex items-center h-11 w-full rounded-full bg-white dark:bg-slate-900 border border-slate-300/80 dark:border-slate-700 shadow-[0_1px_2px_rgba(0,0,0,0.06)] pl-4 pr-1.5 focus-within:border-slate-900 dark:focus-within:border-slate-400"
+                            >
+                                <button type="submit" aria-label="Search" className="shrink-0 text-slate-900 dark:text-slate-200">
+                                    <Search className="w-5 h-5" strokeWidth={2} />
+                                </button>
                                 <input
                                     name="search"
-                                    type="text"
-                                    placeholder="Search products..."
-                                    className="w-full min-w-0 flex-grow bg-transparent border-none outline-none text-xs font-medium text-content-primary placeholder:text-content-secondary/70 dark:text-content-secondary/80 dark:text-content-secondary/70 py-0.5"
+                                    type="search"
+                                    enterKeyHint="search"
+                                    placeholder="Search London's Imports"
+                                    aria-label="Search products"
+                                    className="flex-1 min-w-0 bg-transparent border-none outline-none text-[15px] text-slate-900 dark:text-white placeholder:text-slate-500 px-3"
                                 />
-                            </div>
-                            <button 
-                                type="submit"
-                                className="bg-slate-950 dark:bg-slate-800 text-white dark:text-white px-5 -mr-1 -my-1 self-stretch rounded-r-full text-[9px] font-black uppercase tracking-widest hover:bg-slate-800 dark:hover:bg-brand-emerald transition-all active:scale-95 border-l border-border-standard/80 shrink-0 flex items-center justify-center"
-                            >
-                                Search
-                            </button>
-                        </form>
-                    </div>
+                            </form>
+                        </div>
                     )}
                 </div>
             </nav>

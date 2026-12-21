@@ -2,199 +2,173 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { X, Shield } from 'lucide-react';
+import { Cookie, ChevronLeft } from 'lucide-react';
+
+const STORAGE_KEY = 'london_imports_cookie_consent_v2';
+
+type Consent = { essential: true; analytics: boolean; marketing: boolean };
+
+const OPTIONS: { key: 'analytics' | 'marketing'; title: string; body: string }[] = [
+    { key: 'analytics', title: 'Performance', body: 'Anonymous traffic and page-speed stats that help us improve the shop.' },
+    { key: 'marketing', title: 'Personalisation', body: 'Offers and picks based on what you browse.' },
+];
 
 export default function CookieBanner() {
     const [isVisible, setIsVisible] = useState(false);
     const [showSettings, setShowSettings] = useState(false);
-    const [consent, setConsent] = useState({
-        essential: true,
-        analytics: true,
-        marketing: false,
-    });
+    // Optional cookies stay off until the shopper turns them on
+    const [consent, setConsent] = useState<Consent>({ essential: true, analytics: false, marketing: false });
 
     useEffect(() => {
-        if (typeof window !== 'undefined') {
-            try {
-                const stored = localStorage.getItem('london_imports_cookie_consent_v2');
-                if (stored) {
-                    setIsVisible(false);
-                    return;
-                }
-            } catch (e) {
-                console.debug('[CookieBanner] Storage access restricted');
-            }
-
-            let timer: NodeJS.Timeout;
-            const showBanner = () => {
-                setIsVisible(true);
-                cleanup();
-            };
-
-            const cleanup = () => {
-                clearTimeout(timer);
-                window.removeEventListener('scroll', showBanner);
-                window.removeEventListener('pointerdown', showBanner);
-            };
-
-            // Show on first user interaction or after 4s fallback
-            window.addEventListener('scroll', showBanner, { passive: true, once: true });
-            window.addEventListener('pointerdown', showBanner, { passive: true, once: true });
-            timer = setTimeout(showBanner, 4000);
-
-            return cleanup;
+        try {
+            if (localStorage.getItem(STORAGE_KEY)) return;
+        } catch {
+            console.debug('[CookieBanner] Storage access restricted');
         }
+
+        let timer: ReturnType<typeof setTimeout>;
+        const cleanup = () => {
+            clearTimeout(timer);
+            window.removeEventListener('scroll', show);
+            window.removeEventListener('pointerdown', show);
+        };
+        function show() {
+            setIsVisible(true);
+            cleanup();
+        }
+        // Show on first interaction, or after 4s
+        window.addEventListener('scroll', show, { passive: true, once: true });
+        window.addEventListener('pointerdown', show, { passive: true, once: true });
+        timer = setTimeout(show, 4000);
+        return cleanup;
     }, []);
 
-    const handleSave = (finalConsent = consent) => {
+    const save = (final: Consent) => {
         try {
-            localStorage.setItem('london_imports_cookie_consent_v2', JSON.stringify(finalConsent));
-        } catch (e) {
+            // `personalization` is read by GoogleAnalytics alongside analytics/marketing
+            localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...final, personalization: final.marketing }));
+        } catch {
             console.debug('[CookieBanner] Unable to persist cookie consent');
         }
         setIsVisible(false);
-        // Dispatch event for GA4 to pick up
-        if (typeof window !== 'undefined') {
-            window.dispatchEvent(new Event('cookieConsentUpdate'));
-        }
-    };
-
-    const toggle = (key: keyof typeof consent) => {
-        if (key === 'essential') return;
-        setConsent(prev => ({ ...prev, [key]: !prev[key] }));
+        window.dispatchEvent(new Event('cookieConsentUpdate')); // picked up by GA4
     };
 
     if (!isVisible) return null;
 
     return (
-        <div className="fixed bottom-0 left-0 right-0 md:left-auto md:right-0 z-[999] p-4 pb-24 md:pb-6 md:p-6 pointer-events-none flex justify-center md:justify-end">
-            <div className="bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-slate-200/60 dark:border-slate-800/80 shadow-[0_8px_30px_rgba(0,0,0,0.08)] max-w-[360px] w-full p-5 flex flex-col pointer-events-auto rounded-none transition-all duration-300 overflow-hidden">
-                
-                {/* 1. INITIAL VIEW */}
+        <div
+            role="dialog"
+            aria-labelledby="cookie-title"
+            className="fixed inset-x-0 bottom-0 z-[999] px-3 pb-[calc(env(safe-area-inset-bottom)+5rem)] md:pb-6 md:px-6 pointer-events-none flex justify-center md:justify-end"
+        >
+            <div className="pointer-events-auto w-full max-w-[400px] rounded-3xl bg-white dark:bg-slate-900 shadow-[0_18px_50px_rgba(2,6,23,0.22)] ring-1 ring-black/5 dark:ring-white/10 p-5 animate-in fade-in slide-in-from-bottom-4 duration-300">
                 {!showSettings ? (
-                    <div className="flex flex-col gap-4">
+                    <>
                         <div className="flex items-start gap-3">
-                            <div className="flex w-8 h-8 bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700/80 items-center justify-center shrink-0">
-                                <Shield className="w-4 h-4 text-emerald-700 dark:text-emerald-500" strokeWidth={2} />
-                            </div>
-                            <div className="space-y-1">
-                                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-950 dark:text-white flex items-center gap-2">
-                                    Cookie Preferences
-                                </h3>
-                                <p className="text-[12px] font-normal leading-relaxed text-slate-500 dark:text-slate-400">
-                                    We use cookies to personalize your shopping experience, analyze traffic, and keep things running smoothly.
+                            <span className="flex w-10 h-10 shrink-0 items-center justify-center rounded-full bg-amber-50 dark:bg-amber-500/10">
+                                <Cookie className="w-5 h-5 text-amber-600" strokeWidth={1.75} />
+                            </span>
+                            <div className="min-w-0">
+                                <h2 id="cookie-title" className="text-[16px] font-semibold text-slate-900 dark:text-white">
+                                    Your privacy, your choice
+                                </h2>
+                                <p className="mt-1 text-[13px] leading-relaxed text-slate-600 dark:text-slate-400">
+                                    We use essential cookies to keep your basket and sign-in working. With your OK, we&apos;ll also use cookies to improve the shop and personalise your picks.{' '}
+                                    <Link href="/privacy" className="font-medium text-slate-900 dark:text-white underline underline-offset-2">
+                                        Cookie policy
+                                    </Link>
                                 </p>
                             </div>
                         </div>
 
-                        <div className="flex items-center justify-between mt-2 pt-3 border-t border-slate-100 dark:border-slate-800/80">
+                        <div className="mt-4 grid grid-cols-2 gap-2">
                             <button
-                                onClick={() => setShowSettings(true)}
-                                className="text-[11px] font-bold uppercase tracking-wider text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 transition-colors"
+                                type="button"
+                                onClick={() => save({ essential: true, analytics: false, marketing: false })}
+                                className="rounded-full border border-slate-300 dark:border-slate-700 py-2.5 text-[14px] font-semibold text-slate-900 dark:text-white hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-[0.98] transition"
                             >
-                                Customize
+                                Essential only
                             </button>
-                            <div className="flex items-center gap-3">
-                                <Link 
-                                    href="/privacy" 
-                                    className="text-[11px] font-semibold text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 transition-colors underline underline-offset-4"
-                                >
-                                    Policy
-                                </Link>
-                                <button
-                                    onClick={() => handleSave({ essential: true, analytics: true, marketing: true })}
-                                    className="bg-slate-950 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-100 text-white dark:text-slate-950 px-4 py-2 text-[11px] font-bold uppercase tracking-wider transition-all active:scale-95"
-                                >
-                                    Accept All
-                                </button>
-                            </div>
+                            <button
+                                type="button"
+                                onClick={() => save({ essential: true, analytics: true, marketing: true })}
+                                className="rounded-full bg-slate-950 dark:bg-white py-2.5 text-[14px] font-semibold text-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-slate-100 active:scale-[0.98] transition"
+                            >
+                                Accept all
+                            </button>
                         </div>
-                    </div>
+                        <button
+                            type="button"
+                            onClick={() => setShowSettings(true)}
+                            className="mt-3 w-full text-center text-[13px] font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                        >
+                            Manage choices
+                        </button>
+                    </>
                 ) : (
-                    /* 2. SETTINGS VIEW */
-                    <div className="space-y-4 animate-in fade-in slide-in-from-bottom-2 duration-300">
-                        <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800/80 pb-3">
-                            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-950 dark:text-white">
-                                Consent Settings
-                            </h3>
-                            <button 
-                                onClick={() => setShowSettings(false)} 
-                                className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors"
-                                aria-label="Close Settings"
-                            >
-                                <X className="w-4 h-4" strokeWidth={2} />
-                            </button>
-                        </div>
-
-                        <div className="space-y-4">
-                             {/* Essential */}
-                            <div className="flex justify-between items-center gap-4">
-                                <div className="space-y-0.5">
-                                    <h4 className="text-[11px] font-bold uppercase tracking-wider text-slate-900 dark:text-white">Essential</h4>
-                                    <p className="text-[11px] text-slate-500 dark:text-slate-400">Required for cart & login stability.</p>
-                                </div>
-                                <div className="relative inline-flex h-5 w-9 shrink-0 cursor-not-allowed rounded-full border-2 border-transparent bg-slate-100 dark:bg-slate-800 opacity-60">
-                                    <span className="pointer-events-none inline-block h-4 w-4 transform rounded-full bg-slate-400 dark:bg-slate-500 translate-x-4 shadow" />
-                                </div>
-                            </div>
-
-                            {/* Analytics */}
-                            <div className="flex justify-between items-center gap-4">
-                                <div className="space-y-0.5">
-                                    <h4 className="text-[11px] font-bold uppercase tracking-wider text-slate-900 dark:text-white">Performance</h4>
-                                    <p className="text-[11px] text-slate-500 dark:text-slate-400">Helps us analyze traffic and page speed.</p>
-                                </div>
-                                <button
-                                    onClick={() => toggle('analytics')}
-                                    className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${consent.analytics ? 'bg-emerald-500' : 'bg-slate-200 dark:bg-slate-800'}`}
-                                    role="switch"
-                                    aria-checked={consent.analytics}
-                                    aria-label="Toggle Analytics Cookies"
-                                >
-                                    <span
-                                        className={`pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow transition duration-200 ease-in-out ${consent.analytics ? 'translate-x-4' : 'translate-x-0'}`}
-                                    />
-                                </button>
-                            </div>
-
-                            {/* Marketing */}
-                            <div className="flex justify-between items-center gap-4">
-                                <div className="space-y-0.5">
-                                    <h4 className="text-[11px] font-bold uppercase tracking-wider text-slate-900 dark:text-white">Personalization</h4>
-                                    <p className="text-[11px] text-slate-500 dark:text-slate-400">Personalized offers & trend updates.</p>
-                                </div>
-                                <button
-                                    onClick={() => toggle('marketing')}
-                                    className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${consent.marketing ? 'bg-emerald-500' : 'bg-slate-200 dark:bg-slate-800'}`}
-                                    role="switch"
-                                    aria-checked={consent.marketing}
-                                    aria-label="Toggle Marketing Cookies"
-                                >
-                                    <span
-                                        className={`pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow transition duration-200 ease-in-out ${consent.marketing ? 'translate-x-4' : 'translate-x-0'}`}
-                                    />
-                                </button>
-                            </div>
-                        </div>
-
-                        <div className="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800/80">
-                             <button
-                                onClick={() => setShowSettings(false)}
-                                className="text-[11px] font-bold uppercase tracking-wider text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 transition-colors"
-                            >
-                                Back
-                            </button>
+                    <>
+                        <div className="flex items-center gap-2">
                             <button
-                                onClick={() => handleSave()}
-                                className="bg-slate-950 dark:bg-white text-white dark:text-slate-950 px-4 py-2 text-[11px] font-bold uppercase tracking-wider transition-all active:scale-95"
+                                type="button"
+                                onClick={() => setShowSettings(false)}
+                                aria-label="Back"
+                                className="-ml-1.5 w-8 h-8 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
                             >
-                                Save Selection
+                                <ChevronLeft className="w-5 h-5" />
                             </button>
+                            <h2 id="cookie-title" className="text-[16px] font-semibold text-slate-900 dark:text-white">Manage cookies</h2>
                         </div>
-                    </div>
+
+                        <ul className="mt-3 divide-y divide-slate-100 dark:divide-slate-800">
+                            <li className="flex items-center justify-between gap-4 py-3">
+                                <div>
+                                    <p className="text-[14px] font-medium text-slate-900 dark:text-white">Essential</p>
+                                    <p className="text-[12px] text-slate-500 dark:text-slate-400">Basket, sign-in and security. Always on.</p>
+                                </div>
+                                <Switch checked disabled label="Essential cookies" />
+                            </li>
+                            {OPTIONS.map(o => (
+                                <li key={o.key} className="flex items-center justify-between gap-4 py-3">
+                                    <div>
+                                        <p className="text-[14px] font-medium text-slate-900 dark:text-white">{o.title}</p>
+                                        <p className="text-[12px] text-slate-500 dark:text-slate-400">{o.body}</p>
+                                    </div>
+                                    <Switch
+                                        checked={consent[o.key]}
+                                        label={`${o.title} cookies`}
+                                        onChange={() => setConsent(c => ({ ...c, [o.key]: !c[o.key] }))}
+                                    />
+                                </li>
+                            ))}
+                        </ul>
+
+                        <button
+                            type="button"
+                            onClick={() => save(consent)}
+                            className="mt-3 w-full rounded-full bg-slate-950 dark:bg-white py-2.5 text-[14px] font-semibold text-white dark:text-slate-950 active:scale-[0.98] transition"
+                        >
+                            Save choices
+                        </button>
+                    </>
                 )}
             </div>
         </div>
     );
 }
 
+function Switch({ checked, disabled = false, label, onChange }: { checked: boolean; disabled?: boolean; label: string; onChange?: () => void }) {
+    return (
+        <button
+            type="button"
+            role="switch"
+            aria-checked={checked}
+            aria-label={label}
+            disabled={disabled}
+            onClick={onChange}
+            className={`relative inline-flex h-6 w-11 shrink-0 rounded-full transition-colors ${checked ? 'bg-emerald-600' : 'bg-slate-300 dark:bg-slate-700'} ${disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}`}
+        >
+            <span className={`absolute top-0.5 left-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform ${checked ? 'translate-x-5' : 'translate-x-0'}`} />
+        </button>
+    );
+}

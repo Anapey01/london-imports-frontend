@@ -573,11 +573,93 @@ body.concierge-open {
   touch-action: none !important;
 }
 
-body.concierge-open nav.fixed,
-body.concierge-open .fixed.safe-area-bottom,
+body.concierge-open nav.fixed:not([data-bottom-nav]),
+body.concierge-open .fixed.safe-area-bottom:not([data-bottom-nav]),
 body.concierge-open a[aria-label="Chat on WhatsApp"] {
   display: none !important;
   visibility: hidden !important;
   pointer-events: none !important;
 }
-
+
+/* ── Mobile homepage tint ────────────────────────────────────────
+   MobileHomeHero updates these as its carousel moves. The default is the
+   first card colour softened (see heroCards.ts HERO_PALETTE / tintOf). */
+:root {
+  --home-tint: #f0e4d3;
+  --home-ink: #0f172a;
+}
+
+@media (max-width: 767px) {
+  html:has([data-home-hero="on"]) .home-tint-target {
+    background-color: var(--home-tint);
+    border-color: transparent;
+    backdrop-filter: none;
+  }
+  html:has([data-home-hero="on"]) .home-tint-target .home-ink {
+    color: var(--home-ink);
+  }
+  html:is(.dark, [data-theme="dark"]):has([data-home-hero="on"]) .home-tint-target {
+    background-color: color-mix(in srgb, var(--home-tint) 22%, #020617);
+  }
+  html:is(.dark, [data-theme="dark"]):has([data-home-hero="on"]) .home-tint-target .home-ink {
+    color: #fff;
+  }
+}
+
+/* Gold glitter backdrop for the homepage seasonal tiles */
+.bg-gold-glitter {
+  background:
+    radial-gradient(circle at 30% 40%, rgba(255, 255, 255, 0.7) 0 0.6px, transparent 1.4px) 0 0 / 6px 6px,
+    radial-gradient(circle at 70% 70%, rgba(255, 244, 200, 0.75) 0 0.8px, transparent 1.6px) 0 0 / 9px 9px,
+    radial-gradient(circle at 50% 20%, rgba(150, 100, 10, 0.35) 0 0.7px, transparent 1.5px) 0 0 / 7px 7px,
+    radial-gradient(ellipse at 30% 20%, #f8dd7a 0%, transparent 60%),
+    linear-gradient(135deg, #e4b23f 0%, #f3cf60 45%, #d49d2a 100%);
+}
+
+/* ── Miss London assistant orb ─────────────────────────────────── */
+.assistant-orb {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  overflow: hidden;
+  background: radial-gradient(circle at 32% 26%, #ffffff 0%, #f3fbf8 38%, #dcf2ea 72%, #c4e8dc 100%);
+  box-shadow:
+    inset 0 -5px 12px rgba(16, 185, 129, 0.22),
+    inset 0 2px 3px rgba(255, 255, 255, 0.95),
+    0 0 0 1px rgba(255, 255, 255, 0.7);
+}
+.assistant-orb__core {
+  position: absolute;
+  inset: 17%;
+  border-radius: 42% 58% 55% 45% / 48% 42% 58% 52%;
+  background: conic-gradient(from 20deg, #059669, #14b8a6, #fbbf24, #e11d74, #7c3aed, #059669);
+  filter: blur(1.5px) saturate(1.2);
+  opacity: 0.92;
+  animation: orb-spin 7s linear infinite, orb-morph 4s ease-in-out infinite alternate;
+}
+.assistant-orb__core--b {
+  inset: 26%;
+  mix-blend-mode: screen;
+  opacity: 0.7;
+  animation-duration: 5s, 3.2s;
+  animation-direction: reverse, alternate;
+}
+.assistant-orb__shine {
+  position: absolute;
+  top: 9%;
+  left: 20%;
+  width: 42%;
+  height: 24%;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0));
+}
+.assistant-orb--still .assistant-orb__core { animation: none; }
+@keyframes orb-spin { to { transform: rotate(360deg); } }
+@keyframes orb-morph {
+  0% { border-radius: 42% 58% 55% 45% / 48% 42% 58% 52%; scale: 0.94; }
+  100% { border-radius: 58% 42% 45% 55% / 42% 58% 42% 58%; scale: 1.06; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .assistant-orb__core { animation: none; }
+}

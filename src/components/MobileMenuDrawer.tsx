@@ -44,7 +44,7 @@ import {
     Shirt,
     ShoppingBag,
     Gem,
-    Sparkles,
+    Droplets,
     IceCream,
     Smartphone,
     Briefcase,
@@ -67,7 +67,7 @@ export const getCategoryIcon = (categoryName: string) => {
     if (name.includes('dress') || name.includes('outfit') || name.includes('cloth') || name.includes('apparel')) return Shirt;
     if (name.includes('bag') || name.includes('purse')) return ShoppingBag;
     if (name.includes('jewelry') || name.includes('accessory')) return Gem;
-    if (name.includes('beauty') || name.includes('care') || name.includes('skin')) return Sparkles;
+    if (name.includes('beauty') || name.includes('care') || name.includes('skin')) return Droplets;
     if (name.includes('snack') || name.includes('food')) return IceCream;
     if (name.includes('phone') || name.includes('mobile')) return Smartphone;
     if (name.includes('business') || name.includes('book')) return Briefcase;

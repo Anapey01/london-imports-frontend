@@ -1,6 +1,6 @@
 import React from 'react';
 import { 
-    Sparkles, Zap, ShieldCheck, Volume2, Truck, Package, 
+    Check, Zap, ShieldCheck, Volume2, Truck, Package, 
     Leaf, Activity, Smartphone, Cpu, Watch, Star, 
     Heart, Home, Sun, Cloud, Snowflake, Thermometer, 
     Timer, Lock, Eye, Wind, Waves 
@@ -11,14 +11,14 @@ const ICON_MAP: Record<string, React.ElementType> = {
     Zap, ShieldCheck, Volume2, Truck, Package, 
     Leaf, Activity, Smartphone, Cpu, Watch, Star, 
     Heart, Home, Sun, Cloud, Snowflake, Thermometer, 
-    Timer, Lock, Eye, Wind, Waves, Sparkles
+    Timer, Lock, Eye, Wind, Waves, Sparkles: Star
 };
 
 export function EditorialSection({ data }: { data: Product['editorial_data'] }) {
     if (!data) return null;
 
     const LucideIcon = ({ name, ...props }: { name: string; className?: string; size?: number | string; strokeWidth?: number | string }) => {
-        const Icon = ICON_MAP[name] || Sparkles;
+        const Icon = ICON_MAP[name] || Check;
         return <Icon {...props} />;
     };
 

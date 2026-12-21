@@ -1,34 +1,69 @@
 /**
  * London's Imports - Cart Page
- * Refined Layout: Absolute Minimalist Checkout Section (Beneath the Order).
- * Hardened for WCAG 'Robust' and 'Operable' Compliance.
+ * Total with a breakdown, one big checkout button, tickable items with a
+ * quantity stepper / delete / save for later / share, then products that go
+ * with what's in the cart.
  */
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import { useCartStore } from '@/stores/cartStore';
+import { useCartStore, type CartItem } from '@/stores/cartStore';
 import { useAuthStore } from '@/stores/authStore';
+import { useWishlistStore } from '@/stores/wishlistStore';
 import { getImageUrl } from '@/lib/image';
 import { cleanProductName } from '@/lib/format';
 import { siteConfig } from '@/config/site';
-import { ShoppingBag, Minus, Plus, ArrowLeft, ShieldCheck, Phone } from 'lucide-react';
+import { Check, ChevronDown, ChevronUp, Minus, Plus, Share, ShoppingCart, Trash2 } from 'lucide-react';
 import { trackBeginCheckout, trackAddToCart, trackUserIntent } from '@/lib/analytics';
+import { useToast } from '@/components/Toast';
+import ProductRail, { cedis, type RailProduct } from '@/components/shop/ProductRail';
+import { categoryOf, usePicks, useSignals, type ViewedProduct } from '@/components/home/mobile/personal';
+
+type CartProduct = CartItem['product'] & { old_price?: number | string | null; category?: unknown; category_name?: string };
+
+/** GH₵1,099⁰⁰: small currency, big cedis, raised pesewas */
+function BigPrice({ value }: { value: number }) {
+    const [whole, dec] = value.toFixed(2).split('.');
+    return (
+        <span className="inline-flex items-start text-slate-900 dark:text-white leading-none">
+            <span className="text-[13px] mt-[3px] mr-px">GH₵</span>
+            <span className="text-[26px] font-medium tracking-tight">{Number(whole).toLocaleString()}</span>
+            <span className="text-[13px] mt-[3px]">{dec}</span>
+        </span>
+    );
+}
+
+function Tick({ on, onClick, label }: { on: boolean; onClick: () => void; label: string }) {
+    return (
+        <button
+            type="button"
+            role="checkbox"
+            aria-checked={on}
+            aria-label={label}
+            onClick={onClick}
+            className={`w-[26px] h-[26px] rounded-[5px] flex items-center justify-center border-2 transition-colors ${on ? 'bg-sky-700 border-sky-700' : 'bg-white border-slate-400'}`}
+        >
+            {on && <Check className="w-4 h-4 text-white" strokeWidth={3} />}
+        </button>
+    );
+}
+
+const pill = 'h-10 px-3.5 shrink-0 inline-flex items-center justify-center rounded-full border border-slate-400/80 dark:border-slate-600 bg-white dark:bg-slate-900 text-[13.5px] text-slate-900 dark:text-white active:bg-slate-100 dark:active:bg-slate-800';
 
 export default function CartPage() {
     const router = useRouter();
-    const { 
-        cart, 
-        guestItems, 
-        isLoading, 
-        fetchCart, 
-        removeFromCart, 
-        updateQuantity,
-        clearCart
-    } = useCartStore();
+    const { cart, guestItems, isLoading, fetchCart, removeFromCart, updateQuantity, clearCart, selectedItemIds, setSelectedItems } = useCartStore();
+    const addToWishlist = useWishlistStore(s => s.addToWishlist);
+    const isAuthenticated = useAuthStore(s => s.isAuthenticated);
+    const { showToast } = useToast();
     const [mounted, setMounted] = useState(false);
+    const [showBreakdown, setShowBreakdown] = useState(true);
+    const [unchecked, setUnchecked] = useState<Set<string>>(new Set());
+    const [pinned, setPinned] = useState<number | null>(null);
+    const mainButton = useRef<HTMLButtonElement>(null);
 
     useEffect(() => {
         fetchCart();
@@ -36,271 +71,341 @@ export default function CartPage() {
         return () => clearTimeout(timer);
     }, [fetchCart]);
 
-    const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
-    
-    // MINIMAL FIX: Ensure we use the server cart items when authenticated, otherwise guest items.
-    // Removed hasToken check because HttpOnly cookies mean accessToken might be null even when authenticated.
-    const items = isAuthenticated ? (cart?.items || []) : guestItems;
+    // Server cart when signed in (HttpOnly cookies, so no token check), otherwise guest items
+    const items = useMemo(() => (isAuthenticated ? cart?.items || [] : guestItems), [isAuthenticated, cart, guestItems]);
 
-    // Derived totals
-    const subtotal = items.reduce((sum, i) => sum + Number(i.unit_price || 0) * i.quantity, 0);
-    const deliveryFee = items.reduce((sum, i) => {
-        const fee = Number(i.product?.estimated_shipping_fee || 0);
-        return sum + (fee * i.quantity);
-    }, 0);
-    const total = subtotal + deliveryFee;
-
-    // Decision-Making Intelligence: Intent Profiling
+    // Start from the selection the shopper left last time (empty = everything)
+    const restored = useRef(false);
     useEffect(() => {
-        if (items.length > 0) {
-            trackUserIntent(subtotal, items.length);
-        }
-    }, [subtotal, items.length]);
+        if (restored.current || !mounted || !items.length) return;
+        restored.current = true;
+        const kept = selectedItemIds.filter(id => items.some(i => i.id === id));
+        if (kept.length) setUnchecked(new Set(items.filter(i => !kept.includes(i.id)).map(i => i.id)));
+    }, [mounted, items, selectedItemIds]);
 
-    if (!mounted) {
-        return (
-            <div className="min-h-screen bg-surface pb-40 transition-all duration-500">
-                <header className="sticky top-0 z-50 bg-surface/80 backdrop-blur-md border-b border-border-standard px-4 h-16 flex items-center gap-4">
-                    <div className="p-2 -ml-2 w-10 h-10" />
-                    <h1 className="text-xl font-black uppercase tracking-[0.25em] text-slate-950 dark:text-white">
-                        Cart
-                    </h1>
-                </header>
-                <div className="max-w-3xl mx-auto flex justify-center py-24">
-                    <div className="w-8 h-8 border-4 border-slate-950 dark:border-white border-t-transparent rounded-full animate-spin opacity-20"></div>
-                </div>
-            </div>
-        );
-    }
+    const chosen = useMemo(() => items.filter(i => !unchecked.has(i.id)), [items, unchecked]);
+
+    // Checkout reads the selection from the store; an empty list means "the whole cart"
+    useEffect(() => {
+        if (!restored.current) return;
+        const ids = chosen.length === items.length || !chosen.length ? [] : chosen.map(i => i.id);
+        if (ids.join() !== selectedItemIds.join()) setSelectedItems(ids);
+    }, [chosen, items.length, selectedItemIds, setSelectedItems]);
+
+    const totals = useMemo(() => {
+        let sub = 0, ship = 0, saved = 0, count = 0;
+        for (const i of chosen) {
+            const p = i.product as CartProduct;
+            const unit = Number(i.unit_price || 0);
+            sub += unit * i.quantity;
+            ship += Number(p?.estimated_shipping_fee || 0) * i.quantity;
+            const old = Number(p?.old_price || 0);
+            if (old > unit) saved += (old - unit) * i.quantity;
+            count += i.quantity;
+        }
+        return { sub, ship, saved, count, total: sub + ship };
+    }, [chosen]);
+
+    useEffect(() => {
+        if (items.length > 0) trackUserIntent(totals.sub, items.length);
+    }, [totals.sub, items.length]);
+
+    // Once the big button scrolls away, pin a copy under the top bar
+    useEffect(() => {
+        const el = mainButton.current;
+        if (!el) return;
+        const io = new IntersectionObserver(([e]) => {
+            if (e.isIntersecting || e.boundingClientRect.top > 0) return setPinned(null);
+            const bar = document.querySelector('nav.home-tint-target');
+            setPinned(Math.max(0, bar?.getBoundingClientRect().bottom ?? 0));
+        });
+        io.observe(el);
+        return () => io.disconnect();
+    }, [mounted, items.length]);
+
+    // Recommendations built from what's in the cart
+    const { byId, viewedCat } = useSignals();
+    const inCart = useMemo(() => new Set(items.map(i => i.product?.slug)), [items]);
+    const cartCat = useMemo(() => {
+        for (const i of items) {
+            const c = categoryOf(i.product as unknown as ViewedProduct, byId);
+            if (c) return c;
+        }
+        return undefined;
+    }, [items, byId]);
+    const { data: withCart = [] } = usePicks(cartCat ? { category: cartCat.slug, ordering: '-reservations_count' } : null);
+    const recParams: Record<string, string> = viewedCat && viewedCat.slug !== cartCat?.slug ? { category: viewedCat.slug } : { ordering: '-reservations_count' };
+    const { data: recs = [] } = usePicks(mounted ? recParams : null);
+    const frequently = useMemo(() => withCart.filter(p => p.image && !inCart.has(p.slug)).slice(0, 10), [withCart, inCart]);
+    const recommended = useMemo(() => {
+        const used = new Set(frequently.map(p => p.slug));
+        return recs.filter(p => p.image && !inCart.has(p.slug) && !used.has(p.slug)).slice(0, 10);
+    }, [recs, frequently, inCart]);
 
     const handleCheckout = () => {
+        if (!chosen.length) return;
         if (cart) trackBeginCheckout(cart);
-        if (!isAuthenticated) {
-            router.push('/login?redirect=/checkout');
-        } else {
-            router.push('/checkout');
+        router.push(isAuthenticated ? '/checkout' : '/login?redirect=/checkout');
+    };
+
+    const toggle = (id: string) =>
+        setUnchecked(prev => {
+            const next = new Set(prev);
+            if (next.has(id)) next.delete(id);
+            else next.add(id);
+            return next;
+        });
+
+    const saveForLater = async (item: CartItem) => {
+        addToWishlist(item.product);
+        await removeFromCart(item.id);
+        showToast('Saved to your wishlist', 'success');
+    };
+
+    const share = async (item: CartItem) => {
+        const url = `${window.location.origin}/products/${item.product.slug}`;
+        const title = cleanProductName(item.product);
+        try {
+            if (navigator.share) await navigator.share({ title, url });
+            else {
+                await navigator.clipboard.writeText(url);
+                showToast('Link copied', 'success');
+            }
+        } catch {
+            /* shopper closed the share sheet */
         }
     };
 
+    const tabs = [
+        { label: 'Cart', href: '/cart', on: true },
+        { label: 'Wishlist', href: '/wishlist' },
+        { label: 'Buy again', href: isAuthenticated ? '/profile#buy-again' : '/login' },
+        { label: 'Your orders', href: isAuthenticated ? '/profile/orders' : '/login' },
+    ];
+
+    const proceedLabel = `Proceed to checkout (${totals.count} item${totals.count === 1 ? '' : 's'})`;
+    const rails = (
+        <>
+            <ProductRail title="Frequently bought with items in your cart" products={frequently as unknown as RailProduct[]} />
+            <ProductRail title={items.length ? 'Recommended for you' : 'Popular right now'} products={recommended as unknown as RailProduct[]} />
+        </>
+    );
+
     return (
-        <div className="min-h-screen bg-surface pb-40 transition-all duration-500">
-            {/* Sticky Header */}
-            <header className="sticky top-0 z-50 bg-surface/80 backdrop-blur-md border-b border-border-standard px-4 h-16 flex items-center gap-4">
-                <Link
-                    href="/"
-                    className="p-2 -ml-2 rounded-full hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors institutional-focus"
-                    aria-label="Go to homepage"
-                    title="Return Home"
-                >
-                    <ArrowLeft className="w-6 h-6 text-slate-950 dark:text-white" />
-                </Link>
-                <h1 className="text-xl font-black uppercase tracking-[0.25em] text-slate-950 dark:text-white">
-                    Cart
-                </h1>
-            </header>
+        <div className="min-h-screen bg-slate-100 dark:bg-slate-950 pb-6">
+            {/* Tabs */}
+            <div className="bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+                <div className="max-w-3xl mx-auto flex gap-6 overflow-x-auto no-scrollbar px-4">
+                    {tabs.map(t => (
+                        <Link
+                            key={t.label}
+                            href={t.href}
+                            aria-current={t.on ? 'page' : undefined}
+                            className={`shrink-0 py-3 text-[15px] border-b-[3px] ${t.on ? 'border-slate-900 dark:border-white font-semibold text-slate-900 dark:text-white' : 'border-transparent text-slate-700 dark:text-slate-300'}`}
+                        >
+                            {t.label}
+                        </Link>
+                    ))}
+                </div>
+            </div>
 
             <div className="max-w-3xl mx-auto">
-                {items.length === 0 ? (
-                    isLoading ? (
-                        <div className="flex flex-col items-center justify-center py-24 px-6 text-center">
-                            <div className="w-8 h-8 border-4 border-slate-950 dark:border-white border-t-transparent rounded-full animate-spin opacity-20"></div>
-                        </div>
-                    ) : (
-                        <div className="flex flex-col items-center justify-center py-24 px-6 text-center">
-                            <div className="mb-8 opacity-10">
-                                <ShoppingBag className="w-20 h-20" strokeWidth={1} />
+                {!mounted || (isLoading && !items.length) ? (
+                    <div className="bg-white dark:bg-slate-950 px-4 py-6 space-y-4" aria-busy>
+                        <div className="h-8 w-48 rounded bg-slate-100 dark:bg-slate-800 animate-pulse" />
+                        <div className="h-12 rounded-full bg-slate-100 dark:bg-slate-800 animate-pulse" />
+                        <div className="h-40 rounded-lg bg-slate-100 dark:bg-slate-800 animate-pulse" />
+                    </div>
+                ) : items.length === 0 ? (
+                    <>
+                        <div className="bg-white dark:bg-slate-950 px-4 py-8 flex items-center gap-5">
+                            <div className="w-24 h-24 shrink-0 rounded-full bg-amber-50 dark:bg-slate-800 flex items-center justify-center">
+                                <ShoppingCart className="w-11 h-11 text-amber-500" strokeWidth={1.5} />
                             </div>
-                            <h2 className="text-xl font-medium mb-4 tracking-widest uppercase text-slate-950 dark:text-white">Your basket is empty</h2>
-                            <Link
-                                href="/products"
-                                className="inline-flex items-center gap-3 bg-slate-950 text-white px-8 py-4 rounded-xl text-xs font-black uppercase tracking-widest hover:bg-emerald-700 transition-all shadow-xl shadow-slate-950/20 institutional-focus"
-                            >
-                                Start Shopping
+                            <div>
+                                <h1 className="text-[20px] font-bold text-slate-900 dark:text-white">Your cart is empty</h1>
+                                <Link href="/products" className="text-[14px] text-sky-700 dark:text-sky-400">Shop today&apos;s picks</Link>
+                            </div>
+                        </div>
+                        <div className="bg-white dark:bg-slate-950 px-4 pb-6 space-y-3">
+                            {!isAuthenticated && (
+                                <Link href="/login?redirect=/cart" className="h-12 flex items-center justify-center rounded-full bg-emerald-700 text-white text-[15px] font-medium">
+                                    Sign in to your account
+                                </Link>
+                            )}
+                            <Link href="/products" className={`${pill} w-full h-12 text-[15px]`}>
+                                Continue shopping
                             </Link>
                         </div>
-                    )
+                        <div className="mt-2">{rails}</div>
+                    </>
                 ) : (
-                    <div className="space-y-0">
-                        {/* CART SUMMARY */}
-                        <div className="bg-surface border-b border-border-standard">
-                            <div className="bg-surface px-4 py-2 border-y border-border-standard flex justify-between items-center">
-                                <h2 className="text-[10px] font-black uppercase tracking-[0.25em] text-content-secondary">
-                                    Summary
-                                </h2>
-                                <button
-                                    onClick={handleCheckout}
-                                    className="text-[10px] font-black uppercase tracking-widest text-emerald-700 dark:text-emerald-500 hover:underline institutional-focus px-2 py-1"
-                                >
-                                    Checkout Now
-                                </button>
-                            </div>
-                            
-                            <div className="px-4 py-6 space-y-4">
-                                <div className="flex justify-between items-center">
-                                    <span className="text-sm font-medium text-content-secondary">Items Subtotal</span>
-                                    <span className="text-sm font-medium text-content-primary tabular-nums italic">GHS {subtotal.toLocaleString()}</span>
-                                </div>
-                                <div className="flex justify-between items-center">
-                                    <span className="text-sm font-medium text-content-secondary">Estimated Shipping</span>
-                                    <span className="text-sm font-medium text-content-primary tabular-nums italic">GHS {deliveryFee.toLocaleString()}</span>
-                                </div>
-                                <div className="flex justify-between items-center py-5 border-y border-border-standard">
-                                    <span className="text-sm font-black uppercase tracking-[0.25em] text-content-primary">Total</span>
-                                    <span className="text-2xl font-medium text-content-primary tabular-nums italic tracking-tighter">GHS {total.toLocaleString()}</span>
-                                </div>
-                                
-                                </div>
-                            </div>
-
-                        {/* Basket Listings Header */}
-                        <div className="bg-surface px-4 py-3 border-b border-border-standard flex items-center justify-between">
-                            <h3 className="text-[10px] font-black uppercase tracking-[0.25em] text-content-secondary">
-                                Order Listings
-                            </h3>
+                    <>
+                        {/* Total + checkout */}
+                        <section className="bg-white dark:bg-slate-950 px-4 pt-4 pb-5">
+                            <h1 className="flex items-baseline gap-2 text-[22px] text-slate-900 dark:text-white">
+                                Total <BigPrice value={totals.total} />
+                            </h1>
                             <button
-                                onClick={() => clearCart()}
-                                className="text-[9px] font-black uppercase tracking-widest text-content-secondary hover:text-red-500 transition-colors institutional-focus px-2 py-1"
+                                type="button"
+                                onClick={() => setShowBreakdown(v => !v)}
+                                aria-expanded={showBreakdown}
+                                className="mt-1 inline-flex items-center gap-1 text-[15px] text-sky-700 dark:text-sky-400"
                             >
-                                Empty Basket
+                                {showBreakdown ? 'Hide total' : 'Show total'}
+                                {showBreakdown ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+                            </button>
+
+                            {showBreakdown && (
+                                <dl className="mt-2 space-y-1 text-[15px] text-slate-900 dark:text-white">
+                                    <div className="flex justify-between"><dt>Items:</dt><dd className="tabular-nums">{cedis(totals.sub)}</dd></div>
+                                    <div className="flex justify-between"><dt>Estimated shipping:</dt><dd className="tabular-nums">{cedis(totals.ship)}</dd></div>
+                                    <div className="flex justify-between pt-2 text-[17px] font-bold"><dt>Order total:</dt><dd className="tabular-nums">{cedis(totals.total)}</dd></div>
+                                </dl>
+                            )}
+
+                            {totals.saved > 0 && (
+                                <p className="mt-3 rounded-lg border border-teal-200 bg-teal-50 dark:bg-teal-950/40 dark:border-teal-900 px-3 py-2.5 text-[15px] font-semibold text-emerald-700 dark:text-emerald-400">
+                                    {cedis(totals.saved)} saved
+                                </p>
+                            )}
+
+                            <button
+                                ref={mainButton}
+                                type="button"
+                                onClick={handleCheckout}
+                                disabled={!chosen.length || isLoading}
+                                className="mt-4 w-full h-12 rounded-full bg-emerald-700 hover:bg-emerald-800 disabled:bg-slate-200 disabled:text-slate-500 text-white text-[16px] font-medium active:scale-[0.99] transition"
+                            >
+                                {chosen.length ? proceedLabel : 'Select items to check out'}
+                            </button>
+                            <p className="mt-2 text-center text-[12.5px] text-slate-500 dark:text-slate-400">
+                                Shipping is confirmed at checkout. Pay by Mobile Money or card.
+                            </p>
+                        </section>
+
+                        {/* Select all / none */}
+                        <div className="bg-white dark:bg-slate-950 mt-px px-4 py-3 border-t border-slate-200 dark:border-slate-800">
+                            <button
+                                type="button"
+                                className="text-[15px] text-sky-700 dark:text-sky-400"
+                                onClick={() => setUnchecked(chosen.length ? new Set(items.map(i => i.id)) : new Set())}
+                            >
+                                {chosen.length ? 'Deselect all items' : 'Select all items'}
                             </button>
                         </div>
 
-                        {/* Item List */}
-                        <div className="divide-y divide-slate-100 dark:divide-slate-900">
-                            {items.map((item) => (
-                                <div key={item.id} className="p-4 py-6 flex gap-5 transition-all duration-300">
-                                    <Link href={`/products/${item.product.slug}`} className="w-24 h-24 flex-shrink-0 bg-surface rounded-xl overflow-hidden relative border border-border-standard shadow-sm institutional-focus">
-                                        {item.product?.image ? (
-                                            <Image
-                                                src={getImageUrl(item.product.image)}
-                                                alt={item.product.name}
-                                                fill
-                                                className="object-cover"
-                                            />
-                                        ) : (
-                                            <div className="w-full h-full flex items-center justify-center text-slate-200">
-                                                <ShoppingBag className="w-6 h-6" strokeWidth={1} />
-                                            </div>
-                                        )}
-                                    </Link>
-
-                                    <div className="flex-1 min-w-0 flex flex-col justify-between">
-                                        <div className="space-y-1">
-                                            <h3 className="text-sm font-medium text-content-primary line-clamp-2 leading-tight uppercase tracking-tight italic">
-                                                {cleanProductName(item.product)}
-                                            </h3>
-                                            <div className="flex flex-col pt-1">
-                                                <span className="text-xl font-medium text-content-primary tabular-nums leading-none tracking-tighter italic">
-                                                    GHS {Number(item.unit_price).toLocaleString()}
+                        {/* Items */}
+                        <ul className="bg-white dark:bg-slate-950 px-2.5 pb-3 space-y-2.5">
+                            {items.map(item => {
+                                const p = item.product as CartProduct;
+                                const unit = Number(item.unit_price || 0);
+                                const old = Number(p.old_price || 0);
+                                const off = old > unit && unit > 0 ? Math.round((1 - unit / old) * 100) : 0;
+                                const name = cleanProductName(p);
+                                const soldOut = !p.is_preorder && p.stock_quantity === 0;
+                                return (
+                                    <li key={item.id} className="rounded-lg bg-[#F7F8F8] dark:bg-slate-900 p-3">
+                                        <div className="flex gap-3">
+                                            <div className="relative shrink-0">
+                                                <Link href={`/products/${p.slug}`} className="block relative w-[108px] h-[124px] rounded-md overflow-hidden">
+                                                    {p.image ? (
+                                                        <Image src={getImageUrl(p.image)} alt={name} fill sizes="108px" className="object-contain mix-blend-multiply dark:mix-blend-normal" />
+                                                    ) : (
+                                                        <span className="absolute inset-0 flex items-center justify-center text-slate-300"><ShoppingCart className="w-6 h-6" /></span>
+                                                    )}
+                                                </Link>
+                                                <span className="absolute -top-1 -left-1">
+                                                    <Tick on={!unchecked.has(item.id)} onClick={() => toggle(item.id)} label={`Include ${name} in this order`} />
                                                 </span>
                                             </div>
-                                            <div className="flex flex-wrap gap-2 mt-1">
-                                                {item.selected_size && (
-                                                    <span className="text-[9px] font-black uppercase tracking-widest text-content-secondary bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded">
-                                                        Size: {item.selected_size}
-                                                    </span>
+
+                                            <div className="flex-1 min-w-0">
+                                                <Link href={`/products/${p.slug}`} className="block text-[15px] leading-snug text-slate-900 dark:text-white line-clamp-2">{name}</Link>
+                                                <p className="mt-1 flex items-baseline gap-2 flex-wrap">
+                                                    {off > 0 && <span className="text-[20px] text-red-600">-{off}%</span>}
+                                                    <BigPrice value={unit} />
+                                                </p>
+                                                {off > 0 && (
+                                                    <p className="text-[13px] text-slate-500 dark:text-slate-400">
+                                                        Was: <span className="line-through">{cedis(old)}</span>
+                                                    </p>
                                                 )}
-                                                {item.selected_color && (
-                                                    <span className="text-[9px] font-black uppercase tracking-widest text-content-secondary bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded">
-                                                        Color: {item.selected_color}
-                                                    </span>
+                                                {(item.selected_size || item.selected_color) && (
+                                                    <p className="mt-0.5 text-[13px] text-slate-700 dark:text-slate-300">
+                                                        {[item.selected_size && `Size: ${item.selected_size}`, item.selected_color && `Colour: ${item.selected_color}`].filter(Boolean).join(' · ')}
+                                                    </p>
+                                                )}
+                                                <p className={`mt-1 text-[14px] ${soldOut ? 'text-red-600' : 'text-emerald-700 dark:text-emerald-400'}`}>
+                                                    {soldOut ? 'Out of stock' : p.is_preorder ? 'Pre-order' : 'In stock in Ghana'}
+                                                </p>
+                                                {p.is_preorder && p.delivery_window_text && (
+                                                    <p className="text-[13px] text-slate-700 dark:text-slate-300">Arrives {p.delivery_window_text}</p>
                                                 )}
                                             </div>
-                                            
-                                            <p className={`text-[10px] font-black uppercase tracking-[0.2em] pt-2 ${
-                                                (!item.product.is_preorder && item.product.stock_quantity === 0) ? 'text-red-600 dark:text-red-500' : 'text-emerald-700 dark:text-emerald-500'
-                                            }`}>
-                                                {item.product.is_preorder 
-                                                    ? 'Shipment Incoming'
-                                                    : 'In Inventory'
-                                                }
-                                            </p>
                                         </div>
 
-                                        <div className="flex items-center justify-between mt-6">
-                                            <button
-                                                onClick={() => {
-                                                    removeFromCart(item.id);
-                                                }}
-                                                className="text-[10px] font-black uppercase tracking-widest text-content-secondary hover:text-red-500 transition-colors institutional-focus"
-                                                title="Remove item"
-                                                aria-label={`Remove ${cleanProductName(item.product)} from basket`}
-                                            >
-                                                Remove
-                                            </button>
-                                            
-                                            <div className="flex items-center gap-4">
+                                        <div className="mt-3 flex items-center gap-1.5">
+                                            <div className="h-10 shrink-0 inline-flex items-center rounded-full border-2 border-slate-900 dark:border-white bg-white dark:bg-slate-900">
                                                 <button
-                                                    onClick={() => updateQuantity(item.id, Math.max(1, item.quantity - 1))}
-                                                    className="w-8 h-8 rounded-lg border border-border-standard flex items-center justify-center text-content-secondary hover:border-content-primary institutional-focus"
-                                                    title="Decrease quantity"
-                                                    aria-label="Decrease quantity"
+                                                    type="button"
+                                                    className="w-9 h-full flex items-center justify-center text-slate-900 dark:text-white"
+                                                    aria-label={item.quantity > 1 ? 'Decrease quantity' : `Remove ${name}`}
+                                                    onClick={() => (item.quantity > 1 ? updateQuantity(item.id, item.quantity - 1) : removeFromCart(item.id))}
                                                 >
-                                                    <Minus className="w-3.5 h-3.5" />
+                                                    {item.quantity > 1 ? <Minus className="w-4 h-4" /> : <Trash2 className="w-4 h-4" />}
                                                 </button>
-                                                <span className="text-sm font-black w-4 text-center text-content-primary italic tabular-nums">{item.quantity}</span>
+                                                <span className="min-w-6 text-center text-[16px] font-semibold tabular-nums text-slate-900 dark:text-white" aria-live="polite">{item.quantity}</span>
                                                 <button
+                                                    type="button"
+                                                    className="w-9 h-full flex items-center justify-center text-slate-900 dark:text-white"
+                                                    aria-label="Increase quantity"
                                                     onClick={() => {
                                                         updateQuantity(item.id, item.quantity + 1);
                                                         trackAddToCart(item.product, 1);
                                                     }}
-                                                    className="w-8 h-8 rounded-lg bg-slate-950 text-white flex items-center justify-center hover:bg-slate-800 institutional-focus"
-                                                    title="Increase quantity"
-                                                    aria-label="Increase quantity"
                                                 >
-                                                    <Plus className="w-3.5 h-3.5" />
+                                                    <Plus className="w-4 h-4" />
                                                 </button>
                                             </div>
+                                            <button type="button" className={pill} onClick={() => removeFromCart(item.id)} aria-label={`Delete ${name}`}>Delete</button>
+                                            <button type="button" className={pill} onClick={() => saveForLater(item)}>Save for later</button>
+                                            <button type="button" className={`${pill} w-10 px-0`} onClick={() => share(item)} aria-label={`Share ${name}`}>
+                                                <Share size={17} className="shrink-0" />
+                                            </button>
                                         </div>
-                                    </div>
-                                </div>
-                            ))}
+                                    </li>
+                                );
+                            })}
+                        </ul>
+
+                        <div className="bg-white dark:bg-slate-950 px-4 pb-5 flex items-center justify-between gap-3 text-[14px]">
+                            <a href={`https://wa.me/${siteConfig.whatsapp}`} target="_blank" rel="noopener noreferrer" className="text-sky-700 dark:text-sky-400">
+                                Questions? Chat with us on WhatsApp
+                            </a>
+                            <button type="button" onClick={() => clearCart()} className="text-slate-500 dark:text-slate-400">Remove all</button>
                         </div>
 
-                        {/* ABSOLUTE MINIMALIST CHECKOUT: BENEATH THE ORDER */}
-                        <div className="mt-12 px-4 pb-20">
-                            <div className="flex items-center gap-4">
-                                <Link
-                                    href={`https://wa.me/${siteConfig.whatsapp}`}
-                                    className="w-11 h-11 rounded-none border border-border-standard flex items-center justify-center text-content-primary hover:bg-slate-50 transition-all active:scale-95 institutional-focus"
-                                    title="WhatsApp Concierge"
-                                    aria-label="Contact Concierge"
-                                >
-                                    <Phone className="w-5 h-5" strokeWidth={1.5} />
-                                </Link>
-                                <button
-                                     onClick={handleCheckout}
-                                     disabled={isLoading}
-                                     className="flex-1 h-11 bg-emerald-700 hover:bg-emerald-700 disabled:bg-emerald-900/50 disabled:cursor-not-allowed text-white rounded-none font-black uppercase tracking-[0.3em] text-[10px] transition-all flex items-center justify-center gap-4 active:scale-95 institutional-focus"
-                                 >
-                                     {isLoading ? (
-                                         <>
-                                             <span className="w-3 h-3 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                                             Loading...
-                                         </>
-                                     ) : (
-                                         <>
-                                             Checkout Now
-                                             <span className="opacity-30">/</span>
-                                             GHS {total.toLocaleString()}
-                                         </>
-                                     )}
-                                 </button>
-                            </div>
-                            
-                            <div className="mt-6 flex flex-col items-center gap-2">
-                                <p className="text-[10px] font-black uppercase tracking-widest text-content-secondary/70 dark:text-content-secondary/80 dark:text-content-secondary/70 flex items-center gap-2 italic">
-                                    <ShieldCheck className="w-3 h-3" />
-                                    Secure Shipping
-                                </p>
-                                <p className="text-[9px] font-medium text-content-secondary/80 italic text-center">
-                                    Delivery schedules are calculated at the Shipping Hub.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
+                        <div className="mt-2 space-y-2">{rails}</div>
+                    </>
                 )}
             </div>
+
+            {/* Pinned checkout button once the main one has scrolled away */}
+            {pinned !== null && items.length > 0 && (
+                <div className="fixed left-0 right-0 z-30 bg-white/95 dark:bg-slate-950/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 px-4 py-2.5 shadow-sm" style={{ top: pinned }}>
+                    <div className="max-w-3xl mx-auto">
+                        <button
+                            type="button"
+                            onClick={handleCheckout}
+                            disabled={!chosen.length}
+                            className="w-full h-11 rounded-full bg-emerald-700 disabled:bg-slate-200 disabled:text-slate-500 text-white text-[15px] font-medium"
+                        >
+                            {chosen.length ? proceedLabel : 'Select items to check out'}
+                        </button>
+                    </div>
+                </div>
+            )}
         </div>
     );
 }

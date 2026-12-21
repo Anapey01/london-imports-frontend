@@ -3,10 +3,15 @@
 import { useState, useRef, useEffect } from 'react';
 import Image from 'next/image';
 import { useRouter, usePathname } from 'next/navigation';
-import { X, Send, MessageCircle, ArrowRight, Mic, MicOff, Volume2, VolumeX, RotateCcw, Camera } from 'lucide-react';
+import { X, Send, MessageCircle, ArrowRight, Mic, MicOff, Volume2, VolumeX, RotateCcw, Camera, ChevronDown, Truck } from 'lucide-react';
 import { useCartStore } from '@/stores/cartStore';
 import { useAuthStore } from '@/stores/authStore';
 import { ordersAPI } from '@/lib/api';
+import AssistantOrb from './AssistantOrb';
+import { isBottomNavHidden } from '@/components/MobileBottomNav';
+import { useUIStore } from '@/stores/uiStore';
+import { useViewedGroups } from '@/components/home/mobile/personal';
+import { getImageUrl } from '@/lib/image';
 import ConciergeProductRow, { AssistantProduct } from './ConciergeProductRow';
 import ConciergeOrderCard, { AssistantOrder } from './ConciergeOrderCard';
 import { recordAssistantInteraction, getOrCreateAssistantSessionId } from '@/lib/assistant/assistant-analytics';
@@ -134,7 +139,14 @@ export default function ConciergeDrawer() {
     const firstName = rawName ? rawName.charAt(0).toUpperCase() + rawName.slice(1) : '';
 
     const STORAGE_KEY = 'li_concierge_messages_v2';
-    const [isOpen, setIsOpen] = useState(false);
+    // Shared with the mobile bottom nav, whose Miss London tab opens and closes her
+    const isOpen = useUIStore(s => s.isAssistantOpen);
+    const setIsOpen = useUIStore(s => s.setAssistantOpen);
+    const { groups: viewedGroups } = useViewedGroups();
+    const cartItems = useCartStore(s => s.cart?.items ?? s.guestItems);
+    const cartCount = useCartStore(s => s.itemCount);
+    // On phones she docks above the bottom nav instead of sliding over the page
+    const docked = !isBottomNavHidden(pathname);
     const [input, setInput] = useState('');
     const [isLoading, setIsLoading] = useState(false);
     const [messages, setMessages] = useState<Message[]>([]);
@@ -270,6 +282,13 @@ export default function ConciergeDrawer() {
             document.body.classList.remove('concierge-open');
         };
     }, [isOpen]);
+
+    // Going to another page closes her
+    const lastPath = useRef(pathname);
+    useEffect(() => {
+        if (lastPath.current !== pathname) setIsOpen(false);
+        lastPath.current = pathname;
+    }, [pathname, setIsOpen]);
 
     // Handle Escape key to close
     useEffect(() => {
@@ -733,39 +752,53 @@ export default function ConciergeDrawer() {
         }, 600);
     };
 
+    const closeDrawer = () => {
+        if (typeof window !== 'undefined' && window.speechSynthesis) {
+            window.speechSynthesis.cancel();
+        }
+        setIsSpeakingId(null);
+        setIsOpen(false);
+    };
+
+    // Before the shopper asks anything she shows a welcome page instead of the chat
+    const showWelcome = !messages.some(m => m.role === 'user');
+    const firstCartItem = cartItems[0];
+    const helpCards: { label: string; query: string; image?: string | null; icon?: React.ReactNode }[] = [
+        ...(isProductPage ? [{ label: 'Tell me about this item', query: 'How long does shipping take for this item from China?', icon: <ArrowRight className="w-6 h-6" strokeWidth={1.6} /> }] : []),
+        ...(firstCartItem ? [{ label: `Check out my cart (${cartCount} item${cartCount === 1 ? '' : 's'})`, query: 'What is currently in my cart and my total?', image: firstCartItem.product?.image }] : []),
+        ...viewedGroups.slice(0, 1).map(g => ({ label: `Keep shopping for ${g.name.toLowerCase()}`, query: `Show me ${g.name}`, image: g.latest.image })),
+        { label: 'Track my order', query: 'Track my order', icon: <Truck className="w-6 h-6" strokeWidth={1.6} /> },
+        { label: 'Order something from China', query: 'Order from China', icon: <Camera className="w-6 h-6" strokeWidth={1.6} /> },
+    ].slice(0, 3);
+    const askAway = [
+        'What should I treat myself to?',
+        'Gift ideas under GH₵ 300',
+        'How long does shipping from China take?',
+    ];
+
     return (
         <>
-            {/* 1. Sleek Compact Luxury Floating Trigger */}
+            {/* 1. Floating launcher: the Miss London orb */}
             {!isOpen && (
-                <div className="fixed bottom-20 md:bottom-6 right-4 sm:right-6 z-40">
+                // On phones Miss London lives in the bottom nav; the floating orb is for desktop and nav-less pages
+                <div className={`${isBottomNavHidden(pathname) ? 'block' : 'hidden md:block'} fixed bottom-20 md:bottom-6 right-4 sm:right-6 z-40`}>
                     <button
                         type="button"
                         onClick={() => setIsOpen(true)}
-                        className="group relative flex items-center justify-center w-12 h-12 rounded-full bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 shadow-xl hover:shadow-2xl hover:scale-105 active:scale-95 transition-all duration-300 border border-slate-700/60 dark:border-slate-200/50 cursor-pointer"
+                        className="group relative flex items-center justify-center w-14 h-14 rounded-full bg-white/70 dark:bg-slate-900/70 backdrop-blur-md shadow-[0_10px_30px_rgba(2,6,23,0.18)] ring-1 ring-black/5 dark:ring-white/10 hover:scale-105 active:scale-95 transition-transform duration-300 cursor-pointer"
                         aria-label="Chat with Miss London"
                         title="Chat with Miss London"
                     >
-                        <div className="relative w-8 h-8 rounded-full overflow-hidden border border-slate-700/60 dark:border-slate-300 bg-white shadow-2xs">
-                            <Image
-                                src="/logo.jpg"
-                                alt="Miss London"
-                                fill
-                                sizes="32px"
-                                className="object-cover"
-                            />
-                        </div>
-                        {/* Subtle Active Online Indicator Dot */}
-                        <span className="absolute bottom-1 right-1 flex h-2.5 w-2.5">
-                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500 border-2 border-slate-900 dark:border-white" />
-                        </span>
+                        <AssistantOrb size={48} />
+                        {/* Online */}
+                        <span className="absolute bottom-0.5 right-0.5 h-3.5 w-3.5 rounded-full bg-emerald-500 border-2 border-white dark:border-slate-900" />
                     </button>
                 </div>
             )}
 
             {/* 2. Slide-Over Editorial Drawer */}
             {isOpen && (
-                <div className="fixed inset-0 z-[100] h-dvh max-h-dvh flex justify-end overflow-hidden">
+                <div className="fixed inset-0 z-[100] h-dvh max-h-dvh flex justify-end items-start overflow-hidden" role="dialog" aria-modal="true" aria-label="Miss London">
                     {/* Backdrop */}
                     <div 
                         className="fixed inset-0 bg-slate-950/40 backdrop-blur-xs transition-opacity"
@@ -773,66 +806,47 @@ export default function ConciergeDrawer() {
                         aria-hidden="true"
                     />
 
-                    {/* Drawer Content */}
-                    <div className="relative w-full sm:w-[440px] h-dvh max-h-dvh bg-white dark:bg-slate-950 border-l border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col z-10 overflow-hidden animate-in slide-in-from-right duration-200">
+                    {/* Drawer Content: on phones a full page docked above the bottom nav */}
+                    <div className={`relative w-full sm:w-[440px] bg-white dark:bg-slate-950 flex flex-col z-10 overflow-hidden ${
+                        docked
+                            ? 'h-[calc(100dvh-56px-env(safe-area-inset-bottom))] md:h-dvh animate-in slide-in-from-bottom-6 fade-in md:slide-in-from-right md:slide-in-from-bottom-0 duration-200 md:border-l md:border-slate-200 md:dark:border-slate-800 md:shadow-2xl'
+                            : 'h-dvh max-h-dvh border-l border-slate-200 dark:border-slate-800 shadow-2xl animate-in slide-in-from-right duration-200'
+                    }`}>
                         {/* Header */}
-                        <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between shrink-0 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md">
-                            <div className="flex items-center gap-3">
-                                <div className="relative w-9 h-9 rounded-full overflow-hidden border border-slate-200 dark:border-slate-700 shrink-0 shadow-xs bg-white">
-                                    <Image
-                                        src="/logo.jpg"
-                                        alt="London's Imports Logo"
-                                        fill
-                                        sizes="36px"
-                                        className="object-cover"
-                                    />
-                                </div>
-                                <div>
-                                    <div className="flex items-center gap-2">
-                                        <h2 className="text-base font-serif font-semibold tracking-normal text-slate-800 dark:text-slate-100 leading-tight">
-                                            Miss London
-                                        </h2>
-                                        <span className="inline-block px-1.5 py-0.5 text-[8px] font-medium tracking-wider uppercase rounded-sm bg-slate-100 dark:bg-slate-800 text-slate-500">
-                                            CONCIERGE
-                                        </span>
-                                    </div>
-                                    <span className="text-[10px] text-slate-500 dark:text-slate-400 font-sans block mt-0.5">
-                                        Personal Shopping Assistant
-                                    </span>
-                                </div>
-                            </div>
-                            <div className="flex items-center gap-1">
+                        <div className="h-14 px-2 sm:px-3 flex items-center justify-between shrink-0 bg-white dark:bg-slate-950">
+                            <div className="flex items-center gap-1.5">
                                 <button
                                     type="button"
-                                    onClick={toggleMute}
-                                    className="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors cursor-pointer"
-                                    aria-label={isMuted ? "Unmute voice responses" : "Mute voice responses"}
-                                    title={isMuted ? "Unmute voice responses" : "Mute voice responses"}
+                                    onClick={closeDrawer}
+                                    className="w-10 h-10 rounded-full flex items-center justify-center text-slate-900 dark:text-white hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors cursor-pointer"
+                                    aria-label="Close Miss London"
                                 >
-                                    {isMuted ? <VolumeX className="w-3.5 h-3.5 text-slate-400" /> : <Volume2 className="w-3.5 h-3.5 text-slate-700 dark:text-slate-300" />}
+                                    <ChevronDown className="w-6 h-6 md:hidden" strokeWidth={2.2} />
+                                    <X className="w-5 h-5 hidden md:block" />
                                 </button>
+                                <AssistantOrb size={26} />
+                                <h2 className="text-[19px] font-serif text-sky-700 dark:text-sky-300 leading-none tracking-tight">
+                                    Miss London <span className="font-sans text-[15px] text-slate-500 dark:text-slate-400">for shopping</span>
+                                </h2>
+                            </div>
+                            <div className="flex items-center">
                                 <button
                                     type="button"
                                     onClick={handleResetChat}
-                                    className="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors cursor-pointer"
-                                    aria-label="New conversation"
-                                    title="Start new conversation"
+                                    className="w-10 h-10 rounded-full flex items-center justify-center text-slate-900 dark:text-white hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors cursor-pointer"
+                                    aria-label="Start a new conversation"
+                                    title="Start a new conversation"
                                 >
-                                    <RotateCcw className="w-3.5 h-3.5" />
+                                    <RotateCcw className="w-[19px] h-[19px]" />
                                 </button>
                                 <button
                                     type="button"
-                                    onClick={() => {
-                                        if (typeof window !== 'undefined' && window.speechSynthesis) {
-                                            window.speechSynthesis.cancel();
-                                        }
-                                        setIsSpeakingId(null);
-                                        setIsOpen(false);
-                                    }}
-                                    className="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors"
-                                    aria-label="Close Concierge"
+                                    onClick={toggleMute}
+                                    className="w-10 h-10 rounded-full flex items-center justify-center text-slate-900 dark:text-white hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors cursor-pointer"
+                                    aria-label={isMuted ? "Unmute voice responses" : "Mute voice responses"}
+                                    title={isMuted ? "Unmute voice responses" : "Mute voice responses"}
                                 >
-                                    <X className="w-4 h-4" />
+                                    {isMuted ? <VolumeX className="w-[19px] h-[19px]" /> : <Volume2 className="w-[19px] h-[19px]" />}
                                 </button>
                             </div>
                         </div>
@@ -842,7 +856,53 @@ export default function ConciergeDrawer() {
                             ref={scrollRef}
                             className="flex-1 min-h-0 overflow-y-auto p-4 sm:p-5 space-y-4 no-scrollbar"
                         >
-                            {messages.map(msg => (
+                            {showWelcome && (
+                                <div className="pt-2 pb-4 animate-in fade-in duration-300">
+                                    <p className="text-[17px] font-bold text-slate-900 dark:text-white">
+                                        {firstName ? `Welcome back, ${firstName}!` : "Hello, I'm Miss London!"}
+                                    </p>
+                                    <p className="text-[14.5px] text-slate-600 dark:text-slate-400 mt-0.5">
+                                        {firstName ? 'Your personal shopper at London\'s Imports.' : (
+                                            <>Your personal shopper. <button type="button" onClick={() => { setIsOpen(false); router.push('/login'); }} className="text-sky-700 dark:text-sky-400 cursor-pointer">Sign in</button> for help with your orders.</>
+                                        )}
+                                    </p>
+
+                                    <p className="text-[17px] font-bold text-slate-900 dark:text-white mt-7 mb-3">How can I help?</p>
+                                    <div className="space-y-3">
+                                        {helpCards.map(card => (
+                                            <button
+                                                key={card.label}
+                                                type="button"
+                                                onClick={() => handleSend(card.query)}
+                                                className="w-full flex items-center gap-4 min-h-[68px] px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-left active:bg-slate-50 dark:active:bg-slate-800 transition-colors cursor-pointer"
+                                            >
+                                                <span className="relative w-12 h-12 shrink-0 flex items-center justify-center text-sky-700 dark:text-sky-400">
+                                                    {card.image ? (
+                                                        <Image src={getImageUrl(card.image)} alt="" fill sizes="48px" className="object-contain" />
+                                                    ) : card.icon}
+                                                </span>
+                                                <span className="text-[15.5px] font-semibold text-slate-900 dark:text-white leading-snug">{card.label}</span>
+                                            </button>
+                                        ))}
+                                    </div>
+
+                                    <p className="text-[17px] font-bold text-slate-900 dark:text-white mt-7 mb-3">Questions while you shop? Ask away!</p>
+                                    <div className="flex flex-col items-start gap-2.5">
+                                        {askAway.map(q => (
+                                            <button
+                                                key={q}
+                                                type="button"
+                                                onClick={() => handleSend(q)}
+                                                className="px-3.5 py-1.5 rounded-full bg-sky-100 hover:bg-sky-200 dark:bg-sky-950 dark:hover:bg-sky-900 text-[14.5px] text-slate-900 dark:text-sky-100 text-left transition-colors cursor-pointer"
+                                            >
+                                                {q}
+                                            </button>
+                                        ))}
+                                    </div>
+                                </div>
+                            )}
+
+                            {!showWelcome && messages.filter(m => m.id !== 'initial').map(msg => (
                                 <div 
                                     key={msg.id}
                                     className={`flex flex-col ${msg.role === 'user' ? 'items-end' : 'items-start'}`}
@@ -987,17 +1047,9 @@ export default function ConciergeDrawer() {
                             ))}
 
                             {/* Greeting Typing Simulator (1s Human Delay) */}
-                            {(conciergePhase === 'typing_1' || conciergePhase === 'typing_2') && (
+                            {!showWelcome && (conciergePhase === 'typing_1' || conciergePhase === 'typing_2') && (
                                 <div className="flex items-center gap-2.5 p-3 rounded-2xl bg-slate-100 dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800 text-xs text-slate-500 font-medium w-fit animate-in fade-in duration-300">
-                                    <div className="relative w-5 h-5 rounded-full overflow-hidden shrink-0 border border-slate-200 dark:border-slate-700 bg-white">
-                                        <Image
-                                            src="/logo.jpg"
-                                            alt="Miss London"
-                                            fill
-                                            sizes="20px"
-                                            className="object-cover"
-                                        />
-                                    </div>
+                                    <AssistantOrb size={20} />
                                     <span className="font-semibold text-slate-700 dark:text-slate-300">Miss London is typing</span>
                                     <span className="flex items-center gap-1">
                                         <span className="w-1.5 h-1.5 rounded-full bg-slate-400 animate-pulse" />
@@ -1010,15 +1062,7 @@ export default function ConciergeDrawer() {
                             {/* In-Chat Response Typing Indicator */}
                             {isLoading && (
                                 <div className="flex items-center gap-2.5 p-3 rounded-2xl bg-slate-100 dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800 w-fit animate-in fade-in duration-200">
-                                    <div className="relative w-5 h-5 rounded-full overflow-hidden shrink-0 border border-slate-200 dark:border-slate-700 bg-white">
-                                        <Image
-                                            src="/logo.jpg"
-                                            alt="Miss London"
-                                            fill
-                                            sizes="20px"
-                                            className="object-cover"
-                                        />
-                                    </div>
+                                    <AssistantOrb size={20} />
                                     <span className="text-[11px] font-semibold text-slate-600 dark:text-slate-400">Miss London is typing</span>
                                     <span className="flex items-center gap-1">
                                         <span className="w-1.5 h-1.5 rounded-full bg-slate-400 animate-pulse" />
@@ -1029,7 +1073,7 @@ export default function ConciergeDrawer() {
                             )}
 
                             {/* Quick Navigation - Options */}
-                            {conciergePhase === 'ready' && messages.length <= 2 && !isLoading && (
+                            {!showWelcome && conciergePhase === 'ready' && messages.length <= 2 && !isLoading && (
                                 <div className="w-full pt-1 animate-in fade-in duration-300">
                                     <div className="flex flex-col gap-2 w-full">
                                         {QUICK_NAV.map(nav => (
@@ -1049,7 +1093,7 @@ export default function ConciergeDrawer() {
                         </div>
 
                         {/* Footer / Input Area */}
-                        <div className="p-3.5 sm:p-4 border-t border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-950 shrink-0 pb-[max(0.875rem,env(safe-area-inset-bottom))]">
+                        <div className={`px-3.5 pt-3.5 sm:px-4 sm:pt-4 bg-white dark:bg-slate-950 shrink-0 rounded-t-3xl border-t border-slate-200 dark:border-slate-800 shadow-[0_-6px_20px_rgba(15,23,42,0.06)] ${docked ? 'pb-3 md:pb-[max(1rem,env(safe-area-inset-bottom))]' : 'pb-[max(0.875rem,env(safe-area-inset-bottom))]'}`}>
                             <form
                                 onSubmit={(e) => {
                                     e.preventDefault();
@@ -1061,8 +1105,9 @@ export default function ConciergeDrawer() {
                                     type="text"
                                     value={input}
                                     onChange={(e) => setInput(e.target.value)}
-                                    placeholder={firstName ? `Ask Miss London anything, ${firstName}...` : "Ask to track order, check catalog, or pay balance..."}
-                                    className="w-full h-11 sm:h-10 pl-4 pr-28 text-sm sm:text-xs bg-slate-100/90 dark:bg-slate-900 border border-slate-300/80 dark:border-slate-700/80 rounded-2xl text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-slate-600 dark:focus:border-slate-400 focus:bg-white dark:focus:bg-slate-900 transition-all shadow-2xs"
+                                    placeholder="Ask a shopping question"
+                                    aria-label="Ask Miss London a shopping question"
+                                    className="w-full h-12 pl-4 pr-28 text-[16px] bg-slate-100/90 dark:bg-slate-900 border border-transparent rounded-full text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-slate-600 dark:focus:border-slate-400 focus:bg-white dark:focus:bg-slate-900 transition-all shadow-2xs"
                                 />
                                 <div className="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
                                     <button
@@ -1097,7 +1142,7 @@ export default function ConciergeDrawer() {
                                     <button
                                         type="submit"
                                         disabled={!input.trim() || isLoading}
-                                        className="w-8 h-8 rounded-xl flex items-center justify-center bg-slate-800 hover:bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white disabled:opacity-25 disabled:pointer-events-none active:scale-95 transition-all shadow-xs shrink-0"
+                                        className="w-9 h-9 rounded-full flex items-center justify-center bg-slate-800 hover:bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white disabled:opacity-25 disabled:pointer-events-none active:scale-95 transition-all shadow-xs shrink-0"
                                         aria-label="Send message"
                                     >
                                         <Send className="w-3.5 h-3.5" />

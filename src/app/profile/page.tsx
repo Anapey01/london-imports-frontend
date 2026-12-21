@@ -2,14 +2,17 @@
 
 /**
  * Root Profile Page
- * On mobile: Acts as the main menu (sidebar is shown by layout, content is hidden).
+ * On mobile: the account hub (orders, buy again, keep shopping, settings).
  * On desktop: Redirects to Overview dashboard.
  */
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import { useAuthStore } from '@/stores/authStore';
+import AccountHub from '@/components/profile/AccountHub';
 
 export default function ProfilePage() {
     const router = useRouter();
+    const logout = useAuthStore(s => s.logout);
 
     useEffect(() => {
         // On desktop, we don't want a "blank" overview, so we redirect to the actual overview
@@ -19,10 +22,13 @@ export default function ProfilePage() {
     }, [router]);
 
     return (
-        <div className="flex items-center justify-center min-h-[400px] lg:hidden">
-            <p className="text-xs font-black uppercase tracking-[0.3em] text-content-secondary opacity-50 animate-pulse">
-                Select an option from the menu
-            </p>
+        <div className="lg:hidden">
+            <AccountHub
+                onLogout={() => {
+                    logout();
+                    router.push('/');
+                }}
+            />
         </div>
     );
 }

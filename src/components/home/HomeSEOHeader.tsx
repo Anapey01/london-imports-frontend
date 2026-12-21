@@ -1,5 +1,5 @@
 import React from 'react';
-import { Compass, Ship, Globe, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
 
 /**
@@ -50,47 +50,8 @@ export default function HomeSEOHeader() {
                              </div>
                         </Link>
                     </div>
-
-                    {/* RIGHT COLUMN: Service Authority (Compressed Horizontal Strip) */}
-                    <div className="flex flex-wrap gap-8 lg:gap-12 lg:border-l lg:border-border-standard lg:pl-12 pt-8 lg:pt-0">
-                        {/* Authority 1: Sourcing */}
-                        <div className="flex flex-col gap-3 max-w-[140px]">
-                            <Compass className="w-5 h-5 text-brand-emerald/40" strokeWidth={1} />
-                            <div>
-                                <h3 className="text-[10px] font-black uppercase tracking-widest text-content-primary mb-1">Factory Direct</h3>
-                                <p className="text-[10px] text-content-secondary leading-tight">Direct WeChat Pay integration.</p>
-                            </div>
-                        </div>
-
-                        {/* Authority 2: Cargo */}
-                        <div className="flex flex-col gap-3 max-w-[140px]">
-                            <Ship className="w-5 h-5 text-brand-emerald/40" strokeWidth={1} strokeLinecap="round" />
-                            <div>
-                                <h3 className="text-[10px] font-black uppercase tracking-widest text-content-primary mb-1">Weekly Shipments</h3>
-                                <p className="text-[10px] text-content-secondary leading-tight">Combined China air shipping.</p>
-                            </div>
-                        </div>
-
-                        {/* Authority 3: Customs */}
-                        <div className="flex flex-col gap-3 max-w-[140px]">
-                            <Globe className="w-5 h-5 text-brand-emerald/40" strokeWidth={1} />
-                            <div>
-                                <h3 className="text-[10px] font-black uppercase tracking-widest text-content-primary mb-1">Ghana Cleared</h3>
-                                <p className="text-[10px] text-content-secondary leading-tight">Airport clearing.</p>
-                            </div>
-                        </div>
-                    </div>
-
                 </div>
 
-                {/* Logistics Accent: Shipping Status - 'Perceivable' Hardened */}
-                <div className="mt-16 flex items-center justify-between border-t border-border-standard pt-8">
-                     <span className="text-[8px] font-black uppercase tracking-[0.5em] text-content-secondary/70">China Warehouse // GZ.ACC-SHELL-2026</span>
-                     <div className="flex items-center gap-4">
-                        <span className="w-1.5 h-1.5 rounded-full bg-brand-emerald animate-pulse" />
-                        <span className="text-[8px] font-black uppercase tracking-[0.5em] text-content-secondary/70">Shipments moving</span>
-                     </div>
-                </div>
             </div>
         </section>
     );
