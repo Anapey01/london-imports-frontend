@@ -1,6 +1,8 @@
 'use client';
 
+import type { ReactNode } from 'react';
 import { formatPrice } from '@/lib/format';
+import CheckoutStep, { fieldClass, primaryButton } from './CheckoutStep';
 
 interface BaseOrderItem {
     id: string;
@@ -9,15 +11,18 @@ interface BaseOrderItem {
     total_price?: number | string;
 }
 
+type PaymentType = 'FULL' | 'DEPOSIT' | 'CUSTOM' | 'BALANCE' | 'WHATSAPP';
+
 interface PaymentMethodSelectorProps {
-    paymentType: 'FULL' | 'DEPOSIT' | 'CUSTOM' | 'BALANCE' | 'WHATSAPP';
-    setPaymentType: (type: 'FULL' | 'DEPOSIT' | 'CUSTOM' | 'BALANCE' | 'WHATSAPP') => void;
+    paymentType: PaymentType;
+    setPaymentType: (type: PaymentType) => void;
     currentOrderData: {
         total: number;
         items?: BaseOrderItem[];
         delivery_fee?: number;
         amount_paid?: number;
         subtotal?: number;
+        order_number?: string;
     };
     selectedItemIds: string[];
     customAmount: string;
@@ -27,250 +32,89 @@ interface PaymentMethodSelectorProps {
     orderNumberParam?: string | null;
 }
 
+function Option({ value, current, onSelect, title, note, children }: { value: PaymentType; current: PaymentType; onSelect: (v: PaymentType) => void; title: string; note: ReactNode; children?: ReactNode }) {
+    const on = current === value;
+    return (
+        <label className={`block rounded-lg border px-4 py-3 cursor-pointer ${on ? 'border-emerald-700 bg-emerald-50/60 dark:bg-emerald-950/40' : 'border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800/50'}`}>
+            <span className="flex items-start gap-3">
+                <input type="radio" name="payment_type" value={value} checked={on} onChange={() => onSelect(value)} className="mt-1 w-4 h-4 accent-emerald-700 shrink-0" />
+                <span className="flex-1">
+                    <span className="block text-[15px] font-bold text-slate-900 dark:text-white">{title}</span>
+                    <span className="block text-[14px] text-slate-600 dark:text-slate-400">{note}</span>
+                </span>
+            </span>
+            {on && children}
+        </label>
+    );
+}
+
 const PaymentMethodSelector = ({ paymentType, setPaymentType, currentOrderData, customAmount, setCustomAmount, selectedItemIds, activeStep, setActiveStep, orderNumberParam }: PaymentMethodSelectorProps) => {
-    const isExpanded = activeStep === 2;
-    const isCompleted = activeStep > 2;
-    
-    // AMAZON-STANDARD: Deduplicate total calculation from items
-    const calculateSelectedTotal = () => {
-
-        const selSubtotal = (currentOrderData.items || [])
-            .filter((i: BaseOrderItem) => {
-                if (selectedItemIds.length === 0) return true; // DEFAULT TO ALL
-                return selectedItemIds.includes(i.id);
-            })
-            .reduce((sum: number, i: BaseOrderItem) => sum + (Number(i.unit_price || 0) * i.quantity), 0);
-        
-        return selSubtotal + Number(currentOrderData.delivery_fee || 0);
-    };
-
-    const selectedTotal = calculateSelectedTotal();
+    const itemsTotal = (currentOrderData.items || [])
+        .filter(i => selectedItemIds.length === 0 || selectedItemIds.includes(i.id))
+        .reduce((sum, i) => sum + Number(i.unit_price || 0) * i.quantity, 0);
+    const deliveryFee = Number(currentOrderData.delivery_fee || 0);
+    const selectedTotal = itemsTotal + deliveryFee;
     const amountPaid = Number(currentOrderData.amount_paid || 0);
     const balanceDue = Math.max(0, selectedTotal - amountPaid);
-    const depositDueToday = Math.max(0, selectedTotal - Number(currentOrderData.delivery_fee || 0) - amountPaid);
+    const depositDueToday = Math.max(0, selectedTotal - deliveryFee - amountPaid);
+    const isExistingOrder = Boolean(orderNumberParam || currentOrderData.order_number);
 
-    const getPaymentLabel = () => {
-        if (paymentType === 'FULL') return 'Full Payment (Plus Shipping Fee)';
-        if (paymentType === 'DEPOSIT') return 'Full Payment (Minus Shipping Fee)';
-        if (paymentType === 'WHATSAPP') return 'Mobile Money (Concierge)';
-        if (paymentType === 'CUSTOM') return `Installment (${formatPrice(customAmount)})`;
-        return 'Clear Balance';
-    };
+    const summary = {
+        FULL: `Pay everything now · ${formatPrice(balanceDue)}`,
+        DEPOSIT: `Pay for the items now, shipping later · ${formatPrice(depositDueToday)}`,
+        WHATSAPP: 'Mobile Money through WhatsApp',
+        CUSTOM: `Pay part now · ${formatPrice(customAmount || 0)}`,
+        BALANCE: `Pay the balance · ${formatPrice(balanceDue)}`,
+    }[paymentType];
 
+    const payLater = paymentType === 'DEPOSIT' ? balanceDue - depositDueToday : balanceDue - Number(customAmount || 0);
 
     return (
-        <div className={`bg-surface-card rounded-2xl border transition-all duration-500 overflow-hidden ${isExpanded ? 'border-brand-emerald/30 shadow-diffusion-lg ring-1 ring-brand-emerald/10' : 'border-border-standard opacity-90'}`}>
-            {/* Header Section */}
-            <div className="flex items-center justify-between p-6 sm:p-7 border-b border-border-standard/50">
-                <div className="flex items-center gap-4">
-                    <div className={`w-8 h-8 rounded-full flex items-center justify-center font-semibold text-sm transition-all duration-500 ${isExpanded ? 'bg-content-primary text-surface scale-110 shadow-lg' : 'bg-surface text-content-secondary'}`}>
-                        2
+        <CheckoutStep n={2} title="Payment" open={activeStep === 2} summary={activeStep > 2 ? summary : undefined} onChange={activeStep > 2 ? () => setActiveStep(2) : undefined}>
+            <div className="space-y-2.5">
+                {paymentType === 'BALANCE' ? (
+                    <div className="rounded-lg border border-emerald-700 bg-emerald-50/60 dark:bg-emerald-950/40 px-4 py-3">
+                        <p className="text-[15px] font-bold">Pay the balance</p>
+                        <p className="text-[14px] text-slate-600 dark:text-slate-400">{formatPrice(balanceDue)} is left on this order.</p>
                     </div>
-                    <div>
-                        <h2 className={`font-semibold uppercase tracking-widest text-[11px] transition-colors ${isExpanded ? 'text-content-primary' : 'text-content-secondary'}`}>
-                            Payment Method
-                        </h2>
-                        {!isExpanded && isCompleted && (
-                            <p className="text-[10px] font-medium text-content-secondary mt-0.5">
-                                {getPaymentLabel()}
-                            </p>
-                        )}
-                    </div>
-                </div>
-                
-                {isCompleted && (
-                    <button 
-                        onClick={() => setActiveStep(2)}
-                        className="text-[10px] font-semibold uppercase tracking-widest text-brand-emerald hover:opacity-80 transition-all px-4 py-2 bg-brand-emerald/10 rounded-lg"
-                    >
-                        Change
-                    </button>
+                ) : (
+                    <>
+                        <Option value="FULL" current={paymentType} onSelect={setPaymentType} title="Pay everything now" note={<>{formatPrice(balanceDue)} today, shipping included</>} />
+                        <Option value="DEPOSIT" current={paymentType} onSelect={setPaymentType} title="Pay for the items now, shipping later" note={<>{formatPrice(depositDueToday)} today. Pay shipping when your order reaches Ghana.</>} />
+                        <Option value="WHATSAPP" current={paymentType} onSelect={setPaymentType} title="Mobile Money on WhatsApp" note="We send you the payment details on WhatsApp." />
+                        <Option value="CUSTOM" current={paymentType} onSelect={setPaymentType} title="Pay part now" note={isExistingOrder ? 'Pay any amount towards your balance.' : 'Choose how much to pay today.'}>
+                            <div className="mt-3 sm:ml-7 relative max-w-xs">
+                                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[14px] text-slate-500">GH₵</span>
+                                <input
+                                    type="number"
+                                    inputMode="decimal"
+                                    aria-label="Amount to pay now"
+                                    value={customAmount}
+                                    onChange={e => { if (parseFloat(e.target.value) > balanceDue) return; setCustomAmount(e.target.value); }}
+                                    placeholder="0.00"
+                                    min="1"
+                                    max={balanceDue}
+                                    className={`${fieldClass} pl-12 tabular-nums`}
+                                />
+                            </div>
+                        </Option>
+                    </>
                 )}
             </div>
 
-            {/* Expandable Content Body */}
-            <div className={`transition-all duration-500 ease-in-out ${isExpanded ? 'max-h-[1000px] opacity-100' : 'max-h-0 opacity-0 pointer-events-none'}`}>
-                <div className="p-6 sm:p-7 space-y-4">
-                    {paymentType === 'BALANCE' ? (
-                        <div className="flex items-start p-6 rounded-2xl border-2 border-brand-emerald/20 bg-brand-emerald/[0.02] relative overflow-hidden group">
-                            <div className="absolute top-0 right-0 p-4 opacity-10 rotate-12">
-                                <div className="w-10 h-10 border-2 border-brand-emerald rounded-full flex items-center justify-center">
-                                    <div className="w-1.5 h-1.5 bg-brand-emerald rounded-full" />
-                                </div>
-                            </div>
-                            <div className="relative z-10">
-                                <span className="block font-semibold text-content-primary text-lg tracking-tight mb-1">Clear Balance</span>
-                                <p className="text-[10px] text-content-secondary font-bold leading-relaxed max-w-[240px]">Finalizing the remaining balance for this order.</p>
-                            </div>
-                        </div>
-                    ) : (
-                        <>
-                            <label className={`block relative p-5 sm:p-6 rounded-2xl cursor-pointer transition-all duration-300 border-2 ${paymentType === 'FULL' ? 'border-border-standard bg-content-primary/[0.02]' : 'border-transparent hover:bg-content-primary/[0.01]'}`}>
-                                <input
-                                    type="radio"
-                                    name="payment_type"
-                                    value="FULL"
-                                    checked={paymentType === 'FULL'}
-                                    onChange={() => setPaymentType('FULL')}
-                                    className="sr-only"
-                                />
-                                <div className="flex items-center justify-between">
-                                    <div className="space-y-0.5">
-                                        <span className={`block font-semibold tracking-tight text-base transition-colors ${paymentType === 'FULL' ? 'text-content-primary' : 'text-content-secondary'}`}>Full Payment (Plus Shipping Fee)</span>
-                                        <p className="text-[8px] text-content-secondary font-semibold uppercase tracking-[0.2em]">Pay {formatPrice(balanceDue)} today (Full Settlement)</p>
-                                    </div>
-                                    <div className={`w-4 h-4 rounded-full border-2 transition-all flex items-center justify-center ${paymentType === 'FULL' ? 'border-content-primary scale-110' : 'border-border-standard'}`}>
-                                        {paymentType === 'FULL' && <div className="w-1.5 h-1.5 bg-content-primary rounded-full" />}
-                                    </div>
-                                </div>
-                            </label>
-
-                            <label className={`block relative p-5 sm:p-6 rounded-2xl cursor-pointer transition-all duration-300 border-2 ${paymentType === 'DEPOSIT' ? 'border-border-standard bg-content-primary/[0.02]' : 'border-transparent hover:bg-content-primary/[0.01]'}`}>
-                                <input
-                                    type="radio"
-                                    name="payment_type"
-                                    value="DEPOSIT"
-                                    checked={paymentType === 'DEPOSIT'}
-                                    onChange={() => setPaymentType('DEPOSIT')}
-                                    className="sr-only"
-                                />
-                                <div className="flex items-center justify-between">
-                                    <div className="space-y-0.5">
-                                        <span className={`block font-semibold tracking-tight text-base transition-colors ${paymentType === 'DEPOSIT' ? 'text-content-primary' : 'text-content-secondary'}`}>Full Payment (Minus Shipping Fee)</span>
-                                        <p className="text-[8px] text-content-secondary font-semibold uppercase tracking-[0.2em]">Pay {formatPrice(depositDueToday)} today • Pay Shipping Later</p>
-                                    </div>
-                                    <div className={`w-4 h-4 rounded-full border-2 transition-all flex items-center justify-center ${paymentType === 'DEPOSIT' ? 'border-content-primary scale-110' : 'border-border-standard'}`}>
-                                        {paymentType === 'DEPOSIT' && <div className="w-1.5 h-1.5 bg-content-primary rounded-full" />}
-                                    </div>
-                                </div>
-                            </label>
-
-                            <label className={`block relative p-5 sm:p-6 rounded-2xl cursor-pointer transition-all duration-300 border-2 ${paymentType === 'WHATSAPP' ? 'border-brand-emerald/20 bg-brand-emerald/[0.03]' : 'border-transparent hover:bg-brand-emerald/[0.01]'}`}>
-                                <input
-                                    type="radio"
-                                    name="payment_type"
-                                    value="WHATSAPP"
-                                    checked={paymentType === 'WHATSAPP'}
-                                    onChange={() => setPaymentType('WHATSAPP')}
-                                    className="sr-only"
-                                />
-                                <div className="flex items-center justify-between">
-                                    <div className="space-y-1.5">
-                                        <div className="flex items-center gap-2">
-                                            <span className={`block font-semibold tracking-tight text-base transition-colors ${paymentType === 'WHATSAPP' ? 'text-brand-emerald' : 'text-content-secondary'}`}>Direct Momo</span>
-                                            <span className="text-[6px] font-semibold uppercase tracking-[0.3em] bg-brand-emerald text-surface px-1.5 py-0.5 rounded-full">Fast</span>
-                                        </div>
-                                        <p className="text-[8px] text-content-secondary font-semibold uppercase tracking-[0.2em] leading-relaxed max-w-[240px]">Pay securely via WhatsApp Concierge</p>
-                                    </div>
-                                    <div className={`w-4 h-4 rounded-full border-2 transition-all flex items-center justify-center ${paymentType === 'WHATSAPP' ? 'border-brand-emerald scale-110' : 'border-border-standard'}`}>
-                                        {paymentType === 'WHATSAPP' && <div className="w-1.5 h-1.5 bg-brand-emerald rounded-full" />}
-                                    </div>
-                                </div>
-                            </label>
-
-                            <label className={`block relative p-5 sm:p-6 rounded-2xl cursor-pointer transition-all duration-300 border-2 ${paymentType === 'CUSTOM' ? 'border-border-standard bg-content-primary/[0.02]' : 'border-transparent hover:bg-content-primary/[0.01]'}`}>
-                                <div className="flex items-center justify-between mb-4">
-                                    <div className="space-y-0.5">
-                                        <span className={`block font-semibold tracking-tight text-base transition-colors ${paymentType === 'CUSTOM' ? 'text-content-primary' : 'text-content-secondary'}`}>Flexible Installment</span>
-                                        <p className="text-[8px] text-content-secondary font-semibold uppercase tracking-[0.2em]">
-                                            {(orderNumberParam || (currentOrderData as any).order_number) ? 'Pay any amount towards your balance' : 'Choose your own amount'}
-                                        </p>
-                                    </div>
-                                    <div 
-                                        onClick={() => setPaymentType('CUSTOM')}
-                                        className={`w-4 h-4 rounded-full border-2 transition-all flex items-center justify-center ${paymentType === 'CUSTOM' ? 'border-content-primary scale-110' : 'border-border-standard'}`}
-                                    >
-                                        {paymentType === 'CUSTOM' && <div className="w-1.5 h-1.5 bg-content-primary rounded-full" />}
-                                    </div>
-                                    <input
-                                        type="radio"
-                                        name="payment_type"
-                                        value="CUSTOM"
-                                        checked={paymentType === 'CUSTOM'}
-                                        onChange={() => setPaymentType('CUSTOM')}
-                                        className="sr-only"
-                                    />
-                                </div>
-
-                                {paymentType === 'CUSTOM' && (
-                                    <div className="animate-in slide-in-from-top-2 duration-300">
-                                        <div className="relative group">
-                                            <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none z-10">
-                                                <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-widest">GHS</span>
-                                            </div>
-                                            <input
-                                                type="number"
-                                                value={customAmount}
-                                                onChange={(e) => {
-                                                    const val = parseFloat(e.target.value);
-                                                    if (val > balanceDue) return;
-                                                    setCustomAmount(e.target.value);
-                                                }}
-                                                placeholder="0.00"
-                                                className="w-full pl-16 pr-4 py-4 bg-slate-50/50 border border-slate-100 rounded-xl text-base font-normal text-content-primary tabular-nums placeholder:text-slate-400 focus:bg-white focus:border-brand-emerald/30 focus:ring-4 focus:ring-brand-emerald/5 transition-all outline-none"
-                                                min="1"
-                                                max={balanceDue}
-                                            />
-                                        </div>
-                                    </div>
-                                )}
-                            </label>
-                        </>
-                    )}
-
-                    {/* Financial Summary - Hardened UX for Installments */}
-                    {(paymentType === 'DEPOSIT' || paymentType === 'CUSTOM') && (
-                        <div className="mx-2 p-5 rounded-2xl bg-slate-50 border border-slate-100 animate-in fade-in slide-in-from-top-2 duration-500">
-                            <div className="flex items-center gap-3 mb-5">
-                                <div className="w-1.5 h-1.5 rounded-full bg-slate-900" />
-                                <h3 className="text-[9px] font-semibold uppercase tracking-[0.2em] text-slate-900">Payment Summary</h3>
-                            </div>
-                            <div className="grid grid-cols-2 gap-x-8 gap-y-4">
-                                <div className="space-y-1">
-                                    <p className="text-[8px] font-semibold text-slate-400 uppercase tracking-widest">Due Today</p>
-                                    <p className="text-sm font-semibold text-slate-900">
-                                        {paymentType === 'DEPOSIT' 
-                                            ? formatPrice(depositDueToday)
-                                            : formatPrice(customAmount || 0)}
-                                    </p>
-                                </div>
-                                <div className="space-y-1">
-                                    <p className="text-[8px] font-semibold text-slate-400 uppercase tracking-widest">Pay Later</p>
-                                    <p className="text-sm font-semibold text-emerald-700 dark:text-emerald-500">
-                                        {paymentType === 'DEPOSIT'
-                                            ? formatPrice(balanceDue - depositDueToday)
-                                            : formatPrice(balanceDue - Number(customAmount || 0))}
-                                    </p>
-                                </div>
-                                <div className="col-span-2 pt-3 border-t border-slate-200 flex justify-between items-center">
-                                    <p className="text-[8px] font-semibold text-slate-900 uppercase tracking-widest">
-                                        {(orderNumberParam || (currentOrderData as any).order_number) ? 'Remaining Balance' : 'Total Value'}
-                                    </p>
-                                    <p className="text-sm font-semibold text-slate-900">
-                                        {(orderNumberParam || (currentOrderData as any).order_number) ? formatPrice(balanceDue) : formatPrice(selectedTotal)}
-                                    </p>
-                                </div>
-                            </div>
-                            <div className="mt-4 p-3 bg-white/60 rounded-lg border border-slate-100">
-                                <p className="text-[8px] font-bold text-slate-500 italic leading-relaxed">
-                                    * Your order enters the shipping process today. The pending balance will be due once the items arrive at the Ghana Location.
-                                </p>
-                            </div>
-                        </div>
-                    )}
-
-                    <div className="pt-6">
-                        <button 
-                            type="button"
-                            onClick={() => setActiveStep(3)}
-                            className="w-full py-4 bg-content-primary text-surface text-[11px] uppercase tracking-[0.2em] font-semibold rounded-xl hover:scale-[1.01] active:scale-[0.99] transition-all shadow-lg"
-                        >
-                            Use this payment method
-                        </button>
-                    </div>
+            {(paymentType === 'DEPOSIT' || paymentType === 'CUSTOM') && (
+                <div className="mt-4 rounded-lg bg-slate-50 dark:bg-slate-800/60 px-4 py-3 text-[14px]">
+                    <div className="flex justify-between"><span>Today</span><span className="font-bold tabular-nums">{formatPrice(paymentType === 'DEPOSIT' ? depositDueToday : customAmount || 0)}</span></div>
+                    <div className="flex justify-between"><span>Later</span><span className="tabular-nums">{formatPrice(payLater)}</span></div>
+                    <div className="flex justify-between mt-1 pt-1 border-t border-slate-200 dark:border-slate-700"><span>{isExistingOrder ? 'Balance left' : 'Order total'}</span><span className="tabular-nums">{formatPrice(isExistingOrder ? balanceDue : selectedTotal)}</span></div>
+                    <p className="mt-2 text-[13px] text-slate-600 dark:text-slate-400">Your order starts shipping today. The rest is due when it arrives in Ghana.</p>
                 </div>
-            </div>
-        </div>
+            )}
+
+            <button type="button" onClick={() => setActiveStep(3)} className={`mt-5 ${primaryButton}`}>
+                Use this payment option
+            </button>
+        </CheckoutStep>
     );
 };
 

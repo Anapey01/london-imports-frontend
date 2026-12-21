@@ -37,13 +37,6 @@ interface Message {
     quickReplies?: QuickReplyOption[];
 }
 
-const QUICK_NAV = [
-    { label: "Browse catalog", query: "Browse catalog" },
-    { label: "Check my cart", query: "Check my cart" },
-    { label: "Track my order", query: "Track my order" },
-    { label: "Order from China", query: "Order from China" },
-];
-
 function renderStyledTokens(str: string) {
     const parts = str.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g);
     return parts.map((part, i) => {
@@ -283,6 +276,11 @@ export default function ConciergeDrawer() {
         };
     }, [isOpen]);
 
+    // A question chip elsewhere on the page opens her and asks it
+    const assistantPrompt = useUIStore(s => s.assistantPrompt);
+    const clearAssistantPrompt = useUIStore(s => s.clearAssistantPrompt);
+    const askedPrompt = useRef<string | null>(null);
+
     // Going to another page closes her
     const lastPath = useRef(pathname);
     useEffect(() => {
@@ -320,6 +318,11 @@ export default function ConciergeDrawer() {
 
         // If drawer is open and we already have messages in history, mark ready
         if (messages.length > 0) {
+            // The shopper spoke first: drop the pending greeting so it can't replace their message
+            if (greetingTimerRef.current) {
+                clearTimeout(greetingTimerRef.current);
+                greetingTimerRef.current = null;
+            }
             setConciergePhase('ready');
             return;
         }
@@ -752,6 +755,15 @@ export default function ConciergeDrawer() {
         }, 600);
     };
 
+    useEffect(() => {
+        if (!isOpen || !assistantPrompt || askedPrompt.current === assistantPrompt) return;
+        askedPrompt.current = assistantPrompt;
+        clearAssistantPrompt();
+        handleSend(assistantPrompt);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [isOpen, assistantPrompt]);
+    useEffect(() => { if (!assistantPrompt) askedPrompt.current = null; }, [assistantPrompt]);
+
     const closeDrawer = () => {
         if (typeof window !== 'undefined' && window.speechSynthesis) {
             window.speechSynthesis.cancel();
@@ -1069,25 +1081,6 @@ export default function ConciergeDrawer() {
                                         <span className="w-1.5 h-1.5 rounded-full bg-slate-400 animate-pulse [animation-delay:200ms]" />
                                         <span className="w-1.5 h-1.5 rounded-full bg-slate-400 animate-pulse [animation-delay:400ms]" />
                                     </span>
-                                </div>
-                            )}
-
-                            {/* Quick Navigation - Options */}
-                            {!showWelcome && conciergePhase === 'ready' && messages.length <= 2 && !isLoading && (
-                                <div className="w-full pt-1 animate-in fade-in duration-300">
-                                    <div className="flex flex-col gap-2 w-full">
-                                        {QUICK_NAV.map(nav => (
-                                            <button
-                                                key={nav.label}
-                                                type="button"
-                                                onClick={() => handleSend(nav.label)}
-                                                className="w-full flex items-center justify-between text-left px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-900/90 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-800 text-xs font-medium text-slate-700 dark:text-slate-300 transition-all group active:scale-[0.99] shadow-2xs"
-                                            >
-                                                <span className="font-medium text-slate-700 dark:text-slate-300">{nav.label}</span>
-                                                <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-slate-700 dark:group-hover:text-slate-200 group-hover:translate-x-0.5 transition-all shrink-0" />
-                                            </button>
-                                        ))}
-                                    </div>
                                 </div>
                             )}
                         </div>

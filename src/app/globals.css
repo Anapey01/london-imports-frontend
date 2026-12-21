@@ -606,6 +606,16 @@ body.concierge-open a[aria-label="Chat on WhatsApp"] {
   }
 }
 
+/* The products page backdrop (ScrollTint) tints the navbar at every width */
+html:has([data-scroll-tint]) .home-tint-target {
+  background-color: var(--home-tint);
+  border-color: transparent;
+  backdrop-filter: none;
+}
+html:is(.dark, [data-theme="dark"]):has([data-scroll-tint]) .home-tint-target {
+  background-color: color-mix(in srgb, var(--home-tint) 22%, #020617);
+}
+
 /* Gold glitter backdrop for the homepage seasonal tiles */
 .bg-gold-glitter {
   background:

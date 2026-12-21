@@ -71,7 +71,7 @@ export default function ProfileLayout({
             <div className="max-w-6xl mx-auto px-6 relative z-20">
                 <div className="flex flex-col lg:flex-row gap-8 lg:gap-12">
                     {/* Sidebar Anchor */}
-                    <div className="w-full lg:w-52 shrink-0 hidden lg:block pt-3 md:pt-8">
+                    <div className={`w-full lg:w-52 shrink-0 hidden ${pathname === '/profile' ? '' : 'lg:block'} pt-3 md:pt-8`}>
                         <div className="sticky top-24">
                             <SidebarNav handleLogout={handleLogout} />
                         </div>

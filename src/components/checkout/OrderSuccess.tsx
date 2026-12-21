@@ -1,18 +1,21 @@
 'use client';
 
+/**
+ * The page people land on after checkout: a clear "order placed" message,
+ * what they bought, where it goes, what they paid, and what to do next.
+ */
 import { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, MessageSquare, PartyPopper } from 'lucide-react';
-import { siteConfig } from '@/config/site';
-import { ordersAPI } from '@/lib/api';
 import dynamic from 'next/dynamic';
 import { useQueryClient } from '@tanstack/react-query';
+import { CheckCircle2, Clock, MapPin, MessageCircle, Loader2 } from 'lucide-react';
+import { siteConfig } from '@/config/site';
+import { ordersAPI } from '@/lib/api';
+import { getImageUrl } from '@/lib/image';
+import { formatPrice } from '@/lib/format';
 
-const OrderRecommendations = dynamic(() => import('./OrderRecommendations'), {
-    ssr: false, // Wait until client-side so we don't block the initial success render
-});
+const OrderRecommendations = dynamic(() => import('./OrderRecommendations'), { ssr: false });
 
 interface OrderSuccessProps {
     orderNumber: string;
@@ -22,193 +25,196 @@ interface OrderSuccessProps {
 interface OrderItem {
     id: string;
     product_name: string;
-    product?: {
-        image?: string;
-        primary_image?: string;
-    };
+    selected_size?: string;
+    selected_color?: string;
+    quantity?: number;
+    total_price?: string | number;
+    product?: { image?: string; primary_image?: string; slug?: string };
 }
 
 interface Order {
     order_number?: string;
     items: OrderItem[];
+    total?: string | number;
+    delivery_fee?: string | number;
     amount_paid: string | number;
     balance_due: string | number;
+    delivery_address?: string;
+    delivery_city?: string;
+    delivery_region?: string;
+    delivery_window?: string;
 }
 
+const num = (v: string | number | undefined) => Number(v) || 0;
 
-const OrderSuccess = ({ orderNumber, method }: OrderSuccessProps) => {
-    const [orderData, setOrderData] = useState<Order | null>(null);
+export default function OrderSuccess({ orderNumber, method }: OrderSuccessProps) {
+    const [order, setOrder] = useState<Order | null>(null);
+    const [checks, setChecks] = useState(0);
     const queryClient = useQueryClient();
+    const isWhatsApp = method === 'whatsapp';
 
     useEffect(() => {
-        // Invalidate caches so that returning to the orders list fetches fresh state
         queryClient.invalidateQueries({ queryKey: ['orders'] });
         queryClient.invalidateQueries({ queryKey: ['order', orderNumber] });
+    }, [orderNumber, queryClient]);
 
-        const fetchOrder = async () => {
+    // The payment is confirmed in the background, so look again a few times
+    // until the paid amount shows up.
+    useEffect(() => {
+        let cancelled = false;
+        const timer = setTimeout(async () => {
             try {
-                const response = await ordersAPI.detail(orderNumber);
-                setOrderData(response.data);
+                const res = await ordersAPI.detail(orderNumber);
+                if (!cancelled) setOrder(res.data);
             } catch (err) {
-                console.error("Failed to fetch order details for success view:", err);
+                console.error('Failed to fetch order details for success view:', err);
             }
-        };
+        }, checks === 0 ? 0 : 3000);
+        return () => { cancelled = true; clearTimeout(timer); };
+    }, [orderNumber, checks]);
 
-        if (orderNumber) fetchOrder();
-    }, [orderNumber]);
+    const paid = num(order?.amount_paid);
+    const confirming = !!order && !isWhatsApp && paid === 0 && checks < 5;
+    useEffect(() => {
+        if (confirming) setChecks(c => c + 1);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [order]);
 
-    const firstItem = orderData?.items?.[0];
-    const productCount = orderData?.items?.length || 0;
+    const balance = num(order?.balance_due);
+    const total = num(order?.total) || paid + balance;
+    const items = order?.items ?? [];
+    const address = [order?.delivery_address, order?.delivery_city, order?.delivery_region].filter(Boolean).join(', ');
+    const deliveryWindow = order?.delivery_window && order.delivery_window !== 'To be confirmed' ? order.delivery_window : null;
+    const whatsappHref = `https://wa.me/${siteConfig.concierge}?text=${encodeURIComponent(
+        isWhatsApp
+            ? `Hello London's Imports, I'd like to pay for order #${orderNumber} with Mobile Money.`
+            : `Hello London's Imports, I just placed order #${orderNumber}. Could you please confirm?`,
+    )}`;
 
     return (
-        <div className="max-w-5xl mx-auto py-4 px-4 sm:py-12 sm:px-6">
-            <motion.div 
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-                className="bg-transparent md:bg-white md:dark:bg-slate-900 rounded-none md:rounded-[3rem] overflow-hidden shadow-none md:shadow-2xl border-none md:border md:border-slate-100 md:dark:border-slate-800"
-            >
-                <div className="grid lg:grid-cols-2">
-                    {/* Visual Section: Dynamic Product Display */}
-                    <div className="relative h-[280px] sm:h-[350px] lg:h-auto bg-transparent overflow-hidden group">
-                        {/* Simple Background Overlay (if needed for text contrast, or remove) */}
-                        <div className="absolute inset-0 bg-transparent" />
-                        
-                        {/* Dynamic Product Image Overlay */}
-                        <AnimatePresence mode="wait">
-                            {firstItem && (
-                                <motion.div 
-                                    key={firstItem.id}
-                                    initial={{ opacity: 0, scale: 0.95, y: 10 }}
-                                    animate={{ opacity: 1, scale: 1, y: 0 }}
-                                    transition={{ duration: 0.4, type: "spring" }}
-                                    className="absolute inset-0 flex items-center justify-center p-6 sm:p-12 pb-16 sm:pb-20"
-                                >
-                                    <div className="relative w-full aspect-square max-w-[280px]">
-                                        <div className="absolute inset-0 bg-transparent rounded-2xl overflow-hidden shadow-2xl">
-                                            <Image 
-                                                src={firstItem.product?.primary_image || firstItem.product?.image || '/placeholder.jpg'}
-                                                alt={firstItem.product_name}
-                                                fill
-                                                sizes="280px"
-                                                className="object-cover"
-                                            />
-                                            {productCount > 1 && (
-                                                <div className="absolute bottom-4 right-4 bg-slate-950/90 text-white text-[9px] font-semibold px-3 py-1.5 rounded-full backdrop-blur-md border border-white/10 uppercase tracking-widest">
-                                                    +{productCount - 1} More
-                                                </div>
-                                            )}
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-4 lg:space-y-6">
+            {/* Banner */}
+            <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6">
+                <div className="flex items-start gap-3">
+                    {isWhatsApp
+                        ? <Clock className="w-7 h-7 shrink-0 text-emerald-700" aria-hidden />
+                        : <CheckCircle2 className="w-7 h-7 shrink-0 text-emerald-700" aria-hidden />}
+                    <div className="min-w-0">
+                        <h1 className="text-[22px] sm:text-[26px] font-bold leading-tight text-emerald-800 dark:text-emerald-400">
+                            {isWhatsApp ? 'Order reserved. Finish paying on WhatsApp.' : 'Order placed, thank you!'}
+                        </h1>
+                        <p className="mt-1 text-[15px] text-slate-700 dark:text-slate-300">
+                            Order number <span className="font-bold text-slate-900 dark:text-white">#{orderNumber}</span>
+                            {' · '}Keep it to track your order.
+                        </p>
+                        {isWhatsApp && (
+                            <p className="mt-1 text-[15px] text-slate-700 dark:text-slate-300">
+                                Send us a message and we&apos;ll share the Mobile Money details for your order.
+                            </p>
+                        )}
+                        {address && (
+                            <p className="mt-3 flex items-start gap-1.5 text-[15px] text-slate-700 dark:text-slate-300">
+                                <MapPin className="w-4 h-4 mt-0.5 shrink-0" aria-hidden />
+                                <span>Delivering to <span className="font-semibold text-slate-900 dark:text-white">{address}</span></span>
+                            </p>
+                        )}
+                        {deliveryWindow && (
+                            <p className="mt-1 text-[15px] text-slate-700 dark:text-slate-300">
+                                Estimated delivery: <span className="font-bold text-emerald-800 dark:text-emerald-400">{deliveryWindow}</span>
+                            </p>
+                        )}
+                    </div>
+                </div>
+            </section>
+
+            <div className="grid gap-4 lg:gap-6 lg:grid-cols-12 items-start">
+                {/* Items */}
+                <section className="lg:col-span-8 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6">
+                    <h2 className="text-[18px] font-bold text-slate-900 dark:text-white">
+                        {items.length ? `Your items (${items.length})` : 'Your items'}
+                    </h2>
+                    {!order ? (
+                        <div className="py-8 flex justify-center"><Loader2 className="w-6 h-6 animate-spin text-emerald-700" aria-label="Loading" /></div>
+                    ) : (
+                        <ul className="mt-3 divide-y divide-slate-100 dark:divide-slate-800">
+                            {items.map(item => {
+                                const img = item.product?.primary_image || item.product?.image;
+                                const details = [item.selected_color, item.selected_size, `Qty ${item.quantity ?? 1}`].filter(Boolean).join(' · ');
+                                const name = (
+                                    <span className="text-[15px] font-medium text-slate-900 dark:text-white line-clamp-2">{item.product_name}</span>
+                                );
+                                return (
+                                    <li key={item.id} className="flex gap-4 py-3">
+                                        <div className="relative w-20 h-20 shrink-0 rounded-lg overflow-hidden bg-slate-100 dark:bg-slate-800">
+                                            {img && <Image src={getImageUrl(img)} alt={item.product_name} fill sizes="80px" className="object-cover" />}
                                         </div>
-                                    </div>
-                                </motion.div>
+                                        <div className="min-w-0 flex-1">
+                                            {item.product?.slug
+                                                ? <Link href={`/products/${item.product.slug}`} className="hover:underline">{name}</Link>
+                                                : name}
+                                            <p className="mt-0.5 text-[13px] text-slate-600 dark:text-slate-400">{details}</p>
+                                        </div>
+                                        {item.total_price != null && (
+                                            <p className="text-[15px] font-bold text-slate-900 dark:text-white whitespace-nowrap">{formatPrice(item.total_price)}</p>
+                                        )}
+                                    </li>
+                                );
+                            })}
+                        </ul>
+                    )}
+                </section>
+
+                {/* Payment + next steps */}
+                <aside className="order-first lg:order-none lg:col-span-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 lg:sticky lg:top-28">
+                    <h2 className="text-[18px] font-bold text-slate-900 dark:text-white">Payment</h2>
+                    {order ? (
+                        <dl className="mt-3 space-y-2 text-[15px]">
+                            <div className="flex justify-between"><dt className="text-slate-600 dark:text-slate-400">Order total</dt><dd className="font-semibold text-slate-900 dark:text-white">{formatPrice(total)}</dd></div>
+                            <div className="flex justify-between"><dt className="text-slate-600 dark:text-slate-400">Paid</dt><dd className="font-semibold text-emerald-800 dark:text-emerald-400">{formatPrice(paid)}</dd></div>
+                            {balance > 0 && (
+                                <div className="flex justify-between border-t border-slate-100 dark:border-slate-800 pt-2"><dt className="font-bold text-slate-900 dark:text-white">Balance due</dt><dd className="font-bold text-slate-900 dark:text-white">{formatPrice(balance)}</dd></div>
                             )}
-                        </AnimatePresence>
- 
-                        {/* Order Signature Overlay */}
-                        <div className="absolute bottom-4 left-0 right-0 md:bottom-8 md:left-8 md:right-8 px-4 md:px-0">
-                            <motion.div 
-                                initial={{ opacity: 0 }}
-                                animate={{ opacity: 1 }}
-                                transition={{ delay: 0.2 }}
-                                className="flex justify-between items-end border-t border-slate-200 dark:border-slate-800 pt-4"
-                            >
-                                <div className="space-y-1">
-                                    <span className="text-[8px] font-semibold text-slate-500 uppercase tracking-[0.3em]">Your Order</span>
-                                    <p className="text-[10px] font-mono text-slate-900 dark:text-white">#{orderNumber}</p>
-                                </div>
-                                <div className="text-right space-y-1">
-                                    <span className="text-[8px] font-semibold text-slate-500 uppercase tracking-[0.3em]">Confirmation Date</span>
-                                    <p className="text-[10px] font-mono text-slate-900 dark:text-white">{new Date().toLocaleDateString('en-GB')}</p>
-                                </div>
-                            </motion.div>
-                        </div>
-                    </div>
- 
-                    {/* Content Section: Warm & Premium */}
-                    <div className="px-0 py-4 sm:py-8 md:p-16 flex flex-col justify-center">
-                        <div className="space-y-6 sm:space-y-8">
-                            <motion.div
-                                initial={{ opacity: 0, x: 20 }}
-                                animate={{ opacity: 1, x: 0 }}
-                                transition={{ delay: 0.4 }}
-                            >
-                                <div className="flex items-center gap-3 mb-4">
-                                    <div className="w-8 h-8 rounded-full bg-emerald-50 dark:bg-emerald-500/10 flex items-center justify-center border border-emerald-100 dark:border-emerald-500/20">
-                                        <PartyPopper className="w-4 h-4 text-emerald-700 dark:text-emerald-500 dark:text-emerald-400" />
-                                    </div>
-                                    <span className="text-[11px] font-semibold uppercase tracking-[0.3em] text-emerald-700 dark:text-emerald-500 dark:text-emerald-400">
-                                        Congratulations!
-                                    </span>
-                                </div>
-                                <h1 className="text-4xl md:text-5xl font-semibold tracking-tighter text-slate-950 dark:text-white leading-[1.1]">
-                                    {method === 'whatsapp' ? 'Order reserved.' : 'Your order is confirmed.'}
-                                </h1>
-                            </motion.div>
- 
-                            <div className="space-y-4">
-                                {orderData && (
-                                    <div className="flex gap-6 sm:gap-8 py-4 border-y border-slate-100 dark:border-slate-800">
-                                        <div className="space-y-1">
-                                            <p className="text-[8px] font-semibold text-slate-400 uppercase tracking-widest">Amount Paid</p>
-                                            <p className="text-sm font-semibold text-slate-900 dark:text-white">GHS {orderData.amount_paid}</p>
-                                        </div>
-                                        <div className="space-y-1">
-                                            <p className="text-[8px] font-semibold text-slate-400 uppercase tracking-widest">Balance Due</p>
-                                            <p className="text-sm font-semibold text-brand-emerald">GHS {orderData.balance_due}</p>
-                                        </div>
-                                    </div>
-                                )}
-                            </div>
- 
-                            <div className="flex flex-wrap items-center gap-x-4 sm:gap-x-6 gap-y-2 pt-4">
-                                <Link 
-                                    href={`/track?order=${orderNumber || orderData?.order_number || ''}`}
-                                    className="text-[10px] font-semibold uppercase tracking-widest text-slate-950 dark:text-white underline underline-offset-[6px] decoration-slate-300 hover:decoration-slate-900 dark:decoration-slate-600 dark:hover:decoration-white transition-all flex items-center gap-2 whitespace-nowrap"
-                                >
-                                    Track Package Live
-                                    <ArrowRight className="w-3 h-3" />
-                                </Link>
-                                <Link 
-                                    href="/orders"
-                                    className="text-[10px] font-semibold uppercase tracking-widest text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all flex items-center gap-2 whitespace-nowrap"
-                                >
-                                    My Orders
-                                </Link>
-                                <a 
-                                    href={`https://wa.me/${siteConfig.concierge}?text=${encodeURIComponent(
-                                        `Hello London's Imports, I just completed checkout for order #${orderNumber || orderData?.order_number || ''}. Could you please confirm?`
-                                    )}`}
-                                    target="_blank" 
-                                    rel="noopener noreferrer"
-                                    className="text-[10px] font-semibold uppercase tracking-widest text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all flex items-center gap-1.5 whitespace-nowrap"
-                                >
-                                    <span>Contact Concierge</span>
-                                    <MessageSquare className="w-3 h-3" />
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </motion.div>
+                        </dl>
+                    ) : (
+                        <div className="py-4 flex justify-center"><Loader2 className="w-5 h-5 animate-spin text-emerald-700" aria-label="Loading" /></div>
+                    )}
+                    {confirming && (
+                        <p className="mt-3 flex items-center gap-2 text-[13px] text-slate-600 dark:text-slate-400" role="status">
+                            <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden /> Confirming your payment…
+                        </p>
+                    )}
+                    {balance > 0 && !isWhatsApp && paid > 0 && (
+                        <p className="mt-3 text-[13px] text-slate-600 dark:text-slate-400">You can pay the balance from My orders.</p>
+                    )}
 
-            {/* Discovery Sections */}
-            <OrderRecommendations orderItems={orderData?.items} />
+                    <div className="mt-5 space-y-2">
+                        {isWhatsApp ? (
+                            <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="flex h-11 items-center justify-center gap-2 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white text-[15px] font-semibold">
+                                <MessageCircle className="w-4 h-4" aria-hidden /> Pay on WhatsApp
+                            </a>
+                        ) : (
+                            <Link href={`/track?order=${orderNumber}`} className="flex h-11 items-center justify-center rounded-full bg-emerald-700 hover:bg-emerald-800 text-white text-[15px] font-semibold">
+                                Track your order
+                            </Link>
+                        )}
+                        <Link href="/orders" className="flex h-11 items-center justify-center rounded-full bg-slate-950 hover:bg-slate-800 dark:bg-white dark:text-slate-950 text-white text-[15px] font-semibold">
+                            View my orders
+                        </Link>
+                        <Link href="/products" className="flex h-11 items-center justify-center rounded-full border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-[15px] font-semibold hover:bg-slate-50 dark:hover:bg-slate-800">
+                            Continue shopping
+                        </Link>
+                    </div>
 
-            {/* Footer */}
-            <motion.div 
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 2 }}
-                className="mt-20 flex flex-col items-center gap-6 opacity-30 px-4 text-center"
-            >
-                <div className="flex items-center gap-6 grayscale">
-                    <span className="text-[8px] font-semibold uppercase tracking-[0.4em]">Thank You</span>
-                    <div className="w-1 h-1 bg-slate-500 rounded-full" />
-                    <span className="text-[8px] font-semibold uppercase tracking-[0.4em]">Success</span>
-                </div>
-            </motion.div>
+                    {!isWhatsApp && (
+                        <p className="mt-4 text-[13px] text-slate-600 dark:text-slate-400">
+                            Questions about this order?{' '}
+                            <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="font-semibold text-sky-800 dark:text-sky-400 hover:underline">WhatsApp us</a>
+                        </p>
+                    )}
+                </aside>
+            </div>
+
+            {order && <OrderRecommendations orderItems={order.items} />}
         </div>
     );
-};
-
-export default OrderSuccess;
+}

@@ -93,10 +93,10 @@ export function RailCard({ p }: { p: RailProduct }) {
     const off = old > price && price > 0 ? Math.round((1 - price / old) * 100) : 0;
     const rating = Number(p.rating) || 0;
     return (
-        <div className="w-[40vw] max-w-[180px] shrink-0 flex flex-col">
+        <div className="w-[46vw] max-w-[220px] md:w-[250px] md:max-w-none shrink-0 flex flex-col">
             <Link href={`/products/${p.slug}`} className="block">
                 <div className="relative aspect-square rounded-lg bg-[#F7F7F8] dark:bg-slate-800 overflow-hidden">
-                    {p.image && <Image src={getImageUrl(p.image)} alt="" fill sizes="40vw" className="object-contain p-2 mix-blend-multiply dark:mix-blend-normal" />}
+                    {p.image && <Image src={getImageUrl(p.image)} alt="" fill sizes="(min-width:768px) 250px, 46vw" className="object-cover" />}
                 </div>
                 <p className="mt-2 text-[14px] leading-snug text-sky-800 dark:text-sky-300 line-clamp-2">{cleanProductName(p)}</p>
             </Link>

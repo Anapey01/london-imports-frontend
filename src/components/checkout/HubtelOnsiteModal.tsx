@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { X, ShieldCheck, ExternalLink, Lock } from 'lucide-react';
+import { X, ExternalLink, Lock } from 'lucide-react';
 import { formatPrice } from '@/lib/format';
 import { paymentsAPI } from '@/lib/api';
 
@@ -133,92 +133,45 @@ export default function HubtelOnsiteModal({
     };
 
     const modalContent = (
-        <div 
-            className="fixed inset-0 z-[99999] flex items-center justify-center bg-black/80 backdrop-blur-sm p-0 sm:p-4 md:p-6 w-screen h-[100dvh] overflow-hidden overscroll-none animate-in fade-in duration-200"
+        <div
+            className="fixed inset-0 z-[99999] flex items-end sm:items-center justify-center bg-slate-950/70 sm:p-6 w-screen h-[100dvh] overflow-hidden overscroll-none animate-in fade-in duration-200"
             role="dialog"
             aria-modal="true"
-            aria-label="Hubtel Onsite Payment"
+            aria-label="Pay for your order"
         >
-            <div className="relative w-full h-full sm:h-[90vh] sm:max-h-[820px] sm:max-w-xl bg-surface border-0 sm:border border-border-standard sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden">
-                {/* Modal Header */}
-                <header className="flex items-center justify-between px-3.5 py-2.5 sm:px-5 sm:py-3.5 border-b border-border-standard bg-surface-card shrink-0">
-                    <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-                        <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-brand-emerald/10 flex items-center justify-center shrink-0">
-                            <ShieldCheck className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-brand-emerald" />
-                        </div>
-                        <div className="min-w-0">
-                            <div className="flex items-center gap-1.5 sm:gap-2">
-                                <span className="text-xs font-semibold text-content-primary truncate">
-                                    Hubtel Checkout
-                                </span>
-                                <span className="inline-flex items-center gap-1 text-[9px] font-semibold text-brand-emerald bg-brand-emerald/10 px-1.5 py-0.5 rounded-full">
-                                    <span className="w-1.5 h-1.5 rounded-full bg-brand-emerald animate-pulse" />
-                                    Live
-                                </span>
-                            </div>
-                            <p className="text-[10px] text-content-secondary truncate">
-                                {formatPrice(amount)} • Order #{orderNumber}
-                            </p>
-                        </div>
+            <div className="relative w-full h-full sm:h-[90vh] sm:max-h-[820px] sm:max-w-lg bg-white dark:bg-slate-950 sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+                {/* Header: who is paid, how much, and a way out */}
+                <header className="flex items-center gap-3 px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3 border-b border-slate-200 dark:border-slate-800 shrink-0">
+                    <div className="flex-1 min-w-0">
+                        <p className="text-[13px] text-slate-600 dark:text-slate-400 truncate">Order #{orderNumber}</p>
+                        <p className="text-[20px] font-bold leading-tight text-slate-900 dark:text-white">{formatPrice(amount)}</p>
                     </div>
-
-                    <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                        {/* Fallback link to open in external browser */}
-                        <a
-                            href={checkoutUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="p-1.5 sm:p-2 text-content-secondary hover:text-content-primary rounded-xl hover:bg-surface transition-colors"
-                            title="Open in new window"
-                        >
-                            <ExternalLink className="w-4 h-4" />
-                        </a>
-
-                        {confirmClose ? (
-                            <div className="flex items-center gap-1 animate-in fade-in duration-150">
-                                <button
-                                    type="button"
-                                    onClick={onClose}
-                                    className="px-2.5 py-1 sm:px-3 sm:py-1.5 text-[10px] font-medium text-rose-500 bg-rose-500/10 hover:bg-rose-500/20 rounded-xl transition-colors"
-                                >
-                                    Cancel Payment
-                                </button>
-                                <button
-                                    type="button"
-                                    onClick={() => setConfirmClose(false)}
-                                    className="px-2 py-1 sm:px-2 sm:py-1.5 text-[10px] font-medium text-content-secondary hover:text-content-primary rounded-xl transition-colors"
-                                >
-                                    Stay
-                                </button>
-                            </div>
-                        ) : (
-                            <button
-                                type="button"
-                                onClick={handleCloseClick}
-                                className="p-1.5 sm:p-2 text-content-secondary hover:text-content-primary rounded-xl hover:bg-surface transition-colors"
-                                aria-label="Close payment modal"
-                            >
-                                <X className="w-4 h-4" />
-                            </button>
-                        )}
-                    </div>
+                    <a
+                        href={checkoutUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="h-9 px-3 inline-flex items-center gap-1.5 rounded-full text-[13px] text-sky-800 dark:text-sky-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+                    >
+                        <ExternalLink className="w-4 h-4" /> <span className="hidden sm:inline">Open in new tab</span>
+                    </a>
+                    <button
+                        type="button"
+                        onClick={handleCloseClick}
+                        className="w-9 h-9 inline-flex items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:bg-slate-200 cursor-pointer"
+                        aria-label="Close payment"
+                    >
+                        <X className="w-5 h-5" />
+                    </button>
                 </header>
 
-                {/* Body / Iframe Area */}
+                {/* Hubtel's own payment page */}
                 <div className="relative flex-1 w-full bg-white overflow-hidden">
                     {iframeLoading && (
-                        <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-white px-6 text-center">
-                            <div className="relative">
-                                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full border-3 border-emerald-100 border-t-emerald-600 animate-spin" />
-                                <Lock className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-600 absolute inset-0 m-auto" />
-                            </div>
-                            <div className="space-y-0.5">
-                                <p className="text-xs font-semibold text-slate-800">
-                                    Loading Hubtel Secure Channel
-                                </p>
-                                <p className="text-[10px] sm:text-[11px] text-slate-400">
-                                    MTN MoMo • Telecel Cash • AT Money • Cards
-                                </p>
+                        <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-4 bg-white px-6 text-center">
+                            <div className="w-10 h-10 rounded-full border-[3px] border-emerald-100 border-t-emerald-700 animate-spin" />
+                            <div>
+                                <p className="text-[16px] font-bold text-slate-900">Opening secure payment</p>
+                                <p className="mt-1 text-[14px] text-slate-600">MTN MoMo, Telecel Cash, AT Money or card</p>
                             </div>
                         </div>
                     )}
@@ -226,19 +179,29 @@ export default function HubtelOnsiteModal({
                     <iframe
                         src={checkoutUrl}
                         className="w-full h-full border-0"
-                        title="Hubtel Onsite Payment"
+                        title="Hubtel payment"
                         onLoad={() => setIframeLoading(false)}
                         allow="payment *; camera *; microphone *"
                     />
+
+                    {/* Leave without paying? */}
+                    {confirmClose && (
+                        <div className="absolute inset-0 z-20 flex items-end sm:items-center justify-center bg-slate-950/50 p-4 animate-in fade-in duration-150">
+                            <div className="w-full max-w-sm rounded-2xl bg-white dark:bg-slate-900 p-5 shadow-xl">
+                                <p className="text-[18px] font-bold text-slate-900 dark:text-white">Stop paying?</p>
+                                <p className="mt-1 text-[14px] text-slate-600 dark:text-slate-400">If you already approved the payment on your phone, wait a moment so we can confirm it. Your items stay saved either way.</p>
+                                <div className="mt-4 flex flex-col gap-2">
+                                    <button type="button" onClick={() => setConfirmClose(false)} className="h-11 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white text-[15px] font-medium cursor-pointer">Keep paying</button>
+                                    <button type="button" onClick={onClose} className="h-11 rounded-full border border-slate-400 dark:border-slate-600 text-slate-900 dark:text-white text-[15px] cursor-pointer">Leave payment</button>
+                                </div>
+                            </div>
+                        </div>
+                    )}
                 </div>
 
-                {/* Footer Security Note (desktop/tablet only to maximize mobile iframe viewport) */}
-                <footer className="hidden sm:flex px-4 py-2 border-t border-border-standard bg-surface-card shrink-0 items-center justify-between text-[10px] text-content-secondary">
-                    <span className="flex items-center gap-1.5">
-                        <Lock className="w-3 h-3 text-brand-emerald" />
-                        256-bit Bank-Grade Encryption
-                    </span>
-                    <span>Do not close while processing</span>
+                <footer className="flex items-center gap-2 px-4 py-2.5 border-t border-slate-200 dark:border-slate-800 shrink-0 text-[12px] text-slate-600 dark:text-slate-400 safe-area-bottom">
+                    <Lock className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400 shrink-0" />
+                    <span className="flex-1">Payment handled securely by Hubtel. Keep this open until it finishes.</span>
                 </footer>
             </div>
         </div>

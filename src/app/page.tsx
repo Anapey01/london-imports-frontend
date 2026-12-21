@@ -1,4 +1,3 @@
-import { Suspense } from 'react';
 import dynamic from 'next/dynamic';
 import { Metadata } from 'next';
 
@@ -31,14 +30,9 @@ export const metadata: Metadata = {
   },
 };
 
-import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
 import { siteConfig } from '@/config/site';
-import HeroSection from '@/components/home/HeroSection';
 import TrustStrip from '@/components/home/TrustStrip';
 import CategoryFeatureCards from '@/components/home/CategoryFeatureCards';
-import ProductCarouselShelf from '@/components/home/ProductCarouselShelf';
-import { HeroSkeleton } from '@/components/skeletons/HomeSkeletons';
 import { getProducts, getActiveCollections } from '@/lib/fetchers';
 import MobileHomeHero from '@/components/home/mobile/MobileHomeHero';
 import { buildHeroCards } from '@/components/home/mobile/heroCards';
@@ -50,13 +44,12 @@ import DiscoverFeed, { type Collage, type FeedProduct } from '@/components/home/
 import KeepShopping from '@/components/home/mobile/KeepShopping';
 import { PriceGrid, ExploreCategories, ColourBlock } from '@/components/home/mobile/MoreToExplore';
 import type { TileProduct } from '@/components/home/mobile/DealTile';
+import type { RailProduct } from '@/components/shop/ProductRail';
+import { DesktopHero, QuadCards, DealBand, CategoryStrip } from '@/components/home/desktop/DesktopHome';
 
 
 // Lazy load below-the-fold components to reduce initial bundle
 const SEOAccordion = dynamic(() => import('@/components/home/SEOAccordion'));
-const TrustSection = dynamic(() => import('@/components/home/TrustSection'), {
-  loading: () => <div className="h-[400px] bg-surface animate-pulse" />,
-});
 import HomeSEOHeader from '@/components/home/HomeSEOHeader';
 import { FaqSchema } from '@/components/seo/JsonLd';
 
@@ -174,6 +167,30 @@ export default async function HomePage() {
     { label: 'Kitchen', href: '/products?category=kitchen', image: lastOf(kitchenRes?.results) },
   ].filter((t): t is { label: string; href: string; image: string } => !!t.image);
 
+  // Desktop: four-tile cards (the soft colour sits behind each photo) and product bands
+  const quad = (title: string, href: string, tone: string, list: TileProduct[] = [], from = 0) => ({ title, href, tone, products: withImage(list).slice(from, from + 4) });
+  const quadRow1 = [
+    quad("Women's fashion", '/products?category=womens-fashion', '#F3E8FF', fashionRes?.results),
+    quad('Fresh finds for home', '/products?category=home-living', '#E0F2FE', lifestyleRes?.results),
+    quad('Unveil your glow', '/products?category=beauty-personal-care', '#FCE7F3', beautyRes?.results),
+    quad('Bags to love', '/products?category=womens-bags-handbags', '#FEF3C7', bagsRes?.results),
+  ];
+  const quadRow2 = [
+    quad('Great finds under GH₵100', '/products?max_price=100', '#DCFCE7', under100Res?.results),
+    quad('Find your heels', '/products?category=womens-heels', '#F3E8FF', shoesRes?.results),
+    quad('Kitchen upgrades', '/products?category=kitchen', '#E0F2FE', kitchenRes?.results),
+    quad('Signature scents', '/products?category=fragrances', '#FFE4E6', perfumesRes?.results),
+  ];
+  const quadRow3 = [
+    quad('Ready to ship in Ghana', '/products?status=READY_TO_SHIP', '#DCFCE7', readyRes?.results),
+    quad('Appliances that do the work', '/products?category=home-appliances', '#E0F2FE', appliancesRes?.results),
+    quad('Style steals under GH₵150', '/products?category=womens-fashion&max_price=150', '#FCE7F3', stealsRes?.results),
+    quad('More fashion to love', '/products?category=womens-fashion', '#FEF3C7', fashionRes?.results, 4),
+    quad('Our picks for you', '/products?featured=true', '#DCFCE7', featuredRes?.results),
+    quad('Popular in Ghana', '/products?ordering=-reservations_count', '#E0F2FE', trendingRes?.results, 16),
+  ];
+  const band = (list: TileProduct[] = [], from: number) => withImage(list).slice(from, from + 16) as unknown as RailProduct[];
+
   // Strict Global Deduplication Registry across the entire homepage
   const seenProductIds = new Set<string>();
 
@@ -208,22 +225,6 @@ export default async function HomePage() {
     return unique;
   };
 
-  // 1. Process Seasonal / Curated Collections (Christmas Gift Sets, Holiday Footwear & Bags, etc.)
-  // We register seasonal products first so these hand-picked collections show their curated items
-  const seasonalCollections = (activeCollections || []).map((collection: any) => {
-    const uniqueItems: any[] = [];
-    for (const p of collection.products || []) {
-      if (!isSeen(p) && p.slug !== 'sesa-oil' && !p.name?.toLowerCase().includes('sesa')) {
-        markSeen(p);
-        uniqueItems.push(p);
-      }
-    }
-    return {
-      ...collection,
-      products: uniqueItems
-    };
-  }).filter((c: any) => c.products.length > 0);
-
   // 2. Category Feature Cards (Group 1: Fashion, Bags, Home, Kitchen)
   const group1Cards = [
     {
@@ -252,76 +253,33 @@ export default async function HomePage() {
     }
   ];
 
-  // 3. Category Feature Cards (Group 2: Beauty, Shoes, Perfumes, Instant Availability)
-  const group2Cards = [
-    {
-      title: "Level up your beauty",
-      products: getUniqueProducts(beautyRes?.results, 4),
-      linkText: "See all beauty",
-      linkHref: "/products?category=beauty-personal-care"
-    },
-    {
-      title: "Heels & Shoes",
-      products: getUniqueProducts(shoesRes?.results, 4),
-      linkText: "See all heels & shoes",
-      linkHref: "/products?category=womens-heels"
-    },
-    {
-      title: "Arabian Perfumes",
-      products: getUniqueProducts(perfumesRes?.results, 4),
-      linkText: "See all perfumes",
-      linkHref: "/products?category=fragrances"
-    },
-    {
-      title: "Instant Availability",
-      products: getUniqueProducts(
-        (readyRes?.results?.length ? readyRes.results : [
-          ...(beautyRes?.results || []),
-          ...(featuredRes?.results || []),
-          ...(trendingRes?.results || []),
-          ...(newArrivalsRes?.results || [])
-        ]).filter((p: any) => {
-          // Strictly admin items set via api.londonsimports.com (no vendor products)
-          if (p.vendor && !p.is_staff && !p.vendor_is_staff) return false;
-          const isPreorder = p.is_preorder || p.preorder_status === 'PREORDER';
-          const isOutOfStock = p.status === 'OUT_OF_STOCK' || p.stock_quantity === 0;
-          return !isPreorder && !isOutOfStock && p.preorder_status === 'READY_TO_SHIP';
-        }),
-        4,
-        true // allowSesa: Sesa oil is an admin in-stock item for Instant Availability
-      ),
-      linkText: "Shop ready stock",
-      linkHref: "/products?status=READY_TO_SHIP"
-    }
-  ];
-
-  // 4. Horizontal Carousels: Curated Picks, Trending Now, New Arrivals
-  const featured = getUniqueProducts(featuredRes?.results, 12);
-  const trending = getUniqueProducts(trendingRes?.results, 12);
-  const newArrivals = getUniqueProducts(newArrivalsRes?.results, 12);
-
   return (
     <div className="min-h-screen bg-surface dark:bg-slate-950 pb-20 transition-colors">
 
       {/* 1a. Mobile: tinted category bar + colour-shifting card carousel */}
       <MobileHomeHero cards={mobileHeroCards} />
 
-      {/* 1b. Desktop hero (mobile uses the hero above) */}
-      <div className="hidden md:block">
-        <Suspense fallback={<HeroSkeleton />}>
-          <HeroSection />
-        </Suspense>
+      {/* 1b. Desktop: hero wall, category cards and product bands */}
+      <div className="hidden md:block bg-slate-100 dark:bg-slate-950 pb-10">
+        <DesktopHero cards={mobileHeroCards} />
+        <QuadCards cards={quadRow1} />
+        <QuadCards cards={quadRow2} />
+        <DealBand title="Most reserved this batch" href="/products?ordering=-reservations_count" color="#C9EEFB" products={band(trendingRes?.results, 4)} />
+        <DealBand title="Just landed from China" href="/products?ordering=-created_at" color="#EDD9FB" products={band(newArrivalsRes?.results, 4)} />
+        <QuadCards cards={quadRow3} />
+        <CategoryStrip title="Shop by category" tiles={exploreTiles} />
+        <DealBand title="Our picks for you" href="/products?featured=true" color="#D3F0E1" products={band(featuredRes?.results, 0)} />
       </div>
 
       {/* 3. Category Feature Cards (Group 1 - Overlaps Hero Carousel on Desktop) */}
-      <CategoryFeatureCards cards={group1Cards} overlap={true} />
+      <div className="md:hidden"><CategoryFeatureCards cards={group1Cards} overlap={true} /></div>
 
       {/* Mobile: personalised picks, seasonal themes, shortcuts, product videos */}
       <RecommendedForYou fallback={recFallback} />
       <SeasonalFavourites title={seasonTitle()} themes={seasonThemes} />
       <ShopYourWay tiles={wayTiles} />
       <WatchAndShop products={videoProducts.slice(0, 8)} />
-      <TrustStrip />
+      <div className="md:hidden"><TrustStrip /></div>
 
       {/* Mobile: endless "Discover" feed, then the closing sections */}
       <DiscoverFeed initial={discoverInitial} collages={discoverCollages} videos={videoProducts.slice(8)} />
@@ -329,55 +287,6 @@ export default async function HomePage() {
       <PriceGrid title="Style steals under GH₵150" href="/products?category=womens-fashion&max_price=150" products={withImage(stealsRes?.results)} />
       <ExploreCategories tiles={exploreTiles} />
       <ColourBlock title="Appliances that do the work" href="/products?category=home-appliances" color="#C8102E" products={withImage(appliancesRes?.results)} />
-
-      {/* Desktop sections (mobile has its own sections above) */}
-      <div className="hidden md:block">
-
-      {/* Editorial Notice: Local Market Cross-Link */}
-      <div className="max-w-[1800px] mx-auto px-4 md:px-12 my-8">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-4 px-6 border border-border-standard rounded-2xl bg-surface-card transition-colors">
-          <div className="flex items-center gap-3">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
-            <p className="text-xs font-medium text-content-primary">
-              Looking for items available in Ghana now? <span className="text-content-secondary">Shop ready-to-ship stock from verified local merchants with same-day dispatch.</span>
-            </p>
-          </div>
-          <Link
-            href={process.env.NODE_ENV === 'production' ? siteConfig.marketUrl : '/market'}
-            className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-content-primary hover:text-brand-emerald transition-colors shrink-0"
-          >
-            <span>Explore Local Market</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </Link>
-        </div>
-      </div>
-
-      {/* Active Seasonal / Curated Collections (Rendered only when active collections exist) */}
-      {seasonalCollections && seasonalCollections.length > 0 && seasonalCollections.map((collection: any) => (
-        <ProductCarouselShelf
-          key={collection.id}
-          title={collection.name}
-          products={collection.products}
-        />
-      ))}
-
-      {/* 4. Curated Picks Horizontal Carousel */}
-      <ProductCarouselShelf title="Curated Picks" products={featured} />
-
-      {/* 5. Category Feature Cards (Group 2) */}
-      <CategoryFeatureCards cards={group2Cards} overlap={false} />
-
-      {/* 6. Trending Now Horizontal Carousel */}
-      <ProductCarouselShelf title="Trending Now" products={trending} />
-
-      {/* 7. New Arrivals Horizontal Carousel */}
-      <ProductCarouselShelf title="New Arrivals" products={newArrivals} />
-
-      {/* 8. Trust Signals: Dynamic statistics, product reviews, and delivery photos */}
-      <Suspense fallback={<div className="h-[400px] bg-surface animate-pulse" />}>
-        <TrustSection />
-      </Suspense>
-      </div>
 
       {/* 9. Our Approach: Brand & Shipping Info (SEO Footer Position) */}
       <HomeSEOHeader />

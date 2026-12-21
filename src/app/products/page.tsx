@@ -1,8 +1,6 @@
 import { Suspense } from 'react';
-import HowItWorksBar from '@/components/HowItWorksBar';
 import { getCategories, getProducts } from '@/lib/fetchers';
 import ProductGrid from '@/components/ProductGrid';
-import ShopHeader, { ShopHeaderView } from '@/components/ShopHeader';
 import ScrollTint from '@/components/ScrollTint';
 import { Metadata } from 'next';
 
@@ -63,23 +61,14 @@ export default async function ProductsPage() {
     };
 
     return (
-        <div className="min-h-screen md:bg-surface">
-            {/* Mobile: no banner, just the products over a backdrop that shifts colour as you scroll */}
+        <div className="min-h-screen">
+            {/* No banner: just the products over a backdrop that shifts colour as you scroll */}
             <ScrollTint />
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
             />
-            <div className="hidden md:block">
-                <Suspense fallback={<ShopHeaderView />}>
-                    <ShopHeader />
-                </Suspense>
-
-                {/* Trust Signal: How it Works */}
-                <HowItWorksBar />
-            </div>
-
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-1 pb-8 md:py-8">
+            <div className="max-w-7xl xl:max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 pt-1 pb-8 md:py-6">
                 {/* Client-side search/filter; filtered views fetch their own data in the browser */}
                 <Suspense fallback={<div className="h-96 animate-pulse bg-slate-50/50 rounded-[2.5rem]" />}>
                     <ProductGrid

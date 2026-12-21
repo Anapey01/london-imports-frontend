@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ShieldCheck, Truck } from 'lucide-react';
+import { Loader2, ShieldCheck, Truck } from 'lucide-react';
 import { formatPrice } from '@/lib/format';
 import type { CartItem } from '@/stores/cartStore';
 import type { OrderItem, ExtendedCart } from '@/types';
@@ -24,124 +24,67 @@ interface OrderSummaryProps {
     activeStep: number;
 }
 
-const OrderSummary = ({
-    currentOrderData,
-    selectedItemIds,
-    checkoutOrder,
-    orderNumberParam,
-    paymentAmount,
-    onSubmit,
-    isSubmitting,
-    isMerging,
-    activeStep
-}: OrderSummaryProps) => {
-    // AMAZON-STANDARD: Always calculate subtotal from items.
-    const subtotalValue = (currentOrderData.items || [])
-        .filter((i: CartItem | OrderItem) => {
-            if (selectedItemIds.length === 0) return true; // DEFAULT TO ALL
-            return selectedItemIds.includes(i.id);
-        })
-        .reduce((sum: number, i: CartItem | OrderItem) => sum + (Number(i.unit_price || 0) * i.quantity), 0);
+export const Terms = () => (
+    <p className="text-[13px] leading-relaxed text-slate-600 dark:text-slate-400">
+        By placing your order you agree to our <Link href="/terms" className="text-sky-800 dark:text-sky-300 hover:underline">Terms</Link>,{' '}
+        <Link href="/privacy" className="text-sky-800 dark:text-sky-300 hover:underline">Privacy</Link>,{' '}
+        <Link href="/refunds" className="text-sky-800 dark:text-sky-300 hover:underline">Refund</Link> and{' '}
+        <Link href="/shipping-policy" className="text-sky-800 dark:text-sky-300 hover:underline">Shipping</Link> policies.
+    </p>
+);
 
+const Row = ({ label, value, strong }: { label: string; value: string; strong?: boolean }) => (
+    <div className={`flex justify-between gap-3 ${strong ? 'text-[18px] font-bold text-slate-900 dark:text-white' : 'text-[14px] text-slate-700 dark:text-slate-300'}`}>
+        <span>{label}</span><span className="tabular-nums">{value}</span>
+    </div>
+);
+
+const OrderSummary = ({ currentOrderData, selectedItemIds, orderNumberParam, paymentAmount, onSubmit, isSubmitting, isMerging, activeStep }: OrderSummaryProps) => {
+    const itemsValue = (currentOrderData.items || [])
+        .filter(i => selectedItemIds.length === 0 || selectedItemIds.includes(i.id))
+        .reduce((sum, i) => sum + Number(i.unit_price || 0) * i.quantity, 0);
     const deliveryValue = Number(currentOrderData.delivery_fee || 0);
-    const totalValue = Number(subtotalValue) + Number(deliveryValue);
+    const totalValue = itemsValue + deliveryValue;
     const amountPaid = Number(currentOrderData.amount_paid || 0);
     const balanceDue = Math.max(0, totalValue - amountPaid);
+    const notReady = activeStep < 3 && !orderNumberParam;
+    const disabled = isSubmitting || isMerging || notReady;
 
     return (
-        <div className="bg-surface-card p-6 sm:p-7 rounded-2xl border border-border-standard shadow-diffusion-lg sticky top-32">
-            <h2 className="text-base font-semibold text-content-primary mb-6">Order Summary</h2>
-            
-            <div className="space-y-3 mb-6">
-                <div className="flex justify-between text-[11px] font-medium text-content-secondary">
-                    <span>Items:</span>
-                    <span className="tabular-nums font-bold text-content-primary">{formatPrice(subtotalValue)}</span>
+        <div className="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-5">
+            <button
+                type="button"
+                onClick={onSubmit}
+                disabled={disabled}
+                className={`w-full h-11 rounded-full text-[15px] font-medium inline-flex items-center justify-center gap-2 ${disabled ? 'bg-slate-200 dark:bg-slate-800 text-slate-500 cursor-not-allowed' : 'bg-emerald-700 hover:bg-emerald-800 text-white cursor-pointer'}`}
+            >
+                {isMerging ? 'Updating your cart…' : isSubmitting ? <><Loader2 className="w-4 h-4 animate-spin" /> Placing your order…</> : 'Place your order'}
+            </button>
+            {notReady
+                ? <p className="mt-2 text-[13px] text-center text-slate-600 dark:text-slate-400">Choose your address and payment option to continue.</p>
+                : <div className="mt-2 text-center"><Terms /></div>}
+
+            <div className="mt-4 pt-4 border-t border-slate-200 dark:border-slate-800 space-y-1.5">
+                <h2 className="text-[18px] font-bold text-slate-900 dark:text-white mb-2">Order summary</h2>
+                <Row label="Items" value={formatPrice(itemsValue)} />
+                <Row label="Shipping" value={formatPrice(deliveryValue)} />
+                <div className="pt-2 mt-2 border-t border-slate-200 dark:border-slate-800">
+                    <Row label="Order total" value={formatPrice(totalValue)} strong />
                 </div>
-                <div className="flex justify-between text-[11px] font-medium text-content-secondary">
-                    <span>Shipping & handling:</span>
-                    <span className="tabular-nums font-bold text-content-primary italic">{deliveryValue > 0 ? formatPrice(deliveryValue) : 'GHS 0.00'}</span>
-                </div>
-                <div className="pt-3 border-t border-border-standard">
-                    <div className="flex justify-between text-base font-semibold text-content-primary">
-                        <span>Order Total:</span>
-                        <span className="tabular-nums text-brand-emerald">{formatPrice(totalValue)}</span>
-                    </div>
-                </div>
-                {amountPaid > 0 && (
-                    <>
-                        <div className="flex justify-between text-[11px] font-medium text-content-secondary pt-1">
-                            <span>Already Paid:</span>
-                            <span className="tabular-nums font-semibold text-emerald-600">-{formatPrice(amountPaid)}</span>
-                        </div>
-                        <div className="flex justify-between text-[11px] font-medium text-content-secondary">
-                            <span>Remaining Balance:</span>
-                            <span className="tabular-nums font-bold text-content-primary">{formatPrice(balanceDue)}</span>
-                        </div>
-                    </>
-                )}
+                {amountPaid > 0 && <>
+                    <Row label="Already paid" value={`−${formatPrice(amountPaid)}`} />
+                    <Row label="Balance" value={formatPrice(balanceDue)} />
+                </>}
                 {paymentAmount < (amountPaid > 0 ? balanceDue : totalValue) && (
-                    <div className="flex justify-between text-[11px] font-semibold uppercase tracking-widest text-content-primary pt-2">
-                        <span>Payment Due Now:</span>
-                        <span className="tabular-nums">{formatPrice(paymentAmount)}</span>
+                    <div className="mt-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 px-3 py-2">
+                        <Row label="Paying now" value={formatPrice(paymentAmount)} strong />
                     </div>
                 )}
             </div>
 
-            <div className="space-y-4">
-                <button
-                    onClick={onSubmit}
-                    disabled={isSubmitting || isMerging || (activeStep < 3 && !orderNumberParam)}
-                    className={`w-full py-4 rounded-xl text-[11px] font-semibold uppercase tracking-[0.2em] transition-all relative overflow-hidden ${
-                        isSubmitting || isMerging || (activeStep < 3 && !orderNumberParam)
-                        ? 'bg-surface text-content-secondary cursor-not-allowed border border-border-standard'
-                        : 'bg-content-primary text-surface hover:scale-[1.02] active:scale-[0.98] shadow-xl'
-                    }`}
-                >
-                    {isMerging ? (
-                        'Syncing...'
-                    ) : isSubmitting ? (
-                        <div className="flex items-center justify-center gap-3">
-                            <div className="w-1.5 h-1.5 bg-current rounded-full animate-bounce" />
-                            <div className="w-1.5 h-1.5 bg-current rounded-full animate-bounce [animation-delay:0.2s]" />
-                            <div className="w-1.5 h-1.5 bg-current rounded-full animate-bounce [animation-delay:0.4s]" />
-                        </div>
-                    ) : (
-                        'Place your order'
-                    )}
-                </button>
-
-                <p className="text-[10px] text-content-secondary text-center leading-relaxed font-medium">
-                    By making payment, you agree to our{' '}
-                    <Link href="/terms" className="underline hover:text-content-primary transition-colors">
-                        Terms
-                    </Link>
-                    ,{' '}
-                    <Link href="/privacy" className="underline hover:text-content-primary transition-colors">
-                        Privacy Policy
-                    </Link>
-                    ,{' '}
-                    <Link href="/refunds" className="underline hover:text-content-primary transition-colors">
-                        Refund Policy
-                    </Link>
-                    , and{' '}
-                    <Link href="/shipping-policy" className="underline hover:text-content-primary transition-colors">
-                        Shipping Policy
-                    </Link>
-                    .
-                </p>
-            </div>
-
-            {/* Lean Security Trust */}
-            <div className="mt-8 pt-6 border-t border-border-standard flex items-center justify-center gap-6">
-                <div className="flex items-center gap-2">
-                    <ShieldCheck className="w-3.5 h-3.5 text-brand-emerald" />
-                    <span className="text-[8px] font-semibold uppercase tracking-widest text-content-secondary">Secure</span>
-                </div>
-                <div className="w-px h-3 bg-border-standard" />
-                <div className="flex items-center gap-2">
-                    <Truck className="w-3.5 h-3.5 text-content-secondary" />
-                    <span className="text-[8px] font-semibold uppercase tracking-widest text-content-secondary">Insured</span>
-                </div>
+            <div className="mt-4 pt-4 border-t border-slate-200 dark:border-slate-800 space-y-1.5 text-[13px] text-slate-600 dark:text-slate-400">
+                <p className="flex items-center gap-2"><ShieldCheck className="w-4 h-4 text-emerald-700 dark:text-emerald-400" /> Secure payment by Mobile Money or card</p>
+                <p className="flex items-center gap-2"><Truck className="w-4 h-4 text-emerald-700 dark:text-emerald-400" /> Delivered to your door anywhere in Ghana</p>
             </div>
         </div>
     );

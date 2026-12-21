@@ -1,29 +1,17 @@
 'use client';
 
-import { Lock, ArrowLeft } from 'lucide-react';
+import { Lock, ChevronLeft } from 'lucide-react';
 import Link from 'next/link';
 
 const CheckoutHeader = () => (
-    <div className="mb-8 sm:mb-10 relative z-10 transition-all duration-300">
-        <div className="flex items-center justify-between border-b border-slate-900/10 dark:border-white/10 pb-5 sm:pb-6">
-            <div className="flex items-center gap-3">
-                <Link 
-                    href="/cart" 
-                    className="p-1.5 -ml-1.5 rounded-lg text-content-secondary hover:text-content-primary hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-                    aria-label="Back to Cart"
-                >
-                    <ArrowLeft className="w-4 h-4" />
-                </Link>
-                <h1 className="text-xl sm:text-2xl font-semibold nuclear-text tracking-tight uppercase">
-                    Checkout
-                </h1>
-            </div>
-
-            <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-500 dark:text-emerald-400">
-                <Lock className="w-4 h-4" strokeWidth={2.5} />
-                <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.2em] font-sans">Secure Checkout</span>
-            </div>
-        </div>
+    <div className="mb-5 flex items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
+        <Link href="/cart" className="inline-flex items-center gap-1 text-[14px] text-sky-800 dark:text-sky-300 hover:underline">
+            <ChevronLeft className="w-4 h-4" /> Cart
+        </Link>
+        <h1 className="text-[22px] sm:text-[26px] font-medium text-inherit">Checkout</h1>
+        <span className="inline-flex items-center gap-1.5 text-[14px] text-slate-600 dark:text-slate-400">
+            <Lock className="w-4 h-4 text-emerald-700 dark:text-emerald-400" /> <span className="hidden sm:inline">Secure checkout</span>
+        </span>
     </div>
 );
 

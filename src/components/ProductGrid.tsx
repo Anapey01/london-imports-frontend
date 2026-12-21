@@ -9,10 +9,11 @@ import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import { productsAPI } from '@/lib/api';
 import { siteConfig } from '@/config/site';
 import ProductCard from '@/components/ProductCard';
+import ProductListRow, { PopularStrip, type ListProduct } from '@/components/shop/ProductListRow';
 import SkeletonCard from '@/components/SkeletonCard';
 import { trackViewItemList, trackViewSearchResults } from '@/lib/analytics';
 import { useEffect, useRef, useTransition, useMemo } from 'react';
-import { Zap, ArrowRight, Search, ListFilter, Loader2 } from 'lucide-react';
+import { Zap, ArrowRight, Loader2 } from 'lucide-react';
 
 interface Category {
     id: number | string;
@@ -205,138 +206,85 @@ export default function ProductGrid({
     }, [products, isLoading, category, status, search, featured, vendorSlug]);
 
     return (
-        <div className="flex flex-col lg:flex-row gap-16 pt-2 pb-12 md:py-12">
-            {/* 1. MINIMALIST SIDEBAR (Editorial Pro) */}
+        <div className="flex flex-col lg:flex-row gap-16 lg:gap-10 pt-2 pb-12 md:py-6">
+            {/* 1. SIDEBAR (desktop): departments, availability and price */}
             {!hideFilters && (
-                <aside className="hidden lg:block w-72 shrink-0 space-y-16 sticky top-32 self-start max-h-[calc(100vh-160px)] overflow-y-auto no-scrollbar pr-4">
-                    
-                    {/* Search Registry Hardened for Understandability */}
-                    <div className="pb-10 border-b border-border-standard group">
-                        <label 
-                            htmlFor="grid-search"
-                            className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.4em] text-content-secondary opacity-40 group-focus-within:opacity-100 transition-opacity mb-6"
-                        >
-                            <Search className="w-3 h-3" />
-                            Search Collection
-                        </label>
-                        <div className="relative">
-                            <input
-                                id="grid-search"
-                                type="text"
-                                placeholder="FIND PIECE..."
-                                defaultValue={search}
-                                onBlur={(e) => updateSearch({ search: e.target.value })}
-                                onKeyDown={(e) => { if (e.key === 'Enter') updateSearch({ search: (e.target as HTMLInputElement).value }); }}
-                                className="w-full bg-transparent border-b border-border-standard focus:border-brand-emerald rounded-none text-xs font-bold uppercase tracking-widest py-2 outline-none transition-all placeholder:opacity-20 text-content-primary institutional-focus"
-                            />
-                        </div>
-                    </div>
+                <aside className="hidden lg:block w-60 shrink-0 sticky top-28 self-start max-h-[calc(100vh-140px)] overflow-y-auto no-scrollbar pr-2 text-slate-900 dark:text-white" aria-label="Filters">
+                    <h3 className="text-[16px] font-bold mb-2">Department</h3>
+                    <ul className="space-y-1 text-[15px] mb-7">
+                        <li>
+                            <button type="button" onClick={() => updateSearch({ category: '' })} className={`text-left hover:text-sky-800 dark:hover:text-sky-300 cursor-pointer ${!category ? 'font-bold' : ''}`}>All departments</button>
+                        </li>
+                        {parentCategories.map((cat: Category) => {
+                            const isParentActive = activeParent?.slug === cat.slug;
+                            const children = effectiveCategories.filter(c => c.parent_slug === cat.slug || (c.parent && c.parent === cat.id));
+                            return (
+                                <li key={cat.id}>
+                                    <button type="button" onClick={() => updateSearch({ category: cat.slug })} className={`text-left hover:text-sky-800 dark:hover:text-sky-300 cursor-pointer ${category === cat.slug || isParentActive ? 'font-bold' : ''}`}>{cat.name}</button>
+                                    {isParentActive && children.length > 0 && (
+                                        <ul className="pl-4 mt-1 space-y-1">
+                                            {children.map(subCat => (
+                                                <li key={subCat.id}>
+                                                    <button type="button" onClick={() => updateSearch({ category: subCat.slug })} className={`text-left text-[14px] hover:text-sky-800 dark:hover:text-sky-300 cursor-pointer ${category === subCat.slug ? 'font-bold' : ''}`}>{subCat.name}</button>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    )}
+                                </li>
+                            );
+                        })}
+                    </ul>
 
-                    {/* Collections / Departments */}
-                    <div className="pb-10 border-b border-border-standard">
-                        <h3 className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.4em] text-slate-500 dark:text-slate-400 mb-6">
-                            <ListFilter className="w-3 h-3" />
-                            Departments
-                        </h3>
-                        <div className="space-y-3 max-h-[500px] overflow-y-auto pr-1 no-scrollbar">
-                            <button
-                                onClick={() => updateSearch({ category: '' })}
-                                className={`block w-full text-left text-[11px] font-bold uppercase tracking-widest transition-all institutional-focus rounded-sm py-1.5 ${!category ? 'text-brand-emerald border-l-2 border-brand-emerald pl-4' : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:pl-2 pl-0'}`}
-                            >
-                                All Departments
-                            </button>
-                            {parentCategories.map((cat: Category) => {
-                                const isSelected = category === cat.slug;
-                                const isParentActive = activeParent?.slug === cat.slug;
-                                const children = effectiveCategories.filter(c => c.parent_slug === cat.slug || (c.parent && c.parent === cat.id));
-
-                                return (
-                                    <div key={cat.id} className="space-y-1">
-                                        <button
-                                            onClick={() => updateSearch({ category: cat.slug })}
-                                            className={`block w-full text-left text-[11px] font-bold uppercase tracking-widest transition-all institutional-focus rounded-sm py-1.5 ${isSelected || isParentActive ? 'text-brand-emerald border-l-2 border-brand-emerald pl-4 font-black' : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:pl-2 pl-0'}`}
-                                        >
-                                            {cat.name}
-                                        </button>
-
-                                        {/* Subcategories (Indented drilldown if this parent or its child is active) */}
-                                        {isParentActive && children.length > 0 && (
-                                            <div className="pl-3 ml-2 border-l border-border-standard space-y-1 py-1">
-                                                {children.map(subCat => (
-                                                    <button
-                                                        key={subCat.id}
-                                                        onClick={() => updateSearch({ category: subCat.slug })}
-                                                        className={`block w-full text-left text-[10px] tracking-wider transition-all institutional-focus py-1 ${category === subCat.slug ? 'text-brand-emerald font-bold pl-2 border-l-2 border-brand-emerald' : 'text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 pl-1'}`}
-                                                    >
-                                                        {subCat.name}
-                                                    </button>
-                                                ))}
-                                            </div>
-                                        )}
-                                    </div>
-                                );
-                            })}
-                        </div>
-                    </div>
-
-                    {/* Pipeline / Status - Hardened Labels */}
-                    <div className="pb-10 border-b border-border-standard">
-                        <h3 className="text-[10px] font-black uppercase tracking-[0.4em] text-slate-500 dark:text-slate-400 mb-8">Order Status</h3>
-                        <div className="space-y-4">
-                            {[
-                                { label: 'All Items', value: '' },
-                                { label: 'Pre-order', value: 'PREORDER' },
-                                { label: 'Closing Soon', value: 'CLOSING_SOON' },
-                                { label: 'Available', value: 'READY_TO_SHIP' },
-                            ].map((s) => (
-                                <button
-                                    key={s.value}
-                                    onClick={() => updateSearch({ status: s.value })}
-                                    className={`block w-full text-left text-[11px] font-bold uppercase tracking-widest transition-all institutional-focus rounded-sm py-1.5 ${status === s.value ? 'text-brand-emerald border-l-2 border-brand-emerald pl-4' : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:pl-2 pl-0'}`}
-                                >
+                    <h3 className="text-[16px] font-bold mb-2">Availability</h3>
+                    <ul className="space-y-1.5 text-[15px] mb-7">
+                        {[
+                            { label: 'All items', value: '' },
+                            { label: 'Pre-order', value: 'PREORDER' },
+                            { label: 'Closing soon', value: 'CLOSING_SOON' },
+                            { label: 'In stock in Ghana', value: 'READY_TO_SHIP' },
+                        ].map((s) => (
+                            <li key={s.value}>
+                                <button type="button" onClick={() => updateSearch({ status: s.value })} aria-pressed={status === s.value} className="flex items-center gap-2.5 text-left hover:text-sky-800 dark:hover:text-sky-300 cursor-pointer">
+                                    <span className={`w-[18px] h-[18px] rounded border flex items-center justify-center ${status === s.value ? 'bg-sky-700 border-sky-700' : 'border-slate-500 bg-white/60 dark:bg-transparent'}`}>
+                                        {status === s.value && <svg viewBox="0 0 12 12" className="w-3 h-3 text-white" fill="none" stroke="currentColor" strokeWidth={2}><path d="M2.5 6.2 5 8.5l4.5-5" /></svg>}
+                                    </span>
                                     {s.label}
                                 </button>
-                            ))}
-                        </div>
-                    </div>
+                            </li>
+                        ))}
+                    </ul>
 
-                    {/* Valuation (Price Range) - Hardened Labels & Links */}
-                    <div>
-                        <h3 className="text-[10px] font-black uppercase tracking-[0.4em] text-slate-500 dark:text-slate-400 mb-8">Price Range (GHS)</h3>
-                        <div className="flex items-center gap-4">
-                            <div className="flex-1">
-                                <label htmlFor="price-min" className="sr-only">Minimum Price</label>
-                                <input
-                                    id="price-min"
-                                    type="number"
-                                    placeholder="MIN"
-                                    defaultValue={minPrice}
-                                    onBlur={(e) => updateSearch({ min_price: e.target.value })}
-                                    className="w-full bg-transparent border-b border-border-standard focus:border-brand-emerald rounded-none text-xs font-bold py-1 outline-none transition-colors text-content-primary institutional-focus"
-                                />
-                            </div>
-                            <span className="text-content-secondary opacity-20" aria-hidden="true">/</span>
-                            <div className="flex-1">
-                                <label htmlFor="price-max" className="sr-only">Maximum Price</label>
-                                <input
-                                    id="price-max"
-                                    type="number"
-                                    placeholder="MAX"
-                                    defaultValue={maxPrice}
-                                    onBlur={(e) => updateSearch({ max_price: e.target.value })}
-                                    className="w-full bg-transparent border-b border-border-standard focus:border-brand-emerald rounded-none text-xs font-bold py-1 outline-none transition-colors text-content-primary institutional-focus"
-                                />
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* Reset Action */}
-                    <button
-                        onClick={clearFilters}
-                        className="w-full pt-10 text-[9px] font-black uppercase tracking-[0.4em] text-content-secondary opacity-20 hover:opacity-100 hover:text-brand-emerald transition-all text-left institutional-focus rounded-sm"
+                    <h3 className="text-[16px] font-bold mb-2">Price</h3>
+                    <ul className="space-y-1 text-[15px] mb-3">
+                        {[
+                            { label: 'Under GH₵100', min: '', max: '100' },
+                            { label: 'GH₵100 to GH₵300', min: '100', max: '300' },
+                            { label: 'GH₵300 to GH₵600', min: '300', max: '600' },
+                            { label: 'GH₵600 and above', min: '600', max: '' },
+                        ].map(r => (
+                            <li key={r.label}>
+                                <button type="button" onClick={() => updateSearch({ min_price: r.min, max_price: r.max })} className={`text-left hover:text-sky-800 dark:hover:text-sky-300 cursor-pointer ${minPrice === r.min && maxPrice === r.max ? 'font-bold' : ''}`}>{r.label}</button>
+                            </li>
+                        ))}
+                    </ul>
+                    <form
+                        className="flex items-center gap-2 mb-7"
+                        onSubmit={(e) => {
+                            e.preventDefault();
+                            const f = new FormData(e.currentTarget);
+                            updateSearch({ min_price: String(f.get('min') || ''), max_price: String(f.get('max') || '') });
+                        }}
                     >
-                        [ Reset Filters ]
-                    </button>
+                        <label htmlFor="price-min" className="sr-only">Minimum price</label>
+                        <input id="price-min" name="min" type="number" placeholder="Min" defaultValue={minPrice} className="w-[72px] h-9 px-2 rounded-md border border-slate-400 bg-white dark:bg-slate-900 text-[14px]" />
+                        <label htmlFor="price-max" className="sr-only">Maximum price</label>
+                        <input id="price-max" name="max" type="number" placeholder="Max" defaultValue={maxPrice} className="w-[72px] h-9 px-2 rounded-md border border-slate-400 bg-white dark:bg-slate-900 text-[14px]" />
+                        <button type="submit" className="h-9 px-3 rounded-full border border-slate-400 bg-white dark:bg-slate-900 text-[14px] hover:bg-slate-50 cursor-pointer">Go</button>
+                    </form>
+
+                    {(category || status || search || minPrice || maxPrice) && (
+                        <button type="button" onClick={clearFilters} className="text-[15px] text-sky-800 dark:text-sky-300 hover:underline cursor-pointer">Clear all filters</button>
+                    )}
                 </aside>
             )}
 
@@ -392,7 +340,7 @@ export default function ProductGrid({
                 {/* Filter Breadcrumbs - Hardened for Robust Status Announcements */}
                 {(category || status || search || minPrice || maxPrice) && (
                     <div 
-                        className="flex flex-wrap items-center gap-3 mb-10 text-[10px] font-bold uppercase tracking-widest text-content-secondary opacity-40" 
+                        className="lg:hidden flex flex-wrap items-center gap-3 mb-10 text-[10px] font-bold uppercase tracking-widest text-content-secondary opacity-40" 
                         role="status"
                         aria-live="polite"
                         aria-atomic="true"
@@ -405,8 +353,32 @@ export default function ProductGrid({
                     </div>
                 )}
 
+                {/* Desktop results header */}
+                <div className="hidden lg:flex items-end justify-between gap-4 mb-4">
+                    <div>
+                        <h1 className="text-[26px] font-bold text-slate-900 dark:text-white">{search ? <>Results for &ldquo;{search}&rdquo;</> : activeParent ? activeParent.name : 'All products'}</h1>
+                        <p className="text-[15px] text-slate-600 dark:text-slate-400">
+                            {totalCount ? `${totalCount.toLocaleString()} products` : ''}{totalCount && products.length < totalCount ? ` · showing ${products.length}` : ''}
+                        </p>
+                    </div>
+                    <label className="flex items-center gap-2 text-[14px] text-slate-700 dark:text-slate-300">
+                        Sort by
+                        <select
+                            value={ordering}
+                            onChange={(e) => updateSearch({ ordering: e.target.value })}
+                            className="h-9 px-3 rounded-lg border border-slate-300 bg-white dark:bg-slate-900 text-[14px] text-slate-900 dark:text-white cursor-pointer"
+                        >
+                            <option value="price">Price: low to high</option>
+                            <option value="-price">Price: high to low</option>
+                            <option value="-created_at">Newest arrivals</option>
+                            <option value="-reservations_count">Most popular</option>
+                        </select>
+                    </label>
+                </div>
+                {!hideFilters && !category && !status && !search && !minPrice && !maxPrice && <div className="hidden lg:block"><PopularStrip /></div>}
+
                 {/* Minimalist Grid Toolbar: Count & Sort */}
-                <div className="flex items-center justify-between gap-2 sm:gap-4 mb-8 pb-4 border-b border-border-standard">
+                <div className="lg:hidden flex items-center justify-between gap-2 sm:gap-4 mb-8 pb-4 border-b border-border-standard">
                     <span className="text-[9px] sm:text-[10px] font-black uppercase tracking-wider sm:tracking-[0.25em] text-content-secondary opacity-60 whitespace-nowrap shrink-0">
                         {totalCount && totalCount > products.length 
                             ? `Showing ${products.length} of ${totalCount} Pieces`
@@ -440,7 +412,13 @@ export default function ProductGrid({
                     </div>
                 ) : products.length > 0 ? (
                     <>
-                        <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-10 md:gap-x-8 md:gap-y-16 animate-fade-in">
+                        {/* Desktop: one product per row */}
+                        <div className="hidden lg:block animate-fade-in">
+                            {products.map((product: Product, index: number) => (
+                                <ProductListRow key={product.id} p={product as unknown as ListProduct} priority={index < 3} />
+                            ))}
+                        </div>
+                        <div className="grid grid-cols-2 lg:hidden gap-x-5 gap-y-10 md:gap-x-8 md:gap-y-16 animate-fade-in">
                             {products.map((product: Product, index: number) => (
                                 <ProductCard 
                                     key={product.id} 
@@ -453,11 +431,11 @@ export default function ProductGrid({
 
                         {/* Pagination Action: The 'Load More' Rectangle */}
                         {hasNextPage && (
-                            <div className="mt-20 flex justify-center border-t border-border-standard pt-20">
+                            <div className="mt-20 lg:mt-10 flex justify-center border-t border-border-standard lg:border-0 pt-20 lg:pt-0">
                                 <button
                                     onClick={() => fetchNextPage()}
                                     disabled={isFetchingNextPage}
-                                    className="w-full sm:w-80 h-16 border border-content-primary hover:bg-content-primary hover:text-surface transition-all duration-500 text-[10px] font-black uppercase tracking-[0.4em] flex items-center justify-center gap-4 group disabled:opacity-50 disabled:cursor-not-allowed"
+                                    className="w-full sm:w-80 h-16 lg:h-12 lg:rounded-full lg:border-slate-400 lg:bg-white lg:text-slate-900 lg:hover:bg-slate-50 lg:hover:text-slate-900 lg:tracking-[0.2em] border border-content-primary hover:bg-content-primary hover:text-surface transition-all duration-500 text-[10px] font-black uppercase tracking-[0.4em] flex items-center justify-center gap-4 group disabled:opacity-50 disabled:cursor-not-allowed"
                                 >
                                     {isFetchingNextPage ? (
                                         <>

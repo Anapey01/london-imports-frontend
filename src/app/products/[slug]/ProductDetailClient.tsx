@@ -8,29 +8,18 @@ import { useState, useRef, useEffect, useMemo, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import { useCartStore } from '@/stores/cartStore';
 import dynamic from 'next/dynamic';
-import { getImageUrl } from '@/lib/image';
-import StickyMobileCart from '@/components/StickyMobileCart';
-import VariantSelector from '@/components/product/VariantSelector';
-import ProductImageGallery from '@/components/product/ProductImageGallery';
+import MobileProductView from '@/components/product/detail/MobileProductView';
+import DesktopProductView from '@/components/product/detail/DesktopProductView';
 import { formatPrice, cleanProductName } from '@/lib/format';
 import { useToast } from '@/components/Toast';
-import { trackViewItem, trackAddToCart, trackWhatsAppContact, trackEvent, trackProductAffinity } from '@/lib/analytics';
+import { trackViewItem, trackAddToCart, trackWhatsAppContact, trackEvent } from '@/lib/analytics';
 import { siteConfig } from '@/config/site';
 import PropensityTracker from '@/components/analytics/PropensityTracker';
 
-// Imported Types & Extracted Presentation Components
+// Types
 import { Product, DetailProductVariant } from '@/types/product';
-import { ProductBreadcrumbs } from '@/components/product/detail/ProductBreadcrumbs';
-import { ProductHeader } from '@/components/product/detail/ProductHeader';
-import { ProductActionPanel } from '@/components/product/detail/ProductActionPanel';
-import { FormattedDescription } from '@/components/product/detail/FormattedDescription';
-import { EditorialSection } from '@/components/product/detail/EditorialSection';
-import { ProductMeta } from '@/components/product/detail/ProductMeta';
 
 // Lazy Load components to improve initial page load performance
-const RelatedProducts = dynamic(() => import('@/components/RelatedProducts'), {
-    loading: () => <div className="h-96 w-full bg-gray-50 animate-pulse rounded-xl my-12" />
-});
 const RecentlyViewed = dynamic(() => import('@/components/RecentlyViewed'), {
     loading: () => <div className="h-48 w-full bg-gray-50 animate-pulse rounded-xl my-12" />
 });
@@ -55,10 +44,6 @@ export default function ProductDetailClient({ initialProduct, slug }: ProductDet
     const [product, setProduct] = useState(initialProduct);
     const [isLoading, setIsLoading] = useState(!initialProduct);
     const [error, setError] = useState(false);
-    const [isDescriptionExpanded, setIsDescriptionExpanded] = useState(false);
-
-    // Image state moved here to control from parent if needed, but mostly passed to Gallery
-    const [displayedImage, setDisplayedImage] = useState<string | null>(null);
 
     // Track last tracked product to prevent duplicate GA4 events
     const lastTrackedSlug = useRef<string | null>(null);
@@ -75,7 +60,6 @@ export default function ProductDetailClient({ initialProduct, slug }: ProductDet
     useEffect(() => {
         setSelectedSize('');
         setSelectedColor('');
-        setDisplayedImage(null);
         if (initialProduct) {
             setProduct(initialProduct);
         }
@@ -184,11 +168,18 @@ export default function ProductDetailClient({ initialProduct, slug }: ProductDet
         }
     }, [initialProduct, slug, refreshProductData]);
 
-    const [ctaRef, setCtaRef] = useState<HTMLDivElement | null>(null);
+    // Phones get their own layout; the reviews block sits inside it there
+    const [isPhone, setIsPhone] = useState(false);
+    useEffect(() => {
+        const mq = window.matchMedia('(max-width: 767px)');
+        const sync = () => setIsPhone(mq.matches);
+        sync();
+        mq.addEventListener('change', sync);
+        return () => mq.removeEventListener('change', sync);
+    }, []);
 
     useEffect(() => {
         if (product) {
-            setDisplayedImage(getImageUrl(product.image));
             
             if (lastTrackedSlug.current !== product.slug) {
                 trackViewItem(product);
@@ -294,8 +285,6 @@ export default function ProductDetailClient({ initialProduct, slug }: ProductDet
             setIsDownloading(false);
         }
     };
-
-    const currentImage = displayedImage || getImageUrl(product?.image);
 
     if (isLoading) {
         return (
@@ -413,139 +402,61 @@ export default function ProductDetailClient({ initialProduct, slug }: ProductDet
         }
     };
 
+    const reviewsBlock = (
+        <ProductReviews
+            productSlug={product.slug}
+            initialReviews={product.reviews || []}
+            rating={Number(effectiveRating)}
+            ratingCount={Number(effectiveCount)}
+            onReviewAdded={refreshProductData}
+            autoOpen={autoOpenReview}
+        />
+    );
+
     return (
-        <div className="bg-surface min-h-screen pb-20">
+        <div className="bg-white md:bg-surface dark:bg-slate-950 md:dark:bg-transparent min-h-screen pb-6 md:pb-20">
             <PropensityTracker 
                 productId={product.id} 
                 productName={cleanProductName(product)} 
                 category={product.category?.name} 
             />
-            <main className="max-w-7xl mx-auto px-4 pt-8 pb-12 sm:pt-12 sm:pb-8 sm:px-6 lg:px-8">
-                
-                <ProductBreadcrumbs product={product} />
-
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16">
-                    <ProductImageGallery
-                        mainImage={product.image || ""}
-                        productName={product.name}
-                        images={product.images}
-                        video={product.video}
-                        videoUrl={product.video_url}
-                        currentImage={currentImage}
-                        onImageSelect={setDisplayedImage}
-                        preorderStatus={product.preorder_status}
-                        deliveryWindowText={product.delivery_window_text}
-                        categoryName={product.category?.name}
-                        reservationsCount={product.reservations_count}
-                        stockQuantity={product.stock_quantity}
-                    />
-
-                    <div className="flex flex-col gap-8 flex-1">
-                        
-                        <ProductHeader 
-                            product={product} 
-                            currentPrice={currentPrice} 
-                            effectiveRating={Number(effectiveRating)} 
-                        />
-
-
-
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                            {product.available_colors && product.available_colors.length > 0 && (
-                                <VariantSelector
-                                    label="Color"
-                                    options={product.available_colors}
-                                    selected={selectedColor}
-                                    onSelect={setSelectedColor}
-                                />
-                            )}
-
-                            {(() => {
-                                const sizeOptions = (product.available_sizes && product.available_sizes.length > 0)
-                                    ? product.available_sizes
-                                    : (product.variants?.map(v => v.name) || []);
-                                if (sizeOptions.length === 0) return null;
-                                return (
-                                    <VariantSelector
-                                        label="Option"
-                                        options={sizeOptions}
-                                        selected={selectedSize}
-                                        onSelect={setSelectedSize}
-                                    />
-                                );
-                            })()}
-                        </div>
-
-                        <ProductActionPanel
-                            product={product}
-                            quantity={quantity}
-                            setQuantity={setQuantity}
-                            isAdding={isAdding}
-                            isBuyingNow={isBuyingNow}
-                            isSoldOut={isSoldOut}
+            {(() => {
+                const sizeOptions = product.available_sizes?.length ? product.available_sizes : (product.variants?.map(v => v.name) || []);
+                const view = {
+                    product,
+                    price: Number(currentPrice),
+                    rating: Number(effectiveRating),
+                    ratingCount: Number(effectiveCount),
+                    quantity,
+                    setQuantity,
+                    colors: product.available_colors || [],
+                    sizes: sizeOptions,
+                    selectedColor,
+                    selectedSize,
+                    setSelectedColor,
+                    setSelectedSize,
+                    isSoldOut,
+                    isAdding,
+                    isBuyingNow,
+                    onAddToCart: handleAddToCart,
+                    onBuyNow: handleBuyNow,
+                    onShare: handleShare,
+                };
+                return (
+                    <>
+                        <MobileProductView {...view} reviews={isPhone ? reviewsBlock : null} />
+                        <DesktopProductView
+                            {...view}
+                            reviews={isPhone ? null : reviewsBlock}
+                            onWhatsApp={handleWhatsAppContact}
+                            onDownloadFlyer={handleDownloadFlyer}
                             isDownloading={isDownloading}
-                            handleAddToCart={handleAddToCart}
-                            handleBuyNow={handleBuyNow}
-                            handleWhatsAppContact={handleWhatsAppContact}
-                            handleDownloadFlyer={handleDownloadFlyer}
-                            handleShare={handleShare}
-                            setCtaRef={setCtaRef}
                         />
-
-                        <div className="mt-12 mb-4 group/desc">
-                            <h2 className="text-[10px] font-bold text-content-secondary uppercase tracking-[0.3em] mb-4">Description</h2>
-                            <div className={`relative transition-all duration-700 ease-in-out overflow-hidden ${isDescriptionExpanded ? 'max-h-[2000px] opacity-100' : 'max-h-32'}`}>
-                                <div className="text-content-primary leading-relaxed text-sm select-none">
-                                    {product.editorial_data ? (
-                                        <EditorialSection data={product.editorial_data} />
-                                    ) : (
-                                        <FormattedDescription text={product.description || ''} />
-                                    )}
-                                </div>
-                                {!isDescriptionExpanded && (
-                                    <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-surface via-surface/80 to-transparent backdrop-blur-[1px] pointer-events-none" />
-                                )}
-                            </div>
-                            <button
-                                onClick={() => setIsDescriptionExpanded(!isDescriptionExpanded)}
-                                className="mt-4 text-[10px] font-bold text-[#006B5A] uppercase tracking-widest hover:opacity-70 transition-all flex items-center gap-2 group/btn"
-                            >
-                                <span>{isDescriptionExpanded ? 'Collapse' : 'Read Full Description'}</span>
-                                <svg className={`w-3 h-3 transition-transform duration-500 ${isDescriptionExpanded ? 'rotate-180' : 'group-hover/btn:translate-y-0.5'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                                </svg>
-                            </button>
-                        </div>
-
-                        <ProductMeta product={product} />
-                    </div>
-                </div>
-            </main>
-
-            <RelatedProducts
-                currentSlug={product.slug}
-                categorySlug={product.category?.slug}
-                isDiscreet={product.is_discreet}
-                onProductClick={(p: any) => trackProductAffinity(cleanProductName(product), p)}
-            />
-
-            <ProductReviews
-                productSlug={product.slug}
-                initialReviews={product.reviews || []}
-                rating={Number(effectiveRating)}
-                ratingCount={Number(effectiveCount)}
-                onReviewAdded={refreshProductData}
-                autoOpen={autoOpenReview}
-            />
+                    </>
+                );
+            })()}
 
             <RecentlyViewed />
-
-            <StickyMobileCart
-                product={product as any}
-                isAdding={isAdding}
-                onAddToCart={handleAddToCart}
-                triggerRef={{ current: ctaRef }}
-            />
         </div>
     );
 }

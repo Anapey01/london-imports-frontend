@@ -123,7 +123,7 @@ export default function ProductCard({
                             fill
                             priority={priority}
                             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 20vw"
-                            className={`object-contain group-hover/card:scale-110 transition-transform duration-500 ease-out px-4 py-8 ${bare ? 'max-md:px-0 max-md:py-2 max-md:mix-blend-multiply' : ''}`}
+                            className={`object-contain group-hover/card:scale-110 transition-transform duration-500 ease-out p-1 ${bare ? 'max-md:px-0 max-md:py-2 max-md:mix-blend-multiply' : ''}`}
                             onError={() => setImageError(true)}
                         />
                     ) : (

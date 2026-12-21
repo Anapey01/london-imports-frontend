@@ -604,10 +604,10 @@ function CheckoutPage() {
     const hasItemsToDisplay = Boolean(buyNowSlug || (currentOrderData.items?.length || 0) > 0);
     if ((authLoading && !hasItemsToDisplay) || (cartLoading && !cart && !orderNumberParam && !hasItemsToDisplay)) {
         return (
-            <div className="min-h-screen flex items-center justify-center bg-surface">
-                <div className="flex flex-col items-center gap-4">
-                    <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-slate-950"></div>
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-content-secondary">Loading...</p>
+            <div className="min-h-screen flex items-center justify-center bg-white dark:bg-slate-950">
+                <div className="flex flex-col items-center gap-3">
+                    <div className="animate-spin rounded-full h-9 w-9 border-2 border-emerald-700 border-t-transparent"></div>
+                    <p className="text-[14px] text-slate-600 dark:text-slate-400">Loading checkout…</p>
                 </div>
             </div>
         );
@@ -616,24 +616,24 @@ function CheckoutPage() {
     // 2. Empty State (Final Check)
     if (!checkoutOrder && !orderNumberParam && !searchParams.get('buyNow') && (currentOrderData.items?.length || 0) === 0) {
         return (
-            <div className="min-h-screen bg-surface flex flex-col items-center justify-center p-6 text-center">
-                <div className="w-20 h-20 bg-slate-50 dark:bg-slate-900 rounded-full flex items-center justify-center mb-8">
-                    <ShoppingBag className="w-8 h-8 text-slate-300" strokeWidth={1} />
+            <div className="min-h-screen bg-white dark:bg-slate-950 flex flex-col items-center justify-center p-6 text-center">
+                <div className="w-20 h-20 bg-slate-100 dark:bg-slate-900 rounded-full flex items-center justify-center mb-6">
+                    <ShoppingBag className="w-8 h-8 text-slate-500" strokeWidth={1.5} />
                 </div>
-                <h2 className="text-xl font-bold text-content-primary mb-2 uppercase tracking-widest">Your checkout is empty</h2>
-                <p className="text-sm text-content-secondary mb-8 max-w-xs">We couldn&apos;t find any items ready for checkout. They might still be syncing or your session expired.</p>
-                <div className="flex flex-col gap-4 w-full max-w-xs">
+                <h2 className="text-[22px] font-bold text-inherit mb-2">Nothing to check out yet</h2>
+                <p className="text-[15px] text-slate-600 dark:text-slate-400 mb-6 max-w-xs">We couldn&apos;t find items for checkout. They may still be loading, or your session ended.</p>
+                <div className="flex flex-col gap-3 w-full max-w-xs">
                     <button 
                         onClick={() => router.push('/products')}
-                        className="w-full py-4 bg-slate-950 text-white rounded-xl font-semibold text-[10px] uppercase tracking-widest hover:bg-emerald-700 transition-all"
+                        className="w-full h-11 bg-slate-950 hover:bg-slate-800 text-white rounded-full text-[15px] font-medium cursor-pointer"
                     >
-                        Back to Shop
+                        Continue shopping
                     </button>
                     <button 
                         onClick={() => fetchCart()}
-                        className="w-full py-4 bg-white text-slate-950 border border-slate-200 rounded-xl font-semibold text-[10px] uppercase tracking-widest hover:bg-slate-50 transition-all"
+                        className="w-full h-11 bg-white text-slate-950 border border-slate-400 rounded-full text-[15px] cursor-pointer"
                     >
-                        Retry Sync
+                        Try again
                     </button>
                 </div>
             </div>
@@ -641,12 +641,12 @@ function CheckoutPage() {
     }
 
     return (
-        <div className="min-h-screen bg-surface pt-16 pb-12 md:pt-20 px-4 sm:px-6 lg:px-8 font-sans transition-all duration-500 relative overflow-hidden">
-            <div className="max-w-6xl mx-auto relative z-10">
+        <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white pt-4 pb-28 md:pt-8 md:pb-16 px-4 sm:px-6 lg:px-8">
+            <div className="max-w-6xl mx-auto">
                 <CheckoutHeader />
 
-                <form ref={formRef} onSubmit={handleSubmit} className="grid lg:grid-cols-12 gap-6 lg:gap-8">
-                    <div className="lg:col-span-7 space-y-4 lg:space-y-5">
+                <form ref={formRef} onSubmit={handleSubmit} className="grid lg:grid-cols-12 gap-4 lg:gap-6">
+                    <div className="lg:col-span-8 space-y-3">
                         {orderNumberParam && <ResumeOrderNotice orderNumber={orderNumberParam} />}
 
                         <DeliveryDetails
@@ -688,8 +688,8 @@ function CheckoutPage() {
                         />
                     </div>
 
-                    <div className="lg:col-span-5">
-                        <div className="lg:sticky lg:top-24 space-y-5">
+                    <div className="lg:col-span-4">
+                        <div className="lg:sticky lg:top-24 space-y-4">
                             <OrderSummary
                                 currentOrderData={currentOrderData}
                                 selectedItemIds={selectedItemIds}
@@ -703,7 +703,7 @@ function CheckoutPage() {
                             />
 
                             {error && (
-                                <div className="bg-red-50 text-red-600 px-4 py-3 rounded-xl border border-red-100 flex flex-col gap-3 animate-in fade-in slide-in-from-top-2 duration-300">
+                                <div role="alert" className="bg-red-50 dark:bg-red-950/40 text-red-800 dark:text-red-200 px-4 py-3 rounded-xl border border-red-200 dark:border-red-900 flex flex-col gap-2">
                                     <div className="flex items-center gap-3">
                                         <AlertCircle className="w-5 h-5 flex-shrink-0" />
                                         <p className="text-sm font-medium">{error}</p>
@@ -723,9 +723,9 @@ function CheckoutPage() {
                                                 window.location.reload();
                                             }
                                         }}
-                                        className="text-[10px] text-red-400 hover:text-red-600 underline text-left transition-colors duration-200"
+                                        className="text-[13px] underline text-left cursor-pointer"
                                     >
-                                        Still having trouble? Click here to fix errors and refresh
+                                        Still stuck? Refresh the page and try again
                                     </button>
                                 </div>
                             )}

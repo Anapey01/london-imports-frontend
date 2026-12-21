@@ -1,13 +1,15 @@
 'use client';
 
 import Image from 'next/image';
-import Link from 'next/link';
 import { formatPrice, cleanProductName } from '@/lib/format';
+import { getImageUrl } from '@/lib/image';
 import { type CartItem } from '@/stores/cartStore';
 import { type OrderItem } from '@/types';
+import CheckoutStep, { primaryButton } from './CheckoutStep';
+import { Terms } from './OrderSummary';
 
 type CheckoutViewData = {
-    items: (CartItem | OrderItem)[]; 
+    items: (CartItem | OrderItem)[];
     subtotal: number;
     total: number;
     delivery_fee: number;
@@ -26,109 +28,36 @@ interface ReviewItemsStepProps {
     onSubmit: () => void;
 }
 
-export default function ReviewItemsStep({
-    activeStep,
-    currentOrderData,
-    selectedItemIds,
-    checkoutOrder,
-    orderNumberParam,
-    isLoading,
-    onSubmit,
-}: ReviewItemsStepProps) {
-    return (
-        <div className={`bg-surface rounded-2xl border transition-all duration-500 overflow-hidden ${activeStep === 3 ? 'border-emerald-500/30 shadow-diffusion-lg ring-1 ring-emerald-500/10' : 'border-border-standard opacity-90'}`}>
-            <div className="flex items-center gap-4 p-6 sm:p-7 border-b border-border-standard">
-                <div className={`w-8 h-8 rounded-full flex items-center justify-center font-semibold text-sm transition-all duration-500 ${activeStep === 3 ? 'bg-content-primary text-surface scale-110 shadow-lg' : 'bg-surface border border-border-standard text-content-secondary'}`}>
-                    3
-                </div>
-                <h2 className={`font-semibold uppercase tracking-widest text-[11px] transition-colors ${activeStep === 3 ? 'text-content-primary' : 'text-content-secondary'}`}>
-                    Review items and shipping
-                </h2>
-            </div>
+export default function ReviewItemsStep({ activeStep, currentOrderData, selectedItemIds, checkoutOrder, orderNumberParam, isLoading, onSubmit }: ReviewItemsStepProps) {
+    const items = (currentOrderData.items || []).filter(item =>
+        checkoutOrder || orderNumberParam || selectedItemIds.length === 0 || selectedItemIds.includes(item.id));
+    const count = items.reduce((n, i) => n + i.quantity, 0);
 
-            <div className={`transition-all duration-500 ease-in-out ${activeStep === 3 ? 'max-h-[1000px] opacity-100' : 'max-h-0 opacity-0 pointer-events-none'}`}>
-                <div className="p-6 sm:p-7 space-y-6">
-                    <div className="grid grid-cols-1 gap-4">
-                        {(currentOrderData.items || [])
-                            .filter((item: CartItem | OrderItem) => {
-                                if (checkoutOrder || orderNumberParam) return true;
-                                if (selectedItemIds.length === 0) return true;
-                                return selectedItemIds.includes(item.id);
-                            })
-                            .map((item: CartItem | OrderItem) => (
-                                <div key={item.id} className="flex gap-3.5 sm:gap-4 items-center p-3.5 sm:p-4 bg-surface border border-border-standard rounded-xl">
-                                    <div className="w-14 h-14 sm:w-16 sm:h-16 flex-shrink-0 bg-surface rounded-lg flex items-center justify-center border border-border-standard p-1 relative">
-                                        {(item.product.image) && (
-                                            <Image 
-                                                src={item.product.image} 
-                                                alt={item.product.name}
-                                                fill
-                                                className="object-contain rounded-md"
-                                            />
-                                        )}
-                                    </div>
-                                    <div className="flex-1 min-w-0">
-                                        <p className="text-sm sm:text-base font-semibold text-content-primary line-clamp-2 leading-snug">
-                                            {cleanProductName(item.product)}
-                                        </p>
-                                        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mt-1">
-                                            {item.selected_size && (
-                                                <span className="text-[10px] font-bold text-content-secondary bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded uppercase">
-                                                    Size: {item.selected_size}
-                                                </span>
-                                            )}
-                                            {item.selected_color && (
-                                                <span className="text-[10px] font-bold text-content-secondary bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded uppercase">
-                                                    Color: {item.selected_color}
-                                                </span>
-                                            )}
-                                            <span className="text-[10px] text-content-secondary font-bold">Qty: {item.quantity}</span>
-                                        </div>
-                                    </div>
-                                    <div className="text-right flex-shrink-0">
-                                        <p className="text-sm sm:text-base font-bold text-content-primary">{formatPrice(item.total_price)}</p>
-                                    </div>
-                                </div>
-                            ))}
-                    </div>
-                    
-                    <div className="pt-6 border-t border-border-standard flex flex-col sm:flex-row items-center justify-between gap-6">
-                        <div className="flex items-center gap-3">
-                            <div className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" />
-                            <span className="text-[10px] font-semibold uppercase tracking-widest text-emerald-700 dark:text-emerald-500">Ready for shipping</span>
+    return (
+        <CheckoutStep n={3} title="Review your items" open={activeStep === 3} summary={`${count} item${count === 1 ? '' : 's'}`}>
+            <ul className="divide-y divide-slate-200 dark:divide-slate-800 border-y border-slate-200 dark:border-slate-800">
+                {items.map(item => (
+                    <li key={item.id} className="flex gap-4 py-3">
+                        <div className="relative w-20 h-20 shrink-0 rounded-lg bg-slate-50 dark:bg-slate-800 overflow-hidden">
+                            {item.product.image && <Image src={getImageUrl(item.product.image)} alt="" fill sizes="80px" className="object-cover" />}
                         </div>
-                        <div className="flex flex-col items-center sm:items-end gap-2.5 w-full sm:w-auto max-w-md">
-                            <button 
-                                type="button"
-                                onClick={() => onSubmit()}
-                                disabled={isLoading}
-                                className="px-10 py-4 bg-slate-950 dark:bg-white text-white dark:text-slate-950 text-[11px] uppercase tracking-[0.2em] font-semibold rounded-xl hover:scale-[1.02] active:scale-[0.98] transition-all shadow-xl disabled:opacity-50 disabled:scale-100 w-full sm:w-auto text-center"
-                            >
-                                {isLoading ? 'Processing...' : 'Place your order'}
-                            </button>
-                            <p className="text-[10px] text-content-secondary text-center sm:text-right leading-relaxed font-medium">
-                                By making payment, you agree to our{' '}
-                                <Link href="/terms" className="underline hover:text-content-primary transition-colors">
-                                    Terms
-                                </Link>
-                                ,{' '}
-                                <Link href="/privacy" className="underline hover:text-content-primary transition-colors">
-                                    Privacy Policy
-                                </Link>
-                                ,{' '}
-                                <Link href="/refunds" className="underline hover:text-content-primary transition-colors">
-                                    Refund Policy
-                                </Link>
-                                , and{' '}
-                                <Link href="/shipping-policy" className="underline hover:text-content-primary transition-colors">
-                                    Shipping Policy
-                                </Link>
-                                .
+                        <div className="flex-1 min-w-0">
+                            <p className="text-[15px] leading-snug text-slate-900 dark:text-white line-clamp-2">{cleanProductName(item.product)}</p>
+                            <p className="mt-0.5 text-[14px] text-slate-600 dark:text-slate-400">
+                                {[item.selected_color && `Colour: ${item.selected_color}`, item.selected_size && `Option: ${item.selected_size}`, `Qty: ${item.quantity}`].filter(Boolean).join(' · ')}
                             </p>
+                            <p className="mt-0.5 text-[15px] font-bold text-slate-900 dark:text-white">{formatPrice(item.total_price)}</p>
                         </div>
-                    </div>
-                </div>
+                    </li>
+                ))}
+            </ul>
+
+            <div className="mt-5 flex flex-col sm:flex-row sm:items-center gap-3">
+                <button type="button" onClick={() => onSubmit()} disabled={isLoading} className={primaryButton}>
+                    {isLoading ? 'Placing your order…' : 'Place your order'}
+                </button>
+                <Terms />
             </div>
-        </div>
+        </CheckoutStep>
     );
 }

@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * Mobile-only page backdrop that drifts from one colour to the next as the
+ * Page backdrop that drifts from one colour to the next as the
  * shopper scrolls: each colour holds for a moment, then blends into the next.
  * The navbar and the phone's status bar follow it (see .home-tint-target in
  * globals.css). Respects reduced motion by keeping the first colour.
@@ -25,7 +25,6 @@ const ease = (t: number) => {
 
 export default function ScrollTint() {
     useEffect(() => {
-        if (window.matchMedia('(min-width: 768px)').matches) return;
         const root = document.documentElement;
         const meta = document.querySelector('meta[name="theme-color"]');
         const before = {
@@ -64,7 +63,8 @@ export default function ScrollTint() {
         <div
             aria-hidden
             data-home-hero="on"
-            className="md:hidden fixed inset-0 -z-10 pointer-events-none bg-(--home-tint) dark:bg-[color-mix(in_srgb,var(--home-tint)_22%,#020617)]"
+            data-scroll-tint
+            className="fixed inset-0 -z-10 pointer-events-none bg-(--home-tint) dark:bg-[color-mix(in_srgb,var(--home-tint)_22%,#020617)]"
         />
     );
 }

@@ -2,6 +2,7 @@
 
     import { Suspense, useEffect, useRef } from 'react';
     import { useSearchParams } from 'next/navigation';
+    import Link from 'next/link';
     import OrderSuccess from '@/components/checkout/OrderSuccess';
     import { useAuthStore } from '@/stores/authStore';
     import { useCartStore } from '@/stores/cartStore';
@@ -67,17 +68,18 @@
 
         if (!orderNumber) {
             return (
-                <div className="min-h-screen flex items-center justify-center bg-secondary-surface">
-                    <div className="text-center space-y-4">
-                        <h1 className="text-2xl font-semibold tracking-tighter">Order Complete</h1>
-                        <p className="text-sm text-slate-500">Redirecting you to your order summary...</p>
+                <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-950 px-4">
+                    <div className="text-center space-y-3">
+                        <h1 className="text-2xl font-bold text-inherit">We couldn&apos;t find this order</h1>
+                        <p className="text-[15px] text-slate-600 dark:text-slate-400">Your orders are all in one place.</p>
+                        <Link href="/orders" className="inline-flex h-11 px-6 items-center justify-center rounded-full bg-emerald-700 hover:bg-emerald-800 text-white text-[15px] font-semibold">View my orders</Link>
                     </div>
                 </div>
             );
         }
 
         return (
-            <div className="min-h-screen bg-secondary-surface pt-16 pb-6 md:pt-20 md:pb-12">
+            <div className="min-h-screen bg-slate-50 dark:bg-slate-950 pt-4 pb-28 md:pt-8 md:pb-16">
                 <OrderSuccess orderNumber={orderNumber} method={method || undefined} />
             </div>
         );
@@ -86,8 +88,8 @@
     export default function CheckoutSuccessPage() {
         return (
             <Suspense fallback={
-                <div className="min-h-screen flex items-center justify-center bg-secondary-surface">
-                    <div className="w-10 h-10 border-4 border-slate-200 border-t-slate-950 rounded-full animate-spin" />
+                <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-950">
+                    <div className="w-10 h-10 border-4 border-slate-200 border-t-emerald-700 rounded-full animate-spin" role="status" aria-label="Loading" />
                 </div>
             }>
                 <SuccessPageContent />
