@@ -15,7 +15,7 @@ interface DeliveryDetailsProps {
     setActiveStep: (step: number) => void;
 }
 
-const REGIONS = ['Greater Accra', 'Ashanti', 'Western', 'Central', 'Eastern', 'Northern', 'Volta', 'Upper East', 'Upper West', 'Bono'];
+export const REGIONS = ['Greater Accra', 'Ashanti', 'Western', 'Central', 'Eastern', 'Northern', 'Volta', 'Upper East', 'Upper West', 'Bono'];
 
 const DeliveryDetails = ({ orderNumberParam, delivery, setDelivery, saveAddress, setSaveAddress, activeStep, setActiveStep }: DeliveryDetailsProps) => {
     const [local, setLocal] = React.useState(delivery);

@@ -1,244 +1,100 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { Address, User } from '@/types';
-import { MapPin, CheckCircle2, Navigation, Trash2, Edit2, Plus } from 'lucide-react';
+/**
+ * Your delivery address: the one checkout fills in for you.
+ * Saved to your account, so it follows you to any device.
+ */
+import { useState } from 'react';
+import { MapPin } from 'lucide-react';
+import type { User } from '@/types';
+import { authAPI } from '@/lib/api';
+import { useAuthStore } from '@/stores/authStore';
+import { useToast } from '@/components/Toast';
+import { REGIONS } from '@/components/checkout/DeliveryDetails';
+import { fieldClass, labelClass } from '@/components/checkout/CheckoutStep';
+import { PageTitle, Card, greenButton, outlineButton } from './AccountUI';
 
-interface AddressesViewProps {
-    user: User | null; // User type from authStore
-}
+export default function AddressesView({ user }: { user: User }) {
+    const { fetchUser } = useAuthStore();
+    const { showToast } = useToast();
+    const hasAddress = !!(user.address || user.city || user.region);
+    const [editing, setEditing] = useState(!hasAddress);
+    const [saving, setSaving] = useState(false);
+    const [form, setForm] = useState({
+        address: user.address || '',
+        city: user.city || '',
+        region: user.region || '',
+        ghana_post_gps: user.ghana_post_gps || '',
+    });
+    const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setForm(f => ({ ...f, [k]: e.target.value }));
 
-const AddressesView = ({ user }: AddressesViewProps) => {
-    const [addresses, setAddresses] = useState<Address[]>([]);
-    const [showForm, setShowForm] = useState(false);
-    const [editingId, setEditingId] = useState<string | null>(null);
-    const [formData, setFormData] = useState({ label: '', city: '', area: '', landmark: '', phone: '' });
-
-    // Load from localStorage
-    useEffect(() => {
-        const saved = localStorage.getItem('user-addresses');
-        if (saved) setAddresses(JSON.parse(saved));
-    }, []);
-
-    // Save to localStorage
-    const saveAddresses = (newAddresses: Address[]) => {
-        setAddresses(newAddresses);
-        localStorage.setItem('user-addresses', JSON.stringify(newAddresses));
-    };
-
-    const handleSubmit = (e: React.FormEvent) => {
+    const save = async (e: React.FormEvent) => {
         e.preventDefault();
-        if (editingId) {
-            saveAddresses(addresses.map(a => a.id === editingId ? { ...formData, id: editingId, isDefault: a.isDefault } : a));
-        } else {
-            const newAddress: Address = { ...formData, id: Date.now().toString(), isDefault: addresses.length === 0 };
-            saveAddresses([...addresses, newAddress]);
+        setSaving(true);
+        try {
+            await authAPI.updateProfile(form);
+            await fetchUser();
+            setEditing(false);
+            showToast('Address saved', 'success');
+        } catch {
+            showToast('Could not save the address. Please try again.', 'error');
+        } finally {
+            setSaving(false);
         }
-        setFormData({ label: '', city: '', area: '', landmark: '', phone: '' });
-        setShowForm(false);
-        setEditingId(null);
     };
 
-    const handleDelete = (id: string) => {
-        saveAddresses(addresses.filter(a => a.id !== id));
-    };
-
+    const name = [user.first_name, user.last_name].filter(Boolean).join(' ');
 
     return (
-        <div className="space-y-12 animate-fade-in-up">
-            {/* Address Book Header */}
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-8 border-b border-slate-100 pb-10">
-                <div className="space-y-2">
-                    <p className="text-xs font-black uppercase tracking-[0.4em] text-slate-500">Saved Addresses</p>
-                    <h2 className="text-4xl font-black tracking-tighter text-slate-900 uppercase leading-none">
-                        My Addresses
-                    </h2>
-                </div>
-                {!showForm && (
-                    <button
-                        onClick={() => setShowForm(true)}
-                        className="inline-flex items-center gap-3 px-8 py-4 bg-slate-950 text-white text-[10px] font-mono uppercase tracking-[0.3em] rounded-xl hover:bg-slate-800 transition-all active:scale-95 shadow-md"
-                    >
-                        <Plus className="w-4 h-4" />
-                        Add New Address
-                    </button>
-                )}
-            </div>
+        <div className="pb-16 max-w-3xl">
+            <PageTitle title="Your addresses" sub="We fill this in for you at checkout. You can still change it for any single order." />
 
-            {/* Home Address Section */}
-            {(user?.address || user?.city || user?.region) && (
-                <div className="space-y-6">
-                    <div className="flex items-center justify-between border-b border-slate-100 pb-4">
-                        <div className="flex items-center gap-4">
-                            <MapPin size={16} className="text-slate-400" />
-                            <h3 className="text-xs font-black uppercase tracking-[0.4em] text-slate-900">
-                                 Primary Address
-                            </h3>
+            <Card>
+                {editing ? (
+                    <form onSubmit={save} className="space-y-4">
+                        <h2 className="text-[18px] font-bold text-slate-900 dark:text-white">{hasAddress ? 'Edit your address' : 'Add your delivery address'}</h2>
+                        <div>
+                            <label htmlFor="addr-street" className={labelClass}>Street address</label>
+                            <input id="addr-street" value={form.address} onChange={set('address')} className={fieldClass} placeholder="House number, street, area, landmark" required autoComplete="street-address" />
                         </div>
-                        <button 
-                            onClick={() => window.dispatchEvent(new CustomEvent('switch-profile-tab', { detail: 'settings' }))}
-                            className="text-[11px] font-black uppercase tracking-[0.3em] text-slate-500 hover:text-slate-900 transition-colors"
-                        >
-                            Change
-                        </button>
-                    </div>
-                    <div className="p-8 rounded-2xl border border-slate-100 bg-white group hover:border-slate-300 transition-all duration-500 shadow-sm relative overflow-hidden">
-                        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-8">
-                            <div className="flex-1 space-y-4">
-                                <div className="flex items-center gap-4">
-                                    <span className="text-[8px] font-mono text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/80 px-2.5 py-1 rounded-full uppercase tracking-wider border border-slate-200 dark:border-slate-700">
-                                        Default Address
-                                    </span>
-                                </div>
-                                <div>
-                                    <p className="text-xl font-black text-slate-900 uppercase tracking-tighter leading-tight mb-2">
-                                        {user.address || 'Address not set'}
-                                    </p>
-                                    <div className="flex flex-wrap items-center gap-6">
-                                        <div className="flex items-center gap-2 text-xs font-black text-slate-500 uppercase tracking-widest">
-                                            <Navigation size={12} />
-                                            {user.city || 'UNDEFINED'}, {user.region || 'UNDEFINED'}
-                                        </div>
-                                        {user.ghana_post_gps && (
-                                            <div className="flex items-center gap-2 text-xs font-black text-slate-900 bg-slate-50 px-2 py-1 rounded border border-slate-200 uppercase tracking-widest tabular-nums">
-                                                ID: {user.ghana_post_gps}
-                                            </div>
-                                        )}
-                                    </div>
-                                </div>
+                        <div className="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label htmlFor="addr-city" className={labelClass}>City or town</label>
+                                <input id="addr-city" value={form.city} onChange={set('city')} className={fieldClass} placeholder="e.g. Accra" required autoComplete="address-level2" />
                             </div>
-                            <div className="flex flex-col items-center justify-center border-l border-slate-100 pl-8 hidden md:flex">
-                                <div className="h-12 w-12 rounded-full border border-slate-200 flex items-center justify-center group-hover:rotate-[360deg] transition-transform duration-1000">
-                                    <CheckCircle2 className="w-6 h-6 text-brand-emerald" strokeWidth={1.5} />
-                                </div>
+                            <div>
+                                <label htmlFor="addr-region" className={labelClass}>Region</label>
+                                <select id="addr-region" value={form.region} onChange={set('region')} className={fieldClass} required>
+                                    <option value="">Choose a region</option>
+                                    {REGIONS.map(r => <option key={r} value={r}>{r}</option>)}
+                                    {form.region && !REGIONS.includes(form.region) && <option value={form.region}>{form.region}</option>}
+                                </select>
                             </div>
                         </div>
-                    </div>
-                </div>
-            )}
-
-            {showForm && (
-                <form onSubmit={handleSubmit} className="p-10 rounded-2xl border border-slate-900 bg-slate-900 shadow-2xl relative overflow-hidden">
-                    <div className="relative z-10">
-                        <div className="flex items-center gap-4 mb-8 border-b border-white/10 pb-6">
-                            <Plus size={16} className="text-brand-emerald" />
-                            <h3 className="text-xs font-black uppercase tracking-[0.4em] text-white">
-                                {editingId ? 'Edit Address' : 'Add Address'}
-                            </h3>
+                        <div className="sm:max-w-xs">
+                            <label htmlFor="addr-gps" className={labelClass}>Ghana Post GPS <span className="font-normal text-slate-500">(optional)</span></label>
+                            <input id="addr-gps" value={form.ghana_post_gps} onChange={set('ghana_post_gps')} className={fieldClass} placeholder="GA-000-0000" />
                         </div>
-                        
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
-                            {[
-                                { label: 'Address Label', placeholder: 'e.g. Home', value: formData.label, key: 'label' },
-                                { label: 'City', placeholder: 'e.g. Accra', value: formData.city, key: 'city' },
-                                { label: 'Region', placeholder: 'e.g. Greater Accra', value: formData.area, key: 'area' },
-                                { label: 'Landmark', placeholder: 'e.g. Near Center', value: formData.landmark, key: 'landmark' },
-                            ].map(field => (
-                                <div key={field.key} className="space-y-2">
-                                    <label className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400 px-1">{field.label}</label>
-                                    <input 
-                                        type="text" 
-                                        placeholder={field.placeholder} 
-                                        value={field.value} 
-                                        onChange={e => setFormData({ ...formData, [field.key]: e.target.value })} 
-                                        className="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-4 text-sm font-normal text-white outline-none focus:border-brand-emerald focus:bg-white/10 transition-all placeholder:text-white/30" 
-                                        required={field.key !== 'landmark'} 
-                                    />
-                                </div>
-                            ))}
-                            <div className="space-y-2 md:col-span-2">
-                                <label className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400 px-1">Phone</label>
-                                <input 
-                                    type="tel" 
-                                    placeholder="+233..." 
-                                    value={formData.phone} 
-                                    onChange={e => setFormData({ ...formData, phone: e.target.value })} 
-                                    className="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-4 text-sm font-normal text-white outline-none focus:border-white focus:bg-white/10 transition-all placeholder:text-white/30" 
-                                    required 
-                                />
-                            </div>
+                        <div className="flex flex-wrap gap-2 pt-1">
+                            <button type="submit" disabled={saving} className={greenButton}>{saving ? 'Saving…' : 'Save address'}</button>
+                            {hasAddress && <button type="button" onClick={() => setEditing(false)} className={outlineButton}>Cancel</button>}
                         </div>
-                        
-                        <div className="flex gap-4 mt-10">
-                            <button type="submit" className="flex-1 py-4 bg-white text-slate-950 text-[10px] font-mono font-bold uppercase tracking-[0.3em] rounded-xl hover:bg-slate-100 transition-all active:scale-[0.98]">
-                                {editingId ? 'Save Address' : 'Add Address'}
-                            </button>
-                            <button type="button" onClick={() => { setShowForm(false); setEditingId(null); setFormData({ label: '', city: '', area: '', landmark: '', phone: '' }); }} className="px-8 text-[10px] font-mono uppercase tracking-[0.3em] rounded-xl transition-all text-white/50 hover:text-white">
-                                Cancel
-                            </button>
-                        </div>
-                    </div>
-                    {/* Background Pattern */}
-                    <div className="absolute inset-0 bg-[radial-gradient(#ffffff_0.5px,transparent_0.5px)] [background-size:16px_16px] opacity-[0.03]" />
-                </form>
-            )}
-
-            <div className="space-y-6">
-                <div className="flex items-center gap-4 border-b border-slate-100 pb-4">
-                    <Navigation size={16} className="text-slate-400" />
-                    <h3 className="text-xs font-black uppercase tracking-[0.4em] text-slate-900">
-                        Saved Addresses
-                    </h3>
-                </div>
-                
-                {addresses.length === 0 && !showForm ? (
-                    <div className="py-20 text-center border-2 border-dashed border-slate-100 rounded-2xl">
-                        <Plus size={32} className="mx-auto mb-4 text-slate-200" strokeWidth={1} />
-                        <p className="text-xs font-black uppercase tracking-[0.3em] text-slate-400">No saved addresses</p>
-                    </div>
+                    </form>
                 ) : (
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        {addresses.map(address => (
-                            <div key={address.id} className="p-6 rounded-2xl border border-slate-100 bg-white group hover:border-slate-300 transition-all duration-500 shadow-sm">
-                                <div className="flex justify-between items-start mb-6">
-                                    <div className="flex items-center gap-4">
-                                        <div className="p-2 rounded-lg bg-slate-50 text-slate-400 group-hover:text-slate-900 transition-colors">
-                                            <MapPin size={14} />
-                                        </div>
-                                        <div>
-                                            <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-0.5">Label</p>
-                                            <p className="text-xs font-black uppercase tracking-widest text-slate-900">{address.label}</p>
-                                        </div>
-                                    </div>
-                                    <div className="flex items-center gap-2">
-                                        <button 
-                                            onClick={() => { setFormData({ label: address.label, city: address.city, area: address.area, landmark: address.landmark, phone: address.phone }); setEditingId(address.id); setShowForm(true); }} 
-                                            className="p-2 rounded-lg hover:bg-slate-50 text-slate-300 hover:text-slate-900 transition-all"
-                                            title="Edit"
-                                        >
-                                            <Edit2 size={12} />
-                                        </button>
-                                        <button 
-                                            onClick={() => handleDelete(address.id)} 
-                                            className="p-2 rounded-lg hover:bg-rose-50 text-slate-300 hover:text-rose-600 transition-all"
-                                            title="Delete"
-                                        >
-                                            <Trash2 size={12} />
-                                        </button>
-                                    </div>
-                                </div>
-                                <div className="space-y-4">
-                                    <p className="text-sm font-black text-slate-900 uppercase tracking-tighter truncate">
-                                        {address.area}, {address.city}
-                                    </p>
-                                    <div className="flex items-center justify-between">
-                                        <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest tabular-nums">
-                                            Phone: {address.phone}
-                                        </p>
-                                        {address.landmark && (
-                                            <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest truncate max-w-[100px]">
-                                                {address.landmark}
-                                            </p>
-                                        )}
-                                    </div>
-                                </div>
-                            </div>
-                        ))}
+                    <div className="flex items-start gap-3">
+                        <MapPin className="w-5 h-5 mt-0.5 shrink-0 text-emerald-700" aria-hidden />
+                        <div className="flex-1 min-w-0 text-[15px] text-slate-800 dark:text-slate-200 leading-relaxed">
+                            <p className="text-[13px] font-bold text-emerald-800 dark:text-emerald-400">Default address</p>
+                            {name && <p className="font-bold text-slate-900 dark:text-white">{name}</p>}
+                            <p>{user.address}</p>
+                            <p>{[user.city, user.region].filter(Boolean).join(', ')}</p>
+                            {user.ghana_post_gps && <p>GPS: {user.ghana_post_gps}</p>}
+                            {user.phone && <p>Phone: {user.phone}</p>}
+                        </div>
+                        <button type="button" onClick={() => setEditing(true)} className={outlineButton}>Edit</button>
                     </div>
                 )}
-            </div>
+            </Card>
         </div>
     );
-};
-
-export default AddressesView;
+}

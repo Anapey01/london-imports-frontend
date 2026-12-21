@@ -23,6 +23,7 @@ import PaymentMethodSelector from '@/components/checkout/PaymentMethodSelector';
 import OrderSummary from '@/components/checkout/OrderSummary';
 import ReviewItemsStep from '@/components/checkout/ReviewItemsStep';
 import HubtelOnsiteModal from '@/components/checkout/HubtelOnsiteModal';
+import { useToast } from '@/components/Toast';
 
 // Paystack types for global window
 interface PaystackResponse {
@@ -72,6 +73,7 @@ type CheckoutViewData = {
 
 function CheckoutPage() {
     const router = useRouter();
+    const { showToast } = useToast();
     const formRef = useRef<HTMLFormElement>(null);
     const { cart, fetchCart, clearCart, selectedItemIds, guestItems, isLoading: cartLoading, isMerging } = useCartStore();
     const { user, isAuthenticated, isLoading: authLoading, fetchUser } = useAuthStore();
@@ -330,6 +332,32 @@ function CheckoutPage() {
         }
     }, [currentOrderData.items, authLoading, cartLoading, isMerging, selectedItemIds, checkoutOrder, orderNumberParam, isLoading, router, searchParams]);
 
+    // When someone stops paying, put the items back in their cart unless the payment went through.
+    const returnItemsToCart = async (orderNum: string, clientRef?: string) => {
+        if (!orderNum) return;
+        if (orderNumberParam) {
+            showToast('Payment stopped. Your order is saved in My orders.', 'info');
+            return;
+        }
+        try {
+            const { data } = await ordersAPI.restoreToCart(orderNum);
+            if (data.paid) {
+                clearCart();
+                router.push(`/checkout/success?order_number=${orderNum}&method=hubtel${clientRef ? `&client_reference=${clientRef}` : ''}`);
+                return;
+            }
+            if (data.restored) {
+                setCheckoutOrder(null);
+                await fetchCart();
+                showToast('Payment stopped. Your items are back in your cart.', 'info');
+                return;
+            }
+        } catch {
+            // fall through to the message below
+        }
+        showToast(`Payment stopped. Your items are saved in My orders as order #${orderNum}.`, 'info');
+    };
+
     const handleSubmit = async (e?: React.FormEvent) => {
         if (e) e.preventDefault();
         
@@ -515,7 +543,7 @@ function CheckoutPage() {
                     },
                     onClose: () => {
                         setIsLoading(false);
-                        setError('Payment window closed. You can resume this order anytime from your dashboard.');
+                        returnItemsToCart(orderToPay?.order_number || '');
                     }
                 });
                 handler.openIframe();
@@ -742,8 +770,10 @@ function CheckoutPage() {
                     clientReference={hubtelSession.clientReference}
                     amount={hubtelSession.amount}
                     onClose={() => {
+                        const orderNum = hubtelSession.orderNumber;
+                        const clientRef = hubtelSession.clientReference;
                         setHubtelSession(null);
-                        setError('Payment session closed. Your items are still saved in your bag.');
+                        returnItemsToCart(orderNum, clientRef);
                     }}
                     onSuccess={() => {
                         clearCart();

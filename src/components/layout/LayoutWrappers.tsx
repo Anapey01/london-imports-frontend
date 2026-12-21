@@ -50,6 +50,6 @@ export function MobileBottomNavWrapper() {
 export function ConciergeDrawerWrapper() {
     const pathname = usePathname();
     const isAdminPath = pathname?.startsWith('/dashboard/admin') || pathname?.startsWith('/admin');
-    if (isAdminPath || pathname === '/checkout/success') return null;
+    if (isAdminPath || pathname?.startsWith('/checkout')) return null;
     return <ConciergeDrawer />;
 }

@@ -192,6 +192,9 @@ export const ordersAPI = {
     api.post(`/orders/${orderNumber}/cancel/`, { reason }),
   verifyPayment: (orderNumber: string) => 
     api.post(`/orders/${orderNumber}/verify-payment/`, {}),
+  // Puts an unpaid order's items back in the cart (only if nothing was paid).
+  restoreToCart: (orderNumber: string) =>
+    api.post<{ restored: boolean; paid?: boolean; state: string }>(`/orders/${orderNumber}/restore-to-cart/`, {}),
   getPublicStats: () => api.get('/orders/stats/'),
 };
 

@@ -1,193 +1,180 @@
 'use client';
 
+/**
+ * Login & security: your details, password, notifications and signing out.
+ * The delivery address lives on the Addresses page.
+ */
 import { useState } from 'react';
 import Link from 'next/link';
-import { User } from '@/types';
-import NotificationCenter from './NotificationCenter';
+import { useRouter } from 'next/navigation';
+import type { User } from '@/types';
 import { authAPI } from '@/lib/api';
+import { siteConfig } from '@/config/site';
 import { useAuthStore } from '@/stores/authStore';
-import { motion } from 'framer-motion';
-import { CheckCircle2, AlertCircle, ChevronRight } from 'lucide-react';
+import { useToast } from '@/components/Toast';
+import { fieldClass, labelClass } from '@/components/checkout/CheckoutStep';
+import { PageTitle, Card, greenButton, outlineButton, linkClass } from './AccountUI';
 
-export default function SettingsView({ user }: { user: User }) {
-    const { fetchUser } = useAuthStore();
-    
-    const [isSaving, setIsSaving] = useState(false);
-    const [saveStatus, setSaveStatus] = useState<'idle' | 'success' | 'error'>('idle');
+type Prefs = 'email_notifications' | 'sms_notifications' | 'whatsapp_notifications';
 
-
-    const [profileData, setProfileData] = useState({
-        first_name: user?.first_name || '',
-        last_name: user?.last_name || '',
-        phone: user?.phone || '',
-        address: user?.address || '',
-        city: user?.city || '',
-        region: user?.region || '',
-        ghana_post_gps: user?.ghana_post_gps || '',
-        email_notifications: user?.email_notifications ?? true,
-        sms_notifications: user?.sms_notifications ?? true,
-        whatsapp_notifications: user?.whatsapp_notifications ?? false,
-        date_of_birth: user?.date_of_birth || '',
-    });
-
-    const inputClass = "w-full px-4 py-2.5 rounded-xl border outline-none transition-all text-xs font-medium bg-surface dark:bg-slate-900/80 border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white focus:border-slate-900 dark:focus:border-white placeholder:text-slate-400 dark:placeholder:text-slate-600";
-
-    const handleSave = async () => {
-        setIsSaving(true);
-        setSaveStatus('idle');
-        
-        try {
-            await authAPI.updateProfile(profileData);
-            await fetchUser();
-            setSaveStatus('success');
-            setTimeout(() => setSaveStatus('idle'), 3000);
-        } catch {
-            setSaveStatus('error');
-            setTimeout(() => {
-                setSaveStatus('idle');
-            }, 4000);
-        } finally {
-            setIsSaving(false);
-        }
-    };
-
+function Toggle({ id, label, hint, checked, onChange }: { id: string; label: string; hint: string; checked: boolean; onChange: (v: boolean) => void }) {
     return (
-        <div className="space-y-12 animate-fade-in-up pb-24">
-            {/* Profile Settings Header */}
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 border-b border-slate-100 dark:border-slate-800 pb-8">
-                <div className="space-y-1.5">
-                    <p className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400 dark:text-slate-500">Account Settings</p>
-                    <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-slate-900 dark:text-white uppercase leading-none">
-                        My Profile
-                    </h2>
-                </div>
-                {saveStatus === 'success' && (
-                    <motion.div 
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        className="flex items-center gap-2.5 px-5 py-2.5 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-100 dark:border-emerald-800 rounded-full text-emerald-700 dark:text-emerald-400"
-                    >
-                        <CheckCircle2 size={15} className="text-emerald-600 dark:text-emerald-400" />
-                        <span className="text-[10px] font-black uppercase tracking-wider">Changes Saved</span>
-                    </motion.div>
-                )}
-            </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-                {/* Core Profile Section */}
-                <div className="lg:col-span-8 space-y-10">
-                    <section>
-                        <div className="flex items-center gap-2 mb-6">
-                            <span className="w-1.5 h-1.5 rounded-full bg-slate-900 dark:bg-white" />
-                            <h3 className="text-xs font-black uppercase tracking-widest text-slate-900 dark:text-white">Personal Information</h3>
-                        </div>
-                        
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-4">
-                            <div className="space-y-1.5">
-                                <label htmlFor="first_name" className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-0.5">First Name</label>
-                                <input id="first_name" type="text" placeholder="Enter first name" value={profileData.first_name} onChange={e => setProfileData({...profileData, first_name: e.target.value})} className={inputClass} />
-                            </div>
-                            <div className="space-y-1.5">
-                                <label htmlFor="last_name" className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-0.5">Last Name</label>
-                                <input id="last_name" type="text" placeholder="Enter last name" value={profileData.last_name} onChange={e => setProfileData({...profileData, last_name: e.target.value})} className={inputClass} />
-                            </div>
-                            <div className="space-y-1.5">
-                                <label htmlFor="email" className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-0.5">Email Address</label>
-                                <input id="email" type="email" value={user?.email} readOnly className={`${inputClass} bg-slate-50 dark:bg-slate-900/40 text-slate-500 dark:text-slate-400 cursor-not-allowed`} placeholder="Email address" />
-                            </div>
-                            <div className="space-y-1.5">
-                                <label htmlFor="phone" className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-0.5">Phone Number</label>
-                                <input id="phone" type="tel" value={profileData.phone} onChange={e => setProfileData({...profileData, phone: e.target.value})} className={inputClass} placeholder="Enter phone number" />
-                            </div>
-                            <div className="space-y-1.5 sm:col-span-2 sm:max-w-xs">
-                                <label htmlFor="date_of_birth" className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-0.5">Date of Birth</label>
-                                <input id="date_of_birth" type="date" value={profileData.date_of_birth} onChange={e => setProfileData({...profileData, date_of_birth: e.target.value})} className={inputClass} />
-                            </div>
-                        </div>
-                    </section>
-
-                    <section>
-                        <div className="flex items-center gap-2 mb-6">
-                            <span className="w-1.5 h-1.5 rounded-full bg-slate-900 dark:bg-white" />
-                            <h3 className="text-xs font-black uppercase tracking-widest text-slate-900 dark:text-white">Default Delivery Address</h3>
-                        </div>
-                        
-                        <div className="space-y-4">
-                            <div className="space-y-1.5">
-                                <label htmlFor="address" className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-0.5">Street Address</label>
-                                <textarea 
-                                    id="address"
-                                    value={profileData.address} 
-                                    onChange={e => setProfileData({...profileData, address: e.target.value})} 
-                                    className={`${inputClass} h-20 resize-none font-normal`} 
-                                    placeholder="Street name, landmark, building, apartment"
-                                />
-                            </div>
-                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                                <div className="space-y-1.5">
-                                    <label htmlFor="city" className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-0.5">City</label>
-                                    <input id="city" type="text" placeholder="e.g. Accra" value={profileData.city} onChange={e => setProfileData({...profileData, city: e.target.value})} className={inputClass} />
-                                </div>
-                                <div className="space-y-1.5">
-                                    <label htmlFor="region" className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-0.5">Region</label>
-                                    <input id="region" type="text" placeholder="e.g. Greater Accra" value={profileData.region} onChange={e => setProfileData({...profileData, region: e.target.value})} className={inputClass} />
-                                </div>
-                                <div className="space-y-1.5">
-                                    <label htmlFor="gps" className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-0.5">Ghana Post GPS</label>
-                                    <input id="gps" type="text" value={profileData.ghana_post_gps} onChange={e => setProfileData({...profileData, ghana_post_gps: e.target.value})} className={inputClass} placeholder="GA-000-0000" />
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-
-                    <div className="pt-6">
-                        <button 
-                            onClick={handleSave}
-                            disabled={isSaving}
-                            className="w-full sm:w-auto px-10 py-4 bg-slate-950 dark:bg-white text-white dark:text-slate-950 text-xs font-black uppercase tracking-widest rounded-xl hover:bg-slate-800 dark:hover:bg-slate-200 transition-all active:scale-[0.99] disabled:opacity-50 shadow-sm"
-                        >
-                            {isSaving ? 'Saving Changes...' : 'Save Changes'}
-                        </button>
-                    </div>
-                </div>
-
-                {/* Sidebar Controls */}
-                <div className="lg:col-span-4 space-y-8">
-                    <NotificationCenter
-                        emailNotifications={profileData.email_notifications}
-                        smsNotifications={profileData.sms_notifications}
-                        whatsappNotifications={profileData.whatsapp_notifications}
-                        onPreferenceChange={(key, value) => {
-                            setProfileData(prev => ({ ...prev, [key]: value }));
-                        }}
-                    />
-
-                    <section className="space-y-3">
-                        <h4 className="text-[10px] font-black uppercase tracking-widest text-slate-900 dark:text-white px-1">Security</h4>
-                        <Link
-                            href="/password-reset"
-                            className="flex items-center justify-between p-4 bg-surface dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 rounded-2xl hover:border-slate-900 dark:hover:border-slate-700 transition-all group"
-                        >
-                            <div className="flex items-center gap-3">
-                                <div className="w-8 h-8 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 flex items-center justify-center">
-                                    <AlertCircle size={14} />
-                                </div>
-                                <span className="text-xs font-bold text-slate-900 dark:text-white">Change Password</span>
-                            </div>
-                            <ChevronRight size={14} className="text-slate-400 group-hover:text-slate-900 dark:group-hover:text-white transition-colors" />
-                        </Link>
-                    </section>
-
-                    <section className="pt-4 border-t border-slate-100 dark:border-slate-800">
-                        <button className="w-full p-3.5 rounded-xl border border-rose-200/60 dark:border-rose-900/40 bg-rose-50/40 dark:bg-rose-950/20 text-rose-600 dark:text-rose-400 hover:bg-rose-600 hover:text-white dark:hover:bg-rose-600 dark:hover:text-white transition-all text-center">
-                            <p className="text-xs font-black uppercase tracking-wider">Delete Account</p>
-                            <p className="text-[10px] opacity-70 mt-0.5">Permanently remove account and data</p>
-                        </button>
-                    </section>
-                </div>
-            </div>
-        </div>
+        <label htmlFor={id} className="flex items-center justify-between gap-4 py-3 cursor-pointer">
+            <span>
+                <span className="block text-[15px] font-medium text-slate-900 dark:text-white">{label}</span>
+                <span className="block text-[13px] text-slate-600 dark:text-slate-400">{hint}</span>
+            </span>
+            <span className="relative shrink-0">
+                <input id={id} type="checkbox" role="switch" checked={checked} onChange={e => onChange(e.target.checked)} className="peer sr-only" />
+                <span className="block w-11 h-6 rounded-full bg-slate-300 dark:bg-slate-700 peer-checked:bg-emerald-700 transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-emerald-700/40" />
+                <span className="absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white shadow transition-transform peer-checked:translate-x-5" />
+            </span>
+        </label>
     );
 }
 
+export default function SettingsView({ user }: { user: User }) {
+    const { fetchUser, logout } = useAuthStore();
+    const { showToast } = useToast();
+    const router = useRouter();
 
+    const [details, setDetails] = useState({
+        first_name: user.first_name || '',
+        last_name: user.last_name || '',
+        phone: user.phone || '',
+        date_of_birth: user.date_of_birth || '',
+    });
+    const [prefs, setPrefs] = useState<Record<Prefs, boolean>>({
+        email_notifications: user.email_notifications ?? true,
+        sms_notifications: user.sms_notifications ?? true,
+        whatsapp_notifications: user.whatsapp_notifications ?? false,
+    });
+    const [savingDetails, setSavingDetails] = useState(false);
+    const [pw, setPw] = useState({ old_password: '', new_password: '' });
+    const [savingPw, setSavingPw] = useState(false);
+    const [pwError, setPwError] = useState('');
+
+    const saveDetails = async (e: React.FormEvent) => {
+        e.preventDefault();
+        setSavingDetails(true);
+        try {
+            await authAPI.updateProfile({ ...details, date_of_birth: details.date_of_birth || null });
+            await fetchUser();
+            showToast('Your details are saved', 'success');
+        } catch {
+            showToast('Could not save your details. Please try again.', 'error');
+        } finally {
+            setSavingDetails(false);
+        }
+    };
+
+    const savePref = async (key: Prefs, value: boolean) => {
+        setPrefs(p => ({ ...p, [key]: value }));
+        try {
+            await authAPI.updateProfile({ [key]: value });
+            await fetchUser();
+        } catch {
+            setPrefs(p => ({ ...p, [key]: !value }));
+            showToast('Could not update notifications. Please try again.', 'error');
+        }
+    };
+
+    const changePassword = async (e: React.FormEvent) => {
+        e.preventDefault();
+        setSavingPw(true);
+        setPwError('');
+        try {
+            await authAPI.changePassword(pw);
+            setPw({ old_password: '', new_password: '' });
+            showToast('Password changed', 'success');
+        } catch (err: unknown) {
+            const data = (err as { response?: { data?: Record<string, unknown> } }).response?.data || {};
+            const first = Object.values(data).flat()[0];
+            setPwError(typeof first === 'string' ? first : 'Could not change your password. Please check and try again.');
+        } finally {
+            setSavingPw(false);
+        }
+    };
+
+    const signOut = async () => {
+        await logout();
+        router.push('/');
+    };
+
+    return (
+        <div className="pb-16 max-w-3xl space-y-4">
+            <PageTitle title="Login & security" />
+
+            <Card title="Your details">
+                <form onSubmit={saveDetails} className="space-y-4">
+                    <div className="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label htmlFor="set-first" className={labelClass}>First name</label>
+                            <input id="set-first" value={details.first_name} onChange={e => setDetails(d => ({ ...d, first_name: e.target.value }))} className={fieldClass} autoComplete="given-name" />
+                        </div>
+                        <div>
+                            <label htmlFor="set-last" className={labelClass}>Last name</label>
+                            <input id="set-last" value={details.last_name} onChange={e => setDetails(d => ({ ...d, last_name: e.target.value }))} className={fieldClass} autoComplete="family-name" />
+                        </div>
+                        <div>
+                            <label htmlFor="set-email" className={labelClass}>Email</label>
+                            <input id="set-email" value={user.email || ''} readOnly className={`${fieldClass} bg-slate-50 dark:bg-slate-900 text-slate-500`} />
+                            <p className="mt-1 text-[13px] text-slate-500">You sign in with this email. It can&apos;t be changed here.</p>
+                        </div>
+                        <div>
+                            <label htmlFor="set-phone" className={labelClass}>Phone number</label>
+                            <input id="set-phone" type="tel" value={details.phone} onChange={e => setDetails(d => ({ ...d, phone: e.target.value }))} className={fieldClass} placeholder="024 000 0000" autoComplete="tel" />
+                        </div>
+                        <div>
+                            <label htmlFor="set-dob" className={labelClass}>Date of birth <span className="font-normal text-slate-500">(optional)</span></label>
+                            <input id="set-dob" type="date" value={details.date_of_birth} onChange={e => setDetails(d => ({ ...d, date_of_birth: e.target.value }))} className={fieldClass} />
+                        </div>
+                    </div>
+                    <button type="submit" disabled={savingDetails} className={greenButton}>{savingDetails ? 'Saving…' : 'Save details'}</button>
+                </form>
+            </Card>
+
+            <Card title="Password">
+                <form onSubmit={changePassword} className="space-y-4 sm:max-w-sm">
+                    <div>
+                        <label htmlFor="pw-old" className={labelClass}>Current password</label>
+                        <input id="pw-old" type="password" value={pw.old_password} onChange={e => setPw(p => ({ ...p, old_password: e.target.value }))} className={fieldClass} autoComplete="current-password" required />
+                    </div>
+                    <div>
+                        <label htmlFor="pw-new" className={labelClass}>New password</label>
+                        <input id="pw-new" type="password" value={pw.new_password} onChange={e => setPw(p => ({ ...p, new_password: e.target.value }))} className={fieldClass} autoComplete="new-password" minLength={8} required />
+                        <p className="mt-1 text-[13px] text-slate-500">At least 8 characters.</p>
+                    </div>
+                    {pwError && <p role="alert" className="text-[14px] text-red-700 dark:text-red-400">{pwError}</p>}
+                    <div className="flex flex-wrap items-center gap-4">
+                        <button type="submit" disabled={savingPw} className={greenButton}>{savingPw ? 'Changing…' : 'Change password'}</button>
+                        <Link href="/password-reset" className={`text-[14px] ${linkClass}`}>Forgot it, or signed up with Google?</Link>
+                    </div>
+                </form>
+            </Card>
+
+            <Card title="Notifications">
+                <p className="text-[14px] text-slate-600 dark:text-slate-400">How we tell you about your orders.</p>
+                <div className="divide-y divide-slate-100 dark:divide-slate-800">
+                    <Toggle id="n-email" label="Email" hint="Order confirmations and updates" checked={prefs.email_notifications} onChange={v => savePref('email_notifications', v)} />
+                    <Toggle id="n-sms" label="SMS" hint="Text messages about delivery" checked={prefs.sms_notifications} onChange={v => savePref('sms_notifications', v)} />
+                    <Toggle id="n-wa" label="WhatsApp" hint="Updates on WhatsApp" checked={prefs.whatsapp_notifications} onChange={v => savePref('whatsapp_notifications', v)} />
+                </div>
+            </Card>
+
+            <Card>
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                    <button type="button" onClick={signOut} className={outlineButton}>Sign out</button>
+                    <a
+                        href={`https://wa.me/${siteConfig.concierge}?text=${encodeURIComponent("Hello London's Imports, I'd like to close my account.")}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`text-[14px] ${linkClass}`}
+                    >
+                        Want to close your account? Message us
+                    </a>
+                </div>
+            </Card>
+        </div>
+    );
+}

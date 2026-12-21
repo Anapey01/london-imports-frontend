@@ -5,7 +5,8 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { useParams } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
+import { useCartStore } from '@/stores/cartStore';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import Link from 'next/link';
 import NextImage from 'next/image';
@@ -26,6 +27,9 @@ export default function OrderDetailPage() {
     const queryClient = useQueryClient();
     const [isVerifying, setIsVerifying] = useState(false);
     const [hasCheckedAuto, setHasCheckedAuto] = useState(false);
+    const [isRestoring, setIsRestoring] = useState(false);
+    const router = useRouter();
+    const fetchCart = useCartStore(s => s.fetchCart);
 
     const { data, isLoading, error } = useQuery({
         queryKey: ['order', orderNumber],
@@ -50,6 +54,26 @@ export default function OrderDetailPage() {
             showToast(errorMessage, 'error');
         } finally {
             setIsVerifying(false);
+        }
+    };
+
+    const handleRestoreToCart = async () => {
+        setIsRestoring(true);
+        try {
+            const { data } = await ordersAPI.restoreToCart(orderNumber);
+            if (data.restored) {
+                await fetchCart();
+                queryClient.invalidateQueries({ queryKey: ['orders'] });
+                showToast('Your items are back in your cart.', 'success');
+                router.push('/cart');
+                return;
+            }
+            showToast(data.paid ? 'This order has been paid.' : 'We could not check the payment right now. Please try again shortly.', 'info');
+            queryClient.invalidateQueries({ queryKey: ['order', orderNumber] });
+        } catch {
+            showToast('Could not move the items. Please try again.', 'error');
+        } finally {
+            setIsRestoring(false);
         }
     };
 
@@ -310,6 +334,15 @@ export default function OrderDetailPage() {
                                                 <ShieldCheck size={12} />
                                                 {isVerifying ? 'Verifying...' : 'Check Payment Again'}
                                             </button>
+                                            {order.state === 'PENDING_PAYMENT' && Number(order.amount_paid || 0) === 0 && (
+                                                <button
+                                                    onClick={handleRestoreToCart}
+                                                    disabled={isRestoring}
+                                                    className="w-full h-11 rounded-full border border-slate-300 dark:border-slate-700 text-[14px] font-semibold text-slate-900 dark:text-white hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-60"
+                                                >
+                                                    {isRestoring ? 'Moving…' : 'Move items back to cart'}
+                                                </button>
+                                            )}
                                         </div>
                                     )}
                                 </div>

@@ -1,298 +1,231 @@
 'use client';
 
-import { useState, useTransition } from 'react';
+/**
+ * Order history: one card per order with its date, total, status, items and
+ * the actions that make sense for it (pay, track, move back to cart, cancel).
+ */
+import { useState } from 'react';
 import Link from 'next/link';
-import NextImage from 'next/image';
-import { Order } from '@/types';
-import { getImageUrl } from '@/lib/image';
+import Image from 'next/image';
+import { useRouter } from 'next/navigation';
+import { useQueryClient } from '@tanstack/react-query';
+import { Package, Loader2 } from 'lucide-react';
+import type { Order } from '@/types';
 import { ordersAPI } from '@/lib/api';
-import { cleanProductName } from '@/lib/format';
+import { getImageUrl } from '@/lib/image';
+import { cleanProductName, formatPrice } from '@/lib/format';
 import { useToast } from '@/components/Toast';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Package } from 'lucide-react';
+import { useCartStore } from '@/stores/cartStore';
+import { PageTitle, useMyOrders, orderStatus, toneClass, num, outlineButton, darkButton, greenButton, linkClass } from './AccountUI';
 
-const OrdersView = ({ orders }: { orders: Order[] }) => {
+const TABS = [
+    { id: 'all', label: 'Orders' },
+    { id: 'unpaid', label: 'Not yet paid' },
+    { id: 'delivered', label: 'Delivered' },
+    { id: 'cancelled', label: 'Cancelled' },
+] as const;
+type Tab = typeof TABS[number]['id'];
+
+const isCancelled = (o: Order) => ['CANCELLED', 'FAILED', 'REFUNDED', 'ABANDONED'].includes(o.state);
+const inTab = (o: Order, tab: Tab) => {
+    if (tab === 'unpaid') return !isCancelled(o) && num(o.balance_due) > 0;
+    if (tab === 'delivered') return o.state === 'DELIVERED';
+    if (tab === 'cancelled') return isCancelled(o);
+    return true;
+};
+const date = (d?: string) => (d ? new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '');
+
+function OrderCard({ order, onCancel }: { order: Order; onCancel: (n: string) => void }) {
+    const router = useRouter();
+    const queryClient = useQueryClient();
+    const fetchCart = useCartStore(s => s.fetchCart);
     const { showToast } = useToast();
-    const [filter, setFilter] = useState('ALL');
-    const [cancellingOrder, setCancellingOrder] = useState<string | null>(null);
-    const [isCancelling, setIsCancelling] = useState(false);
-    const [, startTransition] = useTransition();
+    const [moving, setMoving] = useState(false);
+    const status = orderStatus(order);
+    const balance = num(order.balance_due);
+    const paid = num(order.amount_paid);
+    const unpaid = order.state === 'PENDING_PAYMENT' && paid === 0;
+    const items = order.items ?? [];
 
-    const filteredOrders = filter === 'ALL'
-        ? orders
-        : orders.filter((o: Order) => {
-            if (filter === 'PENDING') return o.state === 'PENDING_PAYMENT' || (parseFloat(o.balance_due?.toString() || '0') > 0);
-            if (filter === 'COMPLETED') return o.state === 'DELIVERED' || o.state === 'COMPLETED';
-            return true;
-        });
-
-    const handleCancelOrder = async (orderNumber: string) => {
-        setIsCancelling(true);
+    const moveToCart = async () => {
+        setMoving(true);
         try {
-            await ordersAPI.cancelOrder(orderNumber);
-            showToast('Order cancelled successfully', 'success');
-            setCancellingOrder(null);
-            // Refresh would be better, but for now we'll just show the toast
-            // In a real app, we'd use useQuery and invalidate the cache
-            window.location.reload();
-        } catch (error: unknown) {
-            const err = error as { response?: { data?: { error?: string } } };
-            showToast(err.response?.data?.error || 'Failed to cancel order', 'error');
+            const { data } = await ordersAPI.restoreToCart(order.order_number);
+            if (data.restored) {
+                await fetchCart();
+                queryClient.invalidateQueries({ queryKey: ['orders'] });
+                showToast('Your items are back in your cart.', 'success');
+                router.push('/cart');
+                return;
+            }
+            showToast(data.paid ? 'This order has been paid.' : 'We could not check the payment right now. Please try again shortly.', 'info');
+            queryClient.invalidateQueries({ queryKey: ['orders'] });
+        } catch {
+            showToast('Could not move the items. Please try again.', 'error');
         } finally {
-            setIsCancelling(false);
+            setMoving(false);
         }
-    };
-
-    const renderStatusBadge = (state: string, display: string, balanceDue: number = 0, amountPaid: number = 0) => {
-        let dotColor = 'bg-slate-700 dark:bg-slate-300';
-        let badgeClasses = 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-300';
-        let label = display || state;
-
-        if (['CANCELLED', 'FAILED', 'REFUNDED', 'ABANDONED'].includes(state)) {
-            dotColor = 'bg-slate-400';
-            badgeClasses = 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 text-slate-400 dark:text-slate-500';
-            label = display || 'Cancelled';
-        } else if (['DELIVERED', 'COMPLETED'].includes(state)) {
-            dotColor = 'bg-slate-900 dark:bg-white';
-            badgeClasses = 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/80 text-slate-700 dark:text-slate-300';
-            label = display || 'Delivered';
-        } else if (['SHIPPED', 'ARRIVED_IN_GHANA', 'IN_TRANSIT'].includes(state)) {
-            dotColor = 'bg-slate-600 dark:bg-slate-400';
-            badgeClasses = 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-300';
-            label = display || 'In Transit';
-        } else if (balanceDue > 0) {
-            // Unpaid balance guard: NEVER display "PAID" if balance_due > 0
-            dotColor = 'bg-amber-500';
-            badgeClasses = 'border-amber-200/80 dark:border-amber-900/40 bg-amber-50/60 dark:bg-amber-950/20 text-amber-800 dark:text-amber-300';
-            label = amountPaid > 0 ? 'Partially Paid' : 'Pending Payment';
-        } else if (['PAID'].includes(state) || balanceDue <= 0) {
-            dotColor = 'bg-slate-900 dark:bg-white';
-            badgeClasses = 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/80 text-slate-700 dark:text-slate-300';
-            label = 'Paid';
-        } else if (['PENDING_PAYMENT', 'DRAFT', 'OPEN_FOR_BATCH'].includes(state)) {
-            dotColor = 'bg-amber-500';
-            badgeClasses = 'border-amber-200/80 dark:border-amber-900/40 bg-amber-50/60 dark:bg-amber-950/20 text-amber-800 dark:text-amber-300';
-            label = display || 'Pending Payment';
-        }
-
-        return (
-            <div className={`px-2.5 py-1 rounded-full border ${badgeClasses} inline-flex items-center gap-1.5`}>
-                <span className={`h-1.5 w-1.5 rounded-full ${dotColor}`} />
-                <span className="text-[8px] font-mono uppercase tracking-wider">
-                    {label}
-                </span>
-            </div>
-        );
     };
 
     return (
-        <div className="space-y-10 pb-20">
-            {/* Header */}
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 border-b border-slate-100 dark:border-slate-800 pb-8">
-                <div className="space-y-1">
-                    <p className="text-[9px] font-mono uppercase tracking-[0.4em] text-slate-400 dark:text-slate-500">Order Management</p>
-                    <h2 className="text-3xl sm:text-4xl font-serif font-bold tracking-tight text-slate-900 dark:text-white leading-none">
-                        Order <span className="italic font-normal text-slate-500 dark:text-slate-400">History.</span>
-                    </h2>
+        <article className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
+            <header className="bg-slate-100 dark:bg-slate-800/60 px-4 sm:px-5 py-3 grid grid-cols-2 sm:flex sm:items-start gap-x-8 gap-y-2 text-[13px]">
+                <div>
+                    <p className="text-slate-600 dark:text-slate-400">Order placed</p>
+                    <p className="text-slate-900 dark:text-white">{date(order.created_at)}</p>
                 </div>
-                <div className="flex items-center gap-1 border border-slate-200/80 dark:border-slate-800 rounded-xl p-1 bg-slate-50/60 dark:bg-slate-900/40">
-                    {['ALL', 'PENDING', 'COMPLETED'].map(status => (
-                        <button
-                            key={status}
-                            onClick={() => {
-                                startTransition(() => {
-                                    setFilter(status);
-                                });
-                            }}
-                            className={`px-3.5 py-1.5 rounded-lg text-[9px] font-mono uppercase tracking-wider transition-all ${filter === status
-                                ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm font-bold'
-                                : 'text-slate-500 hover:text-slate-900 dark:hover:text-slate-300'
-                                }`}
-                        >
-                            {status === 'ALL' ? 'All Orders' : status === 'PENDING' ? 'Unpaid' : 'Delivered'}
+                <div>
+                    <p className="text-slate-600 dark:text-slate-400">Total</p>
+                    <p className="text-slate-900 dark:text-white">{formatPrice(order.total)}</p>
+                </div>
+                <div className="col-span-2 sm:col-span-1 sm:ml-auto sm:text-right">
+                    <p className="text-slate-600 dark:text-slate-400">Order # {order.order_number}</p>
+                    <Link href={`/orders/${order.order_number}`} className={linkClass}>View order details</Link>
+                </div>
+            </header>
+
+            <div className="p-4 sm:p-5 flex flex-col md:flex-row gap-4 md:gap-6">
+                <div className="flex-1 min-w-0">
+                    <p className={`text-[17px] font-bold ${toneClass[status.tone]}`}>{status.label}</p>
+                    {balance > 0 && !isCancelled(order) && (
+                        <p className="text-[14px] text-slate-700 dark:text-slate-300">
+                            {paid > 0 ? `${formatPrice(paid)} paid · ` : ''}{formatPrice(balance)} left to pay
+                        </p>
+                    )}
+                    {order.delivery_window && order.delivery_window !== 'To be confirmed' && !isCancelled(order) && order.state !== 'DELIVERED' && (
+                        <p className="text-[14px] text-slate-700 dark:text-slate-300">Estimated delivery: {order.delivery_window}</p>
+                    )}
+
+                    <ul className="mt-3 space-y-3">
+                        {items.slice(0, 3).map(item => {
+                            const img = item.product?.image;
+                            const name = item.product ? cleanProductName(item.product) : item.product_name;
+                            return (
+                                <li key={item.id} className="flex gap-3">
+                                    <Link href={item.product?.slug ? `/products/${item.product.slug}` : `/orders/${order.order_number}`} className="relative w-[72px] h-[72px] sm:w-20 sm:h-20 shrink-0 rounded-lg overflow-hidden bg-slate-100 dark:bg-slate-800">
+                                        {img ? <Image src={getImageUrl(img)} alt={name} fill sizes="80px" className="object-cover" /> : <Package className="w-6 h-6 m-auto mt-6 text-slate-300" aria-hidden />}
+                                    </Link>
+                                    <div className="min-w-0">
+                                        <Link href={item.product?.slug ? `/products/${item.product.slug}` : `/orders/${order.order_number}`} className={`text-[15px] leading-snug line-clamp-2 ${linkClass}`}>{name}</Link>
+                                        <p className="text-[13px] text-slate-600 dark:text-slate-400">
+                                            {[item.selected_color, item.selected_size, `Qty ${item.quantity}`].filter(Boolean).join(' · ')}
+                                        </p>
+                                    </div>
+                                </li>
+                            );
+                        })}
+                    </ul>
+                    {items.length > 3 && (
+                        <Link href={`/orders/${order.order_number}`} className={`mt-2 inline-block text-[14px] ${linkClass}`}>
+                            and {items.length - 3} more {items.length - 3 === 1 ? 'item' : 'items'}
+                        </Link>
+                    )}
+                </div>
+
+                <div className="md:w-56 shrink-0 flex flex-col gap-2">
+                    {balance > 0 && !isCancelled(order) && (
+                        <Link href={`/checkout?order=${order.order_number}`} className={greenButton}>{paid > 0 ? 'Pay the balance' : 'Pay now'}</Link>
+                    )}
+                    {!isCancelled(order) && (
+                        <Link href={`/track?order=${order.order_number}`} className={darkButton}>Track package</Link>
+                    )}
+                    <Link href={`/orders/${order.order_number}`} className={outlineButton}>View order</Link>
+                    {unpaid && (
+                        <button type="button" onClick={moveToCart} disabled={moving} className={outlineButton}>
+                            {moving ? <Loader2 className="w-4 h-4 animate-spin" aria-label="Moving" /> : 'Move items back to cart'}
                         </button>
-                    ))}
+                    )}
+                    {unpaid && (
+                        <button type="button" onClick={() => onCancel(order.order_number)} className={`h-9 text-[14px] ${linkClass}`}>
+                            Cancel order
+                        </button>
+                    )}
                 </div>
             </div>
+        </article>
+    );
+}
 
-            <div className="grid gap-6">
-                {filteredOrders.length === 0 ? (
-                    <div className="py-24 text-center border border-dashed border-slate-200 dark:border-slate-800 rounded-2xl">
-                        <Package size={40} className="mx-auto mb-4 text-slate-200 dark:text-slate-700" strokeWidth={1} />
-                        <p className="text-[9px] font-mono uppercase tracking-[0.3em] text-slate-400">No orders found</p>
-                    </div>
-                ) : (
-                    filteredOrders.map((order: Order) => {
-                        const balanceDue = parseFloat(order.balance_due?.toString() || '0');
-                        const totalAmount = parseFloat(order.total.toString());
-                        const amountPaid = parseFloat(order.amount_paid?.toString() || '0');
-                        const isPending = (balanceDue > 0 && order.state !== 'CANCELLED' && order.state !== 'FAILED');
-                        
-                        // Calculate payment progress percentage
-                        const paymentProgress = Math.min(100, Math.round((amountPaid / totalAmount) * 100));
+export default function OrdersView() {
+    const { orders, isLoading } = useMyOrders();
+    const queryClient = useQueryClient();
+    const { showToast } = useToast();
+    const [tab, setTab] = useState<Tab>('all');
+    const [cancelling, setCancelling] = useState<string | null>(null);
+    const [busy, setBusy] = useState(false);
+    const shown = orders.filter(o => inTab(o, tab));
 
-                        return (
-                            <div key={order.order_number} className="group bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 rounded-2xl hover:border-slate-300 dark:hover:border-slate-700 transition-all duration-300 overflow-hidden shadow-sm">
-                                <div className="p-6 sm:p-8 flex flex-col lg:flex-row gap-8">
-                                    {/* Entry ID & Date Node */}
-                                    <div className="lg:w-44 flex lg:flex-col lg:items-start items-center justify-between lg:justify-start lg:border-r border-slate-100 dark:border-slate-800 lg:pr-8">
-                                        <div className="space-y-0.5">
-                                            <p className="text-[8px] font-mono text-slate-400 uppercase tracking-wider">Order No.</p>
-                                            <p className="text-xs font-mono font-bold text-slate-900 dark:text-white tracking-tight">#{order.order_number}</p>
-                                        </div>
-                                        <div className="space-y-0.5 lg:mt-8 text-right lg:text-left">
-                                            <p className="text-[8px] font-mono text-slate-400 uppercase tracking-wider">Date</p>
-                                            <p className="text-[10px] font-mono text-slate-600 dark:text-slate-400">
-                                                {new Date(order.created_at).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}
-                                            </p>
-                                        </div>
-                                        <div className="hidden lg:block lg:mt-8">
-                                            {renderStatusBadge(order.state, order.state_display, balanceDue, amountPaid)}
-                                        </div>
-                                    </div>
+    const confirmCancel = async () => {
+        if (!cancelling) return;
+        setBusy(true);
+        try {
+            await ordersAPI.cancelOrder(cancelling);
+            showToast('Order cancelled', 'success');
+            setCancelling(null);
+            queryClient.invalidateQueries({ queryKey: ['orders'] });
+        } catch (error: unknown) {
+            const err = error as { response?: { data?: { error?: string } } };
+            showToast(err.response?.data?.error || 'Could not cancel the order', 'error');
+        } finally {
+            setBusy(false);
+        }
+    };
 
-                                    {/* Asset Summary Node - The Content Area */}
-                                    <div className="flex-1 min-w-0">
-                                        <div className="flex items-start gap-5 mb-6">
-                                            <div className="h-16 w-16 relative rounded-xl border border-slate-100 dark:border-slate-800 overflow-hidden bg-slate-50 dark:bg-slate-800/50 shrink-0">
-                                                {order.items?.[0]?.product.image ? (
-                                                    <NextImage
-                                                        src={getImageUrl(order.items[0].product.image)}
-                                                        alt={order.order_number}
-                                                        fill
-                                                        className="object-cover"
-                                                    />
-                                                ) : (
-                                                    <div className="w-full h-full flex items-center justify-center text-slate-300 dark:text-slate-600">
-                                                        <Package size={18} />
-                                                    </div>
-                                                )}
-                                            </div>
-                                            <div className="flex-1 min-w-0">
-                                                <div className="flex items-center gap-2 mb-1 lg:hidden">
-                                                    {renderStatusBadge(order.state, order.state_display, balanceDue, amountPaid)}
-                                                </div>
-                                                <p className="text-[8px] font-mono uppercase tracking-[0.2em] text-slate-400 dark:text-slate-500 mb-1">Items in Package</p>
-                                                <div className="space-y-1">
-                                                    {order.items?.slice(0, 2).map((item, idx) => (
-                                                        <div key={idx} className="flex items-baseline justify-between gap-4">
-                                                            <p className="text-xs font-serif font-bold text-slate-900 dark:text-white truncate max-w-[220px]">
-                                                                {cleanProductName(item.product)}
-                                                                {item.selected_size && <span className="ml-1.5 text-slate-400 font-sans font-normal text-[10px]">[{item.selected_size}]</span>}
-                                                            </p>
-                                                            <p className="text-[9px] font-mono text-slate-400">×{item.quantity}</p>
-                                                        </div>
-                                                    ))}
-                                                    {order.items && order.items.length > 2 && (
-                                                        <p className="text-[8px] font-mono text-slate-400 tracking-wider pt-0.5">
-                                                            + {order.items.length - 2} more item(s)
-                                                        </p>
-                                                    )}
-                                                </div>
-                                            </div>
-                                        </div>
+    return (
+        <div className="pb-16">
+            <PageTitle title="Your orders" />
 
-                                        {/* Installment Progress */}
-                                        <div className="bg-slate-50/70 dark:bg-slate-800/30 p-4 rounded-xl border border-slate-100 dark:border-slate-800/60">
-                                            <div className="flex items-center justify-between mb-2">
-                                                <p className="text-[8px] font-mono uppercase tracking-wider text-slate-400">Payment Status</p>
-                                                <p className="text-[9px] font-mono font-bold text-slate-700 dark:text-slate-300">{paymentProgress}% Paid</p>
-                                            </div>
-                                            <div className="h-1 w-full bg-slate-200/80 dark:bg-slate-700/60 rounded-full overflow-hidden">
-                                                <motion.div 
-                                                    initial={{ width: 0 }}
-                                                    animate={{ width: `${paymentProgress}%` }}
-                                                    className="h-full bg-slate-900 dark:bg-white"
-                                                />
-                                            </div>
-                                            <div className="flex items-center justify-between mt-3">
-                                                <div className="flex gap-4">
-                                                    <div>
-                                                        <span className="text-[7px] font-mono text-slate-400 uppercase block">Paid</span>
-                                                        <span className="text-[10px] font-mono font-bold text-slate-900 dark:text-white tracking-tight">₵{amountPaid.toLocaleString()}</span>
-                                                    </div>
-                                                    <div>
-                                                        <span className="text-[7px] font-mono text-slate-400 uppercase block">Balance</span>
-                                                        <span className="text-[10px] font-mono font-bold tracking-tight text-slate-900 dark:text-white">
-                                                            ₵{balanceDue.toLocaleString()}
-                                                        </span>
-                                                    </div>
-                                                </div>
-                                                <div className="text-right">
-                                                    <span className="text-[7px] font-mono text-slate-400 uppercase block">Total</span>
-                                                    <span className="text-[10px] font-mono font-bold text-slate-900 dark:text-white tracking-tight">₵{totalAmount.toLocaleString()}</span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    {/* Actions */}
-                                    <div className="lg:w-44 flex flex-col gap-2.5 justify-center pt-4 lg:pt-0 border-t lg:border-t-0 lg:border-l border-slate-100 dark:border-slate-800 lg:pl-8">
-                                        <Link
-                                            href={`/track?order=${order.order_number}`}
-                                            className="w-full py-2.5 border border-slate-900 bg-slate-950 text-white dark:bg-white dark:text-slate-950 dark:border-white text-[9px] font-mono uppercase tracking-[0.2em] text-center rounded-xl hover:bg-slate-800 dark:hover:bg-slate-100 transition-all shadow-sm"
-                                        >
-                                            Track Order
-                                        </Link>
-                                        {isPending && (
-                                            <Link
-                                                href={`/checkout?order=${order.order_number}`}
-                                                className="w-full py-2.5 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-[9px] font-mono uppercase tracking-[0.2em] text-center rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 transition-all shadow-sm"
-                                            >
-                                                Pay Balance
-                                            </Link>
-                                        )}
-                                        {order.state === 'PENDING_PAYMENT' && amountPaid === 0 && (
-                                            <button 
-                                                onClick={() => setCancellingOrder(order.order_number)}
-                                                className="w-full py-1.5 text-[8px] font-mono uppercase tracking-wider text-slate-400 hover:text-rose-500 transition-colors"
-                                            >
-                                                Cancel Order
-                                            </button>
-                                        )}
-                                    </div>
-                                </div>
-                            </div>
-                        );
-                    })
-                )}
+            <div role="tablist" aria-label="Filter orders" className="flex gap-5 border-b border-slate-200 dark:border-slate-800 mb-4 overflow-x-auto no-scrollbar">
+                {TABS.map(t => {
+                    const count = t.id === 'all' ? 0 : orders.filter(o => inTab(o, t.id)).length;
+                    return (
+                        <button
+                            key={t.id}
+                            role="tab"
+                            aria-selected={tab === t.id}
+                            onClick={() => setTab(t.id)}
+                            className={`shrink-0 pb-2.5 -mb-px border-b-2 text-[15px] ${tab === t.id ? 'border-emerald-700 font-bold text-slate-900 dark:text-white' : 'border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'}`}
+                        >
+                            {t.label}{count > 0 ? ` (${count})` : ''}
+                        </button>
+                    );
+                })}
             </div>
 
-            {/* Cancellation Modal */}
-            <AnimatePresence>
-                {cancellingOrder && (
-                    <div className="fixed inset-0 z-100 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-                        <motion.div 
-                            initial={{ opacity: 0, scale: 0.95 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            exit={{ opacity: 0, scale: 0.95 }}
-                            className="w-full max-w-md p-6 sm:p-8 rounded-2xl shadow-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800"
-                        >
-                            <h3 className="text-xl font-serif font-bold text-slate-900 dark:text-white tracking-tight mb-3">Cancel Order?</h3>
-                            <p className="mb-6 text-xs text-slate-500 dark:text-slate-400 font-normal leading-relaxed">
-                                Are you sure you want to cancel order <span className="font-mono font-bold text-slate-900 dark:text-white">#{cancellingOrder}</span>? This action cannot be undone.
-                            </p>
-                            <div className="flex gap-3">
-                                <button
-                                    onClick={() => setCancellingOrder(null)}
-                                    className="flex-1 py-3 rounded-xl font-mono uppercase tracking-wider text-[9px] bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 transition-all"
-                                >
-                                    Keep Order
-                                </button>
-                                <button
-                                    disabled={isCancelling}
-                                    onClick={() => handleCancelOrder(cancellingOrder)}
-                                    className="flex-1 py-3 rounded-xl font-mono uppercase tracking-wider text-[9px] bg-rose-600 text-white hover:bg-rose-700 transition-all disabled:opacity-50"
-                                >
-                                    {isCancelling ? 'Processing...' : 'Yes, Cancel'}
-                                </button>
-                            </div>
-                        </motion.div>
+            {isLoading ? (
+                <div className="py-16 flex justify-center"><Loader2 className="w-7 h-7 animate-spin text-emerald-700" aria-label="Loading orders" /></div>
+            ) : shown.length === 0 ? (
+                <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-14 text-center">
+                    <Package className="w-10 h-10 mx-auto text-slate-300" strokeWidth={1.5} aria-hidden />
+                    <p className="mt-3 text-[17px] font-bold text-slate-900 dark:text-white">
+                        {tab === 'all' ? 'You have no orders yet' : 'No orders here'}
+                    </p>
+                    {tab === 'all' && (
+                        <Link href="/products" className={`${greenButton} mt-5`}>Start shopping</Link>
+                    )}
+                </div>
+            ) : (
+                <div className="space-y-4">
+                    {shown.map(o => <OrderCard key={o.order_number} order={o} onCancel={setCancelling} />)}
+                </div>
+            )}
+
+            {cancelling && (
+                <div className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center bg-slate-950/60 p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="cancel-title">
+                    <div className="w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl bg-white dark:bg-slate-900 p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+                        <h2 id="cancel-title" className="text-[20px] font-bold text-slate-900 dark:text-white">Cancel this order?</h2>
+                        <p className="mt-2 text-[15px] text-slate-700 dark:text-slate-300">
+                            Order #{cancelling} will be cancelled. This can&apos;t be undone. To keep the items, use “Move items back to cart” instead.
+                        </p>
+                        <div className="mt-5 flex flex-col-reverse sm:flex-row gap-2 sm:justify-end">
+                            <button type="button" onClick={() => setCancelling(null)} className={outlineButton}>Keep order</button>
+                            <button type="button" onClick={confirmCancel} disabled={busy} className="h-10 px-5 rounded-full bg-red-700 hover:bg-red-800 text-white text-[14px] font-medium disabled:opacity-50">
+                                {busy ? 'Cancelling…' : 'Cancel order'}
+                            </button>
+                        </div>
                     </div>
-                )}
-            </AnimatePresence>
+                </div>
+            )}
         </div>
     );
-};
-
-export default OrdersView;
+}
