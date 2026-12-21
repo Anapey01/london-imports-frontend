@@ -399,6 +399,12 @@ const nextConfig: NextConfig = {
     return {
       beforeFiles: [
         {
+          // market subdomain -> /market (replaces the old middleware)
+          source: '/',
+          has: [{ type: 'host', value: 'market.londonsimports.com' }],
+          destination: '/market',
+        },
+        {
           source: '/_next/static/css/22d843d29efef3ed.css',
           destination: '/legacy-css/22d843d29efef3ed.css',
         },

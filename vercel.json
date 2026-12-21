@@ -2,16 +2,6 @@
   "buildCommand": "npm run build && node scripts/postbuild-css.js",
   "rewrites": [
     {
-      "source": "/",
-      "has": [
-        {
-          "type": "host",
-          "value": "market.londonsimports.com"
-        }
-      ],
-      "destination": "/market"
-    },
-    {
       "source": "/_next/static/css/22d843d29efef3ed.css",
       "destination": "/legacy-css/22d843d29efef3ed.css"
     },
