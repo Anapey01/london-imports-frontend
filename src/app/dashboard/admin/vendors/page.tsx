@@ -445,7 +445,7 @@ export default function AdminVendorsPage() {
                     onClick={() => !actionLoading && setSelectedVendor(null)}
                 >
                     <div
-                        className={`w-full max-w-2xl rounded-2xl border shadow-xl p-6 sm:p-8 space-y-6 max-h-[90vh] overflow-y-auto ${
+                        className={`w-full max-w-2xl rounded-2xl border shadow-xl p-6 sm:p-8 space-y-6 max-h-[90dvh] overflow-y-auto ${
                             isDark ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'
                         }`}
                         onClick={(e) => e.stopPropagation()}

@@ -115,7 +115,7 @@ export default function ReconcileHubtelModal({ isOpen, onClose, onSuccess }: Rec
             }}
         >
             <div 
-                className="relative w-full max-w-xl bg-white border border-slate-200 shadow-2xl rounded-2xl flex flex-col max-h-[90vh] my-auto overflow-hidden animate-in fade-in zoom-in-95 duration-200"
+                className="relative w-full max-w-xl bg-white border border-slate-200 shadow-2xl rounded-2xl flex flex-col max-h-[90dvh] my-auto overflow-hidden animate-in fade-in zoom-in-95 duration-200"
                 onClick={(e) => e.stopPropagation()}
             >
                 {/* Header */}

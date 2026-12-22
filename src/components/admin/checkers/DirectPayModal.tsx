@@ -54,7 +54,7 @@ export default function DirectPayModal({
             onClick={onClose}
         >
             <div 
-                className="w-full max-w-lg bg-white p-8 md:p-10 space-y-6 border border-slate-200 shadow-2xl max-h-[90vh] overflow-y-auto"
+                className="w-full max-w-lg bg-white p-8 md:p-10 space-y-6 border border-slate-200 shadow-2xl max-h-[90dvh] overflow-y-auto"
                 onClick={(e) => e.stopPropagation()}
             >
                 {/* Header */}

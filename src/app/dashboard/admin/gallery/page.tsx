@@ -436,7 +436,7 @@ function GalleryMediaModal({ isOpen, photo, defaultOrder, onClose, onSaveSuccess
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95, y: 20 }}
                 transition={{ type: "spring", duration: 0.4 }}
-                className="w-full max-w-lg bg-white border border-slate-200 relative z-10 shadow-diffusion-lg flex flex-col max-h-[90vh] overflow-hidden my-auto"
+                className="w-full max-w-lg bg-white border border-slate-200 relative z-10 shadow-diffusion-lg flex flex-col max-h-[90dvh] overflow-hidden my-auto"
             >
                 {/* Fixed Header */}
                 <div className="flex items-center justify-between border-b border-slate-200 px-6 py-4 shrink-0 bg-white">

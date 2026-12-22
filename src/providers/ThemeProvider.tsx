@@ -31,23 +31,15 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     // Initialize theme safely with fallback
     useEffect(() => {
         setMounted(true);
-        let stored: Theme | null = null;
+        // Light is the default on every device. Dark mode is only used when the
+        // visitor picked it with the theme toggle (stored under 'theme-choice').
+        // The old 'theme' key was written automatically from the phone setting,
+        // so it is discarded rather than trusted.
         try {
-            if (typeof window !== 'undefined') {
-                stored = localStorage.getItem('theme') as Theme | null;
-            }
-        } catch (e) {
+            localStorage.removeItem('theme');
+            if (localStorage.getItem('theme-choice') === 'dark') setThemeState('dark');
+        } catch {
             console.debug('[ThemeProvider] Storage access restricted');
-        }
-
-        // If the user has explicitly chosen a theme before, respect it.
-        // Otherwise, default to the system/phone preference (e.g. dark mode).
-        if (stored) {
-            setThemeState(stored);
-        } else if (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-            setThemeState('dark');
-        } else {
-            setThemeState('light');
         }
     }, []);
 
@@ -70,20 +62,18 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
             root.style.colorScheme = 'light';
             bodyWithThemeClass.classList.remove('dark');
         }
-        try {
-            localStorage.setItem('theme', theme);
-        } catch (e) {
-            console.debug('[ThemeProvider] Unable to persist theme');
-        }
     }, [theme, mounted]);
-
-    const toggleTheme = () => {
-        setThemeState(prev => prev === 'light' ? 'dark' : 'light');
-    };
 
     const setTheme = (newTheme: Theme) => {
         setThemeState(newTheme);
+        try {
+            localStorage.setItem('theme-choice', newTheme);
+        } catch {
+            console.debug('[ThemeProvider] Unable to persist theme');
+        }
     };
+
+    const toggleTheme = () => setTheme(theme === 'light' ? 'dark' : 'light');
 
     return (
         <ThemeContext.Provider value={{ theme, toggleTheme, setTheme }}>

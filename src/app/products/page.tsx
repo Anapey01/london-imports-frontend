@@ -5,7 +5,7 @@ import ScrollTint from '@/components/ScrollTint';
 import { Metadata } from 'next';
 
 // Static ISR page. Filters (?category=, ?search=, ?status=, ?featured=, ?ordering=) are read
-// in the browser by ShopHeader and ProductGrid, so this page must not read searchParams:
+// in the browser by ProductGrid, so this page must not read searchParams:
 // doing so made every /products request a full server render.
 export const revalidate = 36000; // 10 hours
 

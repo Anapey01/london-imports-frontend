@@ -149,8 +149,7 @@ export default async function RootLayout({
             __html: `
               (function() {
                 try {
-                  var stored = localStorage.getItem('theme');
-                  var isDark = stored ? stored === 'dark' : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+                  var isDark = localStorage.getItem('theme-choice') === 'dark';
                   var root = document.documentElement;
                   if (isDark) {
                     root.classList.add('dark');

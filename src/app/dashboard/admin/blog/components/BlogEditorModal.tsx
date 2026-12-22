@@ -52,7 +52,7 @@ export const BlogEditorModal: React.FC<BlogEditorModalProps> = ({
 }) => {
     return (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4" onClick={closeModal}>
-            <div className={`w-full max-w-4xl rounded-2xl p-8 max-h-[90vh] overflow-y-auto ${isDark ? 'bg-slate-900' : 'bg-white'}`} onClick={(e) => e.stopPropagation()}>
+            <div className={`w-full max-w-4xl rounded-2xl p-8 max-h-[90dvh] overflow-y-auto ${isDark ? 'bg-slate-900' : 'bg-white'}`} onClick={(e) => e.stopPropagation()}>
                 <div className="flex items-center justify-between mb-10">
                     <div>
                         <h3 className={`text-3xl font-bold leading-none mb-2 ${isDark ? 'text-white' : 'text-gray-900'}`}>

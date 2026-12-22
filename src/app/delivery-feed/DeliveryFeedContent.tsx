@@ -134,7 +134,7 @@ export default function DeliveryFeedContent() {
                     />
                     
                     {/* Modal Content */}
-                    <div className="relative max-w-5xl w-full max-h-[85vh] flex flex-col items-center justify-center z-10 animate-in fade-in zoom-in-95 duration-300">
+                    <div className="relative max-w-5xl w-full max-h-[85dvh] flex flex-col items-center justify-center z-10 animate-in fade-in zoom-in-95 duration-300">
                         <button 
                             onClick={() => setLightboxImage(null)}
                             className="absolute -top-12 right-0 p-2.5 bg-white/10 backdrop-blur-md rounded-full text-white hover:bg-white/20 transition-all z-20 focus:outline-none"

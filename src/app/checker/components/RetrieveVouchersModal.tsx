@@ -39,7 +39,7 @@ export default function RetrieveVouchersModal({ hook }: RetrieveVouchersModalPro
           </svg>
         </button>
 
-        <div className="p-4 sm:p-6 max-h-[90vh] overflow-y-auto">
+        <div className="p-4 sm:p-6 max-h-[90dvh] overflow-y-auto">
           {/* Header */}
           <div className="mb-4">
             <h3 className="text-lg sm:text-xl font-bold text-content-primary pr-8">

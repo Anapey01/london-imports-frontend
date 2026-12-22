@@ -31,7 +31,7 @@ export default function PendingPayoutModal({
             onClick={onClose}
         >
             <div 
-                className="w-full max-w-lg bg-white p-8 md:p-10 space-y-6 border border-slate-200 shadow-2xl max-h-[90vh] overflow-y-auto"
+                className="w-full max-w-lg bg-white p-8 md:p-10 space-y-6 border border-slate-200 shadow-2xl max-h-[90dvh] overflow-y-auto"
                 onClick={(e) => e.stopPropagation()}
             >
                 <div className="flex items-start justify-between border-b border-slate-200 pb-6">

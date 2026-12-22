@@ -39,7 +39,7 @@ export default function BuyCheckerModal({ hook }: BuyCheckerModalProps) {
           </svg>
         </button>
 
-        <div className="p-4 sm:p-6 max-h-[90vh] overflow-y-auto">
+        <div className="p-4 sm:p-6 max-h-[90dvh] overflow-y-auto">
           <h3 className="text-lg sm:text-xl font-bold text-content-primary mb-4 pr-8">
             WAEC results checker
           </h3>

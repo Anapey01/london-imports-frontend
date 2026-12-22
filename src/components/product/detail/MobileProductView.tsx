@@ -102,7 +102,9 @@ export function highlightsOf(p: Product): string[] {
     const fromEditorial = p.editorial_data?.highlights?.map(h => (h.text ? `${h.title}: ${h.text}` : h.title)).filter(Boolean) || [];
     if (fromEditorial.length) return fromEditorial.slice(0, 3);
     return (p.description || '')
-        .split(/\n+|(?<=\.)\s+/)
+        // No regex lookbehind: Safari before iOS 16.4 cannot parse it and drops the whole chunk.
+        .replace(/\.\s+/g, '.\n')
+        .split(/\n+/)
         .map(l => l.replace(/^[-•*\s]+/, '').trim())
         .filter(l => l.length > 12 && l.length < 140)
         .slice(0, 3);

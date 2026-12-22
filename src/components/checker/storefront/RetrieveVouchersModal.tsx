@@ -76,7 +76,7 @@ export default function RetrieveVouchersModal({
           </svg>
         </button>
 
-        <div className="p-5 sm:p-7 max-h-[85vh] overflow-y-auto">
+        <div className="p-5 sm:p-7 max-h-[85dvh] overflow-y-auto">
           <h3 className="text-xl sm:text-2xl font-semibold text-content-primary mb-2 pr-8 tracking-tight">
             {retrieveStep === 'results' ? 'Your Results Checkers' : 'Retrieve Checkers'}
           </h3>
@@ -218,7 +218,7 @@ export default function RetrieveVouchersModal({
                   No checkers found for this email.
                 </p>
               ) : (
-                <div className="space-y-4 max-h-[45vh] overflow-y-auto pr-1">
+                <div className="space-y-4 max-h-[45dvh] overflow-y-auto pr-1">
                   {history.map((order, oIdx) => (
                     <div key={oIdx} className="border border-slate-200 rounded-lg p-4 bg-surface shadow-sm">
                       <div className="flex justify-between items-center text-xs text-content-secondary mb-3 pb-2 border-b border-slate-200 font-semibold">
