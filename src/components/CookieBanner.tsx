@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Cookie, ChevronLeft } from 'lucide-react';
+import { ChevronLeft } from 'lucide-react';
 
 const STORAGE_KEY = 'london_imports_cookie_consent_v2';
 
@@ -60,51 +60,44 @@ export default function CookieBanner() {
         <div
             role="dialog"
             aria-labelledby="cookie-title"
-            className="fixed inset-x-0 bottom-0 z-[999] px-3 pb-[calc(env(safe-area-inset-bottom)+5rem)] md:pb-6 md:px-6 pointer-events-none flex justify-center md:justify-end"
+            className="fixed inset-x-0 bottom-0 z-[999] px-3 pb-[calc(env(safe-area-inset-bottom)+5rem)] md:pb-5 md:px-5 pointer-events-none flex justify-center md:justify-end"
         >
-            <div className="pointer-events-auto w-full max-w-[400px] rounded-3xl bg-white dark:bg-slate-900 shadow-[0_18px_50px_rgba(2,6,23,0.22)] ring-1 ring-black/5 dark:ring-white/10 p-5 animate-in fade-in slide-in-from-bottom-4 duration-300">
+            <div className="pointer-events-auto w-full max-w-[360px] rounded-2xl bg-white dark:bg-slate-900 shadow-[0_8px_30px_rgba(2,6,23,0.12)] ring-1 ring-slate-200 dark:ring-white/10 p-4 animate-in fade-in slide-in-from-bottom-2 duration-300">
                 {!showSettings ? (
                     <>
-                        <div className="flex items-start gap-3">
-                            <span className="flex w-10 h-10 shrink-0 items-center justify-center rounded-full bg-amber-50 dark:bg-amber-500/10">
-                                <Cookie className="w-5 h-5 text-amber-600" strokeWidth={1.75} />
-                            </span>
-                            <div className="min-w-0">
-                                <h2 id="cookie-title" className="text-[16px] font-semibold text-slate-900 dark:text-white">
-                                    Your privacy, your choice
-                                </h2>
-                                <p className="mt-1 text-[13px] leading-relaxed text-slate-600 dark:text-slate-400">
-                                    We use essential cookies to keep your basket and sign-in working. With your OK, we&apos;ll also use cookies to improve the shop and personalise your picks.{' '}
-                                    <Link href="/privacy" className="font-medium text-slate-900 dark:text-white underline underline-offset-2">
-                                        Cookie policy
-                                    </Link>
-                                </p>
-                            </div>
-                        </div>
+                        <h2 id="cookie-title" className="text-[14px] font-semibold text-slate-900 dark:text-white">
+                            Cookies on London&apos;s Imports
+                        </h2>
+                        <p className="mt-1 text-[13px] leading-snug text-slate-600 dark:text-slate-400">
+                            We use cookies to run the shop and, with your OK, to improve it.{' '}
+                            <Link href="/privacy" className="text-slate-900 dark:text-white underline underline-offset-2">
+                                Learn more
+                            </Link>
+                        </p>
 
-                        <div className="mt-4 grid grid-cols-2 gap-2">
+                        <div className="mt-3 flex items-center gap-2">
+                            <button
+                                type="button"
+                                onClick={() => setShowSettings(true)}
+                                className="mr-auto text-[13px] font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white underline-offset-2 hover:underline"
+                            >
+                                Manage
+                            </button>
                             <button
                                 type="button"
                                 onClick={() => save({ essential: true, analytics: false, marketing: false })}
-                                className="rounded-full border border-slate-300 dark:border-slate-700 py-2.5 text-[14px] font-semibold text-slate-900 dark:text-white hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-[0.98] transition"
+                                className="h-9 px-3.5 rounded-full border border-slate-300 dark:border-slate-700 text-[13px] font-semibold text-slate-900 dark:text-white hover:bg-slate-50 dark:hover:bg-slate-800 transition"
                             >
                                 Essential only
                             </button>
                             <button
                                 type="button"
                                 onClick={() => save({ essential: true, analytics: true, marketing: true })}
-                                className="rounded-full bg-slate-950 dark:bg-white py-2.5 text-[14px] font-semibold text-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-slate-100 active:scale-[0.98] transition"
+                                className="h-9 px-4 rounded-full bg-slate-950 dark:bg-white text-[13px] font-semibold text-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-slate-100 transition"
                             >
                                 Accept all
                             </button>
                         </div>
-                        <button
-                            type="button"
-                            onClick={() => setShowSettings(true)}
-                            className="mt-3 w-full text-center text-[13px] font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
-                        >
-                            Manage choices
-                        </button>
                     </>
                 ) : (
                     <>
@@ -117,7 +110,7 @@ export default function CookieBanner() {
                             >
                                 <ChevronLeft className="w-5 h-5" />
                             </button>
-                            <h2 id="cookie-title" className="text-[16px] font-semibold text-slate-900 dark:text-white">Manage cookies</h2>
+                            <h2 id="cookie-title" className="text-[14px] font-semibold text-slate-900 dark:text-white">Manage cookies</h2>
                         </div>
 
                         <ul className="mt-3 divide-y divide-slate-100 dark:divide-slate-800">
@@ -146,7 +139,7 @@ export default function CookieBanner() {
                         <button
                             type="button"
                             onClick={() => save(consent)}
-                            className="mt-3 w-full rounded-full bg-slate-950 dark:bg-white py-2.5 text-[14px] font-semibold text-white dark:text-slate-950 active:scale-[0.98] transition"
+                            className="mt-3 w-full h-9 rounded-full bg-slate-950 dark:bg-white text-[13px] font-semibold text-white dark:text-slate-950 active:scale-[0.98] transition"
                         >
                             Save choices
                         </button>
