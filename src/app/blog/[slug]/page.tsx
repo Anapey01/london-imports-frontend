@@ -109,13 +109,13 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
                 <div className="flex items-center justify-between mb-12">
                     <Link
                         href="/blog"
-                        className="group inline-flex items-center gap-3 text-xs font-semibold text-slate-400 hover:text-slate-900 transition-colors"
+                        className="group inline-flex items-center gap-3 text-xs font-semibold text-slate-500 hover:text-slate-900 transition-colors"
                     >
                         <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-1" />
                         Back to journal
                     </Link>
                     
-                    <span className="text-xs font-semibold text-slate-400">
+                    <span className="text-xs font-semibold text-slate-500">
                         {article.category_display || 'Editorial Publication'}
                     </span>
                 </div>
@@ -128,7 +128,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
                     &quot;{article.excerpt}&quot;
                 </p>
 
-                <div className="flex flex-wrap items-center justify-between gap-6 pt-8 border-t border-slate-200 text-xs font-semibold text-slate-400">
+                <div className="flex flex-wrap items-center justify-between gap-6 pt-8 border-t border-slate-200 text-xs font-semibold text-slate-500">
                     <div className="flex items-center gap-6">
                         <span>Author: <strong className="text-slate-900 font-semibold">{article.author_name || 'Editorial Board'}</strong></span>
                         <span>•</span>
@@ -168,7 +168,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
                 {isCheckerArticle && (
                     <div className="mb-12 p-6 md:p-8 bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
                         <div>
-                            <span className="text-xs font-semibold text-slate-400 block mb-1">
+                            <span className="text-xs font-semibold text-slate-500 block mb-1">
                                 Official result checker portal
                             </span>
                             <h3 className="text-xl md:text-2xl font-bold text-slate-900 mb-1 tracking-tight">
@@ -192,13 +192,13 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
                 <div className="relative">
                     <div 
                         className="blog-content prose prose-slate max-w-none 
-                        prose-p:text-slate-600 prose-p:text-base md:prose-p:text-lg prose-p:leading-relaxed prose-p:mb-8 prose-p:font-medium
-                        prose-headings:font-bold 
-                        prose-h2:text-3xl md:prose-h2:text-3xl prose-h2:text-slate-900 prose-h2:mt-12 prose-h2:mb-6 prose-h2:border-b prose-h2:border-slate-200 prose-h2:pb-4
-                        prose-h3:text-xl md:prose-h3:text-2xl prose-h3:text-slate-900 prose-h3:mt-8 prose-h3:mb-4
-                        prose-strong:text-slate-900 prose-strong:font-semibold
-                        prose-blockquote:border-l-2 prose-blockquote:border-slate-900 prose-blockquote:bg-slate-50 prose-blockquote:py-6 prose-blockquote:px-8
-                        prose-img:border prose-img:border-slate-200 prose-img:my-10"
+ prose-p:text-slate-600 prose-p:text-base md:prose-p:text-lg prose-p:leading-relaxed prose-p:mb-8 prose-p:font-medium
+ prose-headings:font-bold 
+ prose-h2:text-3xl md:prose-h2:text-3xl prose-h2:text-slate-900 prose-h2:mt-12 prose-h2:mb-6 prose-h2:border-b prose-h2:border-slate-200 prose-h2:pb-4
+ prose-h3:text-xl md:prose-h3:text-2xl prose-h3:text-slate-900 prose-h3:mt-8 prose-h3:mb-4
+ prose-strong:text-slate-900 prose-strong:font-semibold
+ prose-blockquote:border-l-2 prose-blockquote:border-slate-900 prose-blockquote:bg-slate-50 prose-blockquote:py-6 prose-blockquote:px-8
+ prose-img:border prose-img:border-slate-200 prose-img:my-10"
                         dangerouslySetInnerHTML={{ __html: fixHtmlContent(article.content) }}
                     />
                 </div>
@@ -207,7 +207,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
                 <div className="mt-32 pt-16 border-t border-slate-200 grid md:grid-cols-2 gap-px bg-slate-100 border border-slate-200">
                     <div className="bg-white p-10 md:p-14 flex flex-col justify-between group">
                         <div>
-                            <span className="text-xs font-semibold text-slate-400 mb-6 block">Document index</span>
+                            <span className="text-xs font-semibold text-slate-500 mb-6 block">Document index</span>
                             <h3 className="text-3xl font-bold text-slate-900 mb-6 leading-tight">
                                 End of <br /> 
                                 <span className="text-slate-500">Journal entry.</span>
@@ -225,11 +225,11 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
                     <div className="bg-slate-50 p-10 md:p-14 flex flex-col justify-center border-l border-slate-200">
                         <div className="space-y-6">
                             <div className="flex items-center justify-between border-b border-slate-200 pb-4">
-                                <span className="text-xs font-semibold text-slate-400">Publication ref</span>
+                                <span className="text-xs font-semibold text-slate-500">Publication ref</span>
                                 <span className="text-xs font-semibold text-slate-900">#JOURNAL-{article.id}</span>
                             </div>
                             <div className="flex items-center justify-between">
-                                <span className="text-xs font-semibold text-slate-400">Security audit</span>
+                                <span className="text-xs font-semibold text-slate-500">Security audit</span>
                                 <span className="text-xs font-semibold text-slate-900">Verified logistics strategy</span>
                             </div>
                         </div>

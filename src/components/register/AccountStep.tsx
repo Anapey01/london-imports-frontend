@@ -19,7 +19,7 @@ export const AccountStep: React.FC<AccountStepProps> = ({ formData, handleChange
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                    <label htmlFor="first_name" className="text-xs font-semibold text-slate-600 dark:text-slate-400">
+                    <label htmlFor="first_name" className="text-sm font-semibold text-slate-600 dark:text-slate-400">
                         First name <span className="text-red-500">*</span>
                     </label>
                     <input
@@ -34,7 +34,7 @@ export const AccountStep: React.FC<AccountStepProps> = ({ formData, handleChange
                     />
                 </div>
                 <div className="space-y-1.5">
-                    <label htmlFor="last_name" className="text-xs font-semibold text-slate-600 dark:text-slate-400">
+                    <label htmlFor="last_name" className="text-sm font-semibold text-slate-600 dark:text-slate-400">
                         Last name <span className="text-red-500">*</span>
                     </label>
                     <input
@@ -51,7 +51,7 @@ export const AccountStep: React.FC<AccountStepProps> = ({ formData, handleChange
             </div>
 
             <div className="space-y-1.5">
-                <label htmlFor="email" className="text-xs font-semibold text-slate-600 dark:text-slate-400">
+                <label htmlFor="email" className="text-sm font-semibold text-slate-600 dark:text-slate-400">
                     Business / Owner Email <span className="text-red-500">*</span>
                 </label>
                 <input
@@ -67,7 +67,7 @@ export const AccountStep: React.FC<AccountStepProps> = ({ formData, handleChange
             </div>
 
             <div className="space-y-1.5">
-                <label htmlFor="phone" className="text-xs font-semibold text-slate-600 dark:text-slate-400">
+                <label htmlFor="phone" className="text-sm font-semibold text-slate-600 dark:text-slate-400">
                     Phone number <span className="text-red-500">*</span>
                 </label>
                 <input
@@ -84,7 +84,7 @@ export const AccountStep: React.FC<AccountStepProps> = ({ formData, handleChange
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                    <label htmlFor="password" className="text-xs font-semibold text-slate-600 dark:text-slate-400">
+                    <label htmlFor="password" className="text-sm font-semibold text-slate-600 dark:text-slate-400">
                         Password <span className="text-red-500">*</span>
                     </label>
                     <input
@@ -99,7 +99,7 @@ export const AccountStep: React.FC<AccountStepProps> = ({ formData, handleChange
                     />
                 </div>
                 <div className="space-y-1.5">
-                    <label htmlFor="password_confirm" className="text-xs font-semibold text-slate-600 dark:text-slate-400">
+                    <label htmlFor="password_confirm" className="text-sm font-semibold text-slate-600 dark:text-slate-400">
                         Confirm password <span className="text-red-500">*</span>
                     </label>
                     <input

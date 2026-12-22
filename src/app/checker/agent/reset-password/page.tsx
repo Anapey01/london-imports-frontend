@@ -63,7 +63,7 @@ function AgentResetPasswordForm() {
           <h1 className="text-3xl font-bold text-content-primary mb-2 tracking-tight">
             Create new password
           </h1>
-          <p className="text-content-secondary font-normal text-xs leading-relaxed">
+          <p className="text-content-secondary font-normal text-sm leading-relaxed">
             Reseller agent micro-store portal
           </p>
         </div>
@@ -76,7 +76,7 @@ function AgentResetPasswordForm() {
                 <AlertCircle className="w-5 h-5 shrink-0" />
                 <span>Invalid or expired password reset link.</span>
               </div>
-              <p className="text-content-secondary text-xs leading-relaxed">
+              <p className="text-content-secondary text-sm leading-relaxed">
                 The reset link is missing required security tokens or has expired.
               </p>
               <div className="pt-2">
@@ -94,7 +94,7 @@ function AgentResetPasswordForm() {
                 <CheckCircle2 className="w-8 h-8 text-brand-emerald" />
                 <span>Password reset successful!</span>
               </div>
-              <p className="text-content-secondary text-xs leading-relaxed">
+              <p className="text-content-secondary text-sm leading-relaxed">
                 Your agent password has been updated. You can now sign in to your micro-store dashboard.
               </p>
               <div className="pt-2">
@@ -116,7 +116,7 @@ function AgentResetPasswordForm() {
               )}
 
               <div>
-                <label className="block text-xs font-semibold text-content-secondary mb-1.5">
+                <label className="block text-sm font-semibold text-content-secondary mb-1.5">
                   New password
                 </label>
                 <input
@@ -130,7 +130,7 @@ function AgentResetPasswordForm() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-content-secondary mb-1.5">
+                <label className="block text-sm font-semibold text-content-secondary mb-1.5">
                   Confirm new password
                 </label>
                 <input

@@ -155,7 +155,7 @@ export default function VendorSettingsPage() {
                 <h1 className={`text-xl md:text-2xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
                     Store settings & branding
                 </h1>
-                <p className={`text-xs ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+                <p className={`text-sm ${isDark ? 'text-slate-500' : 'text-slate-500'}`}>
                     Customize your public storefront profile, contact information, and settlement details
                 </p>
             </div>
@@ -166,13 +166,13 @@ export default function VendorSettingsPage() {
                     isDark ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200/80'
                 }`}>
                     <h3 className={`text-base font-bold mb-5 flex items-center gap-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>
-                        <User className="w-4 h-4 text-slate-400" />
+                        <User className="w-4 h-4 text-slate-500" />
                         Business profile
                     </h3>
 
                     <div className="grid gap-5">
                         <div>
-                            <label htmlFor="business_name" className={`block text-xs font-semibold mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                            <label htmlFor="business_name" className={`block text-sm font-semibold mb-2 ${isDark ? 'text-slate-500' : 'text-slate-600'}`}>
                                 Storefront brand name
                             </label>
                             <input
@@ -185,7 +185,7 @@ export default function VendorSettingsPage() {
                         </div>
 
                         <div>
-                            <label htmlFor="description" className={`block text-xs font-semibold mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                            <label htmlFor="description" className={`block text-sm font-semibold mb-2 ${isDark ? 'text-slate-500' : 'text-slate-600'}`}>
                                 About the Brand / Bio
                             </label>
                             <textarea
@@ -199,7 +199,7 @@ export default function VendorSettingsPage() {
                         </div>
 
                         <div>
-                            <label htmlFor="address" className={`block text-xs font-semibold mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                            <label htmlFor="address" className={`block text-sm font-semibold mb-2 ${isDark ? 'text-slate-500' : 'text-slate-600'}`}>
                                 Physical Store / Warehouse Address
                             </label>
                             <input
@@ -213,7 +213,7 @@ export default function VendorSettingsPage() {
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                                <label htmlFor="city" className={`block text-xs font-semibold mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                                <label htmlFor="city" className={`block text-sm font-semibold mb-2 ${isDark ? 'text-slate-500' : 'text-slate-600'}`}>
                                     City
                                 </label>
                                 <input
@@ -225,7 +225,7 @@ export default function VendorSettingsPage() {
                                 />
                             </div>
                             <div>
-                                <label htmlFor="region" className={`block text-xs font-semibold mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                                <label htmlFor="region" className={`block text-sm font-semibold mb-2 ${isDark ? 'text-slate-500' : 'text-slate-600'}`}>
                                     Region
                                 </label>
                                 <input
@@ -240,7 +240,7 @@ export default function VendorSettingsPage() {
 
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                             <div>
-                                <label htmlFor="business_email" className={`block text-xs font-semibold mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                                <label htmlFor="business_email" className={`block text-sm font-semibold mb-2 ${isDark ? 'text-slate-500' : 'text-slate-600'}`}>
                                     Business email
                                 </label>
                                 <input
@@ -253,7 +253,7 @@ export default function VendorSettingsPage() {
                                 />
                             </div>
                             <div>
-                                <label htmlFor="whatsapp" className={`block text-xs font-semibold mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                                <label htmlFor="whatsapp" className={`block text-sm font-semibold mb-2 ${isDark ? 'text-slate-500' : 'text-slate-600'}`}>
                                     WhatsApp line
                                 </label>
                                 <input
@@ -265,7 +265,7 @@ export default function VendorSettingsPage() {
                                 />
                             </div>
                             <div>
-                                <label htmlFor="business_phone" className={`block text-xs font-semibold mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                                <label htmlFor="business_phone" className={`block text-sm font-semibold mb-2 ${isDark ? 'text-slate-500' : 'text-slate-600'}`}>
                                     Business contact phone
                                 </label>
                                 <input
@@ -287,10 +287,10 @@ export default function VendorSettingsPage() {
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                         <div>
                             <h3 className={`text-base font-bold flex items-center gap-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>
-                                <CreditCard className="w-4 h-4 text-slate-400" />
+                                <CreditCard className="w-4 h-4 text-slate-500" />
                                 Payout settlement details
                             </h3>
-                            <p className={`text-xs mt-0.5 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+                            <p className={`text-sm mt-0.5 ${isDark ? 'text-slate-500' : 'text-slate-500'}`}>
                                 Where escrow payouts are disbursed once orders are fulfilled
                             </p>
                         </div>
@@ -310,7 +310,7 @@ export default function VendorSettingsPage() {
                                 className={`px-3 py-1.5 rounded-lg transition-all ${
                                     payoutType === 'momo'
                                         ? isDark ? 'bg-slate-800 text-white shadow-xs' : 'bg-white text-slate-900 shadow-xs'
-                                        : isDark ? 'text-slate-400 hover:text-white' : 'text-slate-600 hover:text-slate-900'
+                                        : isDark ? 'text-slate-500 hover:text-white' : 'text-slate-600 hover:text-slate-900'
                                 }`}
                             >
                                 Mobile money
@@ -326,7 +326,7 @@ export default function VendorSettingsPage() {
                                 className={`px-3 py-1.5 rounded-lg transition-all ${
                                     payoutType === 'bank'
                                         ? isDark ? 'bg-slate-800 text-white shadow-xs' : 'bg-white text-slate-900 shadow-xs'
-                                        : isDark ? 'text-slate-400 hover:text-white' : 'text-slate-600 hover:text-slate-900'
+                                        : isDark ? 'text-slate-500 hover:text-white' : 'text-slate-600 hover:text-slate-900'
                                 }`}
                             >
                                 Bank account
@@ -338,7 +338,7 @@ export default function VendorSettingsPage() {
                         {payoutType === 'momo' ? (
                             <>
                                 <div>
-                                    <label htmlFor="momo_provider" className={`block text-xs font-semibold mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                                    <label htmlFor="momo_provider" className={`block text-sm font-semibold mb-2 ${isDark ? 'text-slate-500' : 'text-slate-600'}`}>
                                         Mobile money network
                                     </label>
                                     <select
@@ -355,7 +355,7 @@ export default function VendorSettingsPage() {
                                 </div>
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <div>
-                                        <label htmlFor="momo_number" className={`block text-xs font-semibold mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                                        <label htmlFor="momo_number" className={`block text-sm font-semibold mb-2 ${isDark ? 'text-slate-500' : 'text-slate-600'}`}>
                                             Mobile money phone number
                                         </label>
                                         <input
@@ -368,7 +368,7 @@ export default function VendorSettingsPage() {
                                         />
                                     </div>
                                     <div>
-                                        <label htmlFor="momo_name" className={`block text-xs font-semibold mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                                        <label htmlFor="momo_name" className={`block text-sm font-semibold mb-2 ${isDark ? 'text-slate-500' : 'text-slate-600'}`}>
                                             Registered SIM account name
                                         </label>
                                         <input
@@ -385,7 +385,7 @@ export default function VendorSettingsPage() {
                         ) : (
                             <>
                                 <div>
-                                    <label htmlFor="bank_name" className={`block text-xs font-semibold mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                                    <label htmlFor="bank_name" className={`block text-sm font-semibold mb-2 ${isDark ? 'text-slate-500' : 'text-slate-600'}`}>
                                         Bank name
                                     </label>
                                     <input
@@ -399,7 +399,7 @@ export default function VendorSettingsPage() {
                                 </div>
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <div>
-                                        <label htmlFor="bank_account_number" className={`block text-xs font-semibold mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                                        <label htmlFor="bank_account_number" className={`block text-sm font-semibold mb-2 ${isDark ? 'text-slate-500' : 'text-slate-600'}`}>
                                             Bank account number
                                         </label>
                                         <input
@@ -412,7 +412,7 @@ export default function VendorSettingsPage() {
                                         />
                                     </div>
                                     <div>
-                                        <label htmlFor="bank_account_name" className={`block text-xs font-semibold mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                                        <label htmlFor="bank_account_name" className={`block text-sm font-semibold mb-2 ${isDark ? 'text-slate-500' : 'text-slate-600'}`}>
                                             Account holder name
                                         </label>
                                         <input
@@ -435,13 +435,13 @@ export default function VendorSettingsPage() {
                     isDark ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200/80'
                 }`}>
                     <h3 className={`text-base font-bold mb-5 flex items-center gap-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>
-                        <Palette className="w-4 h-4 text-slate-400" />
+                        <Palette className="w-4 h-4 text-slate-500" />
                         Storefront aesthetics
                     </h3>
 
                     <div className="grid md:grid-cols-2 gap-6">
                         <div>
-                            <label className={`block text-xs font-semibold mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                            <label className={`block text-sm font-semibold mb-2 ${isDark ? 'text-slate-500' : 'text-slate-600'}`}>
                                 Brand Avatar / Logo
                             </label>
                             <div className="flex items-center gap-4">
@@ -451,11 +451,11 @@ export default function VendorSettingsPage() {
                                     {logoPreview ? (
                                         <Image src={logoPreview} alt="Logo" width={80} height={80} className="w-full h-full object-cover" />
                                     ) : (
-                                        <ImageIcon className="w-7 h-7 opacity-30 text-slate-400" />
+                                        <ImageIcon className="w-7 h-7 text-slate-500" />
                                     )}
                                 </div>
                                 <div>
-                                    <label className={`cursor-pointer inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold border transition-colors ${
+                                    <label className={`cursor-pointer inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold border transition-colors ${
                                         isDark
                                             ? 'border-slate-700 bg-slate-800 hover:bg-slate-700 text-white'
                                             : 'border-slate-200 bg-slate-100 hover:bg-slate-200 text-slate-900'
@@ -464,14 +464,14 @@ export default function VendorSettingsPage() {
                                         Upload logo
                                         <input type="file" className="hidden" accept="image/*" onChange={handleLogoChange} />
                                     </label>
-                                    <p className="text-sm mt-1.5 text-slate-400">Recommended: Square 400x400px</p>
+                                    <p className="text-sm mt-1.5 text-slate-500">Recommended: Square 400x400px</p>
                                 </div>
                             </div>
                         </div>
 
                         <div className="space-y-4">
                             <div>
-                                <label htmlFor="banner_text" className={`block text-xs font-semibold mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                                <label htmlFor="banner_text" className={`block text-sm font-semibold mb-2 ${isDark ? 'text-slate-500' : 'text-slate-600'}`}>
                                     Storefront Slogan / Subtitle
                                 </label>
                                 <input
@@ -488,7 +488,7 @@ export default function VendorSettingsPage() {
                             </div>
 
                             <div className={`p-4 rounded-xl border text-xs leading-relaxed ${
-                                isDark ? 'bg-slate-800/40 border-slate-800 text-slate-400' : 'bg-slate-50 border-slate-200/80 text-slate-500'
+                                isDark ? 'bg-slate-800/40 border-slate-800 text-slate-500' : 'bg-slate-50 border-slate-200/80 text-slate-500'
                             }`}>
                                 <p className="font-semibold text-slate-700 dark:text-slate-300 mb-1">
                                     Official editorial branding

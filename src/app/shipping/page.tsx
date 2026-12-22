@@ -19,7 +19,7 @@ export default function ShippingPage() {
             <header className="relative z-10 pt-24 pb-16 px-6 max-w-7xl mx-auto border-b border-slate-50 dark:border-slate-900">
                 <div className="flex items-center gap-4 mb-12">
                     <span className="h-px w-12 bg-slate-900 dark:bg-white" />
-                    <span className="text-xs font-semibold text-slate-400 dark:text-slate-500">
+                    <span className="text-xs font-semibold text-slate-500 dark:text-slate-500">
                         Shipping Services / West Africa
                     </span>
                 </div>
@@ -47,19 +47,19 @@ export default function ShippingPage() {
                                 <h2 className="text-3xl md:text-3xl font-bold text-slate-900 dark:text-white tracking-tight leading-tight">
                                     Air express
                                 </h2>
-                                <Plane className="w-8 h-8 text-slate-100 dark:text-slate-800 group-hover:text-emerald-500 transition-colors" strokeWidth={1} />
+                                <Plane className="w-8 h-8 text-slate-100 dark:text-slate-400 group-hover:text-emerald-500 transition-colors" strokeWidth={1} />
                             </div>
                         </div>
  
                         <div className="space-y-12 mb-20 flex-1">
                             <div className="border-t border-slate-50 dark:border-slate-900 pt-8">
-                                <span className="text-xs font-semibold text-slate-300 dark:text-slate-700 mb-4 block">Delivery time</span>
+                                <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-4 block">Delivery time</span>
                                 <p className="text-xl font-bold text-slate-900 dark:text-white">7 - 14 Days Arrival</p>
-                                <p className="text-xs text-slate-400 dark:text-slate-500 font-medium mt-1">Arrival in Accra</p>
+                                <p className="text-sm text-slate-500 dark:text-slate-500 font-medium mt-1">Arrival in Accra</p>
                             </div>
 
                             <div className="border-t border-slate-50 dark:border-slate-900 pt-8">
-                                <span className="text-xs font-semibold text-slate-300 dark:text-slate-700 mb-4 block">Best for</span>
+                                <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-4 block">Best for</span>
                                 <p className="text-xl font-bold text-slate-900 dark:text-white">Tech, fashion & medical</p>
                             </div>
                         </div>
@@ -81,19 +81,19 @@ export default function ShippingPage() {
                                 <h2 className="text-3xl md:text-3xl font-bold text-slate-900 dark:text-white tracking-tight leading-tight">
                                     Sea economy
                                 </h2>
-                                <Ship className="w-8 h-8 text-slate-100 dark:text-slate-800 group-hover:text-blue-400 transition-colors" strokeWidth={1} />
+                                <Ship className="w-8 h-8 text-slate-100 dark:text-slate-400 group-hover:text-blue-400 transition-colors" strokeWidth={1} />
                             </div>
                         </div>
 
                         <div className="space-y-12 mb-20 flex-1">
                             <div className="border-t border-slate-50 dark:border-slate-900 pt-8">
-                                <span className="text-xs font-semibold text-slate-300 dark:text-slate-700 mb-4 block">Shipping time</span>
+                                <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-4 block">Shipping time</span>
                                 <p className="text-xl font-bold text-slate-900 dark:text-white">8 - 9 Weeks Total</p>
-                                <p className="text-xs text-slate-400 dark:text-slate-500 font-medium mt-1">From departure to final mile</p>
+                                <p className="text-sm text-slate-500 dark:text-slate-500 font-medium mt-1">From departure to final mile</p>
                             </div>
  
                             <div className="border-t border-slate-50 dark:border-slate-900 pt-8">
-                                <span className="text-xs font-semibold text-slate-300 dark:text-slate-700 mb-4 block">Best for</span>
+                                <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-4 block">Best for</span>
                                 <p className="text-xl font-bold text-slate-900 dark:text-white">Heavy goods & furniture</p>
                             </div>
                         </div>
@@ -112,7 +112,7 @@ export default function ShippingPage() {
             {/* 3. LOGISTICS INFRASTRUCTURE (Asymmetrical Grid) */}
             <section className="relative z-10 max-w-7xl mx-auto px-6 py-24 sm:mt-24 bg-slate-50/50 dark:bg-slate-900/10">
                 <div className="flex items-center gap-4 mb-24 justify-center">
-                    <span className="text-xs font-semibold text-slate-300 dark:text-slate-600">
+                    <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                         How we deliver your goods
                     </span>
                 </div>
@@ -141,13 +141,13 @@ export default function ShippingPage() {
                         }
                     ].map((item, i) => (
                         <div key={i} className="bg-white dark:bg-slate-950 p-12 transition-all hover:bg-slate-50 dark:hover:bg-slate-900 group">
-                            <div className="w-12 h-12 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-400 dark:text-slate-500 group-hover:text-slate-900 dark:group-hover:text-white group-hover:border-slate-900 dark:group-hover:border-white transition-all mb-8">
+                            <div className="w-12 h-12 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-500 dark:text-slate-500 group-hover:text-slate-900 dark:group-hover:text-white group-hover:border-slate-900 dark:group-hover:border-white transition-all mb-8">
                                 <item.icon className="w-5 h-5" strokeWidth={1} />
                             </div>
                             <h4 className="text-xl font-bold text-slate-900 dark:text-white mb-4">
                                 {item.title}
                             </h4>
-                            <p className="text-sm text-slate-400 dark:text-slate-500 font-medium leading-relaxed">
+                            <p className="text-sm text-slate-500 dark:text-slate-500 font-medium leading-relaxed">
                                 {item.text}
                             </p>
                         </div>

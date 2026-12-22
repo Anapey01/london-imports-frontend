@@ -123,7 +123,7 @@ export default function ContactPageContent() {
                     <div className="w-12 h-px bg-slate-900 dark:bg-white mb-8 md:mb-10" />
                     <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 md:gap-10">
                         <div className="max-w-2xl">
-                            <span className="text-xs font-semibold text-slate-400 dark:text-slate-500 block mb-4">Support center</span>
+                            <span className="text-xs font-semibold text-slate-500 dark:text-slate-500 block mb-4">Support center</span>
                             <motion.h1
                                 initial={{ opacity: 0, y: 15 }}
                                 animate={{ opacity: 1, y: 0 }}
@@ -136,7 +136,7 @@ export default function ContactPageContent() {
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                             transition={{ delay: 0.2 }}
-                            className="text-slate-400 dark:text-slate-500 text-xs max-w-sm leading-relaxed text-left md:text-right font-semibold"
+                            className="text-slate-500 dark:text-slate-500 text-xs max-w-sm leading-relaxed text-left md:text-right font-semibold"
                         >
                             Connecting our shipping network <br className="hidden sm:inline" /> to your doorstep.
                         </motion.p>
@@ -155,12 +155,12 @@ export default function ContactPageContent() {
                             transition={{ delay: idx * 0.1 + 0.3 }}
                             className="p-6 sm:p-8 md:p-12 group hover:bg-slate-50 dark:hover:bg-slate-900/50 transition-colors duration-500"
                         >
-                            <div className="w-12 h-12 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-400 dark:text-slate-500 group-hover:text-slate-900 dark:group-hover:text-white group-hover:border-slate-900 dark:group-hover:border-white transition-all mb-8">
+                            <div className="w-12 h-12 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-500 dark:text-slate-500 group-hover:text-slate-900 dark:group-hover:text-white group-hover:border-slate-900 dark:group-hover:border-white transition-all mb-8">
                                 {React.cloneElement(channel.icon as React.ReactElement<{ className?: string }>, { className: "w-5 h-5" })}
                             </div>
                             <span className="text-emerald-700 dark:text-emerald-500 text-xs font-semibold mb-4 block leading-tight">{channel.label}</span>
                             <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-4 transition-all">{channel.title}</h3>
-                            <p className="text-slate-400 dark:text-slate-500 text-xs leading-relaxed mb-8 md:mb-10 max-w-[260px]">{channel.desc}</p>
+                            <p className="text-slate-500 dark:text-slate-500 text-sm leading-relaxed mb-8 md:mb-10 max-w-[260px]">{channel.desc}</p>
                             <a
                                 href={channel.link}
                                 target="_blank"
@@ -180,7 +180,7 @@ export default function ContactPageContent() {
                     <div className="grid lg:grid-cols-2 gap-12 lg:gap-24 items-start">
                         <div className="space-y-12 md:space-y-16">
                             <div>
-                                <span className="text-xs font-semibold text-slate-400 dark:text-slate-500 block mb-4 md:mb-6">Main office</span>
+                                <span className="text-xs font-semibold text-slate-500 dark:text-slate-500 block mb-4 md:mb-6">Main office</span>
                                 <h2 className="text-3xl sm:text-3xl md:text-3xl font-bold mb-6 md:mb-8 text-slate-900 dark:text-white tracking-tight">Our <span className="font-normal">Headquarters.</span></h2>
                                 <p className="text-slate-500 dark:text-slate-400 text-sm leading-relaxed max-w-lg">
                                     Our headquarters in Accra serves as the main hub for distribution across Ghana.
@@ -190,23 +190,23 @@ export default function ContactPageContent() {
                             <div className="grid grid-cols-2 gap-8 md:gap-12 border-t border-slate-50 dark:border-slate-900 pt-10 md:pt-16">
                                 <div>
                                     <h4 className="text-xs font-semibold text-slate-900 dark:text-white mb-3">Location</h4>
-                                    <p className="text-slate-400 dark:text-slate-500 text-sm leading-relaxed tracking-tight font-semibold">{siteConfig.address}</p>
+                                    <p className="text-slate-500 dark:text-slate-500 text-sm leading-relaxed tracking-tight font-semibold">{siteConfig.address}</p>
                                 </div>
                                 <div>
                                     <h4 className="text-xs font-semibold text-slate-900 dark:text-white mb-3">Opening hours</h4>
-                                    <p className="text-slate-400 dark:text-slate-500 text-sm leading-relaxed tracking-tight font-semibold">Mon - Fri / 09:00 - 18:00</p>
-                                    <p className="text-slate-400 dark:text-slate-500 text-sm leading-relaxed tracking-tight font-semibold">Sat / 10:00 - 16:00</p>
+                                    <p className="text-slate-500 dark:text-slate-500 text-sm leading-relaxed tracking-tight font-semibold">Mon - Fri / 09:00 - 18:00</p>
+                                    <p className="text-slate-500 dark:text-slate-500 text-sm leading-relaxed tracking-tight font-semibold">Sat / 10:00 - 16:00</p>
                                 </div>
                             </div>
     
                             <div className="flex items-center gap-12 md:gap-16 border-t border-slate-50 dark:border-slate-900 pt-10 md:pt-16">
                                 <div>
                                     <div className="text-3xl sm:text-3xl font-bold text-slate-900 dark:text-white">99%</div>
-                                    <div className="text-xs font-semibold text-slate-400 dark:text-slate-500">Delivery success</div>
+                                    <div className="text-xs font-semibold text-slate-500 dark:text-slate-500">Delivery success</div>
                                 </div>
                                 <div>
                                     <div className="text-3xl sm:text-3xl font-bold text-slate-900 dark:text-white">24h</div>
-                                    <div className="text-xs font-semibold text-slate-400 dark:text-slate-500">Response time</div>
+                                    <div className="text-xs font-semibold text-slate-500 dark:text-slate-500">Response time</div>
                                 </div>
                             </div>
                         </div>
@@ -234,7 +234,7 @@ export default function ContactPageContent() {
                                 >
                                     <MapPin className="w-3.5 h-3.5 text-brand-emerald shrink-0" />
                                     <span>Open in Google Maps</span>
-                                    <ExternalLink className="w-3.5 h-3.5 opacity-60 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0" />
+                                    <ExternalLink className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0" />
                                 </a>
                             </div>
                         </div>
@@ -258,9 +258,9 @@ export default function ContactPageContent() {
                                 className="group cursor-pointer max-w-max relative"
                             >
                                 <div className="flex items-center gap-4 sm:gap-6 text-slate-900 dark:text-white mb-2">
-                                    <Phone className="w-5 h-5 text-slate-400 dark:text-slate-600 group-hover:text-slate-900 dark:group-hover:text-white transition-colors" />
+                                    <Phone className="w-5 h-5 text-slate-500 dark:text-slate-400 group-hover:text-slate-900 dark:group-hover:text-white transition-colors" />
                                     <span className="text-2xl sm:text-3xl md:text-3xl font-bold tracking-tight">+{siteConfig.concierge.replace(/(\d{3})(\d{2})(\d{3})(\d{4})/, '$1 $2 $3 $4')}</span>
-                                    {copied ? <Check className="w-5 h-5 text-brand-emerald" /> : <Copy className="w-5 h-5 text-slate-300 dark:text-slate-700 group-hover:text-slate-900 dark:group-hover:text-white transition-colors" />}
+                                    {copied ? <Check className="w-5 h-5 text-brand-emerald" /> : <Copy className="w-5 h-5 text-slate-500 dark:text-slate-400 group-hover:text-slate-900 dark:group-hover:text-white transition-colors" />}
                                 </div>
                                 <div className="w-full h-px bg-slate-900 dark:bg-white scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-500" />
                                 {copied && (
@@ -284,7 +284,7 @@ export default function ContactPageContent() {
                                 </div>
                                 <div>
                                     <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-2 tracking-tight">Message received</h3>
-                                    <p className="text-slate-500 dark:text-slate-400 text-xs font-bold">Our team will respond within 24 hours.</p>
+                                    <p className="text-slate-500 dark:text-slate-400 text-sm font-bold">Our team will respond within 24 hours.</p>
                                 </div>
                                 <button
                                     onClick={() => setSubmitted(false)}
@@ -302,7 +302,7 @@ export default function ContactPageContent() {
                                 )}
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
                                     <div className="space-y-2">
-                                        <label className="text-xs font-bold text-slate-500 dark:text-slate-400 block leading-tight">Your name</label>
+                                        <label className="text-sm font-bold text-slate-500 dark:text-slate-400 block leading-tight">Your name</label>
                                         <input
                                             type="text"
                                             required
@@ -313,7 +313,7 @@ export default function ContactPageContent() {
                                         />
                                     </div>
                                     <div className="space-y-2">
-                                        <label className="text-xs font-bold text-slate-500 dark:text-slate-400 block leading-tight">Email address</label>
+                                        <label className="text-sm font-bold text-slate-500 dark:text-slate-400 block leading-tight">Email address</label>
                                         <input
                                             type="email"
                                             required
@@ -325,7 +325,7 @@ export default function ContactPageContent() {
                                     </div>
                                 </div>
                                 <div className="space-y-2">
-                                    <label className="text-xs font-bold text-slate-500 dark:text-slate-400 block leading-tight">Subject</label>
+                                    <label className="text-sm font-bold text-slate-500 dark:text-slate-400 block leading-tight">Subject</label>
                                     <select
                                         required
                                         aria-label="Inquiry Type"
@@ -340,7 +340,7 @@ export default function ContactPageContent() {
                                     </select>
                                 </div>
                                 <div className="space-y-2">
-                                    <label className="text-xs font-bold text-slate-500 dark:text-slate-400 block leading-tight">Your message</label>
+                                    <label className="text-sm font-bold text-slate-500 dark:text-slate-400 block leading-tight">Your message</label>
                                     <textarea
                                         required
                                         value={formData.message}
@@ -375,10 +375,10 @@ export default function ContactPageContent() {
                 <div className="max-w-[1400px] mx-auto px-4 sm:px-6 md:px-10 relative z-10">
                     <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 md:mb-24 gap-6 md:gap-10">
                         <div className="max-w-2xl">
-                            <span className="text-xs font-semibold text-slate-400 dark:text-slate-500 block mb-4 md:mb-6">Delivery area</span>
+                            <span className="text-xs font-semibold text-slate-500 dark:text-slate-500 block mb-4 md:mb-6">Delivery area</span>
                             <h2 className="text-3xl sm:text-3xl md:text-3xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight">Shipping <span className="font-normal">Network.</span></h2>
                         </div>
-                        <p className="text-slate-500 dark:text-slate-400 max-w-sm text-xs leading-relaxed font-semibold text-left md:text-right">
+                        <p className="text-slate-500 dark:text-slate-400 max-w-sm text-sm leading-relaxed font-semibold text-left md:text-right">
                             Delivering genuine electronics and lifestyle <br className="hidden sm:inline" /> products across all 16 regions of Ghana.
                         </p>
                     </div>
@@ -397,7 +397,7 @@ export default function ContactPageContent() {
                                 className="flex items-center gap-4 sm:gap-6 p-6 sm:p-8 bg-white dark:bg-slate-950 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors cursor-default group"
                             >
                                 <div className="w-2 h-2 rounded-full bg-brand-emerald shadow-[0_0_10px_rgba(0,107,90,0.5)]" />
-                                <span className="text-xs font-semibold text-slate-400 dark:text-slate-500 group-hover:text-slate-900 dark:group-hover:text-white transition-colors">{region}</span>
+                                <span className="text-xs font-semibold text-slate-500 dark:text-slate-500 group-hover:text-slate-900 dark:group-hover:text-white transition-colors">{region}</span>
                             </motion.div>
                         ))}
                     </div>
@@ -408,9 +408,9 @@ export default function ContactPageContent() {
             <section className="py-16 md:py-28 bg-white dark:bg-slate-950">
                 <div className="max-w-4xl mx-auto px-4 sm:px-6 md:px-10">
                     <div className="text-center mb-16 md:mb-20">
-                        <span className="text-xs font-semibold text-slate-400 dark:text-slate-500 block mb-4 sm:mb-6 underline decoration-slate-200 dark:decoration-slate-800 underline-offset-8 text-center">FAQ</span>
+                        <span className="text-xs font-semibold text-slate-500 dark:text-slate-500 block mb-4 sm:mb-6 underline decoration-slate-200 dark:decoration-slate-800 underline-offset-8 text-center">FAQ</span>
                         <h2 className="text-3xl sm:text-3xl md:text-3xl font-bold mb-4 sm:mb-6 tracking-tight text-slate-900 dark:text-white">Your <span className="font-normal">Questions.</span></h2>
-                        <p className="text-slate-500 dark:text-slate-400 font-medium text-xs text-center mt-4 sm:mt-8">Quick access to common shipping and order questions.</p>
+                        <p className="text-slate-500 dark:text-slate-400 font-medium text-sm text-center mt-4 sm:mt-8">Quick access to common shipping and order questions.</p>
                     </div>
  
                     <div className="space-y-0 border-t border-slate-200 dark:border-slate-800">
@@ -429,7 +429,7 @@ export default function ContactPageContent() {
                                         </div>
                                     ) : (
                                         <div className="w-8 h-8 rounded-full border border-slate-200 dark:border-slate-800 flex items-center justify-center group-hover:border-slate-900 dark:group-hover:border-white transition-all shrink-0 ml-4">
-                                            <ChevronDown className="w-4 h-4 text-slate-400 dark:text-slate-600 group-hover:text-slate-900 dark:group-hover:text-white" strokeWidth={1.5} />
+                                            <ChevronDown className="w-4 h-4 text-slate-500 dark:text-slate-400 group-hover:text-slate-900 dark:group-hover:text-white" strokeWidth={1.5} />
                                         </div>
                                     )}
                                 </button>

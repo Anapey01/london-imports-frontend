@@ -101,7 +101,7 @@ export default function DeliveryFeedContent() {
                                 {/* Hover overlay for caption */}
                                 <div className="absolute inset-0 bg-slate-950/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
                                     {photo.caption && (
-                                        <p className="text-xs font-semibold text-white">
+                                        <p className="text-sm font-semibold text-white">
                                             {photo.caption}
                                         </p>
                                     )}
@@ -115,9 +115,9 @@ export default function DeliveryFeedContent() {
                 ) : (
                     /* Empty State */
                     <div className="max-w-md mx-auto py-20 text-center border border-dashed border-border-standard rounded-3xl bg-primary-surface/20">
-                        <Package className="w-12 h-12 text-content-secondary/35 mx-auto mb-4" />
+                        <Package className="w-12 h-12 text-content-secondary mx-auto mb-4" />
                         <h3 className="text-sm font-semibold text-content-primary mb-2">No photos loaded</h3>
-                        <p className="text-xs text-content-secondary max-w-[280px] mx-auto leading-relaxed">
+                        <p className="text-sm text-content-secondary max-w-[280px] mx-auto leading-relaxed">
                             Logistics feed is updating shortly. Check back soon for the latest shipment photos.
                         </p>
                     </div>
@@ -165,7 +165,7 @@ export default function DeliveryFeedContent() {
 
                         {lightboxImage.caption && (
                             <div className="mt-4 px-6 py-2.5 bg-slate-900/80 backdrop-blur-md border border-white/5 text-center rounded-xl">
-                                <p className="text-xs font-semibold text-white">
+                                <p className="text-sm font-semibold text-white">
                                     {lightboxImage.caption}
                                 </p>
                             </div>

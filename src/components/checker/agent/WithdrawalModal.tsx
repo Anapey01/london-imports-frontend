@@ -60,7 +60,7 @@ export default function WithdrawalModal({
           <form onSubmit={handlePayoutSubmit} className="space-y-4">
             {/* Payout amount */}
             <div>
-              <label className="block text-xs font-bold text-content-primary mb-1.5">
+              <label className="block text-sm font-bold text-content-primary mb-1.5">
                 Amount to Withdraw (GH₵) <span className="text-red-500">*</span>
               </label>
               <input
@@ -74,7 +74,7 @@ export default function WithdrawalModal({
                 placeholder="Minimum GH₵ 1.00"
                 className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-emerald/20"
               />
-              <p className="mt-1 text-xs text-content-secondary font-semibold">
+              <p className="mt-1 text-sm text-content-secondary font-semibold">
                 Must be at least GH₵ 1.00
               </p>
             </div>
@@ -82,7 +82,7 @@ export default function WithdrawalModal({
             {/* Mobile Money Details */}
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold text-content-primary mb-1.5">
+                <label className="block text-sm font-bold text-content-primary mb-1.5">
                   MoMo network <span className="text-red-500">*</span>
                 </label>
                 <select
@@ -97,7 +97,7 @@ export default function WithdrawalModal({
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-content-primary mb-1.5">
+                <label className="block text-sm font-bold text-content-primary mb-1.5">
                   Recipient number <span className="text-red-500">*</span>
                 </label>
                 <input

@@ -80,7 +80,7 @@ export default function RetrieveVouchersModal({
           <h3 className="text-xl sm:text-2xl font-semibold text-content-primary mb-2 pr-8 tracking-tight">
             {retrieveStep === 'results' ? 'Your Results Checkers' : 'Retrieve Checkers'}
           </h3>
-          <p className="text-content-secondary text-xs leading-relaxed mb-5">
+          <p className="text-content-secondary text-sm leading-relaxed mb-5">
             {retrieveStep === 'email' && 'Enter your email address. We will send a 6-digit verification code to retrieve your vouchers securely.'}
             {retrieveStep === 'otp' && (
               <span>
@@ -104,7 +104,7 @@ export default function RetrieveVouchersModal({
           {retrieveStep === 'email' && (
             <form onSubmit={handleSendOtp} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-content-secondary mb-1.5">
+                <label className="block text-sm font-semibold text-content-secondary mb-1.5">
                   Purchased email address <span className="text-red-500">*</span>
                 </label>
                 <div className="flex flex-col sm:flex-row gap-2">
@@ -143,7 +143,7 @@ export default function RetrieveVouchersModal({
           {retrieveStep === 'otp' && (
             <form onSubmit={handleVerifyOtp} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-content-secondary mb-1.5">
+                <label className="block text-sm font-semibold text-content-secondary mb-1.5">
                   Enter 6-digit verification code <span className="text-red-500">*</span>
                 </label>
                 <div className="flex flex-col sm:flex-row gap-2">
@@ -214,7 +214,7 @@ export default function RetrieveVouchersModal({
               </div>
               
               {history.length === 0 ? (
-                <p className="text-center py-6 text-xs text-content-secondary font-bold">
+                <p className="text-center py-6 text-sm text-content-secondary font-bold">
                   No checkers found for this email.
                 </p>
               ) : (

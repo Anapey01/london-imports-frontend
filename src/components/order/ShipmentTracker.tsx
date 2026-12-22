@@ -75,7 +75,7 @@ export default function ShipmentTracker({ currentState }: ShipmentTrackerProps) 
     return (
         <div className="w-full">
             {/* Minimal Pipeline Header */}
-            <div className="flex items-center justify-between mb-8 opacity-60">
+            <div className="flex items-center justify-between mb-8 ">
                 <div className="flex items-center gap-2">
                     <Globe size={12} className="text-emerald-700 dark:text-emerald-500" />
                     <span className="text-xs font-semibold text-slate-900 dark:text-white">
@@ -112,10 +112,10 @@ export default function ShipmentTracker({ currentState }: ShipmentTrackerProps) 
                             <div key={milestone.key} className="flex flex-col items-center flex-1 group">
                                 {/* The Dot/Icon Node */}
                                 <div className={`
-                                    w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-500 mb-4
-                                    ${isActive ? 'bg-slate-950 dark:bg-white text-white dark:text-slate-950 shadow-lg scale-110 ring-4 ring-emerald-500/10' : 
-                                      isCompleted ? 'bg-emerald-500 text-white' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-300'}
-                                `}>
+ w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-500 mb-4
+ ${isActive ? 'bg-slate-950 dark:bg-white text-white dark:text-slate-950 shadow-lg scale-110 ring-4 ring-emerald-500/10' : 
+                                      isCompleted ? 'bg-emerald-500 text-white' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-500'}
+ `}>
                                     {isCompleted ? (
                                         <CheckCircle2 size={16} />
                                     ) : (
@@ -125,10 +125,10 @@ export default function ShipmentTracker({ currentState }: ShipmentTrackerProps) 
 
                                 {/* Labels - High Density */}
                                 <div className="text-center px-2">
-                                    <h4 className={`text-xs font-semibold tracking-tight leading-tight transition-colors mb-1 ${isPast ? 'text-slate-900 dark:text-white' : 'text-slate-300'}`}>
+                                    <h4 className={`text-xs font-semibold tracking-tight leading-tight transition-colors mb-1 ${isPast ? 'text-slate-900 dark:text-white' : 'text-slate-500'}`}>
                                         {milestone.label}
                                     </h4>
-                                    <p className={`text-xs font-bold opacity-60 ${isActive ? 'text-emerald-700 dark:text-emerald-500 opacity-100' : 'text-slate-400'}`}>
+                                    <p className={`text-sm font-bold ${isActive ? 'text-emerald-700 dark:text-emerald-500 opacity-100' : 'text-slate-500'}`}>
                                         {milestone.sublabel}
                                     </p>
                                 </div>

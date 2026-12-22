@@ -174,7 +174,7 @@ export default function NotificationCenter({
         {/* Discreet Test Trigger for Active Mode */}
         {isGranted && (
           <div className="pt-1 flex items-center justify-between border-t border-slate-200 dark:border-slate-800/80">
-            <span className="text-xs text-slate-400 dark:text-slate-500 font-medium">
+            <span className="text-xs text-slate-500 dark:text-slate-500 font-medium">
               Want to check notifications?
             </span>
             <button
@@ -225,10 +225,10 @@ export default function NotificationCenter({
           ].map((item) => (
             <div key={item.id} className="flex items-center justify-between py-3 first:pt-1 last:pb-1">
               <div>
-                <p className="text-xs font-bold text-slate-900 dark:text-white">
+                <p className="text-sm font-bold text-slate-900 dark:text-white">
                   {item.label}
                 </p>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-sm text-slate-500 dark:text-slate-400">
                   {item.desc}
                 </p>
               </div>

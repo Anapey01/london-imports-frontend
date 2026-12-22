@@ -16,7 +16,7 @@ export default function DownloadPage() {
             <div className="w-full max-w-md">
                 {/* Minimal Header */}
                 <header className="mb-10">
-                    <div className="flex items-center gap-3 mb-6 opacity-60">
+                    <div className="flex items-center gap-3 mb-6 ">
                         <div className="h-px w-8 bg-content-primary" />
                         <span className="text-xs font-semibold text-content-primary">
                             Official mobile application
@@ -40,7 +40,7 @@ export default function DownloadPage() {
                         className="flex items-center justify-between w-full p-5 bg-slate-900 text-white dark:bg-white dark:text-slate-900 hover:opacity-90 transition-opacity rounded-lg shadow-sm"
                     >
                         <div className="text-left">
-                            <span className="text-xs font-semibold block opacity-70 mb-0.5">
+                            <span className="text-xs font-semibold block mb-0.5">
                                 Android Package (APK)
                             </span>
                             <span className="text-base font-semibold tracking-wide">

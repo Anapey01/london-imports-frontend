@@ -80,7 +80,7 @@ export default function ConciergeProductRow({
                         sizes="56px"
                     />
                 ) : (
-                    <div className="w-full h-full flex items-center justify-center text-slate-400">
+                    <div className="w-full h-full flex items-center justify-center text-slate-500">
                         <Package className="w-5 h-5" strokeWidth={1.5} />
                     </div>
                 )}
@@ -102,7 +102,7 @@ export default function ConciergeProductRow({
                         {formatPrice(product.price)}
                     </span>
                     {product.is_preorder ? (
-                        <span className="text-xs font-medium tracking-wide text-slate-400 dark:text-slate-500">
+                        <span className="text-xs font-medium tracking-wide text-slate-500 dark:text-slate-500">
                             Pre-order
                         </span>
                     ) : (

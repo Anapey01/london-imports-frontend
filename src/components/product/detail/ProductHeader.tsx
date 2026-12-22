@@ -19,14 +19,14 @@ export function ProductHeader({ product, currentPrice, effectiveRating }: Produc
                         href={`/store/${product.vendor.slug}`}
                         className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white transition-colors group"
                     >
-                        <Store className="w-3.5 h-3.5 text-slate-400 group-hover:text-slate-900 dark:group-hover:text-white" />
+                        <Store className="w-3.5 h-3.5 text-slate-500 group-hover:text-slate-900 dark:group-hover:text-white" />
                         <span>Sold by {product.vendor.business_name}</span>
                         {product.vendor.is_verified && (
                             <CheckCircle2 className="w-3 h-3 text-emerald-500 shrink-0" />
                         )}
                     </Link>
                 ) : (
-                    <span className="text-xs font-semibold text-content-secondary opacity-60">Original Product / London&apos;s</span>
+                    <span className="text-xs font-semibold text-content-secondary ">Original Product / London&apos;s</span>
                 )}
                 {product.is_discreet && (
                     <div className="bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 rounded-full flex items-center gap-2">
@@ -39,7 +39,7 @@ export function ProductHeader({ product, currentPrice, effectiveRating }: Produc
                 {cleanProductName(product)}
             </h1>
             {product.subtitle && (
-                <p className="text-xs lg:text-sm font-medium text-content-secondary opacity-60 mt-1">
+                <p className="text-xs lg:text-sm font-medium text-content-secondary mt-1">
                     {product.subtitle}
                 </p>
             )}
@@ -48,7 +48,7 @@ export function ProductHeader({ product, currentPrice, effectiveRating }: Produc
                 <span className="text-2xl sm:text-3xl lg:text-3xl font-medium text-content-primary tabular-nums leading-tight">
                     {formatPrice(currentPrice)}
                 </span>
-                <span className="text-xs font-semibold text-brand-emerald mb-0.5 opacity-60">
+                <span className="text-xs font-semibold text-brand-emerald mb-0.5 ">
                     Minus shipping
                 </span>
                 

@@ -18,12 +18,12 @@ export default function TermsPage() {
                     <div className="w-12 h-px bg-slate-900 dark:bg-white mb-10" />
                     <div className="flex flex-col md:flex-row justify-between items-end gap-10">
                         <div className="max-w-2xl">
-                            <span className="text-xs font-semibold text-slate-300 dark:text-slate-500 block mb-4">Legal Information / Terms</span>
+                            <span className="text-xs font-semibold text-slate-500 dark:text-slate-500 block mb-4">Legal Information / Terms</span>
                             <h1 className="text-3xl md:text-3xl font-bold text-slate-900 dark:text-white leading-tight">
                                 Terms <span className="font-normal">& Conditions.</span>
                             </h1>
                         </div>
-                        <p className="text-slate-400 dark:text-slate-500 text-xs max-w-sm leading-relaxed text-right font-semibold">
+                        <p className="text-slate-500 dark:text-slate-500 text-sm max-w-sm leading-relaxed text-right font-semibold">
                             London&apos;s Imports: How we work. <br /> Transparency and security guaranteed.
                         </p>
                     </div>
@@ -87,7 +87,7 @@ export default function TermsPage() {
                         <p className="text-slate-500 dark:text-slate-400 leading-relaxed font-medium">For any inquiries, please contact our support team via our verified WhatsApp or business email.</p>
                     </section>
 
-                    <p className="text-xs font-semibold text-slate-300 dark:text-slate-600 mt-20 border-t border-slate-50 dark:border-slate-900 pt-10">Last updated: January 2026</p>
+                    <p className="text-sm font-semibold text-slate-500 dark:text-slate-400 mt-20 border-t border-slate-50 dark:border-slate-900 pt-10">Last updated: January 2026</p>
                 </div>
             </div>
         </div>

@@ -231,7 +231,7 @@ export default function VendorRegisterPage() {
                                                 ? 'bg-emerald-600 text-white'
                                                 : isActive
                                                 ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 ring-4 ring-slate-100 dark:ring-slate-800'
-                                                : 'bg-slate-100 text-slate-400 dark:bg-slate-800 dark:text-slate-500'
+                                                : 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-500'
                                         }`}
                                     >
                                         {isCompleted ? <Check className="w-4 h-4 stroke-[3]" /> : step.id}
@@ -242,7 +242,7 @@ export default function VendorRegisterPage() {
                                                 ? 'text-slate-900 dark:text-white'
                                                 : isCompleted
                                                 ? 'text-emerald-600 dark:text-emerald-400'
-                                                : 'text-slate-400 dark:text-slate-500'
+                                                : 'text-slate-500 dark:text-slate-500'
                                         }`}
                                     >
                                         {step.name}

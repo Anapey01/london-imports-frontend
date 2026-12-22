@@ -62,7 +62,7 @@ export default function ConciergeOrderCard({
             {/* Header: Order Ref + Quiet Pill */}
             <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-1.5 min-w-0">
-                    <Package className="w-3.5 h-3.5 text-slate-400 shrink-0" strokeWidth={1.5} />
+                    <Package className="w-3.5 h-3.5 text-slate-500 shrink-0" strokeWidth={1.5} />
                     <span className="font-medium text-xs text-slate-800 dark:text-slate-200 truncate">
                         #{order.order_number}
                     </span>
@@ -91,7 +91,7 @@ export default function ConciergeOrderCard({
                     </div>
                 )}
 
-                <div className="flex items-center gap-1.5 text-sm text-slate-400 dark:text-slate-500">
+                <div className="flex items-center gap-1.5 text-sm text-slate-500 dark:text-slate-500">
                     {order.delivery_window && <span>Est: {order.delivery_window}</span>}
                     {order.delivery_window && <span>•</span>}
                     <span>Total: {formatPrice(order.total)}</span>

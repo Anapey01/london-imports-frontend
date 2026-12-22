@@ -81,7 +81,7 @@ export default function BuyCheckerModal({ hook }: BuyCheckerModalProps) {
           <form onSubmit={handleBuySubmit} className="space-y-3">
             {/* Select Type */}
             <div>
-              <label className="block text-xs font-bold text-content-primary mb-1.5">
+              <label className="block text-sm font-bold text-content-primary mb-1.5">
                 Select checker type <span className="text-red-500">*</span>
               </label>
               <select
@@ -97,7 +97,7 @@ export default function BuyCheckerModal({ hook }: BuyCheckerModalProps) {
             {/* Quantity & Total Price */}
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold text-content-primary mb-1.5">
+                <label className="block text-sm font-bold text-content-primary mb-1.5">
                   Quantity <span className="text-red-500">*</span>
                 </label>
                 <div className="flex items-center border border-slate-200 dark:border-slate-700 rounded-lg bg-slate-50 dark:bg-slate-900 h-[42px]">
@@ -132,7 +132,7 @@ export default function BuyCheckerModal({ hook }: BuyCheckerModalProps) {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-content-primary mb-1.5">
+                <label className="block text-sm font-bold text-content-primary mb-1.5">
                   Total amount
                 </label>
                 <div className="h-[42px] border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 flex items-center px-4">
@@ -145,7 +145,7 @@ export default function BuyCheckerModal({ hook }: BuyCheckerModalProps) {
 
             {/* Email Address */}
             <div>
-              <label className="block text-xs font-bold text-content-primary mb-1.5">
+              <label className="block text-sm font-bold text-content-primary mb-1.5">
                 Email address <span className="text-red-500">*</span>
               </label>
               <input
@@ -155,7 +155,7 @@ export default function BuyCheckerModal({ hook }: BuyCheckerModalProps) {
                 placeholder="your.email@example.com"
                 className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 rounded-lg px-4 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-emerald/20 focus:border-brand-emerald transition-all"
               />
-              <p className="text-xs text-content-secondary mt-1">
+              <p className="text-sm text-content-secondary mt-1">
                 Your checker pins & serials will be sent to this email address.
               </p>
             </div>
@@ -189,7 +189,7 @@ export default function BuyCheckerModal({ hook }: BuyCheckerModalProps) {
               >
                 {loading ? 'Processing...' : 'Proceed to pay with MoMo'}
               </button>
-              <p className="text-xs text-content-secondary text-center leading-tight pt-2">
+              <p className="text-sm text-content-secondary text-center leading-tight pt-2">
                 Independent voucher retailer. Not affiliated with WAEC. Check results at{' '}
                 <a href="https://ghana.waecdirect.org" target="_blank" rel="noopener noreferrer" className="underline font-bold text-brand-emerald">
                   ghana.waecdirect.org

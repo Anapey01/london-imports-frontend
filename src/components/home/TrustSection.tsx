@@ -144,7 +144,7 @@ export default function TrustSection() {
                             {stats && stats.orders_fulfilled != null ? `${stats.orders_fulfilled.toLocaleString()}+` : "—"}
                         </p>
                         <h3 className="text-xs font-semibold text-content-primary">Successful shipments</h3>
-                        <p className="text-xs text-content-secondary leading-tight">Consolidated air and sea cargo delivered to Accra & Kumasi.</p>
+                        <p className="text-sm text-content-secondary leading-tight">Consolidated air and sea cargo delivered to Accra & Kumasi.</p>
                     </div>
 
                     <div className="space-y-2">
@@ -152,7 +152,7 @@ export default function TrustSection() {
                             {stats && stats.years_in_operation != null ? `${stats.years_in_operation}+ Years` : "—"}
                         </p>
                         <h3 className="text-xs font-semibold text-content-primary">In active operation</h3>
-                        <p className="text-xs text-content-secondary leading-tight">Providing reliable logistic links and sourcing hubs since 2022.</p>
+                        <p className="text-sm text-content-secondary leading-tight">Providing reliable logistic links and sourcing hubs since 2022.</p>
                     </div>
 
                     <div className="space-y-2">
@@ -160,7 +160,7 @@ export default function TrustSection() {
                             {stats && stats.verified_vendors != null ? `${stats.verified_vendors}+` : "—"}
                         </p>
                         <h3 className="text-xs font-semibold text-content-primary">Verified factories</h3>
-                        <p className="text-xs text-content-secondary leading-tight">Direct relationship with authenticated global manufacturers.</p>
+                        <p className="text-sm text-content-secondary leading-tight">Direct relationship with authenticated global manufacturers.</p>
                     </div>
 
                     <div className="space-y-2">
@@ -168,7 +168,7 @@ export default function TrustSection() {
                             {stats && stats.authenticity_rate != null ? `${stats.authenticity_rate}%` : "—"}
                         </p>
                         <h3 className="text-xs font-semibold text-content-primary">Authenticity rate</h3>
-                        <p className="text-xs text-content-secondary leading-tight">Visual quality check and inventory match at our international sorting hubs.</p>
+                        <p className="text-sm text-content-secondary leading-tight">Visual quality check and inventory match at our international sorting hubs.</p>
                     </div>
                 </div>
 
@@ -260,7 +260,7 @@ export default function TrustSection() {
                                 <Shield className="w-5 h-5 text-content-primary" strokeWidth={1.5} />
                             </div>
                             <h3 className="text-lg font-bold text-content-primary">Third-party audited trust</h3>
-                            <p className="text-xs text-content-secondary leading-relaxed">
+                            <p className="text-sm text-content-secondary leading-relaxed">
                                 Don&apos;t just take our word for it. We maintain direct, publicly auditable customer profiles on global review aggregators. Check real customer feedback.
                             </p>
                         </div>
@@ -277,7 +277,7 @@ export default function TrustSection() {
                                 </div>
                                 <div className="text-left">
                                     <h4 className="text-xs font-semibold text-[#00b67a]">Trustpilot review</h4>
-                                    <p className="text-xs text-content-secondary font-bold tracking-tight">Audit our independent score</p>
+                                    <p className="text-sm text-content-secondary font-bold tracking-tight">Audit our independent score</p>
                                 </div>
                             </div>
                             <div className="w-8 h-8 rounded-full border border-[#00b67a]/20 flex items-center justify-center group-hover:bg-[#00b67a] group-hover:text-white transition-all">
@@ -297,7 +297,7 @@ export default function TrustSection() {
                                 </div>
                                 <div className="text-left">
                                     <h4 className="text-xs font-semibold text-content-primary">Google Maps location</h4>
-                                    <p className="text-xs text-content-secondary font-bold tracking-tight">Visit our Danfa, Accra hub</p>
+                                    <p className="text-sm text-content-secondary font-bold tracking-tight">Visit our Danfa, Accra hub</p>
                                 </div>
                             </div>
                             <div className="w-8 h-8 rounded-full border border-border-standard flex items-center justify-center group-hover:bg-content-primary transition-all">
@@ -319,7 +319,7 @@ export default function TrustSection() {
                         <h3 className="text-xl md:text-2xl font-bold tracking-tight text-content-primary font-sans">
                             Real-World <span className="font-normal text-brand-emerald">Delivery proof</span>
                         </h3>
-                        <p className="text-xs text-content-secondary leading-relaxed font-medium">
+                        <p className="text-sm text-content-secondary leading-relaxed font-medium">
                             Live shipping updates. View weekly air and sea cargo arrivals at our Accra & Kumasi hubs.
                         </p>
                     </div>

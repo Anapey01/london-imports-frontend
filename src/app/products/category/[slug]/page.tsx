@@ -116,7 +116,7 @@ export default async function CategoryPage({ params }: Props) {
 
                 <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-12 md:py-20 relative z-10">
                     {/* Minimalist Breadcrumbs */}
-                    <nav className="flex items-center text-xs font-bold text-slate-300 mb-6 overflow-x-auto whitespace-nowrap no-scrollbar">
+                    <nav className="flex items-center text-xs font-bold text-slate-500 mb-6 overflow-x-auto whitespace-nowrap no-scrollbar">
                         <Link href="/" className="hover:text-slate-900 transition-colors">
                             Home
                         </Link>
@@ -132,7 +132,7 @@ export default async function CategoryPage({ params }: Props) {
                         <div className="space-y-3">
                             <h1 className="text-3xl md:text-3xl font-bold text-slate-950 tracking-tight leading-tight">
                                 {category.name}
-                                <div className="mt-1 text-xl md:text-2xl font-light text-slate-300 tracking-normal flex items-center gap-2">
+                                <div className="mt-1 text-xl md:text-2xl font-light text-slate-500 tracking-normal flex items-center gap-2">
                                     <div className="h-px w-6 bg-slate-100" /> Collection
                                 </div>
                             </h1>
@@ -141,7 +141,7 @@ export default async function CategoryPage({ params }: Props) {
                             <span className="text-xs font-semibold text-slate-900 border-b border-emerald-500/20 pb-0.5 mb-2">
                                 Exclusive access
                             </span>
-                            <p className="text-[13px] md:text-right text-slate-400 font-medium max-w-[240px] leading-relaxed">
+                            <p className="text-[13px] md:text-right text-slate-500 font-medium max-w-[240px] leading-relaxed">
                                 Professional logistics and doorstep delivery across <span className="text-slate-900 font-semibold">Ghana</span>.
                             </p>
                         </div>
@@ -159,7 +159,7 @@ export default async function CategoryPage({ params }: Props) {
                                 {products.length} PRODUCTS
                             </div>
                             <div className="hidden sm:block h-px flex-1 bg-slate-100/50" />
-                            <div className="text-xs font-bold text-slate-300">
+                            <div className="text-xs font-bold text-slate-500">
                                 Updated arrivals
                             </div>
                         </div>
@@ -178,10 +178,10 @@ export default async function CategoryPage({ params }: Props) {
                 ) : (
                     <div className="py-20 text-center bg-white rounded-[2.5rem] border border-slate-50 shadow-sm px-6 max-w-2xl mx-auto">
                          <div className="w-16 h-16 bg-slate-50 rounded-full flex items-center justify-center mx-auto mb-8">
-                            <Package className="w-6 h-6 text-slate-200" strokeWidth={1.5} />
+                            <Package className="w-6 h-6 text-slate-500" strokeWidth={1.5} />
                         </div>
                         <h2 className="text-xl font-bold text-slate-950 mb-4 leading-tight">Arriving soon</h2>
-                        <p className="text-slate-400 mb-10 leading-relaxed text-[15px] font-light max-w-md mx-auto">
+                        <p className="text-slate-500 mb-10 leading-relaxed text-[15px] max-w-md mx-auto">
                             The <span className="font-semibold text-slate-900">{category.name}</span> collection is currently in transit from our mainland suppliers. New drops every week.
                         </p>
                         <div className="flex flex-col sm:flex-row gap-3 justify-center items-center">
@@ -193,7 +193,7 @@ export default async function CategoryPage({ params }: Props) {
                             </Link>
                             <Link 
                                 href="/products" 
-                                className="text-slate-300 px-8 py-4 rounded-xl font-bold hover:text-slate-950 transition-all active:scale-95 text-xs"
+                                className="text-slate-500 px-8 py-4 rounded-xl font-bold hover:text-slate-950 transition-all active:scale-95 text-xs"
                             >
                                 Browse all
                             </Link>
@@ -240,7 +240,7 @@ export default async function CategoryPage({ params }: Props) {
                             >
                                 Direct sourcing links
                             </div>
-                            <p className="text-slate-400 text-xs md:text-sm font-light leading-relaxed max-w-[240px]">
+                            <p className="text-slate-400 text-xs md:text-sm leading-relaxed max-w-[240px]">
                                 We source straight from global manufacturing hubs at wholesale rates.
                             </p>
                         </div>
@@ -258,7 +258,7 @@ export default async function CategoryPage({ params }: Props) {
                             >
                                 Hassle-free shipping
                             </div>
-                            <p className="text-slate-400 text-xs md:text-sm font-light leading-relaxed max-w-[240px]">
+                            <p className="text-slate-400 text-xs md:text-sm leading-relaxed max-w-[240px]">
                                 No port drama. We handle customs and deliver straight to your doorstep.
                             </p>
                         </div>
@@ -276,7 +276,7 @@ export default async function CategoryPage({ params }: Props) {
                             >
                                 Pay in GHS
                             </div>
-                            <p className="text-slate-400 text-xs md:text-sm font-light leading-relaxed max-w-[240px]">
+                            <p className="text-slate-400 text-xs md:text-sm leading-relaxed max-w-[240px]">
                                 Pay with MTN or Vodafone MoMo. No international credit card needed.
                             </p>
                         </div>

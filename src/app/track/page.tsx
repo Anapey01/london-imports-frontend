@@ -286,11 +286,11 @@ function TrackOrderContent() {
 
                 {/* Hero / Search Section */}
                 <div className="text-center space-y-3">
-                    <span className="text-xs text-slate-400 dark:text-slate-500 block">
+                    <span className="text-xs text-slate-500 dark:text-slate-500 block">
                         Global logistics & tracking
                     </span>
                     <h1 className="text-3xl sm:text-3xl md:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
-                        Track your shipment<span className="text-slate-400 font-light">.</span>
+                        Track your shipment<span className="text-slate-500 font-light">.</span>
                     </h1>
                     <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto leading-relaxed">
                         Enter your order number to track verified milestones from international suppliers to your doorstep in Ghana.
@@ -300,7 +300,7 @@ function TrackOrderContent() {
                     <div className="pt-4 max-w-xl mx-auto">
                         <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-2.5">
                             <div className="relative flex-1">
-                                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 text-sm">#</span>
+                                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-500 text-sm">#</span>
                                 <input
                                     type="text"
                                     value={orderNumber}
@@ -361,13 +361,13 @@ function TrackOrderContent() {
                                         <button
                                             type="button"
                                             onClick={handleCopy}
-                                            className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"
+                                            className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors"
                                             title="Copy order number"
                                         >
                                             {copied ? <Check size={12} className="text-slate-900 dark:text-white" /> : <Copy size={12} />}
                                         </button>
                                     </div>
-                                    <p className="text-xs text-slate-400">
+                                    <p className="text-sm text-slate-500">
                                         Live shipment dossier
                                     </p>
                                 </div>
@@ -379,25 +379,25 @@ function TrackOrderContent() {
                             {/* Summary Metrics Row */}
                             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                                 <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800/80 bg-slate-50/60 dark:bg-slate-900/40">
-                                    <span className="text-xs text-slate-400 block mb-1">Status</span>
+                                    <span className="text-xs text-slate-500 block mb-1">Status</span>
                                     <p className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">
                                         {trackingData.state_display}
                                     </p>
                                 </div>
                                 <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800/80 bg-slate-50/60 dark:bg-slate-900/40">
-                                    <span className="text-xs text-slate-400 block mb-1">Expected delivery</span>
+                                    <span className="text-xs text-slate-500 block mb-1">Expected delivery</span>
                                     <p className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
                                         {trackingData.delivery_window || 'To be confirmed'}
                                     </p>
                                 </div>
                                 <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800/80 bg-slate-50/60 dark:bg-slate-900/40">
-                                    <span className="text-xs text-slate-400 block mb-1">Total value</span>
+                                    <span className="text-xs text-slate-500 block mb-1">Total value</span>
                                     <p className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
                                         ₵{totalAmount.toLocaleString()}
                                     </p>
                                 </div>
                                 <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800/80 bg-slate-50/60 dark:bg-slate-900/40">
-                                    <span className="text-xs text-slate-400 block mb-1">Balance due</span>
+                                    <span className="text-xs text-slate-500 block mb-1">Balance due</span>
                                     <p className={`text-xs sm:text-sm font-bold ${balanceDue > 0 ? 'text-amber-600 dark:text-amber-400' : 'text-slate-900 dark:text-white'}`}>
                                         ₵{balanceDue.toLocaleString()}
                                     </p>
@@ -409,7 +409,7 @@ function TrackOrderContent() {
                                 <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4 p-4 rounded-xl border border-amber-200/80 dark:border-amber-900/40 bg-amber-50/50 dark:bg-amber-950/20">
                                     <div className="flex items-center gap-3">
                                         <Clock size={16} className="text-amber-600 dark:text-amber-400 shrink-0" />
-                                        <p className="text-xs text-amber-900 dark:text-amber-200">
+                                        <p className="text-sm text-amber-900 dark:text-amber-200">
                                             There is an outstanding balance of <span className="font-bold">₵{balanceDue.toLocaleString()}</span> for this shipment.
                                         </p>
                                     </div>
@@ -428,7 +428,7 @@ function TrackOrderContent() {
                                     <button
                                         type="button"
                                         onClick={() => setShowCancelModal(true)}
-                                        className="text-xs text-slate-400 hover:text-red-500 transition-colors"
+                                        className="text-xs text-slate-500 hover:text-red-500 transition-colors"
                                     >
                                         Request order cancellation
                                     </button>
@@ -441,12 +441,12 @@ function TrackOrderContent() {
                             <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-6 sm:p-8 shadow-sm space-y-6">
                                 <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4">
                                     <div className="flex items-center gap-2.5">
-                                        <Flag className="w-4 h-4 text-slate-400" />
+                                        <Flag className="w-4 h-4 text-slate-500" />
                                         <h3 className="text-xs text-slate-700 dark:text-slate-200">
                                             Delivery milestones
                                         </h3>
                                     </div>
-                                    <span className="text-xs text-slate-400">
+                                    <span className="text-xs text-slate-500">
                                         Stage {currentStepIndex + 1} of {LIFECYCLE_STEPS.length}
                                     </span>
                                 </div>
@@ -474,7 +474,7 @@ function TrackOrderContent() {
                                                                 ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-950 shadow-sm'
                                                                 : isCurrent
                                                                 ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-950 ring-4 ring-slate-100 dark:ring-slate-800 shadow-md'
-                                                                : 'bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 text-slate-400 dark:text-slate-600'
+                                                                : 'bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400'
                                                         }`}
                                                     >
                                                         {isPassed ? (
@@ -484,12 +484,12 @@ function TrackOrderContent() {
                                                         )}
                                                     </div>
                                                     <p
-                                                        className={`text-xs leading-tight max-w-[90px] ${
+                                                        className={`text-sm leading-tight max-w-[90px] ${
                                                             isCurrent
                                                                 ? 'font-bold text-slate-900 dark:text-white'
                                                                 : isPassed
                                                                 ? 'text-slate-700 dark:text-slate-300'
-                                                                : 'text-slate-400 dark:text-slate-600'
+                                                                : 'text-slate-500 dark:text-slate-400'
                                                         }`}
                                                     >
                                                         {step.title}
@@ -514,7 +514,7 @@ function TrackOrderContent() {
                                                             ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-950 shadow-sm'
                                                             : isCurrent
                                                             ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-950 ring-4 ring-slate-100 dark:ring-slate-800 shadow-sm'
-                                                            : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-400 dark:text-slate-600'
+                                                            : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400'
                                                     }`}
                                                 >
                                                     {isPassed ? (
@@ -532,7 +532,7 @@ function TrackOrderContent() {
                                                                     ? 'font-bold text-slate-900 dark:text-white'
                                                                     : isPassed
                                                                     ? 'text-slate-800 dark:text-slate-200'
-                                                                    : 'text-slate-400 dark:text-slate-500'
+                                                                    : 'text-slate-500 dark:text-slate-500'
                                                             }`}
                                                         >
                                                             {step.title}
@@ -559,7 +559,7 @@ function TrackOrderContent() {
                             <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-6 sm:p-8 shadow-sm space-y-6">
                                 <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4">
                                     <div className="flex items-center gap-2.5">
-                                        <Package className="w-4 h-4 text-slate-400" />
+                                        <Package className="w-4 h-4 text-slate-500" />
                                         <h3 className="text-xs text-slate-700 dark:text-slate-200">
                                             Items in shipment
                                         </h3>
@@ -585,7 +585,7 @@ function TrackOrderContent() {
                                                             className="object-cover"
                                                         />
                                                     ) : (
-                                                        <div className="w-full h-full flex items-center justify-center text-slate-300 dark:text-slate-600">
+                                                        <div className="w-full h-full flex items-center justify-center text-slate-500 dark:text-slate-400">
                                                             <Package size={20} />
                                                         </div>
                                                     )}
@@ -606,7 +606,7 @@ function TrackOrderContent() {
                                                                 Color: {item.selected_color}
                                                             </span>
                                                         )}
-                                                        <span className="text-xs text-slate-400">
+                                                        <span className="text-xs text-slate-500">
                                                             Qty: {item.quantity}
                                                         </span>
                                                     </div>
@@ -629,7 +629,7 @@ function TrackOrderContent() {
                           (trackingData.state_logs && trackingData.state_logs.length > 0)) && (
                             <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-6 sm:p-8 shadow-sm space-y-6">
                                 <div className="flex items-center gap-2.5 border-b border-slate-200 dark:border-slate-800 pb-4">
-                                    <Clock className="w-4 h-4 text-slate-400" />
+                                    <Clock className="w-4 h-4 text-slate-500" />
                                     <h3 className="text-xs text-slate-700 dark:text-slate-200">
                                         Tracking history & logs
                                     </h3>
@@ -648,7 +648,7 @@ function TrackOrderContent() {
                                                     <h4 className="text-xs font-bold text-slate-900 dark:text-white">
                                                         {event.title}
                                                     </h4>
-                                                    <span className="text-xs text-slate-400">
+                                                    <span className="text-xs text-slate-500">
                                                         {new Date(event.timestamp).toLocaleString('en-GB', {
                                                             day: '2-digit',
                                                             month: 'short',
@@ -659,12 +659,12 @@ function TrackOrderContent() {
                                                     </span>
                                                 </div>
                                                 {event.description && (
-                                                    <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-1.5">
+                                                    <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-1.5">
                                                         {event.description}
                                                     </p>
                                                 )}
                                                 {event.location && (
-                                                    <p className="text-xs text-slate-400 inline-flex items-center gap-1">
+                                                    <p className="text-sm text-slate-500 inline-flex items-center gap-1">
                                                         <MapPin size={10} className="text-slate-500" />
                                                         {event.location}
                                                     </p>
@@ -679,7 +679,7 @@ function TrackOrderContent() {
                                                     <h4 className="text-xs font-bold text-slate-900 dark:text-white">
                                                         {log.to_state_display || 'Milestone Reached'}
                                                     </h4>
-                                                    <span className="text-xs text-slate-400">
+                                                    <span className="text-xs text-slate-500">
                                                         {new Date(log.created_at).toLocaleString('en-GB', {
                                                             day: '2-digit',
                                                             month: 'short',
@@ -745,7 +745,7 @@ function TrackOrderContent() {
                             <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">
                                 Cancel order?
                             </h3>
-                            <p className="text-xs text-slate-500 dark:text-slate-400 mb-6 leading-relaxed">
+                            <p className="text-sm text-slate-500 dark:text-slate-400 mb-6 leading-relaxed">
                                 Are you sure you want to cancel order <span className="font-bold text-slate-900 dark:text-white">#{trackingData.order_number}</span>? This action cannot be reversed.
                             </p>
                             <div className="flex gap-3">
@@ -777,9 +777,9 @@ export default function TrackOrderPage() {
     return (
         <Suspense fallback={
             <div className="min-h-screen bg-white dark:bg-slate-950 flex items-center justify-center p-6">
-                <div className="flex flex-col items-center gap-3 text-slate-400">
+                <div className="flex flex-col items-center gap-3 text-slate-500">
                     <Loader2 size={24} className="animate-spin" />
-                    <p className="text-xs">Loading logistics terminal...</p>
+                    <p className="text-sm">Loading logistics terminal...</p>
                 </div>
             </div>
         }>

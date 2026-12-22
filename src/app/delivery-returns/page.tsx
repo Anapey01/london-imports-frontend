@@ -19,7 +19,7 @@ export default function DeliveryReturnsPage() {
                     <div className="mb-16">
                         <div className="flex items-center gap-4 mb-8">
                             <div className="h-px w-12 bg-slate-900 dark:bg-white" />
-                            <span className="text-xs font-semibold text-slate-400 dark:text-slate-500">Policies / 04</span>
+                            <span className="text-xs font-semibold text-slate-500 dark:text-slate-500">Policies / 04</span>
                         </div>
                         <h1 className="text-3xl md:text-3xl font-bold leading-tight text-slate-900 dark:text-white mb-8">
                             Delivery & <span className="text-slate-500 dark:text-slate-400">returns policy.</span>
@@ -37,29 +37,29 @@ export default function DeliveryReturnsPage() {
             <section className="py-24 border-b border-slate-50 dark:border-slate-900 bg-slate-50/20 dark:bg-slate-900/10">
                 <div className="max-w-7xl mx-auto px-6">
                     <header className="mb-16">
-                        <span className="text-xs font-semibold text-slate-400 dark:text-slate-500 mb-4 block">Logistics zones</span>
+                        <span className="text-xs font-semibold text-slate-500 dark:text-slate-500 mb-4 block">Logistics zones</span>
                         <h2 className="text-3xl md:text-3xl font-bold text-slate-900 dark:text-white leading-tight">Local delivery timelines</h2>
                     </header>
 
                     <div className="grid md:grid-cols-3 gap-12 border-t border-slate-900 dark:border-slate-800 pt-16 mb-16">
                         <div className="space-y-4">
-                            <span className="text-xs font-semibold text-slate-400 dark:text-slate-500 block">Zone 01: Greater Accra & Tema</span>
+                            <span className="text-xs font-semibold text-slate-500 dark:text-slate-500 block">Zone 01: Greater Accra & Tema</span>
                             <h3 className="text-xl font-bold text-slate-900 dark:text-white">1 – 3 Business Days</h3>
-                            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
+                            <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
                                 Delivered to your door or available for self-pickup at our Accra operating hub.
                             </p>
                         </div>
                         <div className="space-y-4">
-                            <span className="text-xs font-semibold text-slate-400 dark:text-slate-500 block">Zone 02: Regional Capitals</span>
+                            <span className="text-xs font-semibold text-slate-500 dark:text-slate-500 block">Zone 02: Regional Capitals</span>
                             <h3 className="text-xl font-bold text-slate-900 dark:text-white">3 – 5 Business Days</h3>
-                            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
+                            <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
                                 Forwarded to main regional transit stations for client collection or regional delivery.
                             </p>
                         </div>
                         <div className="space-y-4">
-                            <span className="text-xs font-semibold text-slate-400 dark:text-slate-500 block">Zone 03: Remote Areas</span>
+                            <span className="text-xs font-semibold text-slate-500 dark:text-slate-500 block">Zone 03: Remote Areas</span>
                             <h3 className="text-xl font-bold text-slate-900 dark:text-white">5 – 7 Business Days</h3>
-                            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
+                            <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
                                 Handled through secondary logistics networks. Delivery dates depend on carrier schedules.
                             </p>
                         </div>
@@ -67,7 +67,7 @@ export default function DeliveryReturnsPage() {
 
                     <div className="p-8 border border-slate-200 dark:border-slate-900 bg-white dark:bg-slate-950/50 flex gap-6">
                         <Truck className="w-6 h-6 text-slate-900 dark:text-white flex-shrink-0 mt-0.5" strokeWidth={1.5} />
-                        <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
+                        <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
                             <strong>Standard Attempt Limits:</strong> Door deliveries will be attempted up to **3 times** over 3 consecutive business days. If undelivered, items are returned to our Accra warehouse. Items held at pickup stations must be collected within **5 days** of notification.
                         </p>
                     </div>
@@ -78,7 +78,7 @@ export default function DeliveryReturnsPage() {
             <section className="py-24 border-b border-slate-50 dark:border-slate-900">
                 <div className="max-w-7xl mx-auto px-6">
                     <header className="mb-16">
-                        <span className="text-xs font-semibold text-slate-400 dark:text-slate-500 mb-4 block">Return policy rules</span>
+                        <span className="text-xs font-semibold text-slate-500 dark:text-slate-500 mb-4 block">Return policy rules</span>
                         <h2 className="text-3xl md:text-3xl font-bold text-slate-900 dark:text-white leading-tight">Returns & sourcing liabilities</h2>
                     </header>
 
@@ -88,8 +88,8 @@ export default function DeliveryReturnsPage() {
                             <div className="space-y-10">
                                 <div>
                                     <div className="flex justify-between items-start mb-6">
-                                        <span className="text-xs font-semibold text-slate-400">Section 01</span>
-                                        <AlertOctagon className="w-6 h-6 text-slate-400" strokeWidth={1.5} />
+                                        <span className="text-xs font-semibold text-slate-500">Section 01</span>
+                                        <AlertOctagon className="w-6 h-6 text-slate-500" strokeWidth={1.5} />
                                     </div>
                                     <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">Returns to China</h3>
                                     <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
@@ -110,8 +110,8 @@ export default function DeliveryReturnsPage() {
                             <div className="space-y-10">
                                 <div>
                                     <div className="flex justify-between items-start mb-6">
-                                        <span className="text-xs font-semibold text-slate-400">Section 02</span>
-                                        <RotateCcw className="w-6 h-6 text-slate-400" strokeWidth={1.5} />
+                                        <span className="text-xs font-semibold text-slate-500">Section 02</span>
+                                        <RotateCcw className="w-6 h-6 text-slate-500" strokeWidth={1.5} />
                                     </div>
                                     <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">Damaged & defective claims</h3>
                                     <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
@@ -169,7 +169,7 @@ export default function DeliveryReturnsPage() {
             <section className="py-24 border-b border-slate-50 dark:border-slate-900">
                 <div className="max-w-7xl mx-auto px-6">
                     <header className="mb-16">
-                        <span className="text-xs font-semibold text-slate-400 dark:text-slate-500 mb-4 block">Resolution framework</span>
+                        <span className="text-xs font-semibold text-slate-500 dark:text-slate-500 mb-4 block">Resolution framework</span>
                         <h2 className="text-3xl md:text-3xl font-bold text-slate-900 dark:text-white leading-tight">Dispute handling process</h2>
                     </header>
 
@@ -177,28 +177,28 @@ export default function DeliveryReturnsPage() {
                         <div className="space-y-4">
                             <span className="text-xs font-semibold text-emerald-500 block">Step 01: Submission</span>
                             <h3 className="text-lg font-bold text-slate-900 dark:text-white">How & where to file</h3>
-                            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
+                            <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
                                 Customers must file claims in writing via our official WhatsApp Concierge (+233 54 524 7009), support email (info@londonsimports.com), or the online contact form at /contact.
                             </p>
                         </div>
                         <div className="space-y-4">
                             <span className="text-xs font-semibold text-emerald-500 block">Step 02: Verification</span>
                             <h3 className="text-lg font-bold text-slate-900 dark:text-white">Required information</h3>
-                            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
+                            <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
                                 Please provide your order number (#LI-XXXXX), a detailed description of the issue, and clear photo/video evidence of the packaging, shipping label, and the product itself.
                             </p>
                         </div>
                         <div className="space-y-4">
                             <span className="text-xs font-semibold text-emerald-500 block">Step 03: Review Timeline</span>
                             <h3 className="text-lg font-bold text-slate-900 dark:text-white">24 – 48 Hours Response</h3>
-                            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
+                            <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
                                 Our support audit team will review your ticket and respond within 24 to 48 hours to confirm receipt and provide an initial assessment or request additional details.
                             </p>
                         </div>
                         <div className="space-y-4">
                             <span className="text-xs font-semibold text-emerald-500 block">Step 04: Resolution</span>
                             <h3 className="text-lg font-bold text-slate-900 dark:text-white">Outcome & settlement</h3>
-                            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
+                            <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
                                 Approved claims will result in either a full refund (sent to your MoMo or bank) or a replacement item sent in the next shipment to Ghana.
                             </p>
                         </div>
@@ -211,7 +211,7 @@ export default function DeliveryReturnsPage() {
                 <div className="max-w-7xl mx-auto px-6 text-center">
                     <HelpCircle className="w-12 h-12 text-emerald-500 mx-auto mb-8" strokeWidth={1} />
                     <h2 className="text-3xl md:text-3xl font-bold text-white mb-6">Need sourcing assistance?</h2>
-                    <p className="text-xs text-slate-400 font-medium leading-relaxed max-w-md mx-auto mb-8">
+                    <p className="text-sm text-slate-400 font-medium leading-relaxed max-w-md mx-auto mb-8">
                         Our support team is available to assist with order tracking, supplier clarifications, and claims audits.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">

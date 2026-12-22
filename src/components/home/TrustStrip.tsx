@@ -47,13 +47,13 @@ export default function TrustStrip() {
                         return (
                             <div key={index} className="flex items-center gap-3 shrink-0">
                                 <div className="w-5 h-5 rounded-full bg-slate-50 dark:bg-slate-900 flex items-center justify-center shrink-0 border border-slate-200 dark:border-slate-800">
-                                    <Icon className="w-3 h-3 text-slate-400 dark:text-slate-500" strokeWidth={2.5} />
+                                    <Icon className="w-3 h-3 text-slate-500 dark:text-slate-500" strokeWidth={2.5} />
                                 </div>
                                 <div className="flex items-center gap-1.5 whitespace-nowrap">
                                     <span className="text-sm font-bold text-slate-600 dark:text-slate-400">
                                         {item.title}
                                     </span>
-                                    <span className="text-xs text-slate-400 dark:text-slate-500 font-normal">
+                                    <span className="text-xs text-slate-500 dark:text-slate-500 font-normal">
                                         ({item.description})
                                     </span>
                                 </div>

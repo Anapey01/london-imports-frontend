@@ -110,7 +110,7 @@ export default function SuccessClient() {
             <h2 className="text-xl sm:text-2xl font-semibold text-content-primary">
               Verifying payment
             </h2>
-            <p className="text-content-secondary text-xs font-semibold">
+            <p className="text-content-secondary text-sm font-semibold">
               Checking status with Hubtel. Please do not close or reload this page...
             </p>
           </div>
@@ -137,7 +137,7 @@ export default function SuccessClient() {
               <h2 className="text-lg sm:text-xl font-semibold text-content-primary tracking-tight">
                 Payment confirmed!
               </h2>
-              <p className="text-content-secondary text-xs font-semibold">
+              <p className="text-content-secondary text-sm font-semibold">
                 Your checker vouchers are ready and have been emailed to you.
               </p>
             </div>
@@ -262,7 +262,7 @@ export default function SuccessClient() {
               <h2 className="text-2xl font-semibold text-content-primary">
                 Fulfillment pending or failed
               </h2>
-              <p className="text-content-secondary text-xs font-semibold leading-relaxed max-w-sm mx-auto">
+              <p className="text-content-secondary text-sm font-semibold leading-relaxed max-w-sm mx-auto">
                 {errorMessage || 'Your payment verification is taking longer than usual or has failed. If you received a debit, the pins will be sent to your email.'}
               </p>
             </div>

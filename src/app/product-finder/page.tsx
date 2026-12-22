@@ -168,7 +168,7 @@ export default function ProductFinderPage() {
                         <div className="flex items-center gap-4 mb-8">
                             <span className="h-px w-10 bg-emerald-700/30" />
                             <span className="text-xs font-semibold text-emerald-800">
-                                Beyond simple search <span className="text-slate-200 mx-1">/</span> Direct factory access
+                                Beyond simple search <span className="text-slate-500 mx-1">/</span> Direct factory access
                             </span>
                         </div>
                         <h1 className="text-3xl md:text-3xl font-semibold leading-tight text-slate-900 mb-8 max-w-4xl">
@@ -193,7 +193,7 @@ export default function ProductFinderPage() {
                                     onDrop={handleDrop}
                                     onDragOver={(e) => e.preventDefault()}
                                     className={`relative z-10 border-2 border-dashed rounded-3xl p-10 md:p-16 text-center cursor-pointer transition-all duration-300
-                                        ${previewUrl
+ ${previewUrl
                                             ? 'bg-slate-50/50 border-emerald-200'
                                             : 'bg-white border-slate-200 hover:border-emerald-300 hover:bg-emerald-50/20'
                                         }`}
@@ -223,7 +223,7 @@ export default function ProductFinderPage() {
                                             </div>
                                             <div className="flex flex-col gap-1">
                                                 <span className="text-xs font-semibold text-emerald-800">Image loaded successfully</span>
-                                                <span className="text-xs text-slate-400">{selectedFile?.name}</span>
+                                                <span className="text-xs text-slate-500">{selectedFile?.name}</span>
                                             </div>
                                         </div>
                                     ) : (
@@ -242,13 +242,13 @@ export default function ProductFinderPage() {
                                 {previewUrl && (
                                     <div className="mt-10 space-y-8 relative z-10">
                                         <div>
-                                            <label className="text-xs font-semibold text-slate-400 block mb-4">Manual Context (Optional)</label>
+                                            <label className="text-sm font-semibold text-slate-500 block mb-4">Manual Context (Optional)</label>
                                             <textarea
                                                 value={description}
                                                 onChange={(e) => setDescription(e.target.value)}
                                                 placeholder="e.g. 'I'm looking for the 2026 version with the gold trim...'"
                                                 rows={3}
-                                                className="w-full bg-slate-50 border-none rounded-2xl px-6 py-4 text-sm text-slate-900 placeholder:text-slate-300 focus:ring-1 focus:ring-emerald-500 transition-all resize-none"
+                                                className="w-full bg-slate-50 border-none rounded-2xl px-6 py-4 text-sm text-slate-900 placeholder:text-slate-400 focus:ring-1 focus:ring-emerald-500 transition-all resize-none"
                                             />
                                         </div>
 
@@ -296,11 +296,11 @@ export default function ProductFinderPage() {
                                         </p>
                                         <div className="flex gap-4">
                                              <div className="flex flex-col gap-1">
-                                                <span className="text-xs font-semibold text-slate-400 mb-0.5">Est. market price</span>
+                                                <span className="text-xs font-semibold text-slate-500 mb-0.5">Est. market price</span>
                                                 <span className="text-lg font-bold">${result.ai_analysis?.estimated_price_usd || '—'}</span>
                                             </div>
                                              <div className="flex flex-col gap-1">
-                                                <span className="text-xs font-semibold text-slate-400 mb-0.5">Category ID</span>
+                                                <span className="text-xs font-semibold text-slate-500 mb-0.5">Category ID</span>
                                                 <span className="text-lg font-bold">{result.ai_analysis?.category || 'Search'}</span>
                                             </div>
                                         </div>
@@ -308,8 +308,8 @@ export default function ProductFinderPage() {
                                 </div>
 
                                 <div className="bg-white rounded-3xl p-6 shadow-sm border border-slate-50 mb-10">
-                                     <h3 className="text-xs font-semibold text-slate-400 mb-4">Our global verdict</h3>
-                                    <p className="text-xs text-slate-600 font-medium leading-relaxed">
+                                     <h3 className="text-xs font-semibold text-slate-500 mb-4">Our global verdict</h3>
+                                    <p className="text-sm text-slate-600 font-medium leading-relaxed">
                                         Status: <span className="text-slate-900 font-bold ml-1">{result.status}</span>. 
                                         {result.status === 'ANALYZED' 
                                             ? ' Our shopping team has confirmed this item is available. We will contact you on WhatsApp with the direct factory quote.' 
@@ -338,7 +338,7 @@ export default function ProductFinderPage() {
                                          <item.icon className="w-4 h-4 text-emerald-700 dark:text-emerald-500" />
                                      </div>
                                      <h2 className="font-bold text-slate-900 tracking-tight underline decoration-emerald-100 decoration-4 underline-offset-4">{item.title}</h2>
-                                    <p className="text-xs text-slate-500 font-medium leading-relaxed">{item.text}</p>
+                                    <p className="text-sm text-slate-500 font-medium leading-relaxed">{item.text}</p>
                                 </div>
                             ))}
                         </div>

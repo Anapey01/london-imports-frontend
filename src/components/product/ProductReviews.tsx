@@ -170,7 +170,7 @@ export default function ProductReviews({
                         <div className="sticky top-32">
                             <div className="mb-10">
                                 <h2 className="text-3xl font-semibold nuclear-text tracking-tight mb-2">Customer feedback</h2>
-                                <p className="text-sm nuclear-text opacity-40 font-semibold">Real reviews from our community.</p>
+                                <p className="text-sm nuclear-text font-semibold">Real reviews from our community.</p>
                             </div>
                             
                             <div className="bg-primary-surface p-6 sm:p-10 rounded-[1.5rem] border border-primary-surface relative overflow-hidden shadow-diffusion-lg">
@@ -182,7 +182,7 @@ export default function ProductReviews({
                                             </div>
                                             <div className="flex flex-col gap-1">
                                                 <StarRating initialRating={Number(effectiveRating || 0)} readOnly size="xs" />
-                                                <span className="text-xs font-semibold nuclear-text opacity-40">{effectiveCount} Verified Reviews</span>
+                                                <span className="text-xs font-semibold nuclear-text ">{effectiveCount} Verified Reviews</span>
                                             </div>
                                         </div>
                                         
@@ -208,7 +208,7 @@ export default function ProductReviews({
                                                 {distribution.map((item) => (
                                                     <div key={item.star} className="group/bar">
                                                         <div className="flex items-center justify-between mb-1.5">
-                                                            <span className="text-xs font-semibold nuclear-text opacity-30">{item.star} Stars</span>
+                                                            <span className="text-xs font-semibold nuclear-text ">{item.star} Stars</span>
                                                             <span className="text-xs font-semibold nuclear-text">{Math.round(item.percentage)}%</span>
                                                         </div>
                                                         <div className="h-1.5 bg-primary-surface/40 rounded-full overflow-hidden border border-primary-surface">
@@ -264,7 +264,7 @@ export default function ProductReviews({
 
                                     <div className="mb-10">
                                         <h3 className="text-2xl font-semibold nuclear-text">Your opinion matters</h3>
-                                        <p className="text-sm nuclear-text opacity-40 mt-1.5">How was your overall experience with this item?</p>
+                                        <p className="text-sm nuclear-text mt-1.5">How was your overall experience with this item?</p>
                                     </div>
 
                                     <form onSubmit={handleSubmit} className="space-y-8">
@@ -276,7 +276,7 @@ export default function ProductReviews({
                                         )}
 
                                         <div className="space-y-3">
-                                            <label className="text-sm font-semibold nuclear-text opacity-40">Select rating</label>
+                                            <label className="text-sm font-semibold nuclear-text ">Select rating</label>
                                             <div className="pt-1">
                                                 <StarRating 
                                                     initialRating={Number(newRating)} 
@@ -289,8 +289,8 @@ export default function ProductReviews({
 
                                         <div className="space-y-3">
                                             <div className="flex justify-between items-end">
-                                                <label className="text-sm font-semibold nuclear-text opacity-40">Write detail</label>
-                                                <span className={`text-xs font-semibold ${comment.length > 500 ? 'text-red-500' : 'nuclear-text opacity-20'}`}>
+                                                <label className="text-sm font-semibold nuclear-text ">Write detail</label>
+                                                <span className={`text-xs font-semibold ${comment.length > 500 ? 'text-red-500' : 'nuclear-text '}`}>
                                                     {comment.length} / 500
                                                 </span>
                                             </div>
@@ -304,7 +304,7 @@ export default function ProductReviews({
                                                 className="w-full px-6 py-5 bg-primary-surface/20 border border-primary-surface/40 focus:border-emerald-500 focus:bg-primary-surface/30 rounded-2xl outline-none transition-all text-base nuclear-text placeholder:nuclear-text placeholder:opacity-20"
                                             />
                                             {comment && (
-                                                <p className="text-xs nuclear-text opacity-30">Draft saved automatically.</p>
+                                                <p className="text-sm nuclear-text ">Draft saved automatically.</p>
                                             )}
                                         </div>
 
@@ -352,12 +352,12 @@ export default function ProductReviews({
                                                         <StarRating initialRating={review.rating} readOnly size="xs" />
                                                     </div>
                                                 </div>
-                                                <span className="text-xs font-semibold nuclear-text opacity-20 pt-1">
+                                                <span className="text-xs font-semibold nuclear-text pt-1">
                                                     {new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).format(new Date(review.created_at))}
                                                 </span>
                                             </div>
                                             
-                                            <p className="nuclear-text opacity-60 leading-relaxed text-base ml-16">
+                                            <p className="nuclear-text leading-relaxed text-base ml-16">
                                                 &quot;{review.comment}&quot;
                                             </p>
                                         </motion.div>
@@ -366,10 +366,10 @@ export default function ProductReviews({
                             ) : (
                                 <div className="text-center py-12 bg-primary-surface/20 rounded-[1.5rem] border border-dashed border-primary-surface/40">
                                     <div className="w-12 h-12 bg-primary-surface/40 rounded-full flex items-center justify-center mx-auto mb-4 border border-primary-surface/60">
-                                        <MessageSquare className="w-5 h-5 nuclear-text opacity-20" />
+                                        <MessageSquare className="w-5 h-5 nuclear-text " />
                                     </div>
                                     <h3 className="text-lg font-semibold nuclear-text mb-1">Be the first to spark!</h3>
-                                    <p className="text-sm nuclear-text opacity-40 max-w-[200px] mx-auto mb-6 leading-relaxed text-xs font-semibold">Feedback helps shoppers choose better.</p>
+                                    <p className="text-sm nuclear-text max-w-[200px] mx-auto mb-6 leading-relaxed text-xs font-semibold">Feedback helps shoppers choose better.</p>
                                     {!showForm && (
                                         <button 
                                             onClick={handleShareClick}

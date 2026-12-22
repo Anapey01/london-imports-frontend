@@ -76,7 +76,7 @@ export default function HowItWorksPage() {
             <header className="relative z-10 pt-24 pb-16 px-6 max-w-7xl mx-auto border-b border-slate-50">
                 <div className="flex items-center gap-4 mb-12">
                     <span className="h-px w-12 bg-slate-900" />
-                    <span className="text-xs font-semibold text-slate-400">
+                    <span className="text-xs font-semibold text-slate-500">
                         How We Help You / London&apos;s
                     </span>
                 </div>
@@ -113,7 +113,7 @@ export default function HowItWorksPage() {
                                 )}
                                 <div className="flex items-start gap-10">
                                     <div className="flex flex-col gap-4 pt-1">
-                                        <span className={`text-xs font-semibold transition-colors ${activeStep === i ? 'text-emerald-500' : 'text-slate-200'}`}>
+                                        <span className={`text-xs font-semibold transition-colors ${activeStep === i ? 'text-emerald-500' : 'text-slate-500'}`}>
                                             {item.id}
                                         </span>
                                         <div className={`transition-opacity duration-700 ${activeStep === i ? 'opacity-100' : 'opacity-20'}`}>
@@ -121,10 +121,10 @@ export default function HowItWorksPage() {
                                         </div>
                                     </div>
                                     <div className="flex-1">
-                                        <h3 className={`text-3xl md:text-3xl font-bold mb-6 tracking-tight leading-tight transition-colors ${activeStep === i ? 'text-slate-900' : 'text-slate-300'}`}>
+                                        <h3 className={`text-3xl md:text-3xl font-bold mb-6 tracking-tight leading-tight transition-colors ${activeStep === i ? 'text-slate-900' : 'text-slate-500'}`}>
                                             {item.title}
                                         </h3>
-                                        <p className={`text-sm md:text-base leading-relaxed font-medium transition-all duration-700 ${activeStep === i ? 'text-slate-400 opacity-100' : 'text-slate-300 opacity-0 h-0 overflow-hidden'}`}>
+                                        <p className={`text-sm md:text-base leading-relaxed font-medium transition-all duration-700 ${activeStep === i ? 'text-slate-500 opacity-100' : 'text-slate-500 opacity-0 h-0 overflow-hidden'}`}>
                                             {item.desc}
                                         </p>
                                     </div>
@@ -145,7 +145,7 @@ export default function HowItWorksPage() {
                 <div className="grid md:grid-cols-2 gap-px bg-slate-100 border border-slate-200 mb-24">
                     <div className="bg-white p-12 md:p-20 flex flex-col justify-between group">
                         <div>
-                            <span className="text-xs font-semibold text-slate-300 mb-10 block">Step 01</span>
+                            <span className="text-xs font-semibold text-slate-500 mb-10 block">Step 01</span>
                             <h3 className="text-3xl md:text-3xl font-bold text-slate-900 mb-10 leading-tight">
                                 Ready to <span className="text-slate-500 dark:text-slate-400">place an order?</span>
                             </h3>
@@ -155,7 +155,7 @@ export default function HowItWorksPage() {
                                 Browse new items
                                 <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
                             </Link>
-                            <Link href="/register" className="text-sm font-semibold text-slate-300 hover:text-slate-900 transition-colors leading-tight">
+                            <Link href="/register" className="text-sm font-semibold text-slate-500 hover:text-slate-900 transition-colors leading-tight">
                                 Sign up now
                             </Link>
                         </div>
@@ -164,14 +164,14 @@ export default function HowItWorksPage() {
                     <div className="bg-slate-50 p-12 md:p-20 border-l border-slate-200">
                         <div className="space-y-12">
                              <div className="pb-10 border-b border-slate-200">
-                                <span className="text-xs font-semibold text-slate-400 block mb-4">Our guarantee</span>
+                                <span className="text-xs font-semibold text-slate-500 block mb-4">Our guarantee</span>
                                 <p className="text-xl font-bold text-slate-900 leading-tight">Your order is safe. We use secure payments and local insurance for every box.</p>
                              </div>
                              <div className="pb-10 border-b border-slate-200">
-                                <span className="text-xs font-semibold text-slate-400 block mb-4">Direct delivery</span>
+                                <span className="text-xs font-semibold text-slate-500 block mb-4">Direct delivery</span>
                                 <p className="text-xl font-bold text-slate-900 leading-tight">No middlemen. We go straight to the factory to bring you the best price.</p>
                              </div>
-                             <p className="text-sm text-slate-300 font-medium leading-relaxed">
+                             <p className="text-sm text-slate-500 font-medium leading-relaxed">
                                 London&apos;s Imports handles all the difficult logistics work so you can focus on growing your business.
                              </p>
                         </div>

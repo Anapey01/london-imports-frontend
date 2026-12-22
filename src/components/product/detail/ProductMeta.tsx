@@ -5,7 +5,7 @@ export function ProductMeta({ product }: { product: Product }) {
         <div className="grid grid-cols-2 border-y border-slate-200 dark:border-slate-800 divide-x divide-slate-200 dark:divide-slate-800 mt-6 mb-2">
             {/* Category */}
             <div className="py-4 pr-3 sm:pr-6 flex flex-col gap-1.5">
-                <span className="text-xs font-bold text-slate-400 dark:text-slate-500">
+                <span className="text-xs font-bold text-slate-500 dark:text-slate-500">
                     Category
                 </span>
                 <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100">
@@ -15,7 +15,7 @@ export function ProductMeta({ product }: { product: Product }) {
 
             {/* Made In */}
             <div className="py-4 pl-3 sm:pl-6 flex flex-col gap-1.5">
-                <span className="text-xs font-bold text-slate-400 dark:text-slate-500">
+                <span className="text-xs font-bold text-slate-500 dark:text-slate-500">
                     Made in
                 </span>
                 <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100">
@@ -25,7 +25,7 @@ export function ProductMeta({ product }: { product: Product }) {
 
             {/* Quality Check */}
             <div className="py-4 pr-3 sm:pr-6 border-t border-slate-200 dark:border-slate-800 flex flex-col gap-1.5">
-                <span className="text-xs font-bold text-slate-400 dark:text-slate-500">
+                <span className="text-xs font-bold text-slate-500 dark:text-slate-500">
                     Quality check
                 </span>
                 <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
@@ -36,7 +36,7 @@ export function ProductMeta({ product }: { product: Product }) {
 
             {/* Payment */}
             <div className="py-4 pl-3 sm:pl-6 border-t border-slate-200 dark:border-slate-800 flex flex-col gap-1.5">
-                <span className="text-xs font-bold text-slate-400 dark:text-slate-500">
+                <span className="text-xs font-bold text-slate-500 dark:text-slate-500">
                     Payment
                 </span>
                 <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100">

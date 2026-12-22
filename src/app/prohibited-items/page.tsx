@@ -23,12 +23,12 @@ export default function ProhibitedItemsPage() {
                     <div className="w-12 h-px bg-slate-900 dark:bg-white mb-10" />
                     <div className="flex flex-col md:flex-row justify-between items-end gap-10">
                         <div className="max-w-2xl">
-                            <span className="text-xs font-semibold text-slate-300 dark:text-slate-500 block mb-4">Logistics compliance</span>
+                            <span className="text-xs font-semibold text-slate-500 dark:text-slate-500 block mb-4">Logistics compliance</span>
                             <h1 className="text-3xl md:text-3xl font-bold text-slate-900 dark:text-white leading-tight">
                                 Prohibited <span className="font-normal">Items.</span>
                             </h1>
                         </div>
-                        <p className="text-slate-400 dark:text-slate-500 text-xs max-w-sm leading-relaxed text-right font-semibold">
+                        <p className="text-slate-500 dark:text-slate-500 text-sm max-w-sm leading-relaxed text-right font-semibold">
                             Customs & payment regulations. <br /> Strictly restricted trade goods.
                         </p>
                     </div>
@@ -105,7 +105,7 @@ export default function ProhibitedItemsPage() {
                         </ul>
                     </section>
 
-                    <p className="text-xs font-semibold text-slate-300 dark:text-slate-600 mt-20 border-t border-slate-50 dark:border-slate-900 pt-10">Last updated: June 2026</p>
+                    <p className="text-sm font-semibold text-slate-500 dark:text-slate-400 mt-20 border-t border-slate-50 dark:border-slate-900 pt-10">Last updated: June 2026</p>
                 </div>
             </div>
         </div>

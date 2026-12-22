@@ -117,7 +117,7 @@ export default async function BlogPage() {
             <header className="relative z-10 pt-24 pb-16 px-6 max-w-7xl mx-auto border-b border-slate-50">
                 <div className="flex items-center gap-4 mb-12">
                     <span className="h-px w-12 bg-slate-900" />
-                    <span className="text-xs font-semibold text-slate-400">
+                    <span className="text-xs font-semibold text-slate-500">
                         Editorial Publication / Vol. 01 
                     </span>
                 </div>
@@ -139,9 +139,9 @@ export default async function BlogPage() {
                             key={article.id} 
                             href={`/blog/${article.slug}`} 
                             className={`bg-white group block overflow-hidden 
-                                ${idx === 0 ? 'lg:col-span-8 p-12 md:p-20' : 'lg:col-span-4 p-10 md:p-14'}
-                                hover:bg-slate-50/50 transition-all duration-700
-                            `}
+ ${idx === 0 ? 'lg:col-span-8 p-12 md:p-20' : 'lg:col-span-4 p-10 md:p-14'}
+ hover:bg-slate-50/50 transition-all duration-700
+ `}
                         >
                                 {idx === 0 && article.featured_image && (
                                     <div className="relative w-full aspect-[21/9] mb-12 overflow-hidden border border-slate-200 group-hover:border-slate-300 transition-all duration-700">
@@ -156,10 +156,10 @@ export default async function BlogPage() {
 
                                 {/* Metadata Ledger */}
                                 <div className="flex items-center justify-between mb-10 border-b border-slate-50 pb-6">
-                                    <span className="text-xs font-semibold text-slate-200 group-hover:text-emerald-500 transition-colors">
+                                    <span className="text-xs font-semibold text-slate-500 group-hover:text-emerald-500 transition-colors">
                                         {article.category_display}
                                     </span>
-                                    <div className="flex items-center gap-4 opacity-20">
+                                    <div className="flex items-center gap-4 ">
                                         <Clock className="w-3 h-3 text-slate-900" />
                                         <span className="text-xs font-semibold text-slate-950">{article.read_time_minutes} MIN</span>
                                     </div>
@@ -169,15 +169,15 @@ export default async function BlogPage() {
                                 <div className="flex-1">
                                     <div className="flex flex-col md:flex-row gap-8">
                                         <div className="flex-1">
-                                            <p className="text-xs font-semibold text-slate-300 mb-4">
+                                            <p className="text-sm font-semibold text-slate-500 mb-4">
                                                 {new Date(article.published_at).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
                                             </p>
                                             <h2 className={`font-bold text-slate-900 transition-all duration-700 leading-tight mb-8 
-                                                ${idx === 0 ? 'text-3xl md:text-3xl lg:text-3xl' : 'text-2xl md:text-3xl'}
-                                            `}>
+ ${idx === 0 ? 'text-3xl md:text-3xl lg:text-3xl' : 'text-2xl md:text-3xl'}
+ `}>
                                                 {article.title}
                                             </h2>
-                                            <p className="text-slate-400 text-sm md:text-base leading-relaxed border-l border-slate-50 pl-8 mb-12">
+                                            <p className="text-slate-500 text-sm md:text-base leading-relaxed border-l border-slate-50 pl-8 mb-12">
                                                 &quot;{article.excerpt}&quot;
                                             </p>
                                         </div>
@@ -196,7 +196,7 @@ export default async function BlogPage() {
 
                                 {/* Article Interaction */}
                                 <div className="mt-auto pt-8 flex items-center justify-between group/link">
-                                    <span className="text-xs font-semibold text-slate-300">{article.author_name}</span>
+                                    <span className="text-xs font-semibold text-slate-500">{article.author_name}</span>
                                     <div className="flex items-center gap-3">
                                         <span className="text-sm font-semibold text-slate-900 pb-1 border-b border-slate-900 opacity-0 group-hover:opacity-100 transition-all translate-x-2 group-hover:translate-x-0">
                                             Read article
@@ -212,7 +212,7 @@ export default async function BlogPage() {
                 <div className="mt-48 pt-32 border-t border-slate-200 grid md:grid-cols-2 gap-px bg-slate-100 border border-slate-200">
                     <div className="bg-white p-12 md:p-20 flex flex-col justify-between group">
                         <div>
-                            <span className="text-xs font-semibold text-slate-400 mb-10 block font-sans">London&apos;s Imports journal</span>
+                            <span className="text-xs font-semibold text-slate-500 mb-10 block font-sans">London&apos;s Imports journal</span>
                             <h3 className="text-3xl md:text-3xl font-bold text-slate-900 mb-10 leading-tight">
                                 Stay informed. <br /> 
                                 <span className="text-slate-500">Stay ahead.</span>
@@ -237,7 +237,7 @@ export default async function BlogPage() {
                     </div>
 
                     <div className="bg-slate-50 p-12 md:p-20 flex flex-col justify-center border-l border-slate-200">
-                         <div className="space-y-12 opacity-30">
+                         <div className="space-y-12 ">
                              <div className="pb-10 border-b border-slate-200">
                                 <span className="text-xs font-semibold text-slate-900 block mb-4">Corridor sync</span>
                                 <p className="text-xl font-bold text-slate-900 leading-tight">Direct updates from Guangzhou and Yiwu manufacturing centers.</p>

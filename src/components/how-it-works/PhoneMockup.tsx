@@ -63,7 +63,7 @@ export const PhoneMockup: React.FC<PhoneMockupProps> = ({ activeStep }) => {
 
             {/* Search Bar with Typewriter */}
             <div className="bg-slate-50 rounded-lg px-4 py-3 mb-6 flex items-center gap-3 border border-slate-200">
-                <svg className="w-3.5 h-3.5 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                 </svg>
                 <span className="text-sm font-medium text-slate-900 flex-1 tabular-nums tracking-tight">
@@ -89,7 +89,7 @@ export const PhoneMockup: React.FC<PhoneMockupProps> = ({ activeStep }) => {
                             <div className={`text-xs font-bold truncate tracking-tight ${selectedProduct === i ? 'text-white' : 'text-slate-900'}`}>
                                 {p.name}
                             </div>
-                            <div className={`text-sm font-bold ${selectedProduct === i ? 'text-emerald-400' : 'text-slate-400'}`}>
+                            <div className={`text-sm font-bold ${selectedProduct === i ? 'text-emerald-400' : 'text-slate-500'}`}>
                                 {p.price}
                             </div>
                         </div>
@@ -100,7 +100,7 @@ export const PhoneMockup: React.FC<PhoneMockupProps> = ({ activeStep }) => {
                                 </svg>
                             </div>
                         ) : (
-                            <div className="text-slate-200 text-xs self-center">→</div>
+                            <div className="text-slate-500 text-xs self-center">→</div>
                         )}
                     </div>
                 ))}
@@ -134,7 +134,7 @@ export const PhoneMockup: React.FC<PhoneMockupProps> = ({ activeStep }) => {
             </div>
             <div className="text-sm font-semibold text-emerald-700 dark:text-emerald-500 mb-2 font-sans">Delivered / Arrival</div>
             <div className="text-3xl font-semibold text-slate-900 mb-6 leading-tight">Arrival complete.</div>
-            <div className="text-xs text-slate-400 font-bold mb-10 leading-relaxed">
+            <div className="text-xs text-slate-500 font-bold mb-10 leading-relaxed">
                 Your order has reached the Accra shipping center and is ready for local dispatch.
             </div>
             <div className="bg-slate-900 text-white rounded px-6 py-4 text-sm font-semibold shadow-xl shadow-slate-900/20">

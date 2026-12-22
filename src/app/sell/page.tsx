@@ -16,14 +16,14 @@ export default function SellPage() {
                 <div className="max-w-6xl mx-auto px-6">
                     <div className="flex items-center gap-3 mb-6">
                         <div className="h-px w-10 bg-slate-900 dark:bg-white" />
-                        <span className="text-xs font-semibold text-slate-400 dark:text-slate-500">
+                        <span className="text-xs font-semibold text-slate-500 dark:text-slate-500">
                             Sell with us
                         </span>
                     </div>
 
                     <h1 className="text-3xl sm:text-3xl md:text-3xl font-bold text-slate-900 dark:text-white leading-tight tracking-tight mb-6">
                         Grow with <br />
-                        <span className="font-light text-slate-400 dark:text-slate-600">London&apos;s Imports.</span>
+                        <span className="font-light text-slate-500 dark:text-slate-400">London&apos;s Imports.</span>
                     </h1>
 
                     <p className="text-lg sm:text-xl text-slate-600 dark:text-slate-400 max-w-2xl font-normal leading-relaxed">
@@ -44,7 +44,7 @@ export default function SellPage() {
                                     <Store className="w-6 h-6" strokeWidth={1.5} />
                                 </div>
 
-                                <span className="text-xs font-semibold text-slate-400 dark:text-slate-500 block mb-2">
+                                <span className="text-xs font-semibold text-slate-500 dark:text-slate-500 block mb-2">
                                     Option 01 · Individual Sellers
                                 </span>
                                 <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-4">
@@ -103,7 +103,7 @@ export default function SellPage() {
                                     </span>
                                 </div>
 
-                                <span className="text-xs font-semibold text-slate-400 dark:text-slate-500 block mb-2">
+                                <span className="text-xs font-semibold text-slate-500 dark:text-slate-500 block mb-2">
                                     Option 02 · For Registered Brands
                                 </span>
                                 <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-4">
@@ -159,7 +159,7 @@ export default function SellPage() {
             <section className="py-20 border-t border-slate-200 dark:border-slate-900 bg-slate-50/50 dark:bg-slate-900/20">
                 <div className="max-w-6xl mx-auto px-6">
                     <div className="mb-12">
-                        <span className="text-xs font-semibold text-slate-400 dark:text-slate-500 block mb-3">
+                        <span className="text-xs font-semibold text-slate-500 dark:text-slate-500 block mb-3">
                             Why sell with us
                         </span>
                         <h3 className="text-3xl sm:text-3xl font-bold text-slate-900 dark:text-white">

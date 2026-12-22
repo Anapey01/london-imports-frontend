@@ -112,7 +112,7 @@ export default function RegisterForm() {
                 <div className="absolute inset-0 bg-slate-950/25" />
 
                 <div className="relative z-10">
-                    <div className="flex items-center gap-4 mb-16 opacity-80">
+                    <div className="flex items-center gap-4 mb-16 ">
                         <div className="h-px w-12 bg-white" />
                         <span className="text-xs font-semibold text-white">London&apos;s Imports / 2026 Edition</span>
                     </div>
@@ -127,7 +127,7 @@ export default function RegisterForm() {
                 
                 <div className="relative z-10 pt-16 border-t border-white/20">
                       <span className="text-xs font-semibold block mb-2 text-brand-emerald">Real Smiles · Guaranteed Escrow</span>
-                      <p className="text-xs font-medium text-slate-300">Every shipment is tracked and verified before payouts are released.</p>
+                      <p className="text-sm font-medium text-slate-300">Every shipment is tracked and verified before payouts are released.</p>
                 </div>
             </div>
 
@@ -135,7 +135,7 @@ export default function RegisterForm() {
             <div className="flex items-center justify-center p-8 md:p-16 lg:p-24 bg-surface">
                 <div className="w-full max-w-sm">
                     <header className="mb-16">
-                        <div className="flex items-center gap-3 mb-8 opacity-40">
+                        <div className="flex items-center gap-3 mb-8 ">
                              <ShieldCheck className="w-3 h-3 text-content-primary" />
                               <span className="text-xs font-semibold text-content-primary">Join us</span>
                         </div>
@@ -149,7 +149,7 @@ export default function RegisterForm() {
                         {error && (
                             <div className="p-6 bg-red-500/10 border border-red-500/20 flex items-start gap-4 rounded-2xl animate-in shake duration-500 mb-10" role="alert" aria-live="polite">
                                 <AlertCircle className="w-4 h-4 text-red-500 mt-0.5" />
-                                <p className="text-xs font-semibold text-red-500 leading-relaxed">{error}</p>
+                                <p className="text-sm font-semibold text-red-500 leading-relaxed">{error}</p>
                             </div>
                         )}
 
@@ -158,7 +158,7 @@ export default function RegisterForm() {
                                 <div className="group">
                                     <label 
                                         htmlFor="reg-first-name"
-                                        className="block text-xs font-semibold text-content-secondary/80 dark:text-content-secondary/70 mb-2 transition-colors group-focus-within:text-brand-emerald"
+                                        className="block text-sm font-semibold text-content-secondary dark:text-content-secondary/70 mb-2 transition-colors group-focus-within:text-brand-emerald"
                                     >
                                         First name
                                     </label>
@@ -177,7 +177,7 @@ export default function RegisterForm() {
                                 <div className="group">
                                     <label 
                                         htmlFor="reg-last-name"
-                                        className="block text-xs font-semibold text-content-secondary/80 dark:text-content-secondary/70 mb-2 transition-colors group-focus-within:text-brand-emerald"
+                                        className="block text-sm font-semibold text-content-secondary dark:text-content-secondary/70 mb-2 transition-colors group-focus-within:text-brand-emerald"
                                     >
                                         Last name
                                     </label>
@@ -198,7 +198,7 @@ export default function RegisterForm() {
                             <div className="group">
                                 <label 
                                     htmlFor="reg-email"
-                                    className="block text-xs font-semibold text-content-secondary/80 dark:text-content-secondary/70 mb-2 transition-colors group-focus-within:text-brand-emerald"
+                                    className="block text-sm font-semibold text-content-secondary dark:text-content-secondary/70 mb-2 transition-colors group-focus-within:text-brand-emerald"
                                 >
                                     Email address
                                 </label>
@@ -222,7 +222,7 @@ export default function RegisterForm() {
                             <div className="group">
                                 <label 
                                     htmlFor="reg-phone"
-                                    className="block text-xs font-semibold text-content-secondary/80 dark:text-content-secondary/70 mb-2 transition-colors group-focus-within:text-brand-emerald"
+                                    className="block text-sm font-semibold text-content-secondary dark:text-content-secondary/70 mb-2 transition-colors group-focus-within:text-brand-emerald"
                                 >
                                     Phone number
                                 </label>
@@ -243,7 +243,7 @@ export default function RegisterForm() {
                                 <div className="group">
                                     <label 
                                         htmlFor="reg-password"
-                                        className="block text-xs font-semibold text-content-secondary/80 dark:text-content-secondary/70 mb-2 transition-colors group-focus-within:text-brand-emerald"
+                                        className="block text-sm font-semibold text-content-secondary dark:text-content-secondary/70 mb-2 transition-colors group-focus-within:text-brand-emerald"
                                     >
                                         Create password
                                     </label>
@@ -265,7 +265,7 @@ export default function RegisterForm() {
                                         <button
                                             type="button"
                                             onClick={() => setShowPassword(!showPassword)}
-                                            className="absolute right-3.5 top-1/2 -translate-y-1/2 p-1.5 text-content-secondary/60 hover:text-content-primary transition-colors focus:outline-none cursor-pointer"
+                                            className="absolute right-3.5 top-1/2 -translate-y-1/2 p-1.5 text-content-secondary hover:text-content-primary transition-colors focus:outline-none cursor-pointer"
                                             aria-label={showPassword ? "Hide password" : "Show password"}
                                             tabIndex={-1}
                                         >
@@ -276,7 +276,7 @@ export default function RegisterForm() {
                                             )}
                                         </button>
                                     </div>
-                                    <p id="password-hint" className="mt-2 text-xs font-bold text-content-secondary/70 dark:text-content-secondary/80 dark:text-content-secondary/70">
+                                    <p id="password-hint" className="mt-2 text-sm font-bold text-content-secondary dark:text-content-secondary/80 dark:text-content-secondary/70">
                                         Must be at least 8 characters.
                                     </p>
                                 </div>
@@ -284,7 +284,7 @@ export default function RegisterForm() {
                                 <div className="group">
                                     <label 
                                         htmlFor="reg-password-confirm"
-                                        className="block text-xs font-semibold text-content-secondary/80 dark:text-content-secondary/70 mb-2 transition-colors group-focus-within:text-brand-emerald"
+                                        className="block text-sm font-semibold text-content-secondary dark:text-content-secondary/70 mb-2 transition-colors group-focus-within:text-brand-emerald"
                                     >
                                         Confirm password
                                     </label>
@@ -304,7 +304,7 @@ export default function RegisterForm() {
                                         <button
                                             type="button"
                                             onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                                            className="absolute right-3.5 top-1/2 -translate-y-1/2 p-1.5 text-content-secondary/60 hover:text-content-primary transition-colors focus:outline-none cursor-pointer"
+                                            className="absolute right-3.5 top-1/2 -translate-y-1/2 p-1.5 text-content-secondary hover:text-content-primary transition-colors focus:outline-none cursor-pointer"
                                             aria-label={showConfirmPassword ? "Hide password" : "Show password"}
                                             tabIndex={-1}
                                         >
@@ -336,7 +336,7 @@ export default function RegisterForm() {
                     </form>
 
                     <footer className="mt-16 pt-12 border-t border-border-standard flex flex-col items-center gap-6">
-                         <p className="text-xs font-semibold text-content-secondary/70 dark:text-content-secondary/80 dark:text-content-secondary/70">Already a member?</p>
+                         <p className="text-sm font-semibold text-content-secondary dark:text-content-secondary/80 dark:text-content-secondary/70">Already a member?</p>
                          <Link href="/login" className="group/link inline-flex items-center gap-4 text-sm font-semibold text-content-primary hover:text-brand-emerald transition-all pb-1 border-b border-border-standard hover:border-brand-emerald">
                             Sign in instead
                             <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover/link:translate-x-1" />

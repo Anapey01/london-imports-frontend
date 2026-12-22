@@ -15,7 +15,7 @@ export default function RecentSalesTab({ recentOrders }: RecentSalesTabProps) {
       </h3>
 
       {recentOrders.length === 0 ? (
-        <p className="text-center py-8 text-xs text-content-secondary font-bold">
+        <p className="text-center py-8 text-sm text-content-secondary font-bold">
           No sales recorded yet. Share your store link to start selling.
         </p>
       ) : (

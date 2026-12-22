@@ -122,7 +122,7 @@ export default function VendorProductsPage() {
             {/* Header Controls */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="relative max-w-md w-full">
-                    <Search className={`absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 ${isDark ? 'text-slate-500' : 'text-slate-400'}`} />
+                    <Search className={`absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 ${isDark ? 'text-slate-500' : 'text-slate-500'}`} />
                     <input
                         type="text"
                         placeholder="Search your inventory..."
@@ -161,14 +161,14 @@ export default function VendorProductsPage() {
                     isDark ? 'border-slate-800 bg-slate-900/40' : 'border-slate-200 bg-slate-50/50'
                 }`}>
                     <div className={`w-14 h-14 mx-auto rounded-2xl flex items-center justify-center mb-4 ${
-                        isDark ? 'bg-slate-800 text-slate-400' : 'bg-slate-100 text-slate-500'
+                        isDark ? 'bg-slate-800 text-slate-500' : 'bg-slate-100 text-slate-500'
                     }`}>
                         <Package className="w-7 h-7" />
                     </div>
                     <h3 className={`text-lg font-bold mb-1.5 ${isDark ? 'text-white' : 'text-slate-900'}`}>
                         {search ? 'No matching products found' : 'No products listed yet'}
                     </h3>
-                    <p className={`text-sm mb-6 max-w-sm mx-auto ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+                    <p className={`text-sm mb-6 max-w-sm mx-auto ${isDark ? 'text-slate-500' : 'text-slate-500'}`}>
                         {search
                             ? 'Try refining your search keyword or check for typos.'
                             : 'Add your first product to start showcasing on your branded storefront.'}
@@ -207,8 +207,8 @@ export default function VendorProductsPage() {
                                                 className="object-cover"
                                             />
                                         ) : (
-                                            <div className="absolute inset-0 flex items-center justify-center text-slate-400">
-                                                <Package className="w-6 h-6 opacity-40" />
+                                            <div className="absolute inset-0 flex items-center justify-center text-slate-500">
+                                                <Package className="w-6 h-6 " />
                                             </div>
                                         )}
                                     </div>
@@ -222,7 +222,7 @@ export default function VendorProductsPage() {
                                             </span>
                                         </div>
 
-                                        <h3 className={`font-semibold text-xs leading-snug line-clamp-2 mb-2 ${isDark ? 'text-slate-200' : 'text-slate-800'}`}>
+                                        <h3 className={`font-semibold text-xs leading-snug line-clamp-2 mb-2 ${isDark ? 'text-slate-500' : 'text-slate-800'}`}>
                                             {product.name}
                                         </h3>
 
@@ -244,7 +244,7 @@ export default function VendorProductsPage() {
                                                 target="_blank"
                                                 className={`p-1.5 rounded-lg border transition-all ${
                                                     isDark 
-                                                        ? 'border-slate-800 hover:bg-slate-800 text-slate-400 hover:text-white' 
+                                                        ? 'border-slate-800 hover:bg-slate-800 text-slate-500 hover:text-white' 
                                                         : 'border-slate-200 hover:bg-slate-100 text-slate-600 hover:text-slate-900'
                                                 }`}
                                                 title="View listing"
@@ -286,8 +286,8 @@ export default function VendorProductsPage() {
                                             className="object-cover group-hover:scale-105 transition-transform duration-500"
                                         />
                                     ) : (
-                                        <div className="absolute inset-0 flex flex-col items-center justify-center text-slate-400 gap-1">
-                                            <Package className="w-8 h-8 opacity-40" />
+                                        <div className="absolute inset-0 flex flex-col items-center justify-center text-slate-500 gap-1">
+                                            <Package className="w-8 h-8 " />
                                             <span className="text-xs">No image</span>
                                         </div>
                                     )}
@@ -329,7 +329,7 @@ export default function VendorProductsPage() {
                                             target="_blank"
                                             className={`p-2 rounded-xl border transition-all ${
                                                 isDark
-                                                    ? 'border-slate-800 hover:bg-slate-800 text-slate-400 hover:text-white'
+                                                    ? 'border-slate-800 hover:bg-slate-800 text-slate-500 hover:text-white'
                                                     : 'border-slate-200 hover:bg-slate-100 text-slate-600 hover:text-slate-900'
                                             }`}
                                             title="View live listing"

@@ -12,7 +12,7 @@ export default function OfflinePage() {
                 </div>
 
                 <h1 className="text-2xl font-bold text-gray-900 mb-2">You&apos;re offline</h1>
-                <p className="text-gray-600 mb-8 font-light">
+                <p className="text-gray-600 mb-8">
                     It looks like you&apos;ve lost your connection. We&apos;ve cached some pages for you, but this one isn&apos;t available yet.
                 </p>
 
@@ -32,7 +32,7 @@ export default function OfflinePage() {
                     </button>
                 </div>
 
-                <p className="mt-8 text-xs text-gray-400 font-light">
+                <p className="mt-8 text-sm text-gray-500">
                     Pages you&apos;ve visited while online will be available here automatically.
                 </p>
             </div>

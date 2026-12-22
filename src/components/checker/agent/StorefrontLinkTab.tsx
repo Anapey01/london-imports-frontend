@@ -19,7 +19,7 @@ export default function StorefrontLinkTab({
         <h3 className="text-lg font-bold text-content-primary">
           Your shareable link
         </h3>
-        <p className="text-content-secondary text-xs leading-relaxed font-normal">
+        <p className="text-content-secondary text-sm leading-relaxed font-normal">
           Customers who visit this link will buy WASSCE & BECE checkers at your custom prices. Your reseller profile is automatically linked to verify transactions.
         </p>
       </div>

@@ -72,40 +72,40 @@ export default function FAQPage() {
     return (
         <div className="min-h-screen bg-white dark:bg-slate-950 relative pb-32 selection:bg-emerald-100 dark:selection:bg-slate-800">
             {/* 1. Support Hero (Institutional Header) */}
-            <header className="relative pt-32 pb-20 bg-white dark:bg-slate-950 border-b border-slate-50 dark:border-slate-900">
-                <div className="max-w-[1400px] mx-auto px-10">
+            <header className="relative pt-28 md:pt-32 pb-12 md:pb-20 bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+                <div className="max-w-[1400px] mx-auto px-5 md:px-10">
                     <div className="w-12 h-px bg-slate-900 dark:bg-white mb-10" />
-                    <div className="flex flex-col md:flex-row justify-between items-end gap-10">
+                    <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 md:gap-10">
                         <div className="max-w-2xl">
-                            <span className="text-xs font-semibold text-slate-300 dark:text-slate-500 block mb-4">Help Center / FAQ</span>
+                            <span className="text-sm font-semibold text-emerald-700 dark:text-emerald-400 block mb-3">Help center</span>
                             <h1 className="text-3xl md:text-3xl font-bold text-slate-900 dark:text-white leading-tight">
                                 FAQ <span className="font-normal">Help center.</span>
                             </h1>
                         </div>
-                        <p className="text-slate-400 dark:text-slate-500 text-xs max-w-sm leading-relaxed text-right font-semibold">
+                        <p className="text-slate-500 dark:text-slate-500 text-sm max-w-sm leading-relaxed md:text-right">
                             Transparent, professional, and direct. <br /> Our shipping process explained in detail.
                         </p>
                     </div>
                 </div>
             </header>
 
-            <div className="max-w-[1400px] mx-auto px-10 relative z-10 mt-24">
+            <div className="max-w-[1400px] mx-auto px-5 md:px-10 relative z-10 mt-12 md:mt-24">
                 {/* 2. THE QUERY LEDGER (Institutional List) */}
-                <div className="space-y-0 border-t border-slate-50 dark:border-slate-900">
+                <div className="space-y-0 border-t border-slate-200 dark:border-slate-800">
                     {faqs.map((faq, index) => (
                         <div
                             key={index}
-                            className="border-b border-slate-50 dark:border-slate-900 overflow-hidden transition-all duration-500"
+                            className="border-b border-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-500"
                         >
                             <button
                                 onClick={() => setOpenIndex(openIndex === index ? null : index)}
-                                className="w-full py-10 flex items-center justify-between text-left group"
+                                className="w-full py-6 md:py-10 flex items-center justify-between gap-4 text-left group"
                             >
-                                <div className="flex gap-12 items-baseline">
-                                    <span className="text-xs font-semibold text-slate-200 dark:text-slate-800 shrink-0">
+                                <div className="flex gap-4 md:gap-12 items-baseline">
+                                    <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 shrink-0 w-12 md:w-16">
                                         {faq.id}
                                     </span>
-                                    <span className={`text-xl md:text-2xl font-bold transition-all duration-500 ${openIndex === index ? 'text-slate-900 dark:text-white pl-4' : 'text-slate-400 dark:text-slate-600 group-hover:text-slate-900 dark:group-hover:text-white group-hover:pl-2'}`}>
+                                    <span className={`text-lg md:text-2xl font-bold transition-all duration-500 ${openIndex === index ? 'text-emerald-700 dark:text-white' : 'text-slate-900 dark:text-slate-200 group-hover:text-emerald-700 dark:group-hover:text-white'}`}>
                                         {faq.question}
                                     </span>
                                 </div>
@@ -115,7 +115,7 @@ export default function FAQPage() {
                                     </div>
                                 ) : (
                                     <div className="w-8 h-8 rounded-full border border-slate-200 dark:border-slate-800 flex items-center justify-center group-hover:border-slate-900 dark:group-hover:border-white transition-all">
-                                        <ChevronDown className="w-4 h-4 text-slate-300 dark:text-slate-700 group-hover:text-slate-900 dark:group-hover:text-white" strokeWidth={1.5} />
+                                        <ChevronDown className="w-4 h-4 text-slate-500 dark:text-slate-400 group-hover:text-slate-900 dark:group-hover:text-white" strokeWidth={1.5} />
                                     </div>
                                 )}
                             </button>
@@ -123,8 +123,8 @@ export default function FAQPage() {
                             <div
                                 className={`overflow-hidden transition-all duration-700 ease-in-out ${openIndex === index ? 'max-h-[500px]' : 'max-h-0'}`}
                             >
-                                <div className="pb-12 pt-2 border-l-[3px] border-emerald-500/20 dark:border-emerald-500/40 ml-24 pl-12 max-w-2xl">
-                                    <p className="text-sm text-slate-500 dark:text-slate-400 font-medium leading-relaxed">
+                                <div className="pb-12 pt-2 border-l-[3px] border-emerald-600 dark:border-emerald-500 ml-0 md:ml-24 pl-5 md:pl-12 max-w-2xl">
+                                    <p className="text-[15px] md:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
                                         {faq.answer}
                                     </p>
                                 </div>
@@ -133,16 +133,16 @@ export default function FAQPage() {
                     ))}
                 </div>
                 {/* 3. CONTACT PROTOCOL (Institutional Footer) */}
-                <div className="mt-32 border border-slate-50 dark:border-slate-900 grid md:grid-cols-2">
+                <div className="mt-32 border border-slate-200 dark:border-slate-800 grid md:grid-cols-2">
                     <div className="bg-white dark:bg-slate-900/50 p-12 md:p-16 flex flex-col justify-between group">
                         <div>
-                            <span className="text-xs font-semibold text-slate-300 dark:text-slate-600 mb-8 block font-sans">Contact support</span>
+                            <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-8 block font-sans">Contact support</span>
                             <h3 className="text-3xl md:text-3xl font-bold text-slate-900 dark:text-white mb-8 leading-tight">
                                 Still have <br /> 
                                 <span className="font-normal">Questions?</span>
                             </h3>
                         </div>
-                        <p className="text-sm text-slate-400 dark:text-slate-500 font-medium leading-relaxed mb-12 max-w-xs">
+                        <p className="text-[15px] text-slate-600 dark:text-slate-400 leading-relaxed mb-12 max-w-xs">
                             Our support team is always available to help you with your order and delivery.
                         </p>
                         <Link 
@@ -155,7 +155,7 @@ export default function FAQPage() {
                     </div>
  
                     <div className="bg-slate-50 dark:bg-slate-950/50 p-12 md:p-16 flex flex-col justify-center border-l border-slate-200 dark:border-slate-900">
-                         <div className="flex flex-col gap-8 opacity-40">
+                         <div className="flex flex-col gap-8 ">
                              <div className="flex items-center gap-4 border-b border-slate-900/5 dark:border-white/5 pb-4">
                                 <span className="text-xs font-semibold text-slate-900 dark:text-white">MTN MoMo</span>
                                 <span className="text-xs font-semibold text-slate-900 dark:text-white">Secure</span>

@@ -44,7 +44,7 @@ export function ProductVariantEditor({
                     onChange={(e) => setHasVariants(e.target.checked)}
                     className="w-4 h-4 text-slate-900 rounded border-slate-300 focus:ring-slate-900 dark:border-slate-700 dark:bg-slate-800"
                 />
-                <label htmlFor="hasVariants" className={`text-sm font-medium ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>
+                <label htmlFor="hasVariants" className={`text-sm font-medium ${isDark ? 'text-slate-500' : 'text-slate-700'}`}>
                     Has Multiple Options? (Different sizes/prices)
                 </label>
             </div>
@@ -52,7 +52,7 @@ export function ProductVariantEditor({
             {!hasVariants ? (
                 <div className="grid grid-cols-2 gap-4">
                     <div>
-                        <label htmlFor="price" className={`block text-xs font-semibold mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                        <label htmlFor="price" className={`block text-sm font-semibold mb-2 ${isDark ? 'text-slate-500' : 'text-slate-600'}`}>
                             Price (GH₵)
                         </label>
                         <input
@@ -67,7 +67,7 @@ export function ProductVariantEditor({
                         />
                     </div>
                     <div>
-                        <label htmlFor="stock_quantity" className={`block text-xs font-semibold mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                        <label htmlFor="stock_quantity" className={`block text-sm font-semibold mb-2 ${isDark ? 'text-slate-500' : 'text-slate-600'}`}>
                             In-stock units
                         </label>
                         <input
@@ -85,7 +85,7 @@ export function ProductVariantEditor({
             ) : (
                 <div className="space-y-4">
                     <div className={`p-4 rounded-xl border ${isDark ? 'bg-slate-800/60 border-slate-700' : 'bg-slate-50 border-slate-200'}`}>
-                        <h4 className={`text-xs font-bold mb-3 ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>Product variations</h4>
+                        <h4 className={`text-xs font-bold mb-3 ${isDark ? 'text-slate-500' : 'text-slate-700'}`}>Product variations</h4>
                         <div className="space-y-2.5">
                             {variants.map((variant, index) => (
                                 <div key={index} className="grid grid-cols-2 sm:flex sm:flex-row gap-2 items-start">

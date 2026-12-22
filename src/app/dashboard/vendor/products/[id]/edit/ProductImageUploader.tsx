@@ -45,7 +45,7 @@ export function ProductImageUploader({
 
             {/* Main Image */}
             <div>
-                <label className={`block text-xs font-semibold mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                <label className={`block text-sm font-semibold mb-2 ${isDark ? 'text-slate-500' : 'text-slate-600'}`}>
                     Primary cover photo
                 </label>
 
@@ -92,12 +92,12 @@ export function ProductImageUploader({
                         ) : (
                             <>
                                 <div className={`w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-3 ${
-                                    isDark ? 'bg-slate-800 text-slate-300' : 'bg-slate-100 text-slate-700'
+                                    isDark ? 'bg-slate-800 text-slate-500' : 'bg-slate-100 text-slate-700'
                                 }`}>
                                     <Upload className="w-5 h-5" />
                                 </div>
                                 <p className={`font-semibold text-sm mb-1 ${isDark ? 'text-white' : 'text-slate-900'}`}>Click to upload main cover image</p>
-                                <p className="text-xs text-slate-400">PNG, JPG, WEBP or GIF (max. 5MB)</p>
+                                <p className="text-sm text-slate-500">PNG, JPG, WEBP or GIF (max. 5MB)</p>
                             </>
                         )}
                     </label>
@@ -106,7 +106,7 @@ export function ProductImageUploader({
 
             {/* Additional Images */}
             <div>
-                <label className={`block text-xs font-semibold mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                <label className={`block text-sm font-semibold mb-2 ${isDark ? 'text-slate-500' : 'text-slate-600'}`}>
                     Gallery photos
                 </label>
 
@@ -143,7 +143,7 @@ export function ProductImageUploader({
                     />
                     <label htmlFor="gallery-upload" className="cursor-pointer text-center w-full">
                         <div className="flex flex-col items-center">
-                            <Plus className="w-6 h-6 text-slate-400 mb-1.5" />
+                            <Plus className="w-6 h-6 text-slate-500 mb-1.5" />
                             <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Add gallery views & angles</span>
                         </div>
                     </label>
@@ -182,7 +182,7 @@ export function ProductImageUploader({
 
             {/* Product Video Section */}
             <div className="pt-2 border-t border-slate-200 dark:border-slate-800">
-                <label className={`block text-xs font-semibold mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                <label className={`block text-sm font-semibold mb-2 ${isDark ? 'text-slate-500' : 'text-slate-600'}`}>
                     Product Video (Optional)
                 </label>
                 <div className={`border-2 border-dashed rounded-2xl p-6 flex flex-col items-center justify-center transition-colors mb-3 ${
@@ -222,27 +222,27 @@ export function ProductImageUploader({
                                     Current video uploaded
                                 </span>
                             </div>
-                            <label htmlFor="edit-video-upload" className="cursor-pointer text-xs font-semibold text-slate-900 dark:text-white underline">
+                            <label htmlFor="edit-video-upload" className="cursor-pointer text-sm font-semibold text-slate-900 dark:text-white underline">
                                 Replace
                             </label>
                         </div>
                     ) : (
                         <label htmlFor="edit-video-upload" className="cursor-pointer text-center w-full">
                             <div className={`w-10 h-10 rounded-xl flex items-center justify-center mx-auto mb-2 ${
-                                isDark ? 'bg-slate-800 text-slate-300' : 'bg-slate-100 text-slate-700'
+                                isDark ? 'bg-slate-800 text-slate-500' : 'bg-slate-100 text-slate-700'
                             }`}>
                                 <Video className="w-5 h-5" />
                             </div>
                             <p className={`font-semibold text-sm mb-0.5 ${isDark ? 'text-white' : 'text-slate-900'}`}>
                                 Upload product demo or showcase video
                             </p>
-                            <p className="text-xs text-slate-400">MP4, WebM, MOV (max. 50MB)</p>
+                            <p className="text-sm text-slate-500">MP4, WebM, MOV (max. 50MB)</p>
                         </label>
                     )}
                 </div>
 
                 <div>
-                    <label htmlFor="edit_video_url" className={`block text-xs font-semibold mb-1.5 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                    <label htmlFor="edit_video_url" className={`block text-sm font-semibold mb-1.5 ${isDark ? 'text-slate-500' : 'text-slate-600'}`}>
                         Or Video Link (YouTube / Vimeo)
                     </label>
                     <input

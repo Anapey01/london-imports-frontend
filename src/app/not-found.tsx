@@ -59,7 +59,7 @@ export default function NotFound() {
 
                 {/* Quick Contact */}
                 <div className="mt-16 pt-8 border-t border-slate-200 dark:border-slate-900">
-                    <p className="text-xs font-semibold text-slate-400">
+                    <p className="text-sm font-semibold text-slate-500">
                         Need help? <br className="md:hidden" />
                         <Link href="/contact" className="text-slate-950 dark:text-white underline underline-offset-8 decoration-slate-200 dark:decoration-slate-800 hover:text-emerald-500 transition-colors ml-2">Contact support</Link>
                     </p>

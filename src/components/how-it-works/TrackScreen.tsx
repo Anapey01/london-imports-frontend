@@ -35,7 +35,7 @@ export const TrackScreen: React.FC<TrackScreenProps> = ({ activeStep }) => {
     return (
         <div key="track" className="h-full p-6 flex flex-col relative bg-white text-slate-900">
             <header className="border-b border-slate-900 pb-6 mb-8">
-                <div className="text-xs font-semibold text-slate-300 mb-2">Order Tracking #LI-0847</div>
+                <div className="text-xs font-semibold text-slate-500 mb-2">Order Tracking #LI-0847</div>
                 <div className="text-xl font-semibold text-slate-900 tracking-tight">iPhone 15 Pro Max</div>
             </header>
 
@@ -56,14 +56,14 @@ export const TrackScreen: React.FC<TrackScreenProps> = ({ activeStep }) => {
                         </div>
                         <div className="flex-1">
                              <div className="flex justify-between items-baseline mb-1">
-                                <span className={`text-xs font-semibold ${i < completedSteps ? 'text-slate-400' : 'text-slate-200'}`}>
+                                <span className={`text-xs font-semibold ${i < completedSteps ? 'text-slate-500' : 'text-slate-500'}`}>
                                     {s.id}
                                 </span>
                                 {i === completedSteps - 1 && i < 3 && (
                                     <span className="text-xs font-semibold text-emerald-500 animate-pulse">Just now</span>
                                 )}
                              </div>
-                             <span className={`text-sm font-bold tracking-tight ${i < completedSteps ? 'text-slate-900' : 'text-slate-300'}`}>
+                             <span className={`text-sm font-bold tracking-tight ${i < completedSteps ? 'text-slate-900' : 'text-slate-500'}`}>
                                 {s.label}
                             </span>
                         </div>
@@ -88,7 +88,7 @@ export const TrackScreen: React.FC<TrackScreenProps> = ({ activeStep }) => {
                 </div>
             )}
 
-            <div className="border border-slate-200 p-3 text-center text-xs font-semibold mt-6 bg-slate-50 text-slate-400">
+            <div className="border border-slate-200 p-3 text-center text-xs font-semibold mt-6 bg-slate-50 text-slate-500">
                 📍 Scheduled Arrival: Tomorrow, 14:00
             </div>
         </div>

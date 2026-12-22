@@ -51,16 +51,16 @@ export default function StickyMobileCart({ product, isAdding, onAddToCart, trigg
     return createPortal(
         <div
             className={`
-                fixed bottom-0 left-0 right-0 z-50 bg-primary-surface/90 backdrop-blur-xl border-t border-primary-surface shadow-diffusion-lg
-                px-4 py-2 pb-safe transform transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] md:hidden
-                ${isVisible ? 'translate-y-0' : 'translate-y-full'}
-            `}
+ fixed bottom-0 left-0 right-0 z-50 bg-primary-surface/90 backdrop-blur-xl border-t border-primary-surface shadow-diffusion-lg
+ px-4 py-2 pb-safe transform transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] md:hidden
+ ${isVisible ? 'translate-y-0' : 'translate-y-full'}
+ `}
             {...(!isVisible && { 'aria-hidden': true })}
         >
             <div className="flex items-center justify-between gap-4 max-w-7xl mx-auto">
                 {/* Product Info (Truncated) */}
                 <div className="flex-1 min-w-0">
-                    <p className="text-xs font-semibold nuclear-text opacity-40 truncate mb-0.5">
+                    <p className="text-sm font-semibold nuclear-text truncate mb-0.5">
                         {cleanProductName(product)}
                     </p>
                     <p className="text-[15px] font-semibold nuclear-text tabular-nums leading-tight">
@@ -73,10 +73,10 @@ export default function StickyMobileCart({ product, isAdding, onAddToCart, trigg
                     onClick={onAddToCart}
                     disabled={isAdding || (product.preorder_status === 'SOLD_OUT')}
                     className="
-                        bg-slate-950 text-white dark:bg-white dark:text-slate-950 px-6 h-10 rounded-xl font-semibold text-xs shadow-diffusion
-                        active:scale-95 transition-all disabled:opacity-30 disabled:active:scale-100
-                        flex items-center gap-3
-                    "
+ bg-slate-950 text-white dark:bg-white dark:text-slate-950 px-6 h-10 rounded-xl font-semibold text-xs shadow-diffusion
+ active:scale-95 transition-all disabled:opacity-30 disabled:active:scale-100
+ flex items-center gap-3
+ "
                     aria-label={`Add ${cleanProductName(product)} to cart`}
                 >
                     {isAdding ? (

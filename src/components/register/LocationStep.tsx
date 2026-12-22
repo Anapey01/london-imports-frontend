@@ -38,7 +38,7 @@ export const LocationStep: React.FC<LocationStepProps> = ({ formData, handleChan
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                    <label htmlFor="region" className="text-xs font-semibold text-slate-600 dark:text-slate-400">
+                    <label htmlFor="region" className="text-sm font-semibold text-slate-600 dark:text-slate-400">
                         Region <span className="text-red-500">*</span>
                     </label>
                     <select
@@ -59,7 +59,7 @@ export const LocationStep: React.FC<LocationStepProps> = ({ formData, handleChan
                 </div>
 
                 <div className="space-y-1.5">
-                    <label htmlFor="city" className="text-xs font-semibold text-slate-600 dark:text-slate-400">
+                    <label htmlFor="city" className="text-sm font-semibold text-slate-600 dark:text-slate-400">
                         City / Town <span className="text-red-500">*</span>
                     </label>
                     <input
@@ -76,7 +76,7 @@ export const LocationStep: React.FC<LocationStepProps> = ({ formData, handleChan
             </div>
 
             <div className="space-y-1.5">
-                <label htmlFor="address" className="text-xs font-semibold text-slate-600 dark:text-slate-400">
+                <label htmlFor="address" className="text-sm font-semibold text-slate-600 dark:text-slate-400">
                     Physical Address / Shop Location
                 </label>
                 <textarea

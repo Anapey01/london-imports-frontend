@@ -70,7 +70,7 @@ export function EditorialSection({ data }: { data: Product['editorial_data'] }) 
                                 </h4>
 
                                 {/* Descriptive Text Beneath Title */}
-                                <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed text-center max-w-[220px]">
+                                <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed text-center max-w-[220px]">
                                     {item.text}
                                 </p>
                             </div>
@@ -88,7 +88,7 @@ export function EditorialSection({ data }: { data: Product['editorial_data'] }) 
                     <div className="divide-y divide-slate-100 dark:divide-slate-800/60">
                         {specs.map((spec, idx) => (
                             <div key={idx} className="flex items-center justify-between py-2.5 text-xs">
-                                <span className="font-medium text-slate-400 dark:text-slate-500 text-xs">
+                                <span className="font-medium text-slate-500 dark:text-slate-500 text-xs">
                                     {spec.label}
                                 </span>
                                 <span className="text-slate-800 dark:text-slate-200 font-medium text-right">

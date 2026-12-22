@@ -53,13 +53,13 @@ export function AuraAlert({ id, message, type, onClose }: AuraAlertProps) {
     return (
         <div
             className={`
-                relative flex items-center gap-4 px-6 py-4 
-                rounded-lg border backdrop-blur-2xl
-                ${styles[type]} ${shadows[type]}
-                pointer-events-auto cursor-pointer group
-                max-w-[400px] w-full mx-auto mb-3
-                animate-alert-in
-            `}
+ relative flex items-center gap-4 px-6 py-4 
+ rounded-lg border backdrop-blur-2xl
+ ${styles[type]} ${shadows[type]}
+ pointer-events-auto cursor-pointer group
+ max-w-[400px] w-full mx-auto mb-3
+ animate-alert-in
+ `}
             onClick={() => type !== 'processing' && onClose(id)}
         >
             <div className="flex-shrink-0">

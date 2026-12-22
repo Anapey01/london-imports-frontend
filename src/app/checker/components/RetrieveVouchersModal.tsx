@@ -56,7 +56,7 @@ export default function RetrieveVouchersModal({ hook }: RetrieveVouchersModalPro
           {retrieveStep === 'email' && (
             <form onSubmit={handleSendOtpSubmit} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold text-content-primary mb-1.5">
+                <label className="block text-sm font-bold text-content-primary mb-1.5">
                   Your checkout email address <span className="text-red-500">*</span>
                 </label>
                 <input
@@ -88,7 +88,7 @@ export default function RetrieveVouchersModal({ hook }: RetrieveVouchersModalPro
           {retrieveStep === 'otp' && (
             <form onSubmit={handleVerifyOtpSubmit} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold text-content-primary mb-1.5">
+                <label className="block text-sm font-bold text-content-primary mb-1.5">
                   6-Digit Verification Code <span className="text-red-500">*</span>
                 </label>
                 <input

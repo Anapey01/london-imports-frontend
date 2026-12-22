@@ -72,7 +72,7 @@ export default function AgentRegisterPage() {
           <h1 className="text-3xl font-bold text-content-primary mb-2 tracking-tight">
             Register agent profile
           </h1>
-          <p className="text-content-secondary font-normal text-xs leading-relaxed">
+          <p className="text-content-secondary font-normal text-sm leading-relaxed">
             Apply to become a results checker reseller agent
           </p>
         </div>
@@ -82,7 +82,7 @@ export default function AgentRegisterPage() {
           <form onSubmit={handleSubmit} className="space-y-4">
             {/* Store Name */}
             <div>
-              <label className="block text-xs font-semibold text-content-secondary mb-1.5">
+              <label className="block text-sm font-semibold text-content-secondary mb-1.5">
                 Store Name / Brand <span className="text-red-500">*</span>
               </label>
               <input
@@ -96,7 +96,7 @@ export default function AgentRegisterPage() {
 
             {/* Email Address */}
             <div>
-              <label className="block text-xs font-semibold text-content-secondary mb-1.5">
+              <label className="block text-sm font-semibold text-content-secondary mb-1.5">
                 Email address <span className="text-red-500">*</span>
               </label>
               <input
@@ -110,7 +110,7 @@ export default function AgentRegisterPage() {
 
             {/* Password */}
             <div>
-              <label className="block text-xs font-semibold text-content-secondary mb-1.5">
+              <label className="block text-sm font-semibold text-content-secondary mb-1.5">
                 Password <span className="text-red-500">*</span>
               </label>
               <input
@@ -125,7 +125,7 @@ export default function AgentRegisterPage() {
             {/* Mobile Money Settings */}
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-content-secondary mb-1.5">
+                <label className="block text-sm font-semibold text-content-secondary mb-1.5">
                   MoMo network <span className="text-red-500">*</span>
                 </label>
                 <select
@@ -140,7 +140,7 @@ export default function AgentRegisterPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-content-secondary mb-1.5">
+                <label className="block text-sm font-semibold text-content-secondary mb-1.5">
                   MoMo number <span className="text-red-500">*</span>
                 </label>
                 <input

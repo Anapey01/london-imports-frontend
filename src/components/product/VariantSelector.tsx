@@ -53,7 +53,7 @@ export default function VariantSelector({
             <div className="flex items-center justify-between">
                 <label 
                     id={`label-${label}`}
-                    className="text-xs font-semibold nuclear-text opacity-40"
+                    className="text-sm font-semibold nuclear-text "
                 >
                     {label}
                 </label>
@@ -85,9 +85,9 @@ export default function VariantSelector({
                                 onClick={() => onSelect(option)}
                                 title={cleanedName}
                                 className={`
-                                    relative w-9 h-9 rounded-full transition-all duration-300 group
-                                    ${isSelected ? 'ring-2 ring-offset-2 ring-emerald-500 ring-offset-primary-surface' : 'ring-1 ring-primary-surface/60 hover:ring-white/40'}
-                                `}
+ relative w-9 h-9 rounded-full transition-all duration-300 group
+ ${isSelected ? 'ring-2 ring-offset-2 ring-emerald-500 ring-offset-primary-surface' : 'ring-1 ring-primary-surface/60 hover:ring-white/40'}
+ `}
                             >
                                 <span 
                                     ref={(el) => {
@@ -95,9 +95,9 @@ export default function VariantSelector({
                                         else swatchRefs.current.delete(option);
                                     }}
                                     className={`
-                                        absolute inset-[2px] rounded-full shadow-inner border border-white/10
-                                        ${isWhite ? 'bg-slate-50' : 'bg-[var(--variant-hex)]'}
-                                    `}
+ absolute inset-[2px] rounded-full shadow-inner border border-white/10
+ ${isWhite ? 'bg-slate-50' : 'bg-[var(--variant-hex)]'}
+ `}
                                 />
                                 {isSelected && (
                                     <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 bg-emerald-500 rounded-full scale-100 animate-in fade-in zoom-in duration-300 shadow-lg shadow-emerald-500/40" />
@@ -118,12 +118,12 @@ export default function VariantSelector({
                             aria-checked="false"
                             onClick={() => onSelect(option)}
                             className={`
-                                min-w-[3.5rem] h-10 px-4 flex items-center justify-center rounded-xl text-xs font-semibold transition-all duration-300
-                                ${isSelected 
+ min-w-[3.5rem] h-10 px-4 flex items-center justify-center rounded-xl text-xs font-semibold transition-all duration-300
+ ${isSelected 
                                     ? 'bg-emerald-500 text-white shadow-lg shadow-emerald-500/20' 
                                     : 'bg-primary-surface/40 nuclear-text opacity-40 border border-primary-surface/40 hover:opacity-100 hover:bg-primary-surface/60 hover:border-primary-surface/60'
                                 }
-                            `}
+ `}
                         >
                             {cleanedName}
                         </button>

@@ -36,7 +36,7 @@ export function ProductActionPanel({
     return (
         <div className="flex flex-col sm:flex-row items-center sm:items-end gap-6 sm:gap-12 border-t border-slate-50 dark:border-slate-900 pt-8 sm:pt-0">
             <div className="w-full sm:w-40">
-                <p className="text-xs font-semibold text-content-secondary mb-3 text-center sm:text-left">Quantity</p>
+                <p className="text-sm font-semibold text-content-secondary mb-3 text-center sm:text-left">Quantity</p>
                 <div className="flex items-center h-11 w-full border border-border-standard px-2 bg-surface-card">
                     <button
                         onClick={() => setQuantity(Math.max(1, quantity - 1))}
@@ -99,7 +99,7 @@ export function ProductActionPanel({
 
                 <button
                     onClick={handleShare}
-                    className="flex items-center gap-3 text-slate-400 text-sm font-semibold border-b border-slate-200 dark:border-slate-800 pb-1 hover:opacity-60 transition-all flex-shrink-0"
+                    className="flex items-center gap-3 text-slate-500 text-sm font-semibold border-b border-slate-200 dark:border-slate-800 pb-1 hover:opacity-60 transition-all flex-shrink-0"
                     aria-label="Share product"
                 >
                     <Share2 className="w-3.5 h-3.5" strokeWidth={2.5} />

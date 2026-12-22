@@ -41,7 +41,7 @@ export const BankStep: React.FC<BankStepProps> = ({ formData, handleChange }) =>
             </div>
 
             <div className="space-y-1.5">
-                <label htmlFor="bank_name" className="text-xs font-semibold text-slate-600 dark:text-slate-400">
+                <label htmlFor="bank_name" className="text-sm font-semibold text-slate-600 dark:text-slate-400">
                     Payment Method / Bank Provider <span className="text-red-500">*</span>
                 </label>
                 <select
@@ -63,7 +63,7 @@ export const BankStep: React.FC<BankStepProps> = ({ formData, handleChange }) =>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                    <label htmlFor="bank_account_number" className="text-xs font-semibold text-slate-600 dark:text-slate-400">
+                    <label htmlFor="bank_account_number" className="text-sm font-semibold text-slate-600 dark:text-slate-400">
                         Account / MoMo Number <span className="text-red-500">*</span>
                     </label>
                     <input
@@ -79,7 +79,7 @@ export const BankStep: React.FC<BankStepProps> = ({ formData, handleChange }) =>
                 </div>
 
                 <div className="space-y-1.5">
-                    <label htmlFor="bank_account_name" className="text-xs font-semibold text-slate-600 dark:text-slate-400">
+                    <label htmlFor="bank_account_name" className="text-sm font-semibold text-slate-600 dark:text-slate-400">
                         Registered account name <span className="text-red-500">*</span>
                     </label>
                     <input

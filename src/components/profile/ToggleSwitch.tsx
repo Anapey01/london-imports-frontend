@@ -10,7 +10,7 @@ const ToggleSwitch = ({ enabled, onChange, label, description }: ToggleSwitchPro
         {(label || description) && (
             <div className="space-y-1">
                 {label && <p className="text-sm font-semibold text-content-primary">{label}</p>}
-                {description && <p className="text-xs font-semibold text-content-secondary/80 dark:text-content-secondary/70">{description}</p>}
+                {description && <p className="text-sm font-semibold text-content-secondary dark:text-content-secondary/70">{description}</p>}
             </div>
         )}
         <button

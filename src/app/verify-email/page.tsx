@@ -153,19 +153,19 @@ function VerifyEmailContent() {
             {/* Sidebar Pane (Brand Context) */}
             <div className="lg:w-[400px] bg-[#0a0f1d] p-12 text-white flex flex-col justify-between border-r border-white/5">
                 <div>
-                    <div className="flex items-center gap-4 mb-12 opacity-30">
+                    <div className="flex items-center gap-4 mb-12 ">
                         <div className="h-px w-8 bg-white" />
                         <span className="text-xs font-semibold">Email verification</span>
                     </div>
-                    <h2 className="text-3xl font-bold opacity-30 leading-tight mb-8">Secure account.</h2>
-                    <p className="text-xs font-medium text-slate-400 leading-relaxed border-l border-slate-700 pl-6">
+                    <h2 className="text-3xl font-bold leading-tight mb-8">Secure account.</h2>
+                    <p className="text-sm font-medium text-slate-400 leading-relaxed border-l border-slate-700 pl-6">
                         We do this to keep your account safe and make sure your birthday gifts always reach the right person.
                     </p>
                 </div>
                 
-                <div className="pt-12 border-t border-white/10 opacity-30">
+                <div className="pt-12 border-t border-white/10 ">
                     <span className="text-xs font-semibold block mb-2">Member support</span>
-                    <p className="text-xs font-medium text-slate-400">Not receiving the email? Check your spam folder or contact our support team on WhatsApp.</p>
+                    <p className="text-sm font-medium text-slate-400">Not receiving the email? Check your spam folder or contact our support team on WhatsApp.</p>
                 </div>
             </div>
 
@@ -182,7 +182,7 @@ function VerifyEmailContent() {
                     {error && (
                         <div className="p-6 bg-red-500/10 border border-red-500/20 flex items-start gap-4 rounded-lg mb-10 animate-in shake duration-500">
                             <AlertCircle className="w-4 h-4 text-red-500 mt-0.5" />
-                            <p className="text-xs font-semibold text-red-500 leading-relaxed">{error}</p>
+                            <p className="text-sm font-semibold text-red-500 leading-relaxed">{error}</p>
                         </div>
                     )}
 

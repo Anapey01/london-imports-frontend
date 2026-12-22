@@ -487,7 +487,7 @@ export default function MobileMenuDrawer({ isOpen, onClose }: MobileMenuDrawerPr
                          </a>
                       </div>
                       
-                      <div className="flex items-center justify-between opacity-40">
+                      <div className="flex items-center justify-between ">
                            <div className="h-px flex-1 bg-border-standard mr-4" />
                            <span className="text-xs font-semibold text-content-primary whitespace-nowrap">2026 Service Standard</span>
                       </div>

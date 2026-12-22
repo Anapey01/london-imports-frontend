@@ -98,11 +98,11 @@ export default function ProductImageGallery({
                                 onClick={() => onImageSelect(imgUrl)}
                                 aria-label={`View image of ${img.alt || productName}`}
                                 className={`relative w-16 h-16 flex-shrink-0 rounded-2xl overflow-hidden transition-all duration-500 snap-start
-                                    ${isSelected 
+ ${isSelected 
                                         ? 'ring-2 ring-emerald-500 ring-offset-2 ring-offset-surface scale-105 shadow-lg' 
                                         : 'opacity-40 hover:opacity-100 grayscale-[0.3] hover:grayscale-0 scale-95 hover:scale-100'
                                     }
-                                `}
+ `}
                             >
                                 <div className={`absolute inset-0 bg-primary-surface/20 ${isSelected ? 'opacity-0' : 'opacity-100'}`} />
                                 <Image
@@ -131,7 +131,7 @@ export default function ProductImageGallery({
                         <p className="text-xs sm:text-sm font-semibold nuclear-text tracking-tight">
                             {preorderStatus === 'READY_TO_SHIP' ? 'Available Now' : deliveryWindowText}
                         </p>
-                        <p className="text-xs nuclear-text opacity-40 font-bold">Delivery</p>
+                        <p className="text-sm nuclear-text font-bold">Delivery</p>
                     </div>
                 </div>
 
@@ -144,7 +144,7 @@ export default function ProductImageGallery({
                     </div>
                     <div className="space-y-1">
                         <p className="text-xs sm:text-sm font-semibold nuclear-text tracking-tight line-clamp-1">{categoryName}</p>
-                        <p className="text-xs nuclear-text opacity-40 font-bold">Category</p>
+                        <p className="text-sm nuclear-text font-bold">Category</p>
                     </div>
                 </div>
 
@@ -159,7 +159,7 @@ export default function ProductImageGallery({
                             </div>
                             <div className="space-y-1">
                                 <p className="text-xs sm:text-sm font-semibold nuclear-text tracking-tight">In stock</p>
-                                <p className="text-xs nuclear-text opacity-40 font-bold text-center">Available</p>
+                                <p className="text-sm nuclear-text font-bold text-center">Available</p>
                             </div>
                         </>
                     ) : (
@@ -171,7 +171,7 @@ export default function ProductImageGallery({
                             </div>
                             <div className="space-y-1">
                                 <p className="text-xs sm:text-sm font-semibold nuclear-text tracking-tight">{reservationsCount}+</p>
-                                <p className="text-xs nuclear-text opacity-40 font-bold text-center">Reserved</p>
+                                <p className="text-sm nuclear-text font-bold text-center">Reserved</p>
                             </div>
                         </>
                     )}

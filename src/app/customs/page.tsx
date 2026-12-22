@@ -18,7 +18,7 @@ export default function CustomsPage() {
             <header className="relative z-10 pt-24 pb-16 px-6 max-w-7xl mx-auto border-b border-slate-50">
                 <div className="flex items-center gap-4 mb-12">
                     <span className="h-px w-12 bg-slate-900" />
-                    <span className="text-xs font-semibold text-slate-400">
+                    <span className="text-xs font-semibold text-slate-500">
                         Customs & Clearance / London&apos;s
                     </span>
                 </div>
@@ -41,9 +41,9 @@ export default function CustomsPage() {
                     <div className="lg:col-span-8">
                         <div className="grid md:grid-cols-2 gap-px bg-slate-100 border border-slate-200 mb-20">
                             <div className="bg-white p-12 flex flex-col gap-6">
-                                <AlertTriangle className="w-8 h-8 text-slate-200" strokeWidth={1} />
+                                <AlertTriangle className="w-8 h-8 text-slate-500" strokeWidth={1} />
                                 <h3 className="text-xl font-bold text-slate-900 tracking-tight">The challenge</h3>
-                                <p className="text-sm text-slate-400 leading-relaxed font-medium">
+                                <p className="text-sm text-slate-500 leading-relaxed font-medium">
                                     Import duty, VAT, NHIL, GetFund, and other statutory levies. Calculating total clearance fees in Ghana can be confusing.
                                 </p>
                             </div>
@@ -52,7 +52,7 @@ export default function CustomsPage() {
                                     <div className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" />
                                 </div>
                                 <h3 className="text-xl font-bold text-slate-900 tracking-tight">Our solution</h3>
-                                <p className="text-sm text-slate-400 leading-relaxed font-medium">
+                                <p className="text-sm text-slate-500 leading-relaxed font-medium">
                                     By consolidating shipments in groupage containers, we clear cargo efficiently at commercial bulk rates. You pay one simple flat rate.
                                 </p>
                             </div>
@@ -78,13 +78,13 @@ export default function CustomsPage() {
                                 }
                             ].map((item, i) => (
                                 <div key={i} className="flex gap-10 items-start group">
-                                    <div className="w-12 h-12 flex items-center justify-center text-slate-200 group-hover:text-emerald-500 transition-colors shrink-0">
+                                    <div className="w-12 h-12 flex items-center justify-center text-slate-500 group-hover:text-emerald-500 transition-colors shrink-0">
                                         <item.icon className="w-full h-full" strokeWidth={1} />
                                     </div>
                                     <div className="pt-2">
-                                        <h4 className="text-xs font-semibold text-slate-400 mb-4">Step 0{i+1}</h4>
+                                        <h4 className="text-xs font-semibold text-slate-500 mb-4">Step 0{i+1}</h4>
                                         <h5 className="text-2xl font-bold text-slate-900 mb-4">{item.title}</h5>
-                                        <p className="text-sm text-slate-400 font-medium leading-relaxed max-w-lg">{item.text}</p>
+                                        <p className="text-sm text-slate-500 font-medium leading-relaxed max-w-lg">{item.text}</p>
                                     </div>
                                 </div>
                             ))}
@@ -94,7 +94,7 @@ export default function CustomsPage() {
                     {/* 3. THE ANALYTICAL SUMMARY (Right Column) */}
                     <div className="lg:col-span-4 lg:sticky lg:top-32 space-y-12">
                         <div className="bg-slate-50 px-10 py-16 flex flex-col">
-                            <span className="text-xs font-semibold text-slate-300 mb-12">Estimated customs charges</span>
+                            <span className="text-xs font-semibold text-slate-500 mb-12">Estimated customs charges</span>
                             
                             <div className="space-y-8 flex-1">
                                 <div className="flex justify-between items-baseline border-b border-slate-200 pb-6">
@@ -111,7 +111,7 @@ export default function CustomsPage() {
                                 </div>
                             </div>
 
-                            <p className="text-xs text-slate-400 font-bold leading-relaxed mt-12 bg-white p-6 border border-slate-200">
+                            <p className="text-sm text-slate-500 font-bold leading-relaxed mt-12 bg-white p-6 border border-slate-200">
                                 *All these are included in your London&apos;s Imports flat-rate. ZERO extra Cent at pick-up.
                             </p>
                         </div>

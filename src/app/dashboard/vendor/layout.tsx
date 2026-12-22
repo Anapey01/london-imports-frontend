@@ -73,7 +73,7 @@ export default function VendorDashboardLayout({
                     <button
                         onClick={() => setMobileMenuOpen(true)}
                         aria-label="Open sidebar"
-                        className={`p-2 rounded-lg ${isDark ? 'hover:bg-slate-800 text-slate-300' : 'hover:bg-gray-100 text-gray-600'}`}
+                        className={`p-2 rounded-lg ${isDark ? 'hover:bg-slate-800 text-slate-500' : 'hover:bg-gray-100 text-gray-600'}`}
                     >
                         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
@@ -106,7 +106,7 @@ export default function VendorDashboardLayout({
                             <h1 className={`text-xl sm:text-2xl md:text-3xl font-bold tracking-tight ${isDark ? 'text-slate-50' : 'text-gray-900'}`}>
                                 {user.vendor_profile?.business_name || 'Vendor Dashboard'}
                             </h1>
-                            <p className={`text-xs sm:text-sm mt-0.5 ${isDark ? 'text-slate-400' : 'text-gray-500'}`}>
+                            <p className={`text-xs sm:text-sm mt-0.5 ${isDark ? 'text-slate-500' : 'text-gray-500'}`}>
                                 Welcome back, {user.first_name}
                             </p>
                         </div>

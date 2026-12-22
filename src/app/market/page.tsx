@@ -28,13 +28,13 @@ async function MarketplaceGrid() {
     if (products.length === 0) {
         return (
             <div className="text-center py-24 px-4 max-w-xl mx-auto">
-                <p className="text-xs font-semibold text-content-secondary mb-3">
+                <p className="text-sm font-semibold text-content-secondary mb-3">
                     [ Inventory In Rotation ]
                 </p>
                 <h2 className="text-2xl sm:text-3xl font-bold text-content-primary mb-3">
                     All local stock allocated
                 </h2>
-                <p className="text-xs text-content-secondary mb-8 leading-relaxed">
+                <p className="text-sm text-content-secondary mb-8 leading-relaxed">
                     Verified Ghanaian vendors are replenishing their ready-to-ship inventory. You can preorder directly from China factory suppliers on our main storefront.
                 </p>
                 <Link

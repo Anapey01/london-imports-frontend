@@ -69,7 +69,7 @@ export default function GuidePage() {
                     <div className="flex items-center gap-4 mb-10">
                         <span className="h-px w-10 bg-emerald-700/30" />
                         <span className="text-xs font-semibold text-emerald-800">
-                            Educational core <span className="text-slate-200 mx-1">/</span> Strategic shopping 2026
+                            Educational core <span className="text-slate-500 mx-1">/</span> Strategic shopping 2026
                         </span>
                     </div>
 
@@ -101,10 +101,10 @@ export default function GuidePage() {
                         { label: "Success Rate", value: "98%" }
                     ].map((stat, i) => (
                         <div key={i} className="flex flex-col gap-1 border-l-2 border-slate-200 pl-6 first:border-none">
-                            <p className="text-xs font-semibold text-slate-400 leading-tight mb-2">
+                            <p className="text-sm font-semibold text-slate-500 leading-tight mb-2">
                                 {stat.label}
                                 {stat.label === "Local Handling" && (
-                                    <span className="block text-xs normal-case font-medium text-slate-400 mt-1 opacity-60">*(After landing in GH)</span>
+                                    <span className="block text-xs normal-case font-medium text-slate-500 mt-1 ">*(After landing in GH)</span>
                                 )}
                             </p>
                             <p className="text-3xl font-semibold text-slate-900">{stat.value}</p>
@@ -173,7 +173,7 @@ export default function GuidePage() {
                 <div className="text-center py-32 bg-slate-50/50 rounded-[5rem] border border-slate-50 relative overflow-hidden">
                     <div className="absolute inset-0 bg-gradient-to-b from-white/0 to-white/50" />
                     <div className="relative z-10">
-                        <TrendingUp className="w-12 h-12 text-slate-200 mx-auto mb-10" />
+                        <TrendingUp className="w-12 h-12 text-slate-500 mx-auto mb-10" />
                         <h2 className="text-3xl md:text-3xl font-semibold mb-16 text-slate-900 leading-tight">Start your <br />Empire today.</h2>
                         <div className="flex flex-col sm:flex-row gap-6 justify-center max-w-xl mx-auto px-6">
                             <Link href="/register" className="h-20 bg-slate-900 text-white flex items-center justify-center rounded-[2rem] font-semibold text-xs hover:scale-105 active:scale-95 transition-all shadow-2xl flex-1">

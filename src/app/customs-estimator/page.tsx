@@ -19,7 +19,7 @@ export default function CustomsEstimatorPage() {
             <header className="relative z-10 pt-24 pb-16 px-6 max-w-7xl mx-auto border-b border-slate-50">
                 <div className="flex items-center gap-4 mb-12">
                     <span className="h-px w-12 bg-slate-900" />
-                    <span className="text-xs font-semibold text-slate-400">
+                    <span className="text-xs font-semibold text-slate-500">
                         Duty Calculator / London&apos;s
                     </span>
                 </div>
@@ -43,8 +43,8 @@ export default function CustomsEstimatorPage() {
                         <CustomsCalculator />
                         
                         <div className="mt-12 flex items-start gap-6 p-8 bg-slate-50/50 border-l border-slate-200">
-                            <AlertCircle className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" strokeWidth={1.5} />
-                            <p className="text-sm text-slate-400 font-medium leading-relaxed max-w-4xl">
+                            <AlertCircle className="w-4 h-4 text-slate-500 shrink-0 mt-0.5" strokeWidth={1.5} />
+                            <p className="text-sm text-slate-500 font-medium leading-relaxed max-w-4xl">
                                 This tool provides estimates based on official GRA valuation guidelines. 
                                 Final port assessments depend on current official exchange rates and physical customs inspection.
                             </p>
@@ -64,7 +64,7 @@ export default function CustomsEstimatorPage() {
                             <h3 className="text-3xl font-bold text-slate-900 mb-8 leading-tight">
                                 Individual taxes & <span className="text-slate-500 dark:text-slate-400">business obstacles.</span>
                             </h3>
-                            <p className="text-sm text-slate-400 leading-relaxed font-medium mb-12 max-w-md">
+                            <p className="text-sm text-slate-500 leading-relaxed font-medium mb-12 max-w-md">
                                 When you ship alone, you pay the full burden of VAT and duties. Our commercial-grade clearing platform allows you to group shipments to slash liabilities.
                             </p>
                             <Link href="/products" className="group/link inline-flex items-center gap-4 text-sm font-semibold text-slate-900 border-b border-black pb-2 hover:opacity-60 transition-all">
@@ -77,12 +77,12 @@ export default function CustomsEstimatorPage() {
                              <div className="pb-12 border-b border-slate-50">
                                 <Scale className="w-8 h-8 text-slate-100 mb-6" strokeWidth={1} />
                                 <h4 className="text-xl font-bold text-slate-900 mb-2 tracking-tight">GH CET Compliance</h4>
-                                <p className="text-sm text-slate-400 font-medium">Data is derived from the official 2026/27 Common External Tariff bands for West Africa.</p>
+                                <p className="text-sm text-slate-500 font-medium">Data is derived from the official 2026/27 Common External Tariff bands for West Africa.</p>
                              </div>
                              <div className="pt-12">
                                 <ShieldCheck className="w-8 h-8 text-slate-100 mb-6" strokeWidth={1} />
                                 <h4 className="text-xl font-bold text-slate-900 mb-2 tracking-tight">Port valuation sync</h4>
-                                <p className="text-sm text-slate-400 font-medium">Projections utilize standard valuation curves linked to current Ghana port data.</p>
+                                <p className="text-sm text-slate-500 font-medium">Projections utilize standard valuation curves linked to current Ghana port data.</p>
                              </div>
                         </div>
                     </div>
@@ -91,7 +91,7 @@ export default function CustomsEstimatorPage() {
                 {/* 4. REGULATORY FRAMEWORK (Clean Horizontal Grid) */}
                 <div className="mb-48 pt-24 border-t border-slate-200">
                     <div className="flex items-center gap-4 mb-24 justify-center">
-                        <span className="text-xs font-semibold text-slate-300">
+                        <span className="text-xs font-semibold text-slate-500">
                             The regulatory framework
                         </span>
                     </div>
@@ -115,7 +115,7 @@ export default function CustomsEstimatorPage() {
                                 <h5 className="text-2xl font-bold text-slate-900 leading-tight group-hover:text-emerald-700 dark:text-emerald-500 transition-colors">
                                     {item.q}
                                 </h5>
-                                <p className="text-sm text-slate-400 font-medium leading-relaxed border-l border-slate-200 pl-6">
+                                <p className="text-sm text-slate-500 font-medium leading-relaxed border-l border-slate-200 pl-6">
                                     {item.a}
                                 </p>
                             </div>

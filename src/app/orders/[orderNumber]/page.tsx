@@ -111,7 +111,7 @@ export default function OrderDetailPage() {
         return (
             <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center">
                 <h1 className="text-3xl font-semibold text-slate-900 mb-6">Order not found.</h1>
-                <p className="text-slate-500 mb-8 max-w-xs text-xs font-bold">We couldn't find this order in your account.</p>
+                <p className="text-slate-500 mb-8 max-w-xs text-sm font-bold">We couldn't find this order in your account.</p>
                 <Link href="/orders" className="text-sm font-semibold text-emerald-700 border-b border-emerald-700 pb-1">Return to orders</Link>
             </div>
         );
@@ -131,7 +131,7 @@ export default function OrderDetailPage() {
                 {/* Back Link - Minimal */}
                 <Link 
                     href="/orders" 
-                    className="inline-flex items-center gap-2 text-xs font-semibold text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors mb-8"
+                    className="inline-flex items-center gap-2 text-xs font-semibold text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors mb-8"
                 >
                     <ArrowLeft size={12} />
                     Back to orders
@@ -148,7 +148,7 @@ export default function OrderDetailPage() {
                                 {order.state_display || (balanceDue > 0 ? (Number(order.amount_paid || 0) > 0 ? 'Partially Paid' : 'Pending Payment') : order.state)}
                             </span>
                         </div>
-                        <p className="text-xs font-semibold text-slate-400 opacity-60">
+                        <p className="text-sm font-semibold text-slate-500 ">
                             Reference: <span className="text-slate-900 dark:text-white">#{order.order_number}</span> • Placed {new Date(order.created_at).toLocaleDateString()}
                         </p>
                     </div>
@@ -210,7 +210,7 @@ export default function OrderDetailPage() {
                                                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                                                 />
                                             ) : (
-                                                <div className="w-full h-full flex items-center justify-center text-slate-300">
+                                                <div className="w-full h-full flex items-center justify-center text-slate-500">
                                                     <Package size={24} />
                                                 </div>
                                             )}
@@ -244,19 +244,19 @@ export default function OrderDetailPage() {
                         {/* Compact Delivery & Support */}
                         <div className="grid md:grid-cols-2 gap-8 py-8 px-6 sm:px-8 border-t border-border-standard">
                             <div>
-                                <h4 className="text-xs font-semibold text-content-secondary opacity-50 mb-4">Delivery destination</h4>
+                                <h4 className="text-xs font-semibold text-content-secondary mb-4">Delivery destination</h4>
                                 <div className="space-y-1">
                                     <p className="text-sm font-semibold text-content-primary leading-tight">
                                         {order.delivery_address}
                                     </p>
-                                    <p className="text-xs text-content-secondary font-bold">
+                                    <p className="text-sm text-content-secondary font-bold">
                                         {order.delivery_city}, {order.delivery_region}
                                     </p>
                                 </div>
                             </div>
                             <div>
-                                <h4 className="text-xs font-semibold text-content-secondary opacity-50 mb-4">Customer support</h4>
-                                <p className="text-xs text-content-secondary font-medium leading-relaxed mb-4">
+                                <h4 className="text-xs font-semibold text-content-secondary mb-4">Customer support</h4>
+                                <p className="text-sm text-content-secondary font-medium leading-relaxed mb-4">
                                     Need help? Chat with our customer support team anytime for order and shipping updates.
                                 </p>
                                 <a 
@@ -281,11 +281,11 @@ export default function OrderDetailPage() {
 
                             <div className="space-y-4">
                                 <div className="flex justify-between items-baseline">
-                                    <span className="text-xs font-medium text-content-secondary opacity-70">Subtotal</span>
+                                    <span className="text-xs font-medium text-content-secondary ">Subtotal</span>
                                     <span className="text-sm font-medium text-content-primary tabular-nums">GHS {Number(order.subtotal).toLocaleString()}</span>
                                 </div>
                                 <div className="flex justify-between items-baseline">
-                                    <span className="text-xs font-medium text-content-secondary opacity-70">Shipping</span>
+                                    <span className="text-xs font-medium text-content-secondary ">Shipping</span>
                                     <span className="text-sm font-medium text-content-primary tabular-nums">GHS {Number(order.delivery_fee).toLocaleString()}</span>
                                 </div>
                                 
@@ -294,7 +294,7 @@ export default function OrderDetailPage() {
                                         <div>
                                             <span className="text-xs font-semibold text-content-secondary block">Total order amount</span>
                                             {order.original_total && Number(order.original_total) !== Number(order.total) && (
-                                                <span className="text-xs text-slate-400 line-through">
+                                                <span className="text-xs text-slate-500 line-through">
                                                     Orig: GHS {Number(order.original_total).toLocaleString()}
                                                 </span>
                                             )}
@@ -329,7 +329,7 @@ export default function OrderDetailPage() {
                                             <button
                                                 onClick={handleVerifyPayment}
                                                 disabled={isVerifying}
-                                                className="w-full text-xs font-semibold text-content-secondary hover:text-brand-emerald transition-colors py-2 flex items-center justify-center gap-2 opacity-60"
+                                                className="w-full text-xs font-semibold text-content-secondary hover:text-brand-emerald transition-colors py-2 flex items-center justify-center gap-2 "
                                             >
                                                 <ShieldCheck size={12} />
                                                 {isVerifying ? 'Verifying...' : 'Check payment again'}
@@ -349,7 +349,7 @@ export default function OrderDetailPage() {
                             </div>
                         </section>
 
-                        <p className="text-xs text-content-secondary leading-relaxed opacity-40 px-2">
+                        <p className="text-sm text-content-secondary leading-relaxed px-2">
                             London's Imports 2026. Safe and secure.
                         </p>
                     </aside>

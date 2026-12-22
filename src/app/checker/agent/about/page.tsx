@@ -17,7 +17,7 @@ export default function AgentAboutPage() {
           <h1 className="text-3xl sm:text-3xl font-bold tracking-tight mb-3">
             Reseller agent program
           </h1>
-          <p className="text-content-secondary text-xs">
+          <p className="text-content-secondary text-sm">
             London's Imports results checker reseller partnership
           </p>
         </div>
@@ -108,25 +108,25 @@ export default function AgentAboutPage() {
           <div className="space-y-6 divide-y divide-slate-200">
             <div className="pt-4 first:pt-0">
               <h3 className="text-xs sm:text-sm font-bold mb-2 tracking-wide">How do I earn commission?</h3>
-              <p className="text-xs text-content-secondary leading-relaxed">
+              <p className="text-sm text-content-secondary leading-relaxed">
                 When you sign up, you get a custom store link. You set your custom price (e.g. GH₵ 17.50). When someone uses your link to buy a checker, they pay your custom price. We automatically deduct the GH₵ 16.50 wholesale price, deliver the code, and credit the GH₵ 1.00 profit into your wallet instantly.
               </p>
             </div>
             <div className="pt-4">
               <h3 className="text-xs sm:text-sm font-bold mb-2 tracking-wide">Do I need to buy checkers upfront?</h3>
-              <p className="text-xs text-content-secondary leading-relaxed">
+              <p className="text-sm text-content-secondary leading-relaxed">
                 No. You do not purchase results checkers in advance. Checkers are pulled automatically from the platform stock only when a customer pays via your link.
               </p>
             </div>
             <div className="pt-4">
               <h3 className="text-xs sm:text-sm font-bold mb-2 tracking-wide">Is there any registration fee?</h3>
-              <p className="text-xs text-content-secondary leading-relaxed">
+              <p className="text-sm text-content-secondary leading-relaxed">
                 No, joining the program is completely free. There are no startup costs, hidden fees, or subscriptions.
               </p>
             </div>
             <div className="pt-4">
               <h3 className="text-xs sm:text-sm font-bold mb-2 tracking-wide">Who handles customer support?</h3>
-              <p className="text-xs text-content-secondary leading-relaxed">
+              <p className="text-sm text-content-secondary leading-relaxed">
                 Our team does. We handle all voucher deliveries, transaction disputes, and technical support. Your only task is sharing your link.
               </p>
             </div>

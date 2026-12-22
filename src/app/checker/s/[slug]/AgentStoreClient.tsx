@@ -220,7 +220,7 @@ export default function AgentStoreClient({ slug, initialPricingData }: { slug: s
           </div>
           <div className="space-y-2">
             <h2 className="text-xl font-bold text-content-primary">Store not found</h2>
-            <p className="text-content-secondary text-xs leading-relaxed max-w-xs mx-auto">
+            <p className="text-content-secondary text-sm leading-relaxed max-w-xs mx-auto">
               {storeError}
             </p>
           </div>
@@ -266,7 +266,7 @@ export default function AgentStoreClient({ slug, initialPricingData }: { slug: s
               <h2 className="text-md font-semibold text-content-primary mb-3">
                 Buy results checker
               </h2>
-              <p className="text-content-secondary text-xs leading-relaxed mb-8 max-w-xs">
+              <p className="text-content-secondary text-sm leading-relaxed mb-8 max-w-xs">
                 Pay securely with mobile money. Receive pin codes instantly on-screen and via email.
               </p>
             </div>
@@ -289,7 +289,7 @@ export default function AgentStoreClient({ slug, initialPricingData }: { slug: s
               <h2 className="text-md font-semibold text-content-primary mb-3">
                 Retrieve history
               </h2>
-              <p className="text-content-secondary text-xs leading-relaxed mb-8 max-w-xs">
+              <p className="text-content-secondary text-sm leading-relaxed mb-8 max-w-xs">
                 Look up previously purchased pins using the email address specified during your checkout.
               </p>
             </div>

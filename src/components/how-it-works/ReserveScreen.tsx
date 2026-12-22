@@ -42,10 +42,10 @@ export const ReserveScreen: React.FC<ReserveScreenProps> = ({ activeStep }) => {
                 </div>
                 <div className="text-sm font-semibold text-emerald-700 dark:text-emerald-500 mb-2">Success / Confirmed</div>
                 <div className="text-2xl font-semibold mb-1 text-slate-900 tracking-tight leading-tight">Reserved.</div>
-                <div className="text-xs mb-8 text-slate-400 font-bold leading-relaxed">Deposit of GHS 150.00 confirmed and order secured.</div>
+                <div className="text-xs mb-8 text-slate-500 font-bold leading-relaxed">Deposit of GHS 150.00 confirmed and order secured.</div>
                 
                 <div className="bg-slate-50 border border-slate-200 p-4 w-full">
-                    <div className="text-xs font-semibold text-slate-300 mb-1 leading-tight">Order reference</div>
+                    <div className="text-xs font-semibold text-slate-500 mb-1 leading-tight">Order reference</div>
                     <div className="text-sm font-semibold text-slate-900 tabular-nums">#LI-EST-2026-0847</div>
                 </div>
             </div>
@@ -57,7 +57,7 @@ export const ReserveScreen: React.FC<ReserveScreenProps> = ({ activeStep }) => {
             <div key="reserve-processing" className="h-full p-6 flex flex-col items-center justify-center text-center bg-white text-slate-900">
                 <div className="w-10 h-10 border-[3px] border-slate-200 border-t-slate-900 rounded-full animate-spin mb-8"></div>
                 <div className="text-sm font-semibold text-slate-900 animate-pulse">Processing payment...</div>
-                <div className="text-xs text-slate-400 font-bold mt-2">Waiting for MoMo confirmation</div>
+                <div className="text-xs text-slate-500 font-bold mt-2">Waiting for MoMo confirmation</div>
             </div>
         );
     }
@@ -65,14 +65,14 @@ export const ReserveScreen: React.FC<ReserveScreenProps> = ({ activeStep }) => {
     return (
         <div key="reserve" className="h-full p-6 flex flex-col bg-white text-slate-900">
             <header className="border-b border-slate-900 pb-6 mb-8 text-center">
-                <div className="text-xs font-semibold text-slate-300 mb-2">MoMo payment</div>
+                <div className="text-xs font-semibold text-slate-500 mb-2">MoMo payment</div>
                 <div className="text-xl font-semibold text-slate-900 tracking-tight">Reserve slot</div>
             </header>
 
             <div className="border border-slate-200 p-6 mb-6 flex items-center gap-4 bg-slate-50 transition-colors">
                 <div className="w-10 h-10 bg-slate-900 flex items-center justify-center text-white font-semibold text-xs">MTN</div>
                 <div className="flex-1">
-                    <div className="text-xs font-semibold text-slate-400 mb-1 leading-tight">Phone number</div>
+                    <div className="text-xs font-semibold text-slate-500 mb-1 leading-tight">Phone number</div>
                     <div className="text-[13px] font-semibold flex items-center text-slate-900 tabular-nums">
                         {phoneNumber}
                         <span className="inline-block w-0.5 h-4 ml-0.5 animate-pulse bg-slate-900"></span>
@@ -82,11 +82,11 @@ export const ReserveScreen: React.FC<ReserveScreenProps> = ({ activeStep }) => {
 
             <div className="border-t border-slate-200 pt-6 mb-8">
                 <div className="flex justify-between items-baseline mb-4">
-                    <span className="text-xs font-semibold text-slate-400">Item</span>
+                    <span className="text-xs font-semibold text-slate-500">Item</span>
                     <span className="text-sm font-semibold text-slate-900">iPhone 15 Pro Max</span>
                 </div>
                 <div className="flex justify-between items-baseline">
-                    <span className="text-xs font-semibold text-slate-400">Initial deposit</span>
+                    <span className="text-xs font-semibold text-slate-500">Initial deposit</span>
                     <span className="text-xl font-semibold text-emerald-700 dark:text-emerald-500 tabular-nums">GHS 150.00</span>
                 </div>
             </div>

@@ -74,7 +74,7 @@ export default function Reviews() {
                     <div className="max-w-3xl">
                         <div className="flex items-center gap-4 mb-8">
                             <span className="h-px w-10 bg-slate-900" />
-                            <span className="text-xs font-semibold text-slate-400">
+                            <span className="text-xs font-semibold text-slate-500">
                                 Customer stories
                             </span>
                         </div>
@@ -89,7 +89,7 @@ export default function Reviews() {
                                 <Star key={star} className="w-5 h-5 text-slate-900 fill-slate-900" strokeWidth={1} />
                             ))}
                          </div>
-                         <p className="text-xs font-semibold text-slate-300">
+                         <p className="text-sm font-semibold text-slate-500">
                             Verified reviews
                          </p>
                     </div>
@@ -101,14 +101,14 @@ export default function Reviews() {
                         <div
                             key={i}
                             className={`bg-white p-12 md:p-16 flex flex-col group transition-all duration-700 hover:bg-slate-50/50 
-                                ${i % 3 === 0 ? 'lg:col-span-4' : 'lg:col-span-4'}
-                                ${i === 0 ? 'lg:col-span-8 md:border-b-0' : ''}
-                                ${i === reviews.length - 1 ? 'lg:col-span-12' : ''}
-                            `}
+ ${i % 3 === 0 ? 'lg:col-span-4' : 'lg:col-span-4'}
+ ${i === 0 ? 'lg:col-span-8 md:border-b-0' : ''}
+ ${i === reviews.length - 1 ? 'lg:col-span-12' : ''}
+ `}
                         >
                             {/* Stars & Protocol ID */}
                             <div className="flex items-center justify-between mb-10">
-                                <span className="text-xs font-semibold text-slate-200 group-hover:text-emerald-500 transition-colors">
+                                <span className="text-xs font-semibold text-slate-500 group-hover:text-emerald-500 transition-colors">
                                     {review.id}
                                 </span>
                                 <div className="flex gap-0.5">
@@ -124,7 +124,7 @@ export default function Reviews() {
                                     {review.title}
                                 </h3>
 
-                                <p className="text-sm md:text-base text-slate-400 font-medium leading-relaxed border-l border-slate-50 pl-8 mb-12">
+                                <p className="text-sm md:text-base text-slate-500 font-medium leading-relaxed border-l border-slate-50 pl-8 mb-12">
                                     &quot;{review.text}&quot;
                                 </p>
 
@@ -132,8 +132,8 @@ export default function Reviews() {
                                 {review.reply && (
                                     <div className="ml-8 p-6 bg-slate-50/50 border-l border-slate-900 transition-colors group-hover:bg-emerald-50/30">
                                         <div className="flex items-center gap-3 mb-4">
-                                            <MessageSquare className="w-3.5 h-3.5 text-slate-300" strokeWidth={1.5} />
-                                            <span className="text-xs font-semibold text-slate-400">
+                                            <MessageSquare className="w-3.5 h-3.5 text-slate-500" strokeWidth={1.5} />
+                                            <span className="text-xs font-semibold text-slate-500">
                                                 Support response
                                             </span>
                                         </div>
@@ -152,7 +152,7 @@ export default function Reviews() {
                                     </h4>
                                     <div className="flex items-center gap-2 mt-1">
                                         <CheckCircle className="w-3 h-3 text-emerald-500" />
-                                        <span className="text-xs font-semibold text-slate-300">{review.role}</span>
+                                        <span className="text-xs font-semibold text-slate-500">{review.role}</span>
                                     </div>
                                 </div>
                                 <span className="text-xs font-semibold text-slate-100">{review.date}</span>
@@ -165,12 +165,12 @@ export default function Reviews() {
                 <div className="mt-32 pt-24 border-t border-slate-200">
                     <div className="flex flex-col md:flex-row md:items-center justify-between gap-12">
                          <div className="max-w-xl">
-                            <span className="text-xs font-semibold text-slate-300 mb-6 block">Consolidated analytics</span>
-                            <p className="text-xl font-bold text-slate-400 leading-snug">
+                            <span className="text-xs font-semibold text-slate-500 mb-6 block">Consolidated analytics</span>
+                            <p className="text-xl font-bold text-slate-500 leading-snug">
                                 Over 1,200 successful deliveries independently verified.
                             </p>
                          </div>
-                         <div className="flex items-center gap-12 opacity-20">
+                         <div className="flex items-center gap-12 ">
                              <div className="h-px w-24 bg-slate-900" />
                              <span className="text-xs font-semibold text-slate-900">Verified Business / 2026</span>
                          </div>

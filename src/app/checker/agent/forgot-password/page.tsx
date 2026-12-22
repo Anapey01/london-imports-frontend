@@ -45,7 +45,7 @@ export default function AgentForgotPasswordPage() {
           <h1 className="text-3xl font-bold text-content-primary mb-2 tracking-tight">
             Reset agent password
           </h1>
-          <p className="text-content-secondary font-normal text-xs leading-relaxed">
+          <p className="text-content-secondary font-normal text-sm leading-relaxed">
             Reseller agent micro-store portal
           </p>
         </div>
@@ -58,7 +58,7 @@ export default function AgentForgotPasswordPage() {
                 <CheckCircle2 className="w-8 h-8 text-brand-emerald" />
                 <span>{message}</span>
               </div>
-              <p className="text-content-secondary text-xs leading-relaxed">
+              <p className="text-content-secondary text-sm leading-relaxed">
                 Please check your inbox and spam folder for the password reset link. The link expires in 24 hours.
               </p>
               <div className="pt-4 border-t border-slate-200">
@@ -73,7 +73,7 @@ export default function AgentForgotPasswordPage() {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-5">
-              <p className="text-content-secondary text-xs leading-relaxed">
+              <p className="text-content-secondary text-sm leading-relaxed">
                 Enter your registered agent email address. We will send a secure link to reset your account password.
               </p>
 
@@ -85,7 +85,7 @@ export default function AgentForgotPasswordPage() {
               )}
 
               <div>
-                <label className="block text-xs font-semibold text-content-secondary mb-1.5">
+                <label className="block text-sm font-semibold text-content-secondary mb-1.5">
                   Registered agent email
                 </label>
                 <div className="relative">

@@ -76,7 +76,7 @@ export default function BuyVoucherModal({
           <form onSubmit={handleSubmit} className="space-y-3">
             {/* Select Type */}
             <div>
-              <label className="block text-xs font-bold text-content-primary mb-1.5">
+              <label className="block text-sm font-bold text-content-primary mb-1.5">
                 Select checker type <span className="text-red-500">*</span>
               </label>
               <select
@@ -92,7 +92,7 @@ export default function BuyVoucherModal({
             {/* Quantity & Total Price */}
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold text-content-primary mb-1.5">
+                <label className="block text-sm font-bold text-content-primary mb-1.5">
                   Quantity <span className="text-red-500">*</span>
                 </label>
                 <div className="flex items-center border border-slate-200 dark:border-slate-700 rounded-lg bg-slate-50 dark:bg-slate-900 h-[42px]">
@@ -127,7 +127,7 @@ export default function BuyVoucherModal({
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-content-primary mb-1.5">
+                <label className="block text-sm font-bold text-content-primary mb-1.5">
                   Total cost
                 </label>
                 <div className="h-[42px] flex items-center justify-between px-3 border border-slate-200 dark:border-slate-700 rounded-lg bg-slate-50 dark:bg-slate-900 font-bold text-brand-emerald text-sm">
@@ -138,7 +138,7 @@ export default function BuyVoucherModal({
 
             {/* Email Delivery */}
             <div>
-              <label className="block text-xs font-bold text-content-primary mb-1.5">
+              <label className="block text-sm font-bold text-content-primary mb-1.5">
                 Delivery email address <span className="text-red-500">*</span>
               </label>
               <input
@@ -148,7 +148,7 @@ export default function BuyVoucherModal({
                 placeholder="Enter email to receive vouchers"
                 className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-emerald/20 focus:border-brand-emerald transition-all"
               />
-              <p className="mt-1.5 text-xs text-content-secondary font-normal">
+              <p className="mt-1.5 text-sm text-content-secondary font-normal">
                 Vouchers are displayed on screen and sent to this email.
               </p>
             </div>

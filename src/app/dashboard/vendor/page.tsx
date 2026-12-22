@@ -124,12 +124,12 @@ export default function VendorDashboardPage() {
                     >
                         <div className="flex items-center justify-between mb-4">
                             <div className={`p-2.5 rounded-xl ${
-                                isDark ? 'bg-slate-800 text-slate-200' : 'bg-slate-100 text-slate-800'
+                                isDark ? 'bg-slate-800 text-slate-500' : 'bg-slate-100 text-slate-800'
                             }`}>
                                 <card.icon className="w-5 h-5" />
                             </div>
                             <span className={`text-sm font-semibold px-2 py-0.5 rounded-md ${
-                                isDark ? 'bg-slate-800 text-slate-300' : 'bg-slate-100 text-slate-600'
+                                isDark ? 'bg-slate-800 text-slate-500' : 'bg-slate-100 text-slate-600'
                             }`}>
                                 {card.badge}
                             </span>
@@ -141,12 +141,12 @@ export default function VendorDashboardPage() {
                                 {card.value}
                             </div>
                             <div className={`text-xs font-semibold ${
-                                isDark ? 'text-slate-300' : 'text-slate-700'
+                                isDark ? 'text-slate-500' : 'text-slate-700'
                             }`}>
                                 {card.label}
                             </div>
                             <div className={`text-sm mt-0.5 ${
-                                isDark ? 'text-slate-500' : 'text-slate-400'
+                                isDark ? 'text-slate-500' : 'text-slate-500'
                             }`}>
                                 {card.subtitle}
                             </div>
@@ -166,12 +166,12 @@ export default function VendorDashboardPage() {
                             <h3 className={`font-bold text-lg tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
                                 Fulfillment trajectory
                             </h3>
-                            <p className={`text-xs ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+                            <p className={`text-sm ${isDark ? 'text-slate-500' : 'text-slate-500'}`}>
                                 Weekly dispatched orders and client fulfillment activity
                             </p>
                         </div>
                         <div className={`text-xs font-medium px-3 py-1.5 rounded-lg border ${
-                            isDark ? 'border-slate-700 text-slate-300 bg-slate-800' : 'border-slate-200 text-slate-600 bg-slate-50'
+                            isDark ? 'border-slate-700 text-slate-500 bg-slate-800' : 'border-slate-200 text-slate-600 bg-slate-50'
                         }`}>
                             Current cycle
                         </div>
@@ -229,9 +229,9 @@ export default function VendorDashboardPage() {
                             <h3 className={`font-bold text-lg tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
                                 Merchant shortcuts
                             </h3>
-                            <Store className={`w-5 h-5 ${isDark ? 'text-slate-500' : 'text-slate-400'}`} />
+                            <Store className={`w-5 h-5 ${isDark ? 'text-slate-500' : 'text-slate-500'}`} />
                         </div>
-                        <p className={`text-xs mb-6 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+                        <p className={`text-sm mb-6 ${isDark ? 'text-slate-500' : 'text-slate-500'}`}>
                             Quick access to your store operations and inventory controls.
                         </p>
 
@@ -254,13 +254,13 @@ export default function VendorDashboardPage() {
                                         <div className={`text-sm font-semibold ${isDark ? 'text-white' : 'text-slate-900'}`}>
                                             Add new product
                                         </div>
-                                        <div className={`text-sm ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+                                        <div className={`text-sm ${isDark ? 'text-slate-500' : 'text-slate-500'}`}>
                                             Create listing & variants
                                         </div>
                                     </div>
                                 </div>
                                 <ArrowUpRight className={`w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
-                                    isDark ? 'text-slate-400' : 'text-slate-500'
+                                    isDark ? 'text-slate-500' : 'text-slate-500'
                                 }`} />
                             </Link>
 
@@ -274,7 +274,7 @@ export default function VendorDashboardPage() {
                             >
                                 <div className="flex items-center gap-3">
                                     <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${
-                                        isDark ? 'bg-slate-700 text-slate-200' : 'bg-white border border-slate-200 text-slate-800'
+                                        isDark ? 'bg-slate-700 text-slate-500' : 'bg-white border border-slate-200 text-slate-800'
                                     }`}>
                                         <Package className="w-4 h-4" />
                                     </div>
@@ -282,13 +282,13 @@ export default function VendorDashboardPage() {
                                         <div className={`text-sm font-semibold ${isDark ? 'text-white' : 'text-slate-900'}`}>
                                             Catalog inventory
                                         </div>
-                                        <div className={`text-sm ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+                                        <div className={`text-sm ${isDark ? 'text-slate-500' : 'text-slate-500'}`}>
                                             Manage listings & stock
                                         </div>
                                     </div>
                                 </div>
                                 <ArrowUpRight className={`w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
-                                    isDark ? 'text-slate-400' : 'text-slate-500'
+                                    isDark ? 'text-slate-500' : 'text-slate-500'
                                 }`} />
                             </Link>
 
@@ -302,7 +302,7 @@ export default function VendorDashboardPage() {
                             >
                                 <div className="flex items-center gap-3">
                                     <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${
-                                        isDark ? 'bg-slate-700 text-slate-200' : 'bg-white border border-slate-200 text-slate-800'
+                                        isDark ? 'bg-slate-700 text-slate-500' : 'bg-white border border-slate-200 text-slate-800'
                                     }`}>
                                         <ShoppingBag className="w-4 h-4" />
                                     </div>
@@ -310,13 +310,13 @@ export default function VendorDashboardPage() {
                                         <div className={`text-sm font-semibold ${isDark ? 'text-white' : 'text-slate-900'}`}>
                                             Incoming orders
                                         </div>
-                                        <div className={`text-sm ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+                                        <div className={`text-sm ${isDark ? 'text-slate-500' : 'text-slate-500'}`}>
                                             Fulfill orders & tracking
                                         </div>
                                     </div>
                                 </div>
                                 <ArrowUpRight className={`w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
-                                    isDark ? 'text-slate-400' : 'text-slate-500'
+                                    isDark ? 'text-slate-500' : 'text-slate-500'
                                 }`} />
                             </Link>
                         </div>
@@ -327,7 +327,7 @@ export default function VendorDashboardPage() {
                             href="/dashboard/vendor/settings"
                             className={`flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl text-xs font-semibold border transition-colors ${
                                 isDark
-                                    ? 'border-slate-700 text-slate-300 hover:bg-slate-800'
+                                    ? 'border-slate-700 text-slate-500 hover:bg-slate-800'
                                     : 'border-slate-200 text-slate-700 hover:bg-slate-50'
                             }`}
                         >

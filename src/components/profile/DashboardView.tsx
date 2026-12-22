@@ -38,15 +38,15 @@ const DashboardView = ({ orders, user }: { orders: Order[]; user: User }) => {
             {/* Header / Account Overview */}
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 border-b border-slate-200 dark:border-white/10 pb-10">
                 <div>
-                    <span className="text-xs block mb-2 text-slate-400 dark:text-slate-500">Account summary</span>
+                    <span className="text-xs block mb-2 text-slate-500 dark:text-slate-500">Account summary</span>
                     <h1 className="text-3xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
                         Welcome, <span className="font-normal text-slate-500 dark:text-slate-400">{displayName}.</span>
                     </h1>
                 </div>
                 <div className="flex items-center gap-6">
                     <div className="text-right">
-                        <span className="text-xs block text-slate-400 dark:text-slate-500">Account status</span>
-                        <p className="text-xs text-slate-600 dark:text-slate-400">Verified account</p>
+                        <span className="text-xs block text-slate-500 dark:text-slate-500">Account status</span>
+                        <p className="text-sm text-slate-600 dark:text-slate-400">Verified account</p>
                     </div>
                 </div>
             </div>
@@ -56,7 +56,7 @@ const DashboardView = ({ orders, user }: { orders: Order[]; user: User }) => {
                 <div className="lg:col-span-8 space-y-8">
                     {/* Customer Intelligence Card */}
                     <div className={`rounded-2xl border ${isDark ? 'bg-slate-900/60 border-slate-800' : 'bg-white border-slate-200/80 shadow-sm'} p-6 sm:p-8 relative`}>
-                        <div className="flex items-center gap-3 mb-8 text-slate-400 dark:text-slate-500">
+                        <div className="flex items-center gap-3 mb-8 text-slate-500 dark:text-slate-500">
                             <UserIcon className="w-4 h-4" />
                             <h3 className="text-xs text-slate-500 dark:text-slate-400">Profile information</h3>
                         </div>
@@ -72,11 +72,11 @@ const DashboardView = ({ orders, user }: { orders: Order[]; user: User }) => {
                                             {user.first_name} {user.last_name}
                                         </h3>
                                         <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 text-xs text-slate-600 dark:text-slate-300 rounded-full">
-                                            <Crown className="w-3 h-3 text-slate-400 dark:text-slate-500" />
+                                            <Crown className="w-3 h-3 text-slate-500 dark:text-slate-500" />
                                             Member
                                         </div>
                                     </div>
-                                    <p className="text-xs sm:text-xs lowercase tracking-tight break-all text-slate-500 dark:text-slate-400">{user.email}</p>
+                                    <p className="text-sm sm:text-xs lowercase tracking-tight break-all text-slate-500 dark:text-slate-400">{user.email}</p>
                                 </div>
                             </div>
                         </div>
@@ -84,11 +84,11 @@ const DashboardView = ({ orders, user }: { orders: Order[]; user: User }) => {
                         <div className="grid grid-cols-2 gap-4">
                             <div className="p-5 rounded-xl border border-slate-200 dark:border-slate-800/80 bg-slate-50/60 dark:bg-slate-900/40">
                                 <div className="flex items-center gap-2 mb-2">
-                                    <TrendingUp className="w-3.5 h-3.5 text-slate-400" />
+                                    <TrendingUp className="w-3.5 h-3.5 text-slate-500" />
                                     <span className="text-xs text-slate-500 dark:text-slate-400">Total spent</span>
                                 </div>
                                 <div className="flex items-baseline gap-1.5">
-                                    <span className="text-xs text-slate-400">₵</span>
+                                    <span className="text-xs text-slate-500">₵</span>
                                     <span className={`text-xl sm:text-2xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
                                         {totalSpent.toLocaleString()}
                                     </span>
@@ -96,14 +96,14 @@ const DashboardView = ({ orders, user }: { orders: Order[]; user: User }) => {
                             </div>
                             <div className="p-5 rounded-xl border border-slate-200 dark:border-slate-800/80 bg-slate-50/60 dark:bg-slate-900/40">
                                 <div className="flex items-center gap-2 mb-2">
-                                    <ShoppingBag className="w-3.5 h-3.5 text-slate-400" />
+                                    <ShoppingBag className="w-3.5 h-3.5 text-slate-500" />
                                     <span className="text-xs text-slate-500 dark:text-slate-400">Total orders</span>
                                 </div>
                                 <div className="flex items-baseline gap-2">
                                     <span className={`text-xl sm:text-2xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
                                         {orders.length}
                                     </span>
-                                    <span className="text-xs text-slate-400">Orders</span>
+                                    <span className="text-xs text-slate-500">Orders</span>
                                 </div>
                             </div>
                         </div>
@@ -113,7 +113,7 @@ const DashboardView = ({ orders, user }: { orders: Order[]; user: User }) => {
                     <section className={`rounded-2xl border ${isDark ? 'bg-slate-900/60 border-slate-800' : 'bg-white border-slate-200/80 shadow-sm'} overflow-hidden`}>
                         <div className="p-6 sm:p-8 border-b border-inherit flex items-center justify-between">
                             <div className="flex items-center gap-3">
-                                <Package className="w-4 h-4 text-slate-400" />
+                                <Package className="w-4 h-4 text-slate-500" />
                                 <h2 className="text-xs text-slate-600 dark:text-slate-300">Recent orders</h2>
                             </div>
                             <Link href="/profile/orders" className="text-xs hover:text-slate-900 dark:hover:text-white transition-colors flex items-center gap-1.5 text-slate-500">
@@ -141,14 +141,14 @@ const DashboardView = ({ orders, user }: { orders: Order[]; user: User }) => {
                                                         className="object-cover"
                                                     />
                                                 ) : (
-                                                    <div className="w-full h-full flex items-center justify-center text-slate-300 dark:text-slate-600">
+                                                    <div className="w-full h-full flex items-center justify-center text-slate-500 dark:text-slate-400">
                                                         <Package className="w-5 h-5" />
                                                     </div>
                                                 )}
                                             </div>
                                             <div className="flex-1 min-w-0">
                                                 <div className="flex items-center gap-3 mb-1.5">
-                                                    <p className="text-xs text-slate-500 dark:text-slate-400">#{order.order_number}</p>
+                                                    <p className="text-sm text-slate-500 dark:text-slate-400">#{order.order_number}</p>
                                                     <div className="px-2 py-0.5 rounded-full text-xs border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300">
                                                         {order.state_display}
                                                     </div>
@@ -156,13 +156,13 @@ const DashboardView = ({ orders, user }: { orders: Order[]; user: User }) => {
                                                 <h4 className="text-lg sm:text-xl font-bold tracking-tight mb-1 text-slate-900 dark:text-white truncate">
                                                     {firstItem?.product ? cleanProductName(firstItem.product) : 'Your Package'}
                                                 </h4>
-                                                <p className="text-xs text-slate-400 dark:text-slate-500">
+                                                <p className="text-sm text-slate-500 dark:text-slate-500">
                                                     {new Date(order.created_at).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}
                                                 </p>
                                             </div>
                                             <div className="w-full sm:w-auto text-left sm:text-right pt-4 sm:pt-0 border-t sm:border-t-0 border-inherit">
                                                 <p className="text-lg font-bold tracking-tight text-slate-900 dark:text-white mb-1">₵{parseFloat(order.total?.toString() || '0').toLocaleString()}</p>
-                                                <div className="flex items-center gap-1.5 sm:justify-end text-slate-400 group-hover:text-slate-900 dark:group-hover:text-white transition-colors">
+                                                <div className="flex items-center gap-1.5 sm:justify-end text-slate-500 group-hover:text-slate-900 dark:group-hover:text-white transition-colors">
                                                     <span className="text-xs">Details</span>
                                                     <ArrowRight className="w-3 h-3" />
                                                 </div>
@@ -172,8 +172,8 @@ const DashboardView = ({ orders, user }: { orders: Order[]; user: User }) => {
                                 })
                             ) : (
                                 <div className="p-16 text-center">
-                                    <Package className="w-10 h-10 mx-auto mb-4 text-slate-200 dark:text-slate-700" strokeWidth={1} />
-                                    <p className="text-xs text-slate-400 dark:text-slate-500">No active orders found</p>
+                                    <Package className="w-10 h-10 mx-auto mb-4 text-slate-500 dark:text-slate-400" strokeWidth={1} />
+                                    <p className="text-sm text-slate-500 dark:text-slate-500">No active orders found</p>
                                 </div>
                             )}
                         </div>
@@ -184,23 +184,23 @@ const DashboardView = ({ orders, user }: { orders: Order[]; user: User }) => {
                 <div className="lg:col-span-4 space-y-8">
                     <section className={`rounded-2xl border ${isDark ? 'bg-slate-900/60 border-slate-800' : 'bg-white border-slate-200/80 shadow-sm'} overflow-hidden`}>
                         <div className="p-6 border-b border-inherit flex items-center gap-3">
-                            <Terminal className="w-4 h-4 text-slate-400" />
+                            <Terminal className="w-4 h-4 text-slate-500" />
                             <h2 className="text-xs text-slate-600 dark:text-slate-300">Account overview</h2>
                         </div>
                         
                         <div className="p-6 space-y-4">
                             <div className="grid grid-cols-2 gap-3">
                                 <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800/80 bg-slate-50/60 dark:bg-slate-900/40 flex flex-col gap-2">
-                                    <Clock className="w-4 h-4 text-slate-400" />
+                                    <Clock className="w-4 h-4 text-slate-500" />
                                     <div className="space-y-0.5">
-                                        <span className="text-xs text-slate-400">Unpaid</span>
+                                        <span className="text-xs text-slate-500">Unpaid</span>
                                         <p className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">{pendingCount}</p>
                                     </div>
                                 </div>
                                 <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800/80 bg-slate-50/60 dark:bg-slate-900/40 flex flex-col gap-2">
-                                    <CheckCircle className="w-4 h-4 text-slate-400" />
+                                    <CheckCircle className="w-4 h-4 text-slate-500" />
                                     <div className="space-y-0.5">
-                                        <span className="text-xs text-slate-400">Delivered</span>
+                                        <span className="text-xs text-slate-500">Delivered</span>
                                         <p className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">{completedCount}</p>
                                     </div>
                                 </div>
@@ -212,20 +212,20 @@ const DashboardView = ({ orders, user }: { orders: Order[]; user: User }) => {
                                     className="w-full flex items-center justify-between p-4 bg-slate-950 text-white text-xs hover:bg-slate-800 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-100 transition-all rounded-xl"
                                 >
                                     <span>Account settings</span>
-                                    <ArrowRight className="w-3.5 h-3.5 opacity-60" />
+                                    <ArrowRight className="w-3.5 h-3.5 " />
                                 </Link>
                             </div>
                         </div>
 
                         <div className="p-4 bg-slate-50/50 border-t border-inherit dark:bg-white/5 flex items-center gap-2.5">
-                            <ShieldCheck className="w-3.5 h-3.5 text-slate-400" />
+                            <ShieldCheck className="w-3.5 h-3.5 text-slate-500" />
                             <span className="text-xs text-slate-500 dark:text-slate-400">Secure & encrypted</span>
                         </div>
                     </section>
 
                     <section className={`p-6 rounded-2xl border ${isDark ? 'bg-slate-900/60 border-slate-800' : 'bg-white border-slate-200/80 shadow-sm'}`}>
                         <div className="flex items-center gap-2.5 mb-8">
-                            <OrderHistoryIcon className="w-4 h-4 text-slate-400" />
+                            <OrderHistoryIcon className="w-4 h-4 text-slate-500" />
                             <h2 className="text-xs text-slate-600 dark:text-slate-300">Recent activity</h2>
                         </div>
                         
@@ -235,16 +235,16 @@ const DashboardView = ({ orders, user }: { orders: Order[]; user: User }) => {
                                 return (
                                     <div key={order.order_number} className="relative pl-8">
                                         <div className={`absolute left-0 top-1.5 w-3 h-3 rounded-full border-2 ${isDark ? 'border-slate-950 bg-slate-400' : 'border-white bg-slate-800'} z-10`} />
-                                        <span className="text-xs block mb-1 text-slate-400 dark:text-slate-500">
+                                        <span className="text-xs block mb-1 text-slate-500 dark:text-slate-500">
                                             {isCompleted ? 'Completed' : 'In Progress'}
                                         </span>
-                                        <p className="text-xs font-bold text-slate-900 dark:text-white">#{order.order_number}</p>
-                                        <p className="text-xs mt-0.5 text-slate-400">{getTimeAgo(new Date(order.created_at))}</p>
+                                        <p className="text-sm font-bold text-slate-900 dark:text-white">#{order.order_number}</p>
+                                        <p className="text-sm mt-0.5 text-slate-500">{getTimeAgo(new Date(order.created_at))}</p>
                                     </div>
                                 );
                             })}
                             {orders.length === 0 && (
-                                <p className="text-xs opacity-60 text-center text-slate-400">No activity found</p>
+                                <p className="text-sm text-center text-slate-500">No activity found</p>
                             )}
                         </div>
                     </section>

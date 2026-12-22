@@ -65,7 +65,7 @@ export default function BirthdayClubPage() {
             {/* 1. SIGNATURE ANCHOR (Editorial Sidebar) */}
             <div className="hidden lg:flex w-1/3 bg-[#0a0f1d] p-16 flex-col justify-between relative border-r border-white/5">
                 <div className="relative z-10">
-                    <div className="flex items-center gap-4 mb-20 opacity-30">
+                    <div className="flex items-center gap-4 mb-20 ">
                         <div className="h-px w-8 bg-white" />
                         <span className="text-xs font-semibold text-white">Member services</span>
                     </div>
@@ -112,18 +112,18 @@ export default function BirthdayClubPage() {
                                     <h2 className="text-3xl font-bold text-content-primary mb-4 leading-tight">
                                         The birthday club.
                                     </h2>
-                                    <p className="text-xs font-medium text-content-secondary leading-relaxed">
+                                    <p className="text-sm font-medium text-content-secondary leading-relaxed">
                                         Drop your birthday here and we&apos;ll send you something special every year.
                                     </p>
                                 </header>
 
                                 <form onSubmit={handleSubmit} className="space-y-8">
                                     <div className="group">
-                                        <label htmlFor="dob" className="block text-xs font-semibold text-content-secondary/80 dark:text-content-secondary/70 mb-4 transition-colors group-focus-within:text-brand-emerald">
+                                        <label htmlFor="dob" className="block text-sm font-semibold text-content-secondary dark:text-content-secondary/70 mb-4 transition-colors group-focus-within:text-brand-emerald">
                                             Select date
                                         </label>
                                         <div className="relative">
-                                            <Calendar className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-content-secondary/60 dark:text-content-secondary/50" />
+                                            <Calendar className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-content-secondary dark:text-content-secondary/50" />
                                             <input
                                                 id="dob"
                                                 type="date"
@@ -136,7 +136,7 @@ export default function BirthdayClubPage() {
                                     </div>
 
                                     {error && (
-                                        <p className="text-xs font-semibold text-red-500 animate-in fade-in slide-in-from-top-2">
+                                        <p className="text-sm font-semibold text-red-500 animate-in fade-in slide-in-from-top-2">
                                             {error}
                                         </p>
                                     )}
@@ -151,7 +151,7 @@ export default function BirthdayClubPage() {
                                     </button>
                                 </form>
 
-                                <p className="mt-12 text-xs font-bold text-content-secondary/70 dark:text-content-secondary/80 dark:text-content-secondary/70 leading-relaxed">
+                                <p className="mt-12 text-sm font-bold text-content-secondary dark:text-content-secondary/80 dark:text-content-secondary/70 leading-relaxed">
                                     Your info is safe with us. We only use your order history to pick a gift you&apos;ll actually love.
                                 </p>
                             </div>

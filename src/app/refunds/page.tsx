@@ -18,7 +18,7 @@ export default function RefundsPage() {
                     <div className="mb-16">
                         <div className="flex items-center gap-4 mb-8">
                             <div className="h-px w-12 bg-slate-900 dark:bg-white" />
-                            <span className="text-xs font-semibold text-slate-400 dark:text-slate-500">Policies / 03</span>
+                            <span className="text-xs font-semibold text-slate-500 dark:text-slate-500">Policies / 03</span>
                         </div>
                         <h1 className="text-3xl md:text-3xl font-bold leading-tight text-slate-900 dark:text-white mb-8">
                             Refund & <span className="text-slate-500 dark:text-slate-400">cancellation policy.</span>
@@ -109,7 +109,7 @@ export default function RefundsPage() {
                         <Info className="w-8 h-8 text-slate-900 dark:text-white flex-shrink-0 mt-0.5" strokeWidth={1.5} />
                         <div>
                             <h4 className="text-xl font-bold text-slate-900 dark:text-white mb-2">Partial refunds clause</h4>
-                            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
+                            <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
                                 In special cases where a partial order cancellation is approved, only the <strong>item cost</strong> will be refunded. Any transport, handling, or payment processing fees already spent are non-refundable.
                             </p>
                         </div>
@@ -121,29 +121,29 @@ export default function RefundsPage() {
             <section className="py-24 border-b border-slate-50 dark:border-slate-900">
                 <div className="max-w-7xl mx-auto px-6">
                     <header className="mb-16">
-                        <span className="text-xs font-semibold text-slate-400 dark:text-slate-500 mb-4 block">How refunds are paid</span>
+                        <span className="text-xs font-semibold text-slate-500 dark:text-slate-500 mb-4 block">How refunds are paid</span>
                         <h2 className="text-3xl md:text-3xl font-bold text-slate-900 dark:text-white leading-tight">Refund processing timelines</h2>
                     </header>
 
                     <div className="grid md:grid-cols-3 gap-12 border-t border-slate-900 dark:border-slate-800 pt-16">
                         <div className="space-y-4">
-                            <span className="text-xs font-semibold text-slate-400 dark:text-slate-500 block">General cycle</span>
+                            <span className="text-xs font-semibold text-slate-500 dark:text-slate-500 block">General cycle</span>
                             <h3 className="text-xl font-bold text-slate-900 dark:text-white">5 – 10 Business Days</h3>
-                            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
+                            <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
                                 Once a refund is approved by our customer support team, your money will be sent back to your mobile money number or bank account.
                             </p>
                         </div>
                         <div className="space-y-4">
-                            <span className="text-xs font-semibold text-slate-400 dark:text-slate-500 block">Mobile Money (MoMo)</span>
+                            <span className="text-xs font-semibold text-slate-500 dark:text-slate-500 block">Mobile Money (MoMo)</span>
                             <h3 className="text-xl font-bold text-slate-900 dark:text-white">24 – 72 Hours</h3>
-                            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
+                            <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
                                 Reversed amounts sent to MTN MoMo, Telecel Cash, or AT Money accounts reflect within 1-3 business days, subject to network provider processing.
                             </p>
                         </div>
                         <div className="space-y-4">
-                            <span className="text-xs font-semibold text-slate-400 dark:text-slate-500 block">Card & bank accounts</span>
+                            <span className="text-xs font-semibold text-slate-500 dark:text-slate-500 block">Card & bank accounts</span>
                             <h3 className="text-xl font-bold text-slate-900 dark:text-white">5 – 10 Business Days</h3>
-                            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
+                            <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
                                 Transactions funded via local or international credit cards are reversed through our payment gateways, subject to gateway and issuing bank clearing times.
                             </p>
                         </div>
@@ -152,7 +152,7 @@ export default function RefundsPage() {
                     {/* General disclaimer banner */}
                     <div className="mt-12 p-8 border border-slate-200 dark:border-slate-900 bg-white dark:bg-slate-950 flex gap-6">
                         <Clock className="w-6 h-6 text-slate-900 dark:text-white flex-shrink-0 mt-0.5" strokeWidth={1.5} />
-                        <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
+                        <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
                             <strong>Important Note:</strong> Refund processing times begin strictly <strong>after</strong> the refund request has been officially approved by London&apos;s Imports, not from the time of submission.
                         </p>
                     </div>
@@ -162,7 +162,7 @@ export default function RefundsPage() {
             <section className="py-20 border-t border-slate-50 dark:border-slate-900 bg-slate-50/10 dark:bg-slate-900/5">
                 <div className="max-w-7xl mx-auto px-6">
                     <header className="mb-16">
-                        <span className="text-xs font-semibold text-slate-400 dark:text-slate-500 mb-4 block">Resolution framework</span>
+                        <span className="text-xs font-semibold text-slate-500 dark:text-slate-500 mb-4 block">Resolution framework</span>
                         <h2 className="text-3xl md:text-3xl font-bold text-slate-900 dark:text-white leading-tight">Dispute handling process</h2>
                     </header>
 
@@ -170,28 +170,28 @@ export default function RefundsPage() {
                         <div className="space-y-4">
                             <span className="text-xs font-semibold text-emerald-500 block">Step 01: Submission</span>
                             <h3 className="text-lg font-bold text-slate-900 dark:text-white">How & where to file</h3>
-                            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
+                            <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
                                 Customers must file claims in writing via our official WhatsApp Concierge (+233 54 524 7009), support email (info@londonsimports.com), or the online contact form at /contact.
                             </p>
                         </div>
                         <div className="space-y-4">
                             <span className="text-xs font-semibold text-emerald-500 block">Step 02: Verification</span>
                             <h3 className="text-lg font-bold text-slate-900 dark:text-white">Required information</h3>
-                            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
+                            <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
                                 Please provide your order number (#LI-XXXXX), a detailed description of the issue, and clear photo/video evidence of the packaging, shipping label, and the product itself.
                             </p>
                         </div>
                         <div className="space-y-4">
                             <span className="text-xs font-semibold text-emerald-500 block">Step 03: Review Timeline</span>
                             <h3 className="text-lg font-bold text-slate-900 dark:text-white">24 – 48 Hours Response</h3>
-                            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
+                            <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
                                 Our support audit team will review your ticket and respond within 24 to 48 hours to confirm receipt and provide an initial assessment or request additional details.
                             </p>
                         </div>
                         <div className="space-y-4">
                             <span className="text-xs font-semibold text-emerald-500 block">Step 04: Resolution</span>
                             <h3 className="text-lg font-bold text-slate-900 dark:text-white">Outcome & settlement</h3>
-                            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
+                            <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
                                 Approved claims will result in either a full refund (sent to your MoMo or bank) or a replacement item sent in the next shipment to Ghana.
                             </p>
                         </div>
@@ -204,7 +204,7 @@ export default function RefundsPage() {
                 <div className="max-w-7xl mx-auto px-6 text-center">
                     <HelpCircle className="w-12 h-12 text-emerald-500 mx-auto mb-8" strokeWidth={1} />
                     <h2 className="text-3xl md:text-3xl font-bold text-white mb-6">Need sourcing assistance?</h2>
-                    <p className="text-xs text-slate-400 font-medium leading-relaxed max-w-md mx-auto mb-8">
+                    <p className="text-sm text-slate-400 font-medium leading-relaxed max-w-md mx-auto mb-8">
                         Our support team is available to assist with order tracking, supplier clarifications, and claims audits.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">

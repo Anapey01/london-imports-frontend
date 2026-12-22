@@ -50,7 +50,7 @@ export default function VendorPayoutsPage() {
                 <h1 className={`text-xl md:text-2xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
                     Payouts & disbursements
                 </h1>
-                <p className={`text-xs ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+                <p className={`text-sm ${isDark ? 'text-slate-500' : 'text-slate-500'}`}>
                     Track escrow settlement transfers disbursed to your designated account
                 </p>
             </div>
@@ -61,7 +61,7 @@ export default function VendorPayoutsPage() {
                 <div className="overflow-x-auto">
                     <table className="w-full">
                         <thead className={`text-sm font-semibold ${
-                            isDark ? 'bg-slate-950/60 text-slate-400 border-b border-slate-800' : 'bg-slate-50 text-slate-500 border-b border-slate-200'
+                            isDark ? 'bg-slate-950/60 text-slate-500 border-b border-slate-800' : 'bg-slate-50 text-slate-500 border-b border-slate-200'
                         }`}>
                             <tr>
                                 <th className="px-6 py-3.5 text-left">Initiated date</th>
@@ -76,14 +76,14 @@ export default function VendorPayoutsPage() {
                                     <td colSpan={4} className="px-6 py-16 text-center">
                                         <div className="flex flex-col items-center justify-center gap-2">
                                             <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${
-                                                isDark ? 'bg-slate-800 text-slate-500' : 'bg-slate-100 text-slate-400'
+                                                isDark ? 'bg-slate-800 text-slate-500' : 'bg-slate-100 text-slate-500'
                                             }`}>
                                                 <Wallet className="w-6 h-6" />
                                             </div>
-                                            <p className={`font-semibold text-sm ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>
+                                            <p className={`font-semibold text-sm ${isDark ? 'text-slate-500' : 'text-slate-700'}`}>
                                                 No payout settlements yet
                                             </p>
-                                            <p className="text-xs text-slate-400 max-w-sm">
+                                            <p className="text-sm text-slate-500 max-w-sm">
                                                 Net proceeds from successfully fulfilled customer orders will automatically settle into your banking or mobile money account.
                                             </p>
                                         </div>
@@ -94,7 +94,7 @@ export default function VendorPayoutsPage() {
                                     <tr key={payout.id} className={`group transition-colors ${
                                         isDark ? 'hover:bg-slate-800/40' : 'hover:bg-slate-50/70'
                                     }`}>
-                                        <td className={`px-6 py-4 text-xs font-medium ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                                        <td className={`px-6 py-4 text-xs font-medium ${isDark ? 'text-slate-500' : 'text-slate-600'}`}>
                                             {new Date(payout.created_at).toLocaleDateString(undefined, {
                                                 year: 'numeric',
                                                 month: 'short',
@@ -115,7 +115,7 @@ export default function VendorPayoutsPage() {
                                                 {payout.status}
                                             </span>
                                         </td>
-                                        <td className={`px-6 py-4 text-xs ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+                                        <td className={`px-6 py-4 text-xs ${isDark ? 'text-slate-500' : 'text-slate-500'}`}>
                                             {payout.reference || 'Auto-Escrow Settlement'}
                                         </td>
                                     </tr>

@@ -286,7 +286,7 @@ export default function AgentDashboardPage() {
             <h1 className="text-2xl sm:text-3xl font-bold text-content-primary tracking-tight">
               {agent.store_name}
             </h1>
-            <p className="text-xs text-content-secondary font-semibold">
+            <p className="text-sm text-content-secondary font-semibold">
               Checker Reseller Partner &bull; Slug: {agent.slug}
             </p>
           </div>
@@ -326,7 +326,7 @@ export default function AgentDashboardPage() {
                 GH₵ {lifetimeEarnings.toFixed(2)}
               </div>
             </div>
-            <p className="text-xs text-content-secondary font-semibold mt-4">
+            <p className="text-sm text-content-secondary font-semibold mt-4">
               All validated credit entries.
             </p>
           </div>
@@ -341,7 +341,7 @@ export default function AgentDashboardPage() {
                 {totalSold} units
               </div>
             </div>
-            <p className="text-xs text-content-secondary font-semibold mt-4">
+            <p className="text-sm text-content-secondary font-semibold mt-4">
               WASSCE & BECE completed checks.
             </p>
           </div>

@@ -51,7 +51,7 @@ export default function PasswordResetPage() {
 
             <div className="w-full max-w-sm mx-auto relative z-10">
                 <header className="text-center mb-12">
-                    <div className="inline-flex items-center gap-3 mb-6 opacity-40 justify-center">
+                    <div className="inline-flex items-center gap-3 mb-6 justify-center">
                          <div className="h-px w-6 bg-content-primary" />
                          <span className="text-xs font-semibold text-content-primary">Account security</span>
                          <div className="h-px w-6 bg-content-primary" />
@@ -66,7 +66,7 @@ export default function PasswordResetPage() {
                             <CheckCircle2 className="w-8 h-8" />
                             {message}
                         </div>
-                        <p className="text-content-secondary font-medium text-xs">
+                        <p className="text-content-secondary font-medium text-sm">
                             Verification link sent. Please check your inbox and spam folder.
                         </p>
                         <Link
@@ -88,7 +88,7 @@ export default function PasswordResetPage() {
 
                         <div className="relative group">
                             <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                                <Mail className="h-5 w-5 text-content-secondary/70 dark:text-content-secondary/80 dark:text-content-secondary/70 group-focus-within:text-brand-emerald transition-colors" strokeWidth={1.5} />
+                                <Mail className="h-5 w-5 text-content-secondary dark:text-content-secondary/80 dark:text-content-secondary/70 group-focus-within:text-brand-emerald transition-colors" strokeWidth={1.5} />
                             </div>
                             <input
                                 id="email"
@@ -132,7 +132,7 @@ export default function PasswordResetPage() {
                     </form>
                 )}
 
-                <footer className="mt-12 text-center text-xs font-semibold text-content-secondary/70 dark:text-content-secondary/80 dark:text-content-secondary/70">
+                <footer className="mt-12 text-center text-xs font-semibold text-content-secondary dark:text-content-secondary/80 dark:text-content-secondary/70">
                     Recovered your credentials?{' '}
                     <Link href="/login" className="text-content-primary hover:text-brand-emerald transition-all border-b border-border-standard hover:border-brand-emerald pb-0.5 ml-1">
                         Sign in gateway

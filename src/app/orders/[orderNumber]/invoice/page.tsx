@@ -27,7 +27,7 @@ export default function CustomerOrderInvoicePage() {
             <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center bg-slate-50">
                 <div className="bg-white p-8 rounded-2xl border border-slate-200 max-w-sm w-full shadow-sm space-y-4">
                     <h2 className="text-xl font-bold text-slate-900">Sign in required</h2>
-                    <p className="text-xs text-slate-500 leading-relaxed">
+                    <p className="text-sm text-slate-500 leading-relaxed">
                         Please log in to your account to view your invoice.
                     </p>
                     <Link 
@@ -45,7 +45,7 @@ export default function CustomerOrderInvoicePage() {
         return (
             <div className="flex flex-col items-center justify-center min-h-screen bg-slate-50">
                 <Loader2 className="w-8 h-8 animate-spin text-slate-950 mb-3" />
-                <p className="text-xs font-bold text-slate-400">Loading invoice...</p>
+                <p className="text-sm font-bold text-slate-500">Loading invoice...</p>
             </div>
         );
     }
@@ -55,7 +55,7 @@ export default function CustomerOrderInvoicePage() {
             <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center bg-slate-50">
                 <div className="bg-white p-8 rounded-2xl border border-slate-200 max-w-sm w-full shadow-sm space-y-4">
                     <h2 className="text-xl font-bold text-slate-900">Invoice not found</h2>
-                    <p className="text-xs text-slate-500">We couldn&apos;t find the invoice for this order.</p>
+                    <p className="text-sm text-slate-500">We couldn&apos;t find the invoice for this order.</p>
                     <button 
                         onClick={() => router.push('/orders')}
                         className="w-full py-2.5 bg-slate-950 text-white text-xs font-bold rounded-xl"
@@ -132,7 +132,7 @@ export default function CustomerOrderInvoicePage() {
                         <AlertCircle className="w-4 h-4 shrink-0 text-amber-600 mt-0.5" />
                         <div>
                             <p className="font-bold">Balance remaining</p>
-                            <p className="text-xs text-amber-700 mt-0.5 leading-relaxed">
+                            <p className="text-sm text-amber-700 mt-0.5 leading-relaxed">
                                 This order has an unpaid balance of <strong>GH₵ {balanceDueNum.toFixed(2)}</strong>. Your <strong>Paid in full</strong> invoice will be available once total payment is completed.
                             </p>
                         </div>

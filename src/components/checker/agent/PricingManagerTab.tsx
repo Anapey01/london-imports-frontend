@@ -37,7 +37,7 @@ export default function PricingManagerTab({
         <h3 className="text-lg font-bold text-content-primary">
           Price customization
         </h3>
-        <p className="text-content-secondary text-xs leading-relaxed font-normal">
+        <p className="text-content-secondary text-sm leading-relaxed font-normal">
           Configure your selling price for each results checker. The margin profit represents your commission per item sold (Selling Price minus locked Base Price).
         </p>
       </div>
@@ -51,7 +51,7 @@ export default function PricingManagerTab({
           </div>
           <div className="grid grid-cols-2 gap-4 items-center">
             <div>
-              <label className="block text-xs font-bold text-content-primary mb-1">
+              <label className="block text-sm font-bold text-content-primary mb-1">
                 Selling Price (GH₵)
               </label>
               <input
@@ -89,7 +89,7 @@ export default function PricingManagerTab({
           </div>
           <div className="grid grid-cols-2 gap-4 items-center">
             <div>
-              <label className="block text-xs font-bold text-content-primary mb-1">
+              <label className="block text-sm font-bold text-content-primary mb-1">
                 Selling Price (GH₵)
               </label>
               <input

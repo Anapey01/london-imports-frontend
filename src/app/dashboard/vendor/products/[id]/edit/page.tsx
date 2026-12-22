@@ -227,7 +227,7 @@ export default function EditProductPage() {
                 <Link
                     href="/dashboard/vendor/products"
                     className={`p-2.5 rounded-xl border transition-colors shrink-0 ${
-                        isDark ? 'border-slate-800 hover:bg-slate-800 text-slate-400' : 'border-slate-200 hover:bg-slate-100 text-slate-600'
+                        isDark ? 'border-slate-800 hover:bg-slate-800 text-slate-500' : 'border-slate-200 hover:bg-slate-100 text-slate-600'
                     }`}
                 >
                     <ArrowLeft className="w-4 h-4" />
@@ -236,7 +236,7 @@ export default function EditProductPage() {
                     <h1 className={`text-lg sm:text-2xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
                         Edit product
                     </h1>
-                    <p className={`text-xs ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+                    <p className={`text-sm ${isDark ? 'text-slate-500' : 'text-slate-500'}`}>
                         Update listing information and inventory specifications
                     </p>
                 </div>
@@ -250,7 +250,7 @@ export default function EditProductPage() {
                     <div className="space-y-4 sm:space-y-5">
                         {/* Name */}
                         <div>
-                            <label htmlFor="name" className={`block text-xs font-semibold mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                            <label htmlFor="name" className={`block text-sm font-semibold mb-2 ${isDark ? 'text-slate-500' : 'text-slate-600'}`}>
                                 Product title
                             </label>
                             <input
@@ -266,7 +266,7 @@ export default function EditProductPage() {
 
                         {/* Description */}
                         <div>
-                            <label htmlFor="description" className={`block text-xs font-semibold mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                            <label htmlFor="description" className={`block text-sm font-semibold mb-2 ${isDark ? 'text-slate-500' : 'text-slate-600'}`}>
                                 Detailed description
                             </label>
                             <textarea
@@ -296,7 +296,7 @@ export default function EditProductPage() {
                         {/* Category + Availability — 2-col on sm+ */}
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                                <label htmlFor="category_id" className={`block text-xs font-semibold mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                                <label htmlFor="category_id" className={`block text-sm font-semibold mb-2 ${isDark ? 'text-slate-500' : 'text-slate-600'}`}>
                                     Category
                                 </label>
                                 <select
@@ -315,7 +315,7 @@ export default function EditProductPage() {
                             </div>
 
                             <div>
-                                <label htmlFor="preorder_status" className={`block text-xs font-semibold mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                                <label htmlFor="preorder_status" className={`block text-sm font-semibold mb-2 ${isDark ? 'text-slate-500' : 'text-slate-600'}`}>
                                     Availability mode
                                 </label>
                                 <select
@@ -336,7 +336,7 @@ export default function EditProductPage() {
                         {/* Sizes + Colors — 2-col on sm+ */}
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                                <label htmlFor="sizes" className={`block text-xs font-semibold mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                                <label htmlFor="sizes" className={`block text-sm font-semibold mb-2 ${isDark ? 'text-slate-500' : 'text-slate-600'}`}>
                                     Available Sizes (comma-separated)
                                 </label>
                                 <input
@@ -350,7 +350,7 @@ export default function EditProductPage() {
                                 />
                             </div>
                             <div>
-                                <label htmlFor="colors" className={`block text-xs font-semibold mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                                <label htmlFor="colors" className={`block text-sm font-semibold mb-2 ${isDark ? 'text-slate-500' : 'text-slate-600'}`}>
                                     Available Colors (comma-separated)
                                 </label>
                                 <input
@@ -367,7 +367,7 @@ export default function EditProductPage() {
 
                         {/* Shipping Origin — full width */}
                         <div>
-                            <label htmlFor="shipping_origin" className={`block text-xs font-semibold mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                            <label htmlFor="shipping_origin" className={`block text-sm font-semibold mb-2 ${isDark ? 'text-slate-500' : 'text-slate-600'}`}>
                                 Shipping origin
                             </label>
                             <input
@@ -425,7 +425,7 @@ export default function EditProductPage() {
                         href="/dashboard/vendor/products"
                         className={`w-full sm:w-auto text-center px-5 py-3 sm:py-2.5 rounded-xl border text-sm font-semibold transition-colors ${
                             isDark
-                                ? 'border-slate-800 text-slate-400 hover:bg-slate-800 hover:text-white'
+                                ? 'border-slate-800 text-slate-500 hover:bg-slate-800 hover:text-white'
                                 : 'border-slate-200 text-slate-600 hover:bg-slate-100 hover:text-slate-900'
                         }`}
                     >

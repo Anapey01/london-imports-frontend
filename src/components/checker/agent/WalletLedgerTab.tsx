@@ -24,7 +24,7 @@ export default function WalletLedgerTab({ ledger, onOpenWithdrawal }: WalletLedg
       </div>
 
       {ledger.length === 0 ? (
-        <p className="text-center py-8 text-xs text-content-secondary font-bold">
+        <p className="text-center py-8 text-sm text-content-secondary font-bold">
           No payments or transactions yet.
         </p>
       ) : (

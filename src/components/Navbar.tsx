@@ -212,7 +212,7 @@ export default function Navbar() {
                                         <span className="truncate max-w-[95px]">
                                             {selectedCategory ? (categories.find(c => c.slug === selectedCategory)?.name || 'Category') : 'All categories'}
                                         </span>
-                                        <ChevronDown className={`w-3.5 h-3.5 text-content-secondary transition-transform duration-300 ${isDropdownOpen ? 'rotate-180' : 'opacity-60'}`} />
+                                        <ChevronDown className={`w-3.5 h-3.5 text-content-secondary transition-transform duration-300 ${isDropdownOpen ? 'rotate-180' : ''}`} />
                                     </button>
 
                                     {isDropdownOpen && (
@@ -331,7 +331,7 @@ export default function Navbar() {
                                 </div>
 
                                 <div className="flex-1 flex items-center pl-3 pr-2 min-w-0">
-                                    <Search className="w-4 h-4 text-content-secondary mr-3 opacity-50 shrink-0" strokeWidth={1.5} />
+                                    <Search className="w-4 h-4 text-content-secondary mr-3 shrink-0" strokeWidth={1.5} />
                                     <input
                                         name="search"
                                         type="text"

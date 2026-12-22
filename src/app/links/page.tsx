@@ -102,7 +102,7 @@ function LinksContent() {
           <h1 className="text-3xl md:text-3xl font-medium tracking-tight text-gray-900 mb-2">
             London&apos;s Imports
           </h1>
-          <p className="font-sans text-xs text-gray-400 font-bold mb-4">
+          <p className="font-sans text-sm text-gray-500 font-bold mb-4">
             Curated sourcing & logistics
           </p>
           <div className="h-px w-12 bg-gray-200 mt-2" />
@@ -124,13 +124,13 @@ function LinksContent() {
                 
                 <div className="flex items-center gap-6">
                   <div className="w-12 h-12 flex items-center justify-center rounded-full bg-gray-50 group-hover:bg-emerald-50 transition-colors">
-                    <link.icon className="w-5 h-5 text-gray-400 group-hover:text-emerald-500" strokeWidth={1.5} />
+                    <link.icon className="w-5 h-5 text-gray-500 group-hover:text-emerald-500" strokeWidth={1.5} />
                   </div>
                   <div>
                     <h2 className="text-xl font-medium text-gray-900 group-hover:text-emerald-600 transition-colors">
                       {link.title}
                     </h2>
-                    <p className="text-sm text-gray-400 font-sans tracking-tight">
+                    <p className="text-sm text-gray-500 font-sans tracking-tight">
                        {link.description}
                     </p>
                   </div>
@@ -150,7 +150,7 @@ function LinksContent() {
               className="flex items-center justify-between p-5 border-b border-gray-100 hover:bg-gray-50 transition-colors group"
             >
               <div className="flex items-center gap-4">
-                <link.icon className="w-4 h-4 text-gray-300 group-hover:text-gray-900" strokeWidth={1.5} />
+                <link.icon className="w-4 h-4 text-gray-500 group-hover:text-gray-900" strokeWidth={1.5} />
                 <span className="font-sans text-sm font-medium text-gray-600 group-hover:text-gray-900 transition-colors">
                   {link.title}
                 </span>
@@ -173,10 +173,10 @@ function LinksContent() {
                 className="flex items-center gap-4 p-4 rounded-xl border border-transparent hover:border-gray-100 hover:bg-white hover:shadow-sm transition-all group"
               >
                 <div className="w-10 h-10 flex items-center justify-center rounded-lg bg-gray-50 group-hover:bg-emerald-50 transition-colors">
-                  <social.icon className="w-4 h-4 text-gray-400 group-hover:text-emerald-500" strokeWidth={1.5} />
+                  <social.icon className="w-4 h-4 text-gray-500 group-hover:text-emerald-500" strokeWidth={1.5} />
                 </div>
                 <div>
-                  <div className="text-xs text-gray-300 font-bold leading-tight mb-1">
+                  <div className="text-xs text-gray-500 font-bold leading-tight mb-1">
                     {social.name}
                   </div>
                   <div className="text-sm font-medium text-gray-600 group-hover:text-gray-900">

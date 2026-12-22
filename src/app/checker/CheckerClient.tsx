@@ -24,7 +24,7 @@ export default function CheckerClient({ initialPricingData }: { initialPricingDa
 
           {/* Official WAEC Non-Affiliation Disclaimer & Source Disclosure */}
           <div className="max-w-2xl mx-auto bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 p-4 text-left text-sm text-content-secondary leading-relaxed">
-            <p className="font-semibold text-content-primary mb-1 text-xs flex items-center gap-1.5">
+            <p className="font-semibold text-content-primary mb-1 text-sm flex items-center gap-1.5">
               <span>ℹ️</span> Disclaimer & source of information
             </p>
             <p>
@@ -54,7 +54,7 @@ export default function CheckerClient({ initialPricingData }: { initialPricingDa
               <h2 className="text-md font-semibold text-content-primary mb-3">
                 Buy results checker
               </h2>
-              <p className="text-content-secondary text-xs leading-relaxed mb-8 max-w-xs">
+              <p className="text-content-secondary text-sm leading-relaxed mb-8 max-w-xs">
                 Pay securely with mobile money. Receive pin codes instantly on-screen and via email.
               </p>
             </div>
@@ -77,7 +77,7 @@ export default function CheckerClient({ initialPricingData }: { initialPricingDa
               <h2 className="text-md font-semibold text-content-primary mb-3">
                 Retrieve history
               </h2>
-              <p className="text-content-secondary text-xs leading-relaxed mb-8 max-w-xs">
+              <p className="text-content-secondary text-sm leading-relaxed mb-8 max-w-xs">
                 Look up previously purchased pins using the email address specified during your checkout.
               </p>
             </div>
@@ -100,7 +100,7 @@ export default function CheckerClient({ initialPricingData }: { initialPricingDa
               <h2 className="text-md font-semibold text-content-primary mb-3">
                 Be an agent
               </h2>
-              <p className="text-content-secondary text-xs leading-relaxed mb-8 max-w-xs">
+              <p className="text-content-secondary text-sm leading-relaxed mb-8 max-w-xs">
                 Earn commissions by reselling results checkers at wholesale rates. Manage custom prices and payouts.
               </p>
             </div>

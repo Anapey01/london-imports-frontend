@@ -38,7 +38,7 @@ export function FormattedDescription({ text }: { text: string }) {
                     return (
                         <div key={i} className="flex items-start gap-4 pl-1 group/item transition-all">
                             <span className="mt-2.5 w-1.5 h-1.5 rounded-full bg-[#006B5A] flex-shrink-0 opacity-40 group-hover/item:opacity-100 transition-opacity" />
-                            <p className="text-[13px] leading-relaxed text-content-primary/90 font-medium tracking-tight">
+                            <p className="text-[13px] leading-relaxed text-content-primary font-medium tracking-tight">
                                 {segment.substring(1).trim()}
                             </p>
                         </div>
@@ -59,7 +59,7 @@ export function FormattedDescription({ text }: { text: string }) {
 
                 // 5. Default Paragraph
                 return (
-                    <p key={i} className="text-[13px] leading-relaxed text-content-primary/80 font-medium tracking-tight">
+                    <p key={i} className="text-[13px] leading-relaxed text-content-primary font-medium tracking-tight">
                         {segment}
                     </p>
                 );

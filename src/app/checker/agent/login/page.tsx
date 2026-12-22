@@ -52,7 +52,7 @@ export default function AgentLoginPage() {
           <h1 className="text-3xl font-bold text-content-primary mb-2 tracking-tight">
             Reseller agent portal
           </h1>
-          <p className="text-content-secondary font-normal text-xs leading-relaxed">
+          <p className="text-content-secondary font-normal text-sm leading-relaxed">
             Access your results checker micro-store dashboard
           </p>
         </div>
@@ -62,7 +62,7 @@ export default function AgentLoginPage() {
           <form onSubmit={handleSubmit} className="space-y-4">
             {/* Email Input */}
             <div>
-              <label className="block text-xs font-semibold text-content-secondary mb-1.5">
+              <label className="block text-sm font-semibold text-content-secondary mb-1.5">
                 Email address
               </label>
               <input
@@ -77,7 +77,7 @@ export default function AgentLoginPage() {
             {/* Password Input */}
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="block text-xs font-semibold text-content-secondary">
+                <label className="block text-sm font-semibold text-content-secondary">
                   Password
                 </label>
                 <Link
@@ -98,7 +98,7 @@ export default function AgentLoginPage() {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700 transition-colors focus:outline-none cursor-pointer"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-slate-500 hover:text-slate-700 transition-colors focus:outline-none cursor-pointer"
                   aria-label={showPassword ? "Hide password" : "Show password"}
                   tabIndex={-1}
                 >

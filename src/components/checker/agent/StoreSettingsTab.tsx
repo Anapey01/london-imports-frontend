@@ -39,7 +39,7 @@ export default function StoreSettingsTab({
         <h3 className="text-lg font-bold text-content-primary">
           Store & account settings
         </h3>
-        <p className="text-content-secondary text-xs leading-relaxed font-normal">
+        <p className="text-content-secondary text-sm leading-relaxed font-normal">
           Update your public shop name, custom storefront link URL, and mobile money payout account.
         </p>
       </div>
@@ -47,7 +47,7 @@ export default function StoreSettingsTab({
       <form onSubmit={handleSettingsSave} className="space-y-5">
         {/* Shop Name */}
         <div className="border border-border-standard p-4 space-y-3 bg-slate-50">
-          <label className="block text-xs font-bold text-content-primary">
+          <label className="block text-sm font-bold text-content-primary">
             Shop / Business Name <span className="text-red-500">*</span>
           </label>
           <input
@@ -65,7 +65,7 @@ export default function StoreSettingsTab({
 
         {/* Storefront Slug */}
         <div className="border border-border-standard p-4 space-y-3 bg-slate-50">
-          <label className="block text-xs font-bold text-content-primary">
+          <label className="block text-sm font-bold text-content-primary">
             Storefront Web Address (Slug) <span className="text-red-500">*</span>
           </label>
           <div className="flex items-center">
@@ -99,7 +99,7 @@ export default function StoreSettingsTab({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-bold text-content-primary mb-1">
+              <label className="block text-sm font-bold text-content-primary mb-1">
                 Network provider <span className="text-red-500">*</span>
               </label>
               <select
@@ -114,7 +114,7 @@ export default function StoreSettingsTab({
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-content-primary mb-1">
+              <label className="block text-sm font-bold text-content-primary mb-1">
                 MoMo number <span className="text-red-500">*</span>
               </label>
               <input

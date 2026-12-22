@@ -100,7 +100,7 @@ export default function InvoiceDocument({ order }: InvoiceDocumentProps) {
                     <p>{siteConfig.supportEmail}</p>
                     <p>+233 54 524 7009</p>
                     <p>{siteConfig.address} &bull; Digital Address: GE-123-4567</p>
-                    <p className="text-sm text-slate-400">Registered business in Ghana</p>
+                    <p className="text-sm text-slate-500">Registered business in Ghana</p>
                 </div>
             </div>
 
@@ -120,7 +120,7 @@ export default function InvoiceDocument({ order }: InvoiceDocumentProps) {
                         </span>
                     )}
                 </div>
-                <p className="text-xs text-slate-500">
+                <p className="text-sm text-slate-500">
                     INV-{order.order_number}
                 </p>
                 <div className="pt-1 text-xs text-slate-500 space-y-0.5">
@@ -137,7 +137,7 @@ export default function InvoiceDocument({ order }: InvoiceDocumentProps) {
 
             {/* 3. BILL TO Box (Soft rounded gray box matching reference) */}
             <div className="bill-to-card mt-6 bg-[#F8FAFC] border border-slate-200 rounded-xl p-4 sm:p-5">
-                <p className="text-xs font-bold text-slate-400 mb-1.5">
+                <p className="text-sm font-bold text-slate-500 mb-1.5">
                     Bill to
                 </p>
                 <div className="space-y-0.5 text-xs text-slate-600">
@@ -164,7 +164,7 @@ export default function InvoiceDocument({ order }: InvoiceDocumentProps) {
             <div className="mt-6 overflow-x-auto">
                 <table className="w-full border-collapse">
                     <thead>
-                        <tr className="border-b border-slate-200 text-xs font-bold text-slate-400">
+                        <tr className="border-b border-slate-200 text-xs font-bold text-slate-500">
                             <th className="py-2.5 text-left font-semibold">Description</th>
                             <th className="py-2.5 text-center w-16 font-semibold">Qty</th>
                             <th className="py-2.5 text-right w-28 font-semibold">Unit price</th>
@@ -183,7 +183,7 @@ export default function InvoiceDocument({ order }: InvoiceDocumentProps) {
                                                 {item.product_name}
                                             </p>
                                             {(item.size || item.color) && (
-                                                <p className="text-sm text-slate-400 mt-0.5">
+                                                <p className="text-sm text-slate-500 mt-0.5">
                                                     {[item.size && `Size: ${item.size}`, item.color && `Color: ${item.color}`].filter(Boolean).join(' &bull; ')}
                                                 </p>
                                             )}
@@ -202,7 +202,7 @@ export default function InvoiceDocument({ order }: InvoiceDocumentProps) {
                             })
                         ) : (
                             <tr>
-                                <td colSpan={4} className="py-6 text-center text-slate-400">
+                                <td colSpan={4} className="py-6 text-center text-slate-500">
                                     No items recorded for this order.
                                 </td>
                             </tr>
@@ -223,7 +223,7 @@ export default function InvoiceDocument({ order }: InvoiceDocumentProps) {
                                 ? `Paid in full via ${paymentMethodDisplay}` 
                                 : `Partial payment received`}
                         </p>
-                        <p className="text-sm text-slate-400">
+                        <p className="text-sm text-slate-500">
                             Ref: {paymentRefDisplay} &bull; {formattedPaymentDate}
                         </p>
                     </div>
