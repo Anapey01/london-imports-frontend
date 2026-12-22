@@ -59,6 +59,32 @@ const Footer = () => {
     // Room for the fixed bottom nav on phones
     const navGap = isBottomNavHidden(pathname) ? 'pb-6' : 'pb-24';
 
+    const helpCard = (
+        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 p-4 space-y-3 text-sm">
+            <p className="flex items-start gap-2 text-slate-700 dark:text-slate-300">
+                <MapPin className="w-4 h-4 mt-0.5 shrink-0 text-slate-500" />
+                <span>{siteConfig.address}</span>
+            </p>
+            <p className="flex items-center gap-2">
+                <Phone className="w-4 h-4 shrink-0 text-slate-500" />
+                <span className="text-slate-600 dark:text-slate-400">Support:</span>
+                <a href={`https://wa.me/${siteConfig.whatsapp}`} target="_blank" rel="noopener" className="font-semibold text-sky-800 dark:text-sky-300 hover:underline">+{siteConfig.whatsapp}</a>
+            </p>
+            <p className="flex items-center gap-2">
+                <Phone className="w-4 h-4 shrink-0 text-slate-500" />
+                <span className="text-slate-600 dark:text-slate-400">Order help:</span>
+                <a href={`https://wa.me/${siteConfig.concierge}`} target="_blank" rel="noopener" className="font-semibold text-sky-800 dark:text-sky-300 hover:underline">+{siteConfig.concierge}</a>
+            </p>
+            <p className="flex items-center gap-2">
+                <Mail className="w-4 h-4 shrink-0 text-slate-500" />
+                <a href={`mailto:${siteConfig.supportEmail}`} className="font-semibold text-sky-800 dark:text-sky-300 hover:underline break-all">{siteConfig.supportEmail}</a>
+            </p>
+            <Link href="/contact" className="mt-1 flex md:inline-flex h-11 md:h-10 px-5 items-center justify-center rounded-full bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold">
+                Contact us
+            </Link>
+        </div>
+    );
+
     return (
         <footer className={`${mobileHidden ? 'hidden md:block' : ''} bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 font-sans`}>
             <div className={`max-w-7xl mx-auto px-5 md:px-6 lg:px-8 pt-10 md:py-12 ${navGap}`}>
@@ -112,6 +138,13 @@ const Footer = () => {
                                 </ul>
                             </details>
                         ))}
+                        <details className="group border-b border-slate-200 dark:border-slate-800">
+                            <summary className="flex items-center justify-between py-4 text-base font-semibold text-slate-900 dark:text-white cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+                                Need help?
+                                <ChevronDown className="w-5 h-5 text-slate-500 transition-transform group-open:rotate-180" />
+                            </summary>
+                            <div className="pb-5">{helpCard}</div>
+                        </details>
                     </div>
 
                     {columns.map((col) => (
@@ -129,36 +162,14 @@ const Footer = () => {
                         </nav>
                     ))}
 
-                    {/* Help */}
-                    <div className="col-span-12 lg:col-span-3">
+                    {/* Help (desktop; phones get it in the fold-out list) */}
+                    <div className="hidden md:block col-span-12 lg:col-span-3">
                         <h2 className="text-[15px] font-bold text-slate-900 dark:text-white mb-3">Need help?</h2>
-                        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 p-4 space-y-3 text-sm">
-                            <p className="flex items-start gap-2 text-slate-700 dark:text-slate-300">
-                                <MapPin className="w-4 h-4 mt-0.5 shrink-0 text-slate-500" />
-                                <span>{siteConfig.address}</span>
-                            </p>
-                            <p className="flex items-center gap-2">
-                                <Phone className="w-4 h-4 shrink-0 text-slate-500" />
-                                <span className="text-slate-600 dark:text-slate-400">Support:</span>
-                                <a href={`https://wa.me/${siteConfig.whatsapp}`} target="_blank" rel="noopener" className="font-semibold text-sky-800 dark:text-sky-300 hover:underline">+{siteConfig.whatsapp}</a>
-                            </p>
-                            <p className="flex items-center gap-2">
-                                <Phone className="w-4 h-4 shrink-0 text-slate-500" />
-                                <span className="text-slate-600 dark:text-slate-400">Order help:</span>
-                                <a href={`https://wa.me/${siteConfig.concierge}`} target="_blank" rel="noopener" className="font-semibold text-sky-800 dark:text-sky-300 hover:underline">+{siteConfig.concierge}</a>
-                            </p>
-                            <p className="flex items-center gap-2">
-                                <Mail className="w-4 h-4 shrink-0 text-slate-500" />
-                                <a href={`mailto:${siteConfig.supportEmail}`} className="font-semibold text-sky-800 dark:text-sky-300 hover:underline break-all">{siteConfig.supportEmail}</a>
-                            </p>
-                            <Link href="/contact" className="mt-1 flex md:inline-flex h-11 md:h-10 px-5 items-center justify-center rounded-full bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold">
-                                Contact us
-                            </Link>
-                        </div>
+                        {helpCard}
                     </div>
                 </div>
 
-                <div className="mt-8 md:mt-10 pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-col-reverse md:flex-row md:items-center justify-between gap-2 md:gap-6 text-sm text-slate-500 dark:text-slate-400">
+                <div className="mt-6 md:mt-10 md:pt-6 md:border-t border-slate-200 dark:border-slate-800 flex flex-col-reverse md:flex-row md:items-center justify-between gap-2 md:gap-6 text-sm text-slate-500 dark:text-slate-400">
                     <p>&copy; {new Date().getFullYear()} London&apos;s Imports. All rights reserved.</p>
                     <p>Pay with MTN MoMo, Visa / Mastercard or Hubtel.</p>
                 </div>
