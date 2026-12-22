@@ -124,12 +124,12 @@ export default function TrustSection() {
                     <div className="max-w-xl">
                         <div className="flex items-center gap-3 mb-4">
                             <span className="h-[1px] w-8 bg-brand-emerald/40" />
-                            <span className="text-[9px] font-black tracking-[0.4em] uppercase text-brand-emerald">
-                                Verification & Proof
+                            <span className="text-xs font-semibold text-brand-emerald">
+                                Verification & proof
                             </span>
                         </div>
-                        <h2 className="text-3xl md:text-5xl font-bold font-sans tracking-tight text-content-primary">
-                            A Foundation built on <span className="font-serif italic font-normal">Trust.</span>
+                        <h2 className="text-3xl md:text-3xl font-bold font-sans tracking-tight text-content-primary">
+                            A Foundation built on <span className="font-normal">Trust.</span>
                         </h2>
                         <p className="text-sm text-content-secondary mt-4 font-medium leading-relaxed">
                             No estimates. No ambiguities. We bridge global factory floors and Ghana retail with verified data, logistics transparency, and direct shipping proof.
@@ -140,35 +140,35 @@ export default function TrustSection() {
                 {/* 2. DYNAMIC STATISTICS GRID */}
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 border-y border-border-standard py-12">
                     <div className="space-y-2">
-                        <p className="text-4xl md:text-5xl font-black text-brand-emerald tracking-tighter">
+                        <p className="text-3xl md:text-3xl font-semibold text-brand-emerald">
                             {stats && stats.orders_fulfilled != null ? `${stats.orders_fulfilled.toLocaleString()}+` : "—"}
                         </p>
-                        <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-content-primary">Successful Shipments</h3>
-                        <p className="text-[10px] text-content-secondary leading-tight">Consolidated air and sea cargo delivered to Accra & Kumasi.</p>
+                        <h3 className="text-xs font-semibold text-content-primary">Successful shipments</h3>
+                        <p className="text-xs text-content-secondary leading-tight">Consolidated air and sea cargo delivered to Accra & Kumasi.</p>
                     </div>
 
                     <div className="space-y-2">
-                        <p className="text-4xl md:text-5xl font-black text-content-primary tracking-tighter">
+                        <p className="text-3xl md:text-3xl font-semibold text-content-primary">
                             {stats && stats.years_in_operation != null ? `${stats.years_in_operation}+ Years` : "—"}
                         </p>
-                        <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-content-primary">In Active Operation</h3>
-                        <p className="text-[10px] text-content-secondary leading-tight">Providing reliable logistic links and sourcing hubs since 2022.</p>
+                        <h3 className="text-xs font-semibold text-content-primary">In active operation</h3>
+                        <p className="text-xs text-content-secondary leading-tight">Providing reliable logistic links and sourcing hubs since 2022.</p>
                     </div>
 
                     <div className="space-y-2">
-                        <p className="text-4xl md:text-5xl font-black text-content-primary tracking-tighter">
+                        <p className="text-3xl md:text-3xl font-semibold text-content-primary">
                             {stats && stats.verified_vendors != null ? `${stats.verified_vendors}+` : "—"}
                         </p>
-                        <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-content-primary">Verified Factories</h3>
-                        <p className="text-[10px] text-content-secondary leading-tight">Direct relationship with authenticated global manufacturers.</p>
+                        <h3 className="text-xs font-semibold text-content-primary">Verified factories</h3>
+                        <p className="text-xs text-content-secondary leading-tight">Direct relationship with authenticated global manufacturers.</p>
                     </div>
 
                     <div className="space-y-2">
-                        <p className="text-4xl md:text-5xl font-black text-brand-emerald tracking-tighter">
+                        <p className="text-3xl md:text-3xl font-semibold text-brand-emerald">
                             {stats && stats.authenticity_rate != null ? `${stats.authenticity_rate}%` : "—"}
                         </p>
-                        <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-content-primary">Authenticity Rate</h3>
-                        <p className="text-[10px] text-content-secondary leading-tight">Visual quality check and inventory match at our international sorting hubs.</p>
+                        <h3 className="text-xs font-semibold text-content-primary">Authenticity rate</h3>
+                        <p className="text-xs text-content-secondary leading-tight">Visual quality check and inventory match at our international sorting hubs.</p>
                     </div>
                 </div>
 
@@ -181,8 +181,8 @@ export default function TrustSection() {
                         {/* Rating header */}
                         <div className="flex items-center justify-between border-b border-border-standard pb-6">
                             <div className="flex items-center gap-2">
-                                <span className="text-[9px] font-black tracking-widest uppercase text-brand-emerald flex items-center gap-1.5">
-                                    <CheckCircle className="w-3.5 h-3.5" /> VERIFIED CLIENT STORIES
+                                <span className="text-xs font-semibold text-brand-emerald flex items-center gap-1.5">
+                                    <CheckCircle className="w-3.5 h-3.5" /> Verified client stories
                                 </span>
                             </div>
                             
@@ -203,12 +203,12 @@ export default function TrustSection() {
 
                         {/* Testimonial text */}
                         <div className="py-8 space-y-4">
-                            <p className="text-sm md:text-base text-content-primary font-medium italic leading-relaxed">
+                            <p className="text-sm md:text-base text-content-primary font-medium leading-relaxed">
                                 &ldquo;{displayedReviews[activeReviewIdx]?.comment}&rdquo;
                             </p>
                             
                             {displayedReviews[activeReviewIdx]?.product_name && (
-                                <div className="flex items-center gap-2 text-[9px] font-mono text-content-secondary">
+                                <div className="flex items-center gap-2 text-xs text-content-secondary">
                                     <Package className="w-3.5 h-3.5" />
                                     <span>PURCHASED: {displayedReviews[activeReviewIdx]?.product_name.toUpperCase()}</span>
                                 </div>
@@ -218,11 +218,11 @@ export default function TrustSection() {
                         {/* Footer details & Carousel controls */}
                         <div className="flex items-center justify-between border-t border-border-standard pt-6 gap-4">
                             <div className="min-w-0 flex-1">
-                                <h4 className="text-[11px] font-black uppercase tracking-wider text-content-primary truncate">
+                                <h4 className="text-sm font-semibold text-content-primary truncate">
                                     {displayedReviews[activeReviewIdx]?.user_name}
                                 </h4>
-                                <span className="text-[9px] font-black text-brand-emerald tracking-widest uppercase flex items-center gap-1 mt-0.5">
-                                    Verified Sourcing Buyer
+                                <span className="text-xs font-semibold text-brand-emerald flex items-center gap-1 mt-0.5">
+                                    Verified sourcing buyer
                                 </span>
                             </div>
 
@@ -236,7 +236,7 @@ export default function TrustSection() {
                                     >
                                         <ChevronLeft className="w-3.5 h-3.5 text-content-primary" />
                                     </button>
-                                    <span className="text-[9px] font-mono text-content-secondary whitespace-nowrap tabular-nums select-none px-1">
+                                    <span className="text-xs text-content-secondary whitespace-nowrap tabular-nums select-none px-1">
                                         {activeReviewIdx + 1} / {displayedReviews.length}
                                     </span>
                                     <button 
@@ -259,7 +259,7 @@ export default function TrustSection() {
                             <div className="w-10 h-10 border border-content-primary flex items-center justify-center">
                                 <Shield className="w-5 h-5 text-content-primary" strokeWidth={1.5} />
                             </div>
-                            <h3 className="text-lg font-bold text-content-primary">Third-Party Audited Trust</h3>
+                            <h3 className="text-lg font-bold text-content-primary">Third-party audited trust</h3>
                             <p className="text-xs text-content-secondary leading-relaxed">
                                 Don&apos;t just take our word for it. We maintain direct, publicly auditable customer profiles on global review aggregators. Check real customer feedback.
                             </p>
@@ -276,8 +276,8 @@ export default function TrustSection() {
                                     <Star className="w-4 h-4 fill-white text-white" />
                                 </div>
                                 <div className="text-left">
-                                    <h4 className="text-[10px] font-black uppercase tracking-widest text-[#00b67a]">Trustpilot Review</h4>
-                                    <p className="text-[10px] text-content-secondary font-bold uppercase tracking-tight">Audit our independent score</p>
+                                    <h4 className="text-xs font-semibold text-[#00b67a]">Trustpilot review</h4>
+                                    <p className="text-xs text-content-secondary font-bold tracking-tight">Audit our independent score</p>
                                 </div>
                             </div>
                             <div className="w-8 h-8 rounded-full border border-[#00b67a]/20 flex items-center justify-center group-hover:bg-[#00b67a] group-hover:text-white transition-all">
@@ -296,8 +296,8 @@ export default function TrustSection() {
                                     <MapPin className="w-4 h-4 text-content-primary" />
                                 </div>
                                 <div className="text-left">
-                                    <h4 className="text-[10px] font-black uppercase tracking-widest text-content-primary">Google Maps Location</h4>
-                                    <p className="text-[10px] text-content-secondary font-bold uppercase tracking-tight">Visit our Danfa, Accra hub</p>
+                                    <h4 className="text-xs font-semibold text-content-primary">Google Maps location</h4>
+                                    <p className="text-xs text-content-secondary font-bold tracking-tight">Visit our Danfa, Accra hub</p>
                                 </div>
                             </div>
                             <div className="w-8 h-8 rounded-full border border-border-standard flex items-center justify-center group-hover:bg-content-primary transition-all">
@@ -312,12 +312,12 @@ export default function TrustSection() {
                     <div className="max-w-lg space-y-2.5">
                         <div className="flex items-center gap-2">
                             <span className="w-1 h-1 rounded-full bg-brand-emerald" />
-                            <span className="text-[8px] font-black uppercase tracking-[0.3em] text-brand-emerald">
-                                Logistics Feed
+                            <span className="text-xs font-semibold text-brand-emerald">
+                                Logistics feed
                             </span>
                         </div>
                         <h3 className="text-xl md:text-2xl font-bold tracking-tight text-content-primary font-sans">
-                            Real-World <span className="font-serif italic font-normal text-brand-emerald">Delivery Proof</span>
+                            Real-World <span className="font-normal text-brand-emerald">Delivery proof</span>
                         </h3>
                         <p className="text-xs text-content-secondary leading-relaxed font-medium">
                             Live shipping updates. View weekly air and sea cargo arrivals at our Accra & Kumasi hubs.
@@ -325,9 +325,9 @@ export default function TrustSection() {
                     </div>
                     <Link
                         href="/delivery-feed"
-                        className="bg-slate-950 dark:bg-white text-white dark:text-slate-950 px-6 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-slate-800 dark:hover:bg-slate-100 transition-all active:scale-95 whitespace-nowrap shadow-md flex items-center gap-2 group self-start sm:self-auto"
+                        className="bg-slate-950 dark:bg-white text-white dark:text-slate-950 px-6 py-3 rounded-xl text-xs font-semibold hover:bg-slate-800 dark:hover:bg-slate-100 transition-all active:scale-95 whitespace-nowrap shadow-md flex items-center gap-2 group self-start sm:self-auto"
                     >
-                        <span>View Live Feed</span>
+                        <span>View live feed</span>
                         <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                     </Link>
                 </div>

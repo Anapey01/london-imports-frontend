@@ -55,18 +55,18 @@ export const PhoneMockup: React.FC<PhoneMockupProps> = ({ activeStep }) => {
         // Step 1: Browse (Editorial Protocol Style)
         <div key="browse" className="h-full bg-white rounded-2xl p-4 flex flex-col">
             <div className="flex items-center gap-2 mb-4 border-b border-slate-50 pb-4">
-                <div className="w-8 h-8 rounded-full bg-white p-0.5 border border-slate-100 flex items-center justify-center overflow-hidden grayscale">
+                <div className="w-8 h-8 rounded-full bg-white p-0.5 border border-slate-200 flex items-center justify-center overflow-hidden grayscale">
                     <Image src="/logo.jpg" alt="Logo" width={28} height={28} className="w-full h-full object-cover" />
                 </div>
-                <span className="text-[10px] font-black tracking-widest text-slate-900 uppercase">Our Process</span>
+                <span className="text-xs font-semibold text-slate-900">Our process</span>
             </div>
 
             {/* Search Bar with Typewriter */}
-            <div className="bg-slate-50 rounded-lg px-4 py-3 mb-6 flex items-center gap-3 border border-slate-100">
+            <div className="bg-slate-50 rounded-lg px-4 py-3 mb-6 flex items-center gap-3 border border-slate-200">
                 <svg className="w-3.5 h-3.5 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                 </svg>
-                <span className="text-[11px] font-medium text-slate-900 flex-1 tabular-nums tracking-tight">
+                <span className="text-sm font-medium text-slate-900 flex-1 tabular-nums tracking-tight">
                     {searchText}
                     <span className="inline-block w-0.5 h-3 bg-slate-900 ml-0.5 animate-pulse"></span>
                 </span>
@@ -82,14 +82,14 @@ export const PhoneMockup: React.FC<PhoneMockupProps> = ({ activeStep }) => {
                             : 'bg-white border border-slate-50'
                             }`}
                     >
-                        <div className={`w-10 h-10 ${p.bg} rounded flex items-center justify-center overflow-hidden border border-slate-100`}>
+                        <div className={`w-10 h-10 ${p.bg} rounded flex items-center justify-center overflow-hidden border border-slate-200`}>
                             <PhoneIcon color={p.color} />
                         </div>
                         <div className="flex-1 min-w-0 flex flex-col justify-center">
-                            <div className={`text-[10px] font-bold truncate uppercase tracking-tight ${selectedProduct === i ? 'text-white' : 'text-slate-900'}`}>
+                            <div className={`text-xs font-bold truncate tracking-tight ${selectedProduct === i ? 'text-white' : 'text-slate-900'}`}>
                                 {p.name}
                             </div>
-                            <div className={`text-[11px] font-bold ${selectedProduct === i ? 'text-emerald-400' : 'text-slate-400'}`}>
+                            <div className={`text-sm font-bold ${selectedProduct === i ? 'text-emerald-400' : 'text-slate-400'}`}>
                                 {p.price}
                             </div>
                         </div>
@@ -106,7 +106,7 @@ export const PhoneMockup: React.FC<PhoneMockupProps> = ({ activeStep }) => {
                 ))}
                 {!showResults && (
                     <div className="flex items-center justify-center h-full">
-                        <div className="w-6 h-6 border-[3px] border-slate-100 border-t-slate-900 rounded-full animate-spin"></div>
+                        <div className="w-6 h-6 border-[3px] border-slate-200 border-t-slate-900 rounded-full animate-spin"></div>
                     </div>
                 )}
             </div>
@@ -114,7 +114,7 @@ export const PhoneMockup: React.FC<PhoneMockupProps> = ({ activeStep }) => {
             {/* Selection Status */}
             {selectedProduct !== null && (
                 <div className="mt-4 bg-emerald-700 rounded-lg py-3 text-center animate-fade-in-up shadow-xl shadow-emerald-600/20">
-                    <span className="text-white text-[11px] font-black uppercase tracking-widest">Step 01 / Start</span>
+                    <span className="text-white text-sm font-semibold">Step 01 / Start</span>
                 </div>
             )}
         </div>,
@@ -127,17 +127,17 @@ export const PhoneMockup: React.FC<PhoneMockupProps> = ({ activeStep }) => {
 
         // Step 4: Finalize
         <div key="receive" className="h-full bg-white rounded-2xl p-6 flex flex-col items-center justify-center text-center">
-            <div className="w-24 h-24 bg-slate-50 border border-slate-100 rounded-full flex items-center justify-center mb-8 group animate-pulse">
+            <div className="w-24 h-24 bg-slate-50 border border-slate-200 rounded-full flex items-center justify-center mb-8 group animate-pulse">
                 <svg className="w-10 h-10 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M5 13l4 4L19 7" />
                 </svg>
             </div>
-            <div className="text-[11px] font-black text-emerald-700 dark:text-emerald-500 mb-2 uppercase tracking-[0.3em] font-sans italic">Delivered / Arrival</div>
-            <div className="text-3xl font-serif font-black text-slate-900 mb-6 leading-none">Arrival Complete.</div>
-            <div className="text-[10px] text-slate-400 font-bold uppercase tracking-widest mb-10 leading-relaxed">
-                Your order has reached the Accra Shipping Center and is ready for local dispatch.
+            <div className="text-sm font-semibold text-emerald-700 dark:text-emerald-500 mb-2 font-sans">Delivered / Arrival</div>
+            <div className="text-3xl font-semibold text-slate-900 mb-6 leading-tight">Arrival complete.</div>
+            <div className="text-xs text-slate-400 font-bold mb-10 leading-relaxed">
+                Your order has reached the Accra shipping center and is ready for local dispatch.
             </div>
-            <div className="bg-slate-900 text-white rounded px-6 py-4 text-[11px] font-black uppercase tracking-widest shadow-xl shadow-slate-900/20">
+            <div className="bg-slate-900 text-white rounded px-6 py-4 text-sm font-semibold shadow-xl shadow-slate-900/20">
                 Final Settlement: GHS 250
             </div>
         </div>,
@@ -155,7 +155,7 @@ export const PhoneMockup: React.FC<PhoneMockupProps> = ({ activeStep }) => {
                     className={`w-full h-full rounded-[2.2rem] overflow-hidden relative ${styles.phoneMockup} bg-white text-slate-900`}
                 >
                     {/* Status Bar */}
-                    <div className="h-8 flex items-center justify-between px-8 text-[9px] bg-white text-slate-400 font-bold tracking-tighter">
+                    <div className="h-8 flex items-center justify-between px-8 text-xs bg-white text-slate-400 font-bold">
                         <span>9:41</span>
                         <div className="flex gap-1.5 items-center">
                             <div className="w-4 h-2 rounded-[1px] bg-slate-200"></div>

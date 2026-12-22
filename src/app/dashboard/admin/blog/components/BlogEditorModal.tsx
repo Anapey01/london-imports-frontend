@@ -55,12 +55,12 @@ export const BlogEditorModal: React.FC<BlogEditorModalProps> = ({
             <div className={`w-full max-w-4xl rounded-2xl p-8 max-h-[90vh] overflow-y-auto ${isDark ? 'bg-slate-900' : 'bg-white'}`} onClick={(e) => e.stopPropagation()}>
                 <div className="flex items-center justify-between mb-10">
                     <div>
-                        <h3 className={`text-3xl font-serif font-bold leading-none mb-2 ${isDark ? 'text-white' : 'text-gray-900'}`}>
+                        <h3 className={`text-3xl font-bold leading-none mb-2 ${isDark ? 'text-white' : 'text-gray-900'}`}>
                             {editingPost ? 'Refine Entry' : 'New Creation'}
                         </h3>
                         <div className="flex items-center gap-2">
                             <div className={`w-1.5 h-1.5 rounded-full ${hasUnsavedChanges ? 'bg-amber-500 animate-pulse' : 'bg-emerald-500'}`} />
-                            <span className={`text-[10px] font-black uppercase tracking-widest ${isDark ? 'text-slate-500' : 'text-gray-400'}`}>
+                            <span className={`text-xs font-semibold ${isDark ? 'text-slate-500' : 'text-gray-400'}`}>
                                 {hasUnsavedChanges ? (lastSaved ? `Draft Saved ${lastSaved.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}` : 'Auto-saving...') : 'Synced to Cloud'}
                             </span>
                         </div>
@@ -79,31 +79,31 @@ export const BlogEditorModal: React.FC<BlogEditorModalProps> = ({
                     {/* Left Column: Core Data */}
                     <div className="space-y-6">
                         <div>
-                            <label className={`block text-[10px] font-black uppercase tracking-[0.3em] mb-3 ${isDark ? 'text-slate-500' : 'text-gray-400'}`}>Main Title</label>
+                            <label className={`block text-xs font-semibold mb-3 ${isDark ? 'text-slate-500' : 'text-gray-400'}`}>Main Title</label>
                             <input
                                 type="text"
                                 value={formData.title}
                                 onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                                className={`w-full px-0 py-4 bg-transparent border-b-2 border-slate-100 text-2xl md:text-4xl font-serif font-bold transition-all focus:border-pink-500 outline-none ${isDark ? 'text-white border-slate-800' : 'text-gray-900'}`}
+                                className={`w-full px-0 py-4 bg-transparent border-b-2 border-slate-200 text-2xl md:text-3xl font-bold transition-all focus:border-emerald-500 outline-none ${isDark ? 'text-white border-slate-800' : 'text-gray-900'}`}
                                 placeholder="Entry Headline..."
                             />
                         </div>
 
                         <div className="space-y-8">
                             <div className="flex items-center justify-between border-b border-slate-50 pb-4">
-                                <label className={`block text-[10px] font-black uppercase tracking-[0.3em] ${isDark ? 'text-slate-500' : 'text-gray-400'}`}>
+                                <label className={`block text-xs font-semibold ${isDark ? 'text-slate-500' : 'text-gray-400'}`}>
                                     Article Content
                                 </label>
                                 <div className="flex gap-4">
                                     <button 
                                         onClick={() => addSection('text')}
-                                        className={`flex items-center gap-2 text-[9px] font-black uppercase tracking-widest transition-all hover:text-pink-500 ${isDark ? 'text-slate-400' : 'text-gray-500'}`}
+                                        className={`flex items-center gap-2 text-xs font-semibold transition-all hover:text-emerald-500 ${isDark ? 'text-slate-400' : 'text-gray-500'}`}
                                     >
                                         <Plus className="w-3 h-3" /> Add Paragraph
                                     </button>
                                     <button 
                                         onClick={() => addSection('image')}
-                                        className={`flex items-center gap-2 text-[9px] font-black uppercase tracking-widest transition-all hover:text-indigo-500 ${isDark ? 'text-slate-400' : 'text-gray-500'}`}
+                                        className={`flex items-center gap-2 text-xs font-semibold transition-all hover:text-sky-500 ${isDark ? 'text-slate-400' : 'text-gray-500'}`}
                                     >
                                         <Plus className="w-3 h-3" /> Add Image
                                     </button>
@@ -177,14 +177,14 @@ export const BlogEditorModal: React.FC<BlogEditorModalProps> = ({
                                             <div className="w-12 h-12 rounded-full border border-slate-200 flex items-center justify-center group-hover:bg-slate-900 group-hover:text-white transition-all">
                                                 <Plus className="w-4 h-4" />
                                             </div>
-                                            <span className="text-[8px] font-black uppercase tracking-[0.4em]">New Para</span>
+                                            <span className="text-xs font-semibold">New Para</span>
                                         </button>
                                         <div className="w-12 h-px bg-slate-100" />
                                         <button onClick={() => addSection('image')} className="flex flex-col items-center gap-4 group">
                                             <div className="w-12 h-12 rounded-full border border-slate-200 flex items-center justify-center group-hover:bg-slate-900 group-hover:text-white transition-all">
                                                 <ImageIcon className="w-4 h-4" />
                                             </div>
-                                            <span className="text-[8px] font-black uppercase tracking-[0.4em]">New Frame</span>
+                                            <span className="text-xs font-semibold">New Frame</span>
                                         </button>
                                     </div>
                                 </div>
@@ -195,9 +195,9 @@ export const BlogEditorModal: React.FC<BlogEditorModalProps> = ({
                     {/* Right Column: Imagery & SEO */}
                     <div className="space-y-6">
                         <div>
-                            <label className={`block text-xs font-bold uppercase tracking-widest mb-2 ${isDark ? 'text-slate-400' : 'text-gray-500'}`}>Featured Image</label>
+                            <label className={`block text-xs font-bold mb-2 ${isDark ? 'text-slate-400' : 'text-gray-500'}`}>Featured Image</label>
                             <div className={`relative aspect-video rounded-xl border-2 border-dashed flex flex-col items-center justify-center overflow-hidden transition-colors ${
-                                selectedImage || imagePreview ? 'border-indigo-500/50' : isDark ? 'border-slate-700 hover:border-slate-600' : 'border-gray-200 hover:border-gray-300'
+                                selectedImage || imagePreview ? 'border-sky-500/50' : isDark ? 'border-slate-700 hover:border-slate-600' : 'border-gray-200 hover:border-gray-300'
                             }`}>
                                 {(selectedImage || imagePreview) ? (
                                     <>
@@ -228,8 +228,8 @@ export const BlogEditorModal: React.FC<BlogEditorModalProps> = ({
                             </div>
                         </div>
 
-                        <div className={`p-5 rounded-2xl border ${isDark ? 'bg-indigo-900/10 border-indigo-500/20' : 'bg-indigo-50 border-indigo-100'}`}>
-                            <h4 className="text-[10px] font-bold uppercase tracking-[0.2em] text-indigo-500 mb-4">SEO Optimization</h4>
+                        <div className={`p-5 rounded-2xl border ${isDark ? 'bg-sky-900/10 border-sky-500/20' : 'bg-sky-50 border-sky-100'}`}>
+                            <h4 className="text-xs font-bold text-sky-500 mb-4">SEO Optimization</h4>
                             <div className="space-y-4">
                                 <div>
                                     <input
@@ -273,11 +273,11 @@ export const BlogEditorModal: React.FC<BlogEditorModalProps> = ({
                             </select>
                             <div className="flex items-center gap-4">
                                 <label className="flex items-center gap-2 cursor-pointer">
-                                    <input type="checkbox" checked={formData.is_published} onChange={(e) => setFormData({ ...formData, is_published: e.target.checked })} className="w-5 h-5 rounded text-pink-500" />
+                                    <input type="checkbox" checked={formData.is_published} onChange={(e) => setFormData({ ...formData, is_published: e.target.checked })} className="w-5 h-5 rounded text-emerald-500" />
                                     <span className="text-xs font-bold text-slate-500">Live</span>
                                 </label>
                                 <label className="flex items-center gap-2 cursor-pointer">
-                                    <input type="checkbox" checked={formData.is_featured} onChange={(e) => setFormData({ ...formData, is_featured: e.target.checked })} className="w-5 h-5 rounded text-indigo-500" />
+                                    <input type="checkbox" checked={formData.is_featured} onChange={(e) => setFormData({ ...formData, is_featured: e.target.checked })} className="w-5 h-5 rounded text-sky-500" />
                                     <span className="text-xs font-bold text-slate-500">Featured</span>
                                 </label>
                             </div>
@@ -290,7 +290,7 @@ export const BlogEditorModal: React.FC<BlogEditorModalProps> = ({
                     <button
                         onClick={handleSubmit}
                         disabled={saving || !formData.title || sections.length === 0}
-                        className="flex-[2] py-4 rounded-xl bg-gradient-to-r from-pink-500 to-indigo-600 text-white font-bold shadow-lg shadow-pink-500/20 hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-50"
+                        className="flex-[2] py-4 rounded-xl bg-gradient-to-r from-emerald-500 to-sky-600 text-white font-bold shadow-lg shadow-emerald-500/20 hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-50"
                     >
                         {saving ? (
                             <div className="flex flex-col items-center gap-2 w-full">

@@ -151,8 +151,8 @@ export default function ProductFinderPage() {
         <div className="min-h-screen bg-white selection:bg-emerald-100 relative">
             {/* 1. LAYERED BACKGROUND TYPOGRAPHY */}
             <div className="absolute top-10 right-0 pointer-events-none select-none overflow-hidden aria-hidden opacity-10">
-                <span className="text-[15rem] md:text-[30rem] font-black text-slate-100 uppercase leading-none tracking-tighter block -mr-20">
-                    FIND
+                <span className="text-[15rem] md:text-[30rem] font-semibold text-slate-100 leading-tight block -mr-20">
+                    Find
                 </span>
             </div>
 
@@ -167,13 +167,13 @@ export default function ProductFinderPage() {
                     <div className="lg:col-span-12 flex flex-col items-start mb-16">
                         <div className="flex items-center gap-4 mb-8">
                             <span className="h-px w-10 bg-emerald-700/30" />
-                            <span className="text-[10px] font-black tracking-[0.3em] uppercase text-emerald-800">
-                                Beyond Simple Search <span className="text-slate-200 mx-1">/</span> Direct Factory Access
+                            <span className="text-xs font-semibold text-emerald-800">
+                                Beyond simple search <span className="text-slate-200 mx-1">/</span> Direct factory access
                             </span>
                         </div>
-                        <h1 className="text-5xl md:text-8xl font-serif font-black leading-[0.9] tracking-tighter text-slate-900 mb-8 max-w-4xl">
-                            The Product <br />
-                            <span className="italic font-light text-slate-500">Intelligence</span> Engine.
+                        <h1 className="text-3xl md:text-3xl font-semibold leading-tight text-slate-900 mb-8 max-w-4xl">
+                            The product <br />
+                            <span className="font-light text-slate-500">Intelligence</span> Engine.
                         </h1>
                         <p className="max-w-xl text-xl text-slate-600 font-medium leading-relaxed">
                             Upload a single screenshot from TikTok, Instagram, or 1688. 
@@ -184,7 +184,7 @@ export default function ProductFinderPage() {
                     {/* MAIN UPLOAD INTERFACE (Asymmetrical Split) */}
                     <div className="lg:col-span-7 relative">
                         {!result ? (
-                            <div className="bg-white border border-slate-100 p-8 md:p-12 rounded-[2.5rem] shadow-2xl relative overflow-hidden group">
+                            <div className="bg-white border border-slate-200 p-8 md:p-12 rounded-[2.5rem] shadow-2xl relative overflow-hidden group">
                                 {/* Glassmorphism accent */}
                                 <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-500/5 rounded-full -mr-16 -mt-16 blur-3xl transition-transform group-hover:scale-150 duration-700" />
                                 
@@ -195,7 +195,7 @@ export default function ProductFinderPage() {
                                     className={`relative z-10 border-2 border-dashed rounded-3xl p-10 md:p-16 text-center cursor-pointer transition-all duration-300
                                         ${previewUrl
                                             ? 'bg-slate-50/50 border-emerald-200'
-                                            : 'bg-white border-slate-100 hover:border-emerald-300 hover:bg-emerald-50/20'
+                                            : 'bg-white border-slate-200 hover:border-emerald-300 hover:bg-emerald-50/20'
                                         }`}
                                 >
                                     <input 
@@ -222,8 +222,8 @@ export default function ProductFinderPage() {
                                                 </button>
                                             </div>
                                             <div className="flex flex-col gap-1">
-                                                <span className="text-xs font-black uppercase text-emerald-800 tracking-widest">Image Loaded Sucessfully</span>
-                                                <span className="text-[10px] text-slate-400">{selectedFile?.name}</span>
+                                                <span className="text-xs font-semibold text-emerald-800">Image loaded successfully</span>
+                                                <span className="text-xs text-slate-400">{selectedFile?.name}</span>
                                             </div>
                                         </div>
                                     ) : (
@@ -242,7 +242,7 @@ export default function ProductFinderPage() {
                                 {previewUrl && (
                                     <div className="mt-10 space-y-8 relative z-10">
                                         <div>
-                                            <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest block mb-4">Manual Context (Optional)</label>
+                                            <label className="text-xs font-semibold text-slate-400 block mb-4">Manual Context (Optional)</label>
                                             <textarea
                                                 value={description}
                                                 onChange={(e) => setDescription(e.target.value)}
@@ -261,14 +261,14 @@ export default function ProductFinderPage() {
                                         <button
                                             onClick={handleSubmit}
                                             disabled={isUploading}
-                                            className="w-full h-16 bg-slate-900 text-white rounded-2xl font-black uppercase tracking-widest text-[11px] shadow-xl shadow-slate-900/20 active:scale-95 transition-all flex items-center justify-center gap-3 disabled:opacity-50"
+                                            className="w-full h-16 bg-slate-900 text-white rounded-2xl font-semibold text-sm shadow-xl shadow-slate-900/20 active:scale-95 transition-all flex items-center justify-center gap-3 disabled:opacity-50"
                                         >
                                             {isUploading ? (
-                                                <span className="animate-pulse">Finding Matches in Progress...</span>
+                                                <span className="animate-pulse">Finding matches in progress...</span>
                                             ) : (
                                                 <>
                                                     <Search className="w-4 h-4 text-emerald-400" />
-                                                    Start AI Search
+                                                    Start AI search
                                                 </>
                                             )}
                                         </button>
@@ -277,10 +277,10 @@ export default function ProductFinderPage() {
                             </div>
                         ) : (
                             /* RESULTS DESIGN (Premium Card) */
-                            <div className="bg-slate-50 border border-slate-100 p-8 md:p-12 rounded-[2.5rem] relative overflow-hidden">
+                            <div className="bg-slate-50 border border-slate-200 p-8 md:p-12 rounded-[2.5rem] relative overflow-hidden">
                                 <div className="flex items-center gap-4 mb-10">
                                     <div className={`w-3 h-3 rounded-full ${result.status === 'ANALYZED' ? 'bg-emerald-500' : 'bg-blue-500 animate-pulse'}`} />
-                                    <span className="text-[11px] font-black uppercase tracking-[0.2em] text-slate-900">Search Results #{result.id.slice(-4)}</span>
+                                    <span className="text-sm font-semibold text-slate-900">Search Results #{result.id.slice(-4)}</span>
                                 </div>
 
                                 <div className="flex gap-8 items-start mb-12">
@@ -288,7 +288,7 @@ export default function ProductFinderPage() {
                                         <Image src={result.image_url} alt="Uploaded" fill className="object-cover" unoptimized />
                                     </div>
                                     <div className="flex-1">
-                                         <h2 className="text-2xl font-black text-slate-900 leading-tight mb-4">
+                                         <h2 className="text-2xl font-semibold text-slate-900 leading-tight mb-4">
                                             {result.ai_analysis?.product_name || 'Manual Review Pending'}
                                         </h2>
                                         <p className="text-sm text-slate-500 leading-relaxed mb-6 font-medium">
@@ -296,11 +296,11 @@ export default function ProductFinderPage() {
                                         </p>
                                         <div className="flex gap-4">
                                              <div className="flex flex-col gap-1">
-                                                <span className="text-[9px] font-black uppercase text-slate-400 mb-0.5 tracking-widest">Est. Market Price</span>
+                                                <span className="text-xs font-semibold text-slate-400 mb-0.5">Est. market price</span>
                                                 <span className="text-lg font-bold">${result.ai_analysis?.estimated_price_usd || '—'}</span>
                                             </div>
                                              <div className="flex flex-col gap-1">
-                                                <span className="text-[9px] font-black uppercase text-slate-400 mb-0.5 tracking-widest">Category ID</span>
+                                                <span className="text-xs font-semibold text-slate-400 mb-0.5">Category ID</span>
                                                 <span className="text-lg font-bold">{result.ai_analysis?.category || 'Search'}</span>
                                             </div>
                                         </div>
@@ -308,7 +308,7 @@ export default function ProductFinderPage() {
                                 </div>
 
                                 <div className="bg-white rounded-3xl p-6 shadow-sm border border-slate-50 mb-10">
-                                     <h3 className="text-[9px] font-black uppercase text-slate-400 mb-4 tracking-[0.2em]">Our Global Verdict</h3>
+                                     <h3 className="text-xs font-semibold text-slate-400 mb-4">Our global verdict</h3>
                                     <p className="text-xs text-slate-600 font-medium leading-relaxed">
                                         Status: <span className="text-slate-900 font-bold ml-1">{result.status}</span>. 
                                         {result.status === 'ANALYZED' 
@@ -318,7 +318,7 @@ export default function ProductFinderPage() {
                                 </div>
 
                                 <div className="flex gap-4">
-                                    <button onClick={resetForm} className="flex-1 h-14 bg-white border border-slate-200 text-slate-900 rounded-xl font-bold text-xs hover:bg-slate-50 transition-all">New Search</button>
+                                    <button onClick={resetForm} className="flex-1 h-14 bg-white border border-slate-200 text-slate-900 rounded-xl font-bold text-xs hover:bg-slate-50 transition-all">New search</button>
                                     <Link href="/" className="flex-1 h-14 bg-slate-900 text-white flex items-center justify-center rounded-xl font-bold text-xs hover:opacity-90 transition-all">Home</Link>
                                 </div>
                             </div>
@@ -327,7 +327,7 @@ export default function ProductFinderPage() {
 
                     {/* RIGHT COLUMN: Service Value (5 cols) */}
                     <div className="lg:col-span-12 mt-20">
-                         <div className="grid md:grid-cols-3 gap-12 border-t border-slate-100 pt-16">
+                         <div className="grid md:grid-cols-3 gap-12 border-t border-slate-200 pt-16">
                             {[
                                 { icon: Briefcase, title: "Expert Negotiation", text: "Our staff in Guangzhou doesn't just find links—they negotiate bulk MOQs for you." },
                                 { icon: ShieldCheck, title: "Fraud Protection", text: "We verify the factory's physical existence before a single Cent is paid." },

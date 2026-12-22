@@ -219,7 +219,7 @@ export default function AgentStoreClient({ slug, initialPricingData }: { slug: s
             </svg>
           </div>
           <div className="space-y-2">
-            <h2 className="font-serif text-xl font-bold text-content-primary uppercase">Store Not Found</h2>
+            <h2 className="text-xl font-bold text-content-primary">Store not found</h2>
             <p className="text-content-secondary text-xs leading-relaxed max-w-xs mx-auto">
               {storeError}
             </p>
@@ -227,9 +227,9 @@ export default function AgentStoreClient({ slug, initialPricingData }: { slug: s
           <div className="pt-4 border-t border-border-standard">
             <Link
               href="/checker"
-              className="w-full block bg-content-primary text-surface py-3 px-6 rounded-none font-bold text-xs uppercase tracking-[0.2em] hover:bg-brand-emerald transition-colors"
+              className="w-full block bg-emerald-700 hover:bg-emerald-800 text-white py-3 px-6 rounded-full font-semibold text-sm transition-colors"
             >
-              Go to Main Portal
+              Go to main portal
             </Link>
           </div>
         </div>
@@ -245,65 +245,65 @@ export default function AgentStoreClient({ slug, initialPricingData }: { slug: s
       <div className="max-w-4xl mx-auto w-full font-sans">
         {/* Header Block */}
         <div className="text-center mb-12">
-          <h1 className="font-serif text-3xl sm:text-4xl font-extrabold text-content-primary mb-3 tracking-tight">
+          <h1 className="text-3xl sm:text-3xl font-bold text-content-primary mb-3 tracking-tight">
             {storeName || 'Results Checker Center'}
           </h1>
           <p className="max-w-md mx-auto text-content-secondary font-normal text-xs sm:text-sm leading-relaxed">
-            Instant online purchase of WASSCE and BECE results checkers. Pay securely via Mobile Money & get your codes immediately.
+            Instant online purchase of WASSCE and BECE results checkers. Pay securely via mobile money & get your codes immediately.
           </p>
         </div>
 
         {/* Options Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-3xl mx-auto">
           {/* Card 1: Buy */}
-          <div className="bg-surface border border-border-standard rounded-none p-8 flex flex-col justify-between items-center text-center transition-all duration-300 hover:border-content-primary">
+          <div className="bg-surface border border-border-standard rounded-lg p-8 flex flex-col justify-between items-center text-center transition-all duration-300 hover:border-content-primary">
             <div className="flex flex-col items-center w-full">
               <div className="w-16 h-16 border border-border-standard text-content-secondary flex items-center justify-center mb-6">
                 <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0110 21a3.745 3.745 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.745 3.745 0 013.296-1.043A3.745 3.745 0 0114 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z" />
                 </svg>
               </div>
-              <h2 className="text-md font-black text-content-primary mb-3 uppercase tracking-widest">
-                Buy Results Checker
+              <h2 className="text-md font-semibold text-content-primary mb-3">
+                Buy results checker
               </h2>
-              <p className="text-content-secondary text-xs leading-relaxed mb-8 uppercase tracking-wider max-w-xs">
-                Pay securely with Mobile Money. Receive Pin Codes instantly on-screen and via Email.
+              <p className="text-content-secondary text-xs leading-relaxed mb-8 max-w-xs">
+                Pay securely with mobile money. Receive pin codes instantly on-screen and via email.
               </p>
             </div>
             <button
               onClick={() => openModal('buy')}
-              className="w-full bg-content-primary text-surface py-4 px-6 rounded-none font-black text-xs uppercase tracking-[0.25em] hover:bg-brand-emerald hover:text-white transition-all duration-200 cursor-pointer"
+              className="w-full bg-emerald-700 hover:bg-emerald-800 text-white py-4 px-6 rounded-full font-semibold text-sm transition-all duration-200 cursor-pointer"
             >
-              Click Here to Buy
+              Click here to buy
             </button>
           </div>
 
           {/* Card 2: Retrieve */}
-          <div className="bg-surface border border-border-standard rounded-none p-8 flex flex-col justify-between items-center text-center transition-all duration-300 hover:border-content-primary">
+          <div className="bg-surface border border-border-standard rounded-lg p-8 flex flex-col justify-between items-center text-center transition-all duration-300 hover:border-content-primary">
             <div className="flex flex-col items-center w-full">
               <div className="w-16 h-16 border border-border-standard text-content-secondary flex items-center justify-center mb-6">
                 <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0V12a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 12V5.25" />
                 </svg>
               </div>
-              <h2 className="text-md font-black text-content-primary mb-3 uppercase tracking-widest">
-                Retrieve History
+              <h2 className="text-md font-semibold text-content-primary mb-3">
+                Retrieve history
               </h2>
-              <p className="text-content-secondary text-xs leading-relaxed mb-8 uppercase tracking-wider max-w-xs">
+              <p className="text-content-secondary text-xs leading-relaxed mb-8 max-w-xs">
                 Look up previously purchased pins using the email address specified during your checkout.
               </p>
             </div>
             <button
               onClick={() => openModal('retrieve')}
-              className="w-full bg-content-primary text-surface py-4 px-6 rounded-none font-black text-xs uppercase tracking-[0.25em] hover:bg-brand-emerald hover:text-white transition-all duration-200 cursor-pointer"
+              className="w-full bg-emerald-700 hover:bg-emerald-800 text-white py-4 px-6 rounded-full font-semibold text-sm transition-all duration-200 cursor-pointer"
             >
-              Click Here to Retrieve
+              Click here to retrieve
             </button>
           </div>
         </div>
 
         {/* Footer info links */}
-        <div className="text-center mt-12 text-[10px] text-content-secondary uppercase tracking-widest space-y-2">
+        <div className="text-center mt-12 text-xs text-content-secondary space-y-2">
           <p>© {new Date().getFullYear()} London's Imports Ghana. All rights reserved.</p>
           <p>Powered by {storeName || 'Authorized Checker Agent'}</p>
         </div>

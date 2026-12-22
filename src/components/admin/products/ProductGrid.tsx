@@ -46,8 +46,8 @@ const ProductGrid = ({
                                 <ProductIcon category={product.category} className={`w-16 h-16 ${isDark ? 'text-slate-600' : 'text-gray-300'}`} />
                             </div>
                             {product.preOrder && (
-                                <span className="absolute top-3 left-3 text-[10px] px-2 py-1 rounded-md font-medium bg-purple-500 text-white">
-                                    PRE-ORDER
+                                <span className="absolute top-3 left-3 text-xs px-2 py-1 rounded-md font-medium bg-sky-500 text-white">
+                                    Pre-order
                                 </span>
                             )}
                             {product.featured && (
@@ -64,7 +64,7 @@ const ProductGrid = ({
                                     <h3 className={`font-medium ${isDark ? 'text-white' : 'text-gray-900'}`}>{product.name}</h3>
                                     <p className={`text-xs ${isDark ? 'text-slate-500' : 'text-gray-400'}`}>{product.category}</p>
                                 </div>
-                                <span className={`inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full font-medium ${statusStyle.bg} ${statusStyle.text}`}>
+                                <span className={`inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full font-medium ${statusStyle.bg} ${statusStyle.text}`}>
                                     <span className={`w-1 h-1 rounded-full ${statusStyle.dot}`} />
                                     {product.status}
                                 </span>

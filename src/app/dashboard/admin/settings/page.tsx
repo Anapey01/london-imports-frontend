@@ -55,7 +55,7 @@ const Toggle = ({ label, description, checked, onChange, isDark }: ToggleProps) 
         <button
             onClick={() => onChange(!checked)}
             aria-label={label}
-            className={`relative w-12 h-6 rounded-full transition-colors ${checked ? 'bg-pink-500' : isDark ? 'bg-slate-700' : 'bg-gray-200'}`}
+            className={`relative w-12 h-6 rounded-full transition-colors ${checked ? 'bg-emerald-500' : isDark ? 'bg-slate-700' : 'bg-gray-200'}`}
         >
             <div className={`absolute top-1 w-4 h-4 rounded-full bg-white transition-transform ${checked ? 'left-7' : 'left-1'}`}></div>
         </button>
@@ -153,7 +153,7 @@ export default function AdminSettingsPage() {
                 <button
                     onClick={handleSave}
                     disabled={saving}
-                    className="w-full sm:w-auto px-5 sm:px-6 py-2.5 rounded-lg bg-pink-500 text-white font-medium hover:bg-pink-600 transition-colors disabled:opacity-50 cursor-pointer"
+                    className="w-full sm:w-auto px-5 sm:px-6 py-2.5 rounded-lg bg-emerald-500 text-white font-medium hover:bg-emerald-600 transition-colors disabled:opacity-50 cursor-pointer"
                 >
                     {saving ? 'Saving...' : 'Save Changes'}
                 </button>

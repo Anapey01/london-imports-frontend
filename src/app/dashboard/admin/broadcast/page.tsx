@@ -342,9 +342,9 @@ export default function AdminBroadcastPage() {
                     </button>
                     <div>
                         <div className="flex items-center gap-2">
-                            <span className="font-mono text-[10px] tracking-wider text-slate-400 uppercase">HUBTEL / RESEND</span>
+                            <span className="text-xs text-slate-400">Hubtel / Resend</span>
                             <span className="text-slate-300 dark:text-slate-700">·</span>
-                            <span className="text-[10px] font-mono font-medium text-emerald-600 dark:text-emerald-400 uppercase">Live Gateway</span>
+                            <span className="text-xs font-medium text-emerald-600 dark:text-emerald-400">Live Gateway</span>
                         </div>
                         <h1 className={`text-xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
                             Customer Communications
@@ -378,7 +378,7 @@ export default function AdminBroadcastPage() {
                                     : `${isDark ? 'text-slate-400 hover:text-slate-200' : 'text-slate-600 hover:text-slate-900'}`
                             }`}
                         >
-                            <Mail className="w-3.5 h-3.5 text-pink-500" />
+                            <Mail className="w-3.5 h-3.5 text-emerald-500" />
                             Email (Resend)
                         </button>
                     </div>
@@ -390,7 +390,7 @@ export default function AdminBroadcastPage() {
                             className={`px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-2 border ${
                                 status.type === 'success' 
                                     ? 'bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/40' 
-                                    : 'bg-rose-50 text-rose-800 border-rose-200 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-800/40'
+                                    : 'bg-red-50 text-red-800 border-red-200 dark:bg-red-950/40 dark:text-red-300 dark:border-red-800/40'
                             }`}
                         >
                             {status.type === 'success' ? <CheckCircle className="w-3.5 h-3.5" /> : <AlertCircle className="w-3.5 h-3.5" />}
@@ -414,11 +414,11 @@ export default function AdminBroadcastPage() {
                             className="w-full flex items-center justify-between text-left cursor-pointer select-none group/header"
                         >
                             <div className="flex items-center gap-2 min-w-0 flex-1 pr-2">
-                                <h2 className="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400 dark:text-slate-500 shrink-0">
+                                <h2 className="text-sm font-bold text-slate-400 dark:text-slate-500 shrink-0">
                                     Target Audience
                                 </h2>
                                 {!isAudienceExpanded && (
-                                    <span className="hidden sm:inline-flex text-[10px] font-medium px-2 py-0.5 rounded border border-emerald-500/20 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 truncate max-w-[140px] sm:max-w-none">
+                                    <span className="hidden sm:inline-flex text-xs font-medium px-2 py-0.5 rounded border border-emerald-500/20 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 truncate max-w-[140px] sm:max-w-none">
                                         • {channel === 'email' 
                                             ? (JOURNEY_FILTERS.find(f => f.key === emailTarget)?.label || emailTarget)
                                             : (SMS_JOURNEY_FILTERS.find(f => f.key === smsTarget)?.label || smsTarget)
@@ -427,10 +427,10 @@ export default function AdminBroadcastPage() {
                                 )}
                             </div>
                             <div className="flex items-center gap-2 shrink-0">
-                                <span className="font-mono text-[10px] text-slate-400">
+                                <span className="text-xs text-slate-400">
                                     {(channel === 'email' ? JOURNEY_FILTERS : SMS_JOURNEY_FILTERS).length} cohorts
                                 </span>
-                                <span className="text-[9px] font-bold uppercase tracking-wider text-slate-400 hidden sm:inline ml-1">
+                                <span className="text-xs font-bold text-slate-400 hidden sm:inline ml-1">
                                     {isAudienceExpanded ? 'Compress' : 'Expand'}
                                 </span>
                                 <motion.div
@@ -467,7 +467,7 @@ export default function AdminBroadcastPage() {
                                                     className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg border text-left text-xs font-medium transition-all cursor-pointer ${
                                                         isActive
                                                             ? `${isDark ? 'bg-white text-slate-900 border-white font-semibold shadow-xs' : 'bg-slate-900 text-white border-slate-900 font-semibold shadow-xs'}`
-                                                            : `${isDark ? 'border-slate-800/80 hover:border-slate-700 text-slate-400 hover:text-slate-200 hover:bg-slate-800/40' : 'border-slate-100 hover:border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-50/80'}`
+                                                            : `${isDark ? 'border-slate-800/80 hover:border-slate-700 text-slate-400 hover:text-slate-200 hover:bg-slate-800/40' : 'border-slate-200 hover:border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-50/80'}`
                                                     }`}
                                                 >
                                                     <div className="flex items-center gap-2.5 min-w-0">
@@ -495,14 +495,14 @@ export default function AdminBroadcastPage() {
                             onClick={() => setIsTemplatesExpanded(!isTemplatesExpanded)}
                             className="w-full flex items-center justify-between text-left cursor-pointer select-none group/header"
                         >
-                            <h2 className="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400 dark:text-slate-500">
+                            <h2 className="text-sm font-bold text-slate-400 dark:text-slate-500">
                                 Quick Templates
                             </h2>
                             <div className="flex items-center gap-2 shrink-0">
-                                <span className="font-mono text-[10px] text-slate-400 uppercase tracking-wider">
+                                <span className="text-xs text-slate-400">
                                     {channel}
                                 </span>
-                                <span className="text-[9px] font-bold uppercase tracking-wider text-slate-400 hidden sm:inline ml-1">
+                                <span className="text-xs font-bold text-slate-400 hidden sm:inline ml-1">
                                     {isTemplatesExpanded ? 'Compress' : 'Expand'}
                                 </span>
                                 <motion.div
@@ -535,7 +535,7 @@ export default function AdminBroadcastPage() {
                                                         className={`group w-full flex items-center justify-between p-2.5 rounded-lg border text-left transition-all cursor-pointer ${
                                                             isDark 
                                                                 ? 'border-slate-800/80 hover:border-slate-700 text-slate-300 hover:bg-slate-800/40' 
-                                                                : 'border-slate-100 hover:border-slate-200 text-slate-700 hover:bg-slate-50/80'
+                                                                : 'border-slate-200 hover:border-slate-200 text-slate-700 hover:bg-slate-50/80'
                                                         }`}
                                                     >
                                                         <div className="flex items-center gap-2.5 min-w-0">
@@ -544,7 +544,7 @@ export default function AdminBroadcastPage() {
                                                             </div>
                                                             <div className="truncate">
                                                                 <p className="text-xs font-medium truncate">{tpl.title}</p>
-                                                                <p className="text-[10px] font-mono text-slate-400 truncate">{tpl.badge}</p>
+                                                                <p className="text-xs text-slate-400 truncate">{tpl.badge}</p>
                                                             </div>
                                                         </div>
                                                         <ArrowRight className="w-3.5 h-3.5 text-slate-400 opacity-0 group-hover:opacity-100 transition-opacity -translate-x-1 group-hover:translate-x-0 shrink-0" />
@@ -562,7 +562,7 @@ export default function AdminBroadcastPage() {
                                                         className={`group w-full flex items-center justify-between p-2.5 rounded-lg border text-left transition-all cursor-pointer ${
                                                             isDark 
                                                                 ? 'border-slate-800/80 hover:border-slate-700 text-slate-300 hover:bg-slate-800/40' 
-                                                                : 'border-slate-100 hover:border-slate-200 text-slate-700 hover:bg-slate-50/80'
+                                                                : 'border-slate-200 hover:border-slate-200 text-slate-700 hover:bg-slate-50/80'
                                                         }`}
                                                     >
                                                         <div className="flex items-center gap-2.5 min-w-0">
@@ -571,7 +571,7 @@ export default function AdminBroadcastPage() {
                                                             </div>
                                                             <div className="truncate">
                                                                 <p className="text-xs font-medium truncate">{tpl.title}</p>
-                                                                <p className="text-[10px] font-mono text-slate-400 truncate">{tpl.badge}</p>
+                                                                <p className="text-xs text-slate-400 truncate">{tpl.badge}</p>
                                                             </div>
                                                         </div>
                                                         <ArrowRight className="w-3.5 h-3.5 text-slate-400 opacity-0 group-hover:opacity-100 transition-opacity -translate-x-1 group-hover:translate-x-0 shrink-0" />
@@ -593,19 +593,19 @@ export default function AdminBroadcastPage() {
                     }`}>
                         {/* Composer Header */}
                         <div className={`flex items-center justify-between pb-4 mb-6 border-b ${
-                            isDark ? 'border-slate-800' : 'border-slate-100'
+                            isDark ? 'border-slate-800' : 'border-slate-200'
                         }`}>
                             <div className="flex items-center gap-3 flex-wrap">
-                                <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-slate-400 dark:text-slate-500">
+                                <h2 className="text-xs font-bold text-slate-400 dark:text-slate-500">
                                     {channel === 'sms' ? 'SMS Message Composer' : 'Email Dispatcher'}
                                 </h2>
                                 {channel === 'sms' && (
-                                    <span className="font-mono text-[10px] font-medium px-2 py-0.5 rounded border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300">
+                                    <span className="text-xs font-medium px-2 py-0.5 rounded border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300">
                                         Sender: LondonsImp
                                     </span>
                                 )}
-                                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 text-[10px] font-medium text-slate-700 dark:text-slate-300">
-                                    <span className="text-slate-400 uppercase font-mono tracking-wider text-[9px]">Targeting:</span>
+                                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 text-xs font-medium text-slate-700 dark:text-slate-300">
+                                    <span className="text-slate-400 text-xs">Targeting:</span>
                                     <span className="font-semibold">
                                         {channel === 'email' 
                                             ? (JOURNEY_FILTERS.find(f => f.key === emailTarget)?.label || emailTarget)
@@ -613,7 +613,7 @@ export default function AdminBroadcastPage() {
                                         }
                                     </span>
                                     {(channel === 'email' ? emailTarget : smsTarget).startsWith('state:') && (
-                                        <span className="px-1.5 py-0.2 rounded text-[9px] font-mono font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
+                                        <span className="px-1.5 py-0.2 rounded text-xs font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
                                             Cohort Isolated
                                         </span>
                                     )}
@@ -651,9 +651,9 @@ export default function AdminBroadcastPage() {
                                             <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
                                                 <div className="space-y-0.5">
                                                     <p className="text-xs font-bold text-slate-900 dark:text-white">London&apos;s Imports</p>
-                                                    <p className="text-[11px] text-slate-400 font-mono">To: {emailTarget}@cohort</p>
+                                                    <p className="text-sm text-slate-400">To: {emailTarget}@cohort</p>
                                                 </div>
-                                                <span className="text-[10px] font-mono text-slate-400">Via Resend API</span>
+                                                <span className="text-xs text-slate-400">Via Resend API</span>
                                             </div>
                                             <h3 className="text-base font-bold text-slate-900 dark:text-white">
                                                 {subject
@@ -680,7 +680,7 @@ export default function AdminBroadcastPage() {
                                                     <Smartphone className="w-3.5 h-3.5 text-emerald-400" />
                                                     <span className="text-xs font-bold tracking-tight text-slate-200">LondonsImp</span>
                                                 </div>
-                                                <span className="text-[10px] font-mono text-slate-400">SMS Gateway</span>
+                                                <span className="text-xs text-slate-400">SMS Gateway</span>
                                             </div>
 
                                             <div className="space-y-2">
@@ -693,7 +693,7 @@ export default function AdminBroadcastPage() {
                                                         .replace(/\{\{PENDING_AMOUNT\}\}/g, '145.00')
                                                         .replace(/\{\{PAY_URL\}\}/g, 'https://londonsimports.com/orders/LI-2026-0042') || 'Type your message in edit mode to see the live SMS delivery preview...'}
                                                 </div>
-                                                <div className="flex items-center justify-between px-1 text-[10px] text-slate-400 font-mono">
+                                                <div className="flex items-center justify-between px-1 text-xs text-slate-400">
                                                     <span>Delivered · Just now</span>
                                                     <span>{smsCharCount} chars · {smsSegments} segment{smsSegments > 1 ? 's' : ''}</span>
                                                 </div>
@@ -721,7 +721,7 @@ export default function AdminBroadcastPage() {
                                                     value={manualEmails}
                                                     onChange={(e) => setManualEmails(e.target.value)}
                                                     rows={3}
-                                                    className={`w-full p-3 rounded-lg border text-xs font-mono outline-none transition-colors resize-none ${
+                                                    className={`w-full p-3 rounded-lg border text-xs outline-none transition-colors resize-none ${
                                                         isDark 
                                                             ? 'bg-slate-950 border-slate-800 text-white placeholder:text-slate-500 focus:border-slate-500' 
                                                             : 'bg-white border-slate-200 text-slate-900 placeholder:text-slate-400 focus:border-slate-900'
@@ -757,39 +757,39 @@ export default function AdminBroadcastPage() {
                                                     Message Body
                                                 </label>
                                                 <div className="flex items-center gap-1.5 flex-wrap">
-                                                    <span className="text-[10px] text-slate-400 font-mono">Insert:</span>
+                                                    <span className="text-xs text-slate-400">Insert:</span>
                                                     <button
                                                         type="button"
                                                         onClick={() => insertPlaceholder('{{FIRST_NAME}}')}
-                                                        className="px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 font-mono text-[10px] text-slate-700 dark:text-slate-300 transition-colors cursor-pointer"
+                                                        className="px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs text-slate-700 dark:text-slate-300 transition-colors cursor-pointer"
                                                     >
                                                         + {'{{FIRST_NAME}}'}
                                                     </button>
                                                     <button
                                                         type="button"
                                                         onClick={() => insertPlaceholder('{{ORDER_ID}}')}
-                                                        className="px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 font-mono text-[10px] text-slate-700 dark:text-slate-300 transition-colors cursor-pointer"
+                                                        className="px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs text-slate-700 dark:text-slate-300 transition-colors cursor-pointer"
                                                     >
                                                         + {'{{ORDER_ID}}'}
                                                     </button>
                                                     <button
                                                         type="button"
                                                         onClick={() => insertPlaceholder('{{ITEMS}}')}
-                                                        className="px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 font-mono text-[10px] text-slate-700 dark:text-slate-300 transition-colors cursor-pointer"
+                                                        className="px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs text-slate-700 dark:text-slate-300 transition-colors cursor-pointer"
                                                     >
                                                         + {'{{ITEMS}}'}
                                                     </button>
                                                     <button
                                                         type="button"
                                                         onClick={() => insertPlaceholder('{{AMOUNT_DUE}}')}
-                                                        className="px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 font-mono text-[10px] text-slate-700 dark:text-slate-300 transition-colors cursor-pointer"
+                                                        className="px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs text-slate-700 dark:text-slate-300 transition-colors cursor-pointer"
                                                     >
                                                         + {'{{AMOUNT_DUE}}'}
                                                     </button>
                                                     <button
                                                         type="button"
                                                         onClick={() => insertPlaceholder('{{PAY_URL}}')}
-                                                        className="px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 font-mono text-[10px] text-slate-700 dark:text-slate-300 transition-colors cursor-pointer"
+                                                        className="px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs text-slate-700 dark:text-slate-300 transition-colors cursor-pointer"
                                                     >
                                                         + {'{{PAY_URL}}'}
                                                     </button>
@@ -815,7 +815,7 @@ export default function AdminBroadcastPage() {
                                             <button
                                                 type="submit"
                                                 disabled={sending}
-                                                className="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-slate-900 hover:bg-black dark:bg-white dark:hover:bg-slate-100 text-white dark:text-slate-900 font-semibold text-xs tracking-wider uppercase transition-all shadow-xs flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                                                className="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-slate-900 hover:bg-black dark:bg-white dark:hover:bg-slate-100 text-white dark:text-slate-900 font-semibold text-xs transition-all shadow-xs flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                                             >
                                                 <Send className="w-3.5 h-3.5" />
                                                 <span>{sending ? 'Sending...' : 'Send Broadcast Email'}</span>
@@ -825,7 +825,7 @@ export default function AdminBroadcastPage() {
                                                 type="button"
                                                 onClick={handleWhatsAppExport}
                                                 disabled={sending || emailTarget === 'manual'}
-                                                className={`w-full sm:w-auto px-5 py-2.5 rounded-lg border text-xs font-semibold tracking-wider uppercase transition-all flex items-center justify-center gap-2 cursor-pointer ${
+                                                className={`w-full sm:w-auto px-5 py-2.5 rounded-lg border text-xs font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer ${
                                                     isDark 
                                                         ? 'border-slate-700 bg-slate-900 text-slate-300 hover:bg-slate-800' 
                                                         : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
@@ -855,7 +855,7 @@ export default function AdminBroadcastPage() {
                                                     value={manualPhones}
                                                     onChange={(e) => setManualPhones(e.target.value)}
                                                     rows={3}
-                                                    className={`w-full p-3 rounded-lg border text-xs font-mono outline-none transition-colors resize-none ${
+                                                    className={`w-full p-3 rounded-lg border text-xs outline-none transition-colors resize-none ${
                                                         isDark 
                                                             ? 'bg-slate-950 border-slate-800 text-white placeholder:text-slate-500 focus:border-slate-500' 
                                                             : 'bg-white border-slate-200 text-slate-900 placeholder:text-slate-400 focus:border-slate-900'
@@ -874,39 +874,39 @@ export default function AdminBroadcastPage() {
                                                 
                                                 {/* Clickable Quick Tokens */}
                                                 <div className="flex items-center gap-1.5 flex-wrap">
-                                                    <span className="text-[10px] text-slate-400 font-mono">Insert Token:</span>
+                                                    <span className="text-xs text-slate-400">Insert Token:</span>
                                                     <button
                                                         type="button"
                                                         onClick={() => insertPlaceholder('{{FIRST_NAME}}')}
-                                                        className="px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 font-mono text-[10px] text-slate-700 dark:text-slate-300 transition-colors cursor-pointer"
+                                                        className="px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs text-slate-700 dark:text-slate-300 transition-colors cursor-pointer"
                                                     >
                                                         + {'{{FIRST_NAME}}'}
                                                     </button>
                                                     <button
                                                         type="button"
                                                         onClick={() => insertPlaceholder('{{ORDER_ID}}')}
-                                                        className="px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 font-mono text-[10px] text-slate-700 dark:text-slate-300 transition-colors cursor-pointer"
+                                                        className="px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs text-slate-700 dark:text-slate-300 transition-colors cursor-pointer"
                                                     >
                                                         + {'{{ORDER_ID}}'}
                                                     </button>
                                                     <button
                                                         type="button"
                                                         onClick={() => insertPlaceholder('{{ITEMS}}')}
-                                                        className="px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 font-mono text-[10px] text-slate-700 dark:text-slate-300 transition-colors cursor-pointer"
+                                                        className="px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs text-slate-700 dark:text-slate-300 transition-colors cursor-pointer"
                                                     >
                                                         + {'{{ITEMS}}'}
                                                     </button>
                                                     <button
                                                         type="button"
                                                         onClick={() => insertPlaceholder('{{AMOUNT_DUE}}')}
-                                                        className="px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 font-mono text-[10px] text-slate-700 dark:text-slate-300 transition-colors cursor-pointer"
+                                                        className="px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs text-slate-700 dark:text-slate-300 transition-colors cursor-pointer"
                                                     >
                                                         + {'{{AMOUNT_DUE}}'}
                                                     </button>
                                                     <button
                                                         type="button"
                                                         onClick={() => insertPlaceholder('{{PAY_URL}}')}
-                                                        className="px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 font-mono text-[10px] text-slate-700 dark:text-slate-300 transition-colors cursor-pointer"
+                                                        className="px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs text-slate-700 dark:text-slate-300 transition-colors cursor-pointer"
                                                     >
                                                         + {'{{PAY_URL}}'}
                                                     </button>
@@ -929,10 +929,10 @@ export default function AdminBroadcastPage() {
                                             
                                             {/* Minimalist Segment & Character Counter */}
                                             <div className="flex items-center justify-between pt-1 px-1">
-                                                <span className="text-[11px] text-slate-400">
+                                                <span className="text-sm text-slate-400">
                                                     Standard billing: 160 characters per SMS segment
                                                 </span>
-                                                <span className={`font-mono text-xs font-semibold ${
+                                                <span className={`text-xs font-semibold ${
                                                     smsCharCount > 160 
                                                         ? 'text-amber-600 dark:text-amber-400' 
                                                         : 'text-slate-600 dark:text-slate-400'
@@ -947,7 +947,7 @@ export default function AdminBroadcastPage() {
                                             <button
                                                 type="submit"
                                                 disabled={sending}
-                                                className="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-slate-900 hover:bg-black dark:bg-white dark:hover:bg-slate-100 text-white dark:text-slate-900 font-semibold text-xs tracking-wider uppercase transition-all shadow-xs flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                                                className="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-slate-900 hover:bg-black dark:bg-white dark:hover:bg-slate-100 text-white dark:text-slate-900 font-semibold text-xs transition-all shadow-xs flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                                             >
                                                 <Send className="w-3.5 h-3.5" />
                                                 <span>{sending ? 'Dispatching...' : `Dispatch SMS (${smsSegments} Segment${smsSegments > 1 ? 's' : ''})`}</span>
@@ -957,7 +957,7 @@ export default function AdminBroadcastPage() {
                                                 type="button"
                                                 onClick={handleWhatsAppExport}
                                                 disabled={sending || smsTarget === 'manual'}
-                                                className={`w-full sm:w-auto px-5 py-2.5 rounded-lg border text-xs font-semibold tracking-wider uppercase transition-all flex items-center justify-center gap-2 cursor-pointer ${
+                                                className={`w-full sm:w-auto px-5 py-2.5 rounded-lg border text-xs font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer ${
                                                     isDark 
                                                         ? 'border-slate-700 bg-slate-900 text-slate-300 hover:bg-slate-800' 
                                                         : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
@@ -984,8 +984,8 @@ export default function AdminBroadcastPage() {
                             <p className="font-semibold text-slate-700 dark:text-slate-300">
                                 Anti-Spam & Delivery Safeguards
                             </p>
-                            <p className="text-[11px] leading-relaxed text-slate-500">
-                                Automated payment reminders are strictly rate-limited to <strong>at most once per order</strong> to protect customer trust. Outbound SMS is dispatched through the Hubtel API using the registered alphanumeric Sender ID <code className="font-mono text-[10px] px-1 py-0.5 rounded bg-slate-200/60 dark:bg-slate-800 text-slate-700 dark:text-slate-300">LondonsImp</code>.
+                            <p className="text-sm leading-relaxed text-slate-500">
+                                Automated payment reminders are strictly rate-limited to <strong>at most once per order</strong> to protect customer trust. Outbound SMS is dispatched through the Hubtel API using the registered alphanumeric Sender ID <code className="text-xs px-1 py-0.5 rounded bg-slate-200/60 dark:bg-slate-800 text-slate-700 dark:text-slate-300">LondonsImp</code>.
                             </p>
                         </div>
                     </div>

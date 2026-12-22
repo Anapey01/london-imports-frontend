@@ -4,7 +4,7 @@ import { cleanProductName } from '@/lib/format';
 
 export function ProductBreadcrumbs({ product }: { product: Product }) {
     return (
-        <nav className="flex items-center text-[10px] font-bold uppercase tracking-[0.2em] text-content-secondary mb-12 overflow-x-auto whitespace-nowrap scrollbar-hide py-4 border-b border-border-standard">
+        <nav className="flex items-center text-xs font-bold text-content-secondary mb-12 overflow-x-auto whitespace-nowrap scrollbar-hide py-4 border-b border-border-standard">
             <Link href="/" className="hover:text-slate-900 dark:hover:text-white transition-colors">
                 Home
             </Link>

@@ -28,8 +28,8 @@ export default function PerformanceChart({ data, currentRange, onRangeChange, is
         }`}>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-0 mb-6 sm:mb-12">
                 <div>
-                    <h2 className={`text-lg sm:text-xl font-black tracking-tight ${isDark ? 'text-white' : 'text-nuclear-text'}`}>Daily Sales</h2>
-                    <p className={`text-[10px] font-black uppercase tracking-widest mt-1 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>Money received per day</p>
+                    <h2 className={`text-lg sm:text-xl font-semibold tracking-tight ${isDark ? 'text-white' : 'text-nuclear-text'}`}>Daily Sales</h2>
+                    <p className={`text-xs font-semibold mt-1 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>Money received per day</p>
                 </div>
                 <div className="flex flex-wrap gap-2">
                     {['7D', '30D', 'ALL'].map((p) => {
@@ -40,7 +40,7 @@ export default function PerformanceChart({ data, currentRange, onRangeChange, is
                             <button 
                                 key={p}
                                 onClick={() => onRangeChange(rangeValue)}
-                                className={`px-3.5 sm:px-4 py-1.5 rounded-full text-[9px] font-black uppercase tracking-widest transition-all ${
+                                className={`px-3.5 sm:px-4 py-1.5 rounded-full text-xs font-semibold transition-all ${
                                     isActive 
                                     ? 'bg-emerald-700 text-white shadow-lg shadow-emerald-200' 
                                     : `border border-primary-surface ${isDark ? 'text-slate-400' : 'text-nuclear-text'} hover:bg-primary-surface/40`

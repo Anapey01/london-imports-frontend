@@ -134,7 +134,7 @@ function GoogleButtonContent({ mode = 'signin' }: { mode?: 'signin' | 'signup' }
                 <div className="absolute inset-0 flex items-center" aria-hidden="true">
                     <div className="w-full border-t border-border-standard/50"></div>
                 </div>
-                <div className="relative flex justify-center text-[9px] font-black uppercase tracking-[0.4em] text-content-secondary/60 dark:text-content-secondary/50">
+                <div className="relative flex justify-center text-xs font-semibold text-content-secondary/60 dark:text-content-secondary/50">
                     <span className="bg-surface px-6">Or continue with Google</span>
                 </div>
             </div>
@@ -146,12 +146,12 @@ function GoogleButtonContent({ mode = 'signin' }: { mode?: 'signin' | 'signup' }
             />
             
             {!clientID && process.env.NODE_ENV === 'development' && (
-                <p className="mt-4 text-center text-[10px] font-black text-rose-500 uppercase tracking-widest border border-rose-500/20 p-4 rounded-xl bg-rose-500/5">
+                <p className="mt-4 text-center text-xs font-semibold text-red-500 border border-red-500/20 p-4 rounded-xl bg-red-500/5">
                     [ ATELIER_DEV_ALERT: GOOGLE_CLIENT_ID_MISSING ]
                 </p>
             )}
 
-            <p className="mt-4 text-center text-[8px] font-black uppercase tracking-[0.2em] text-content-secondary/50 dark:text-content-secondary/40">
+            <p className="mt-4 text-center text-xs font-semibold text-content-secondary/50 dark:text-content-secondary/40">
                 Secure Google Sign-In
             </p>
         </div>

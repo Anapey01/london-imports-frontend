@@ -40,9 +40,9 @@ const FilterTabs = React.memo(({ activeTab, counts, onTabChange }: FilterTabsPro
                         setLocalActiveTab(s);
                         onTabChange(s);
                     }}
-                    className={`px-6 py-3 text-[10px] font-black uppercase tracking-[0.3em] transition-all border ${localActiveTab === s
+                    className={`px-6 py-3 text-xs font-semibold transition-all border ${localActiveTab === s
                         ? 'bg-slate-950 text-white border-slate-950 shadow-lg'
-                        : 'bg-white text-slate-400 border-slate-100 hover:border-slate-900 hover:text-slate-900'
+                        : 'bg-white text-slate-400 border-slate-200 hover:border-slate-900 hover:text-slate-900'
                         }`}
                 >
                     {statusLabel(s)}

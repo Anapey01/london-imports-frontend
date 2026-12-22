@@ -90,23 +90,23 @@ const ACTION_ITEMS = [
 ];
 
 const SHOP_ITEMS = [
-    { name: 'Customer Reviews', href: '/reviews', icon: Star },
+    { name: 'Customer reviews', href: '/reviews', icon: Star },
     { name: 'How it Works', href: '/how-it-works', icon: Info },
     { name: 'FAQ', href: '/faq', icon: HelpCircle },
-    { name: 'Our Blog', href: '/blog', icon: BookOpen },
-    { name: 'Track My Items', href: '/track', icon: Truck },
-    { name: 'Download App', href: '/download', icon: Smartphone },
+    { name: 'Our blog', href: '/blog', icon: BookOpen },
+    { name: 'Track my items', href: '/track', icon: Truck },
+    { name: 'Download app', href: '/download', icon: Smartphone },
 ];
 
 const SUPPORT_ITEMS = [
-    { name: 'Shipping Services', href: '/shipping', icon: Truck },
-    { name: 'Customs Help', href: '/customs', icon: Shield },
-    { name: 'Shopping Guide', href: '/guide', icon: BookOpen },
-    { name: 'About Us', href: '/about', icon: Heart },
-    { name: 'Contact Support', href: '/contact', icon: Mail },
-    { name: 'Terms of Use', href: '/terms', icon: FileText },
-    { name: 'Privacy Policy', href: '/privacy', icon: Shield },
-    { name: 'Prohibited Items', href: '/prohibited-items', icon: AlertOctagon },
+    { name: 'Shipping services', href: '/shipping', icon: Truck },
+    { name: 'Customs help', href: '/customs', icon: Shield },
+    { name: 'Shopping guide', href: '/guide', icon: BookOpen },
+    { name: 'About us', href: '/about', icon: Heart },
+    { name: 'Contact support', href: '/contact', icon: Mail },
+    { name: 'Terms of use', href: '/terms', icon: FileText },
+    { name: 'Privacy policy', href: '/privacy', icon: Shield },
+    { name: 'Prohibited items', href: '/prohibited-items', icon: AlertOctagon },
 ];
 
 export default function MobileMenuDrawer({ isOpen, onClose }: MobileMenuDrawerProps) {
@@ -202,17 +202,17 @@ export default function MobileMenuDrawer({ isOpen, onClose }: MobileMenuDrawerPr
                         <div className="relative w-10 h-10 border border-content-primary overflow-hidden">
                             <Image src="/logo.jpg" alt="Logo" fill className="object-cover" />
                         </div>
-                        <div className="flex flex-col">
-                            <span className="text-[11px] font-black tracking-widest text-content-primary">LONDON&apos;S</span>
-                            <span className="text-[8px] font-bold tracking-[0.3em] uppercase text-content-secondary italic">Imports</span>
+                        <div className="flex flex-col leading-none">
+                            <span className="text-lg font-serif font-bold text-content-primary">LONDON&apos;S</span>
+                            <span className="text-sm font-semibold text-emerald-700 dark:text-emerald-400">Imports</span>
                         </div>
                     </Link>
                     <button 
                         ref={closeButtonRef}
                         onClick={onClose} 
                         className="p-2 transition-colors hover:bg-surface-card institutional-focus" 
-                        title="Close Menu" 
-                        aria-label="Close Menu"
+                        title="Close menu" 
+                        aria-label="Close menu"
                     >
                         <X className="w-5 h-5 text-content-secondary" strokeWidth={1} />
                     </button>
@@ -235,13 +235,13 @@ export default function MobileMenuDrawer({ isOpen, onClose }: MobileMenuDrawerPr
 
                     {/* YOUR ACCOUNT */}
                     <div className="mb-10">
-                        <span className="text-[9px] font-black uppercase tracking-[0.5em] text-content-secondary mb-6 block px-4">Your Account</span>
+                        <span className="text-xs font-semibold text-content-secondary mb-6 block px-4">Your account</span>
                         {isAuthenticated ? (
                             <>
                                 <Link href="/profile" onClick={(e) => handleLinkClick('/profile', e)} className="flex items-center justify-between p-4 group transition-all hover:bg-surface-card border-b border-border-standard institutional-focus">
                                     <div className="flex items-center gap-6">
                                         <User className="w-4 h-4 text-content-primary" strokeWidth={1.5} />
-                                        <span className="text-[13px] font-black uppercase tracking-widest text-content-primary">Profile Dashboard</span>
+                                        <span className="text-[13px] font-semibold text-content-primary">Profile dashboard</span>
                                     </div>
                                     <ArrowUpRight className="w-4 h-4 text-content-secondary group-hover:text-content-primary transition-colors" />
                                 </Link>
@@ -249,7 +249,7 @@ export default function MobileMenuDrawer({ isOpen, onClose }: MobileMenuDrawerPr
                                     <Link href="/dashboard/admin" onClick={(e) => handleLinkClick('/dashboard/admin', e)} className="flex items-center justify-between p-4 group transition-all bg-emerald-500/5 hover:bg-emerald-500/10 border-b border-emerald-500/20 institutional-focus">
                                         <div className="flex items-center gap-6">
                                             <Zap className="w-4 h-4 text-emerald-700 dark:text-emerald-500" strokeWidth={1.5} />
-                                            <span className="text-[13px] font-black uppercase tracking-widest text-emerald-700 dark:text-emerald-500">Admin Command</span>
+                                            <span className="text-[13px] font-semibold text-emerald-700 dark:text-emerald-500">Admin command</span>
                                         </div>
                                         <ArrowUpRight className="w-4 h-4 text-emerald-500 transition-colors" />
                                     </Link>
@@ -260,14 +260,14 @@ export default function MobileMenuDrawer({ isOpen, onClose }: MobileMenuDrawerPr
                                 <Link href="/login" onClick={(e) => handleLinkClick('/login', e)} className="flex items-center justify-between p-4 group transition-all hover:bg-surface-card border-b border-border-standard institutional-focus">
                                     <div className="flex items-center gap-6">
                                         <User className="w-4 h-4 text-content-primary" strokeWidth={1.5} />
-                                        <span className="text-[13px] font-black uppercase tracking-widest text-content-primary">Login</span>
+                                        <span className="text-[13px] font-semibold text-content-primary">Login</span>
                                     </div>
                                     <ArrowUpRight className="w-4 h-4 text-content-secondary group-hover:text-content-primary transition-colors" />
                                 </Link>
                                 <Link href="/register" onClick={(e) => handleLinkClick('/register', e)} className="flex items-center justify-between p-4 group transition-all hover:bg-surface-card border-b border-border-standard institutional-focus">
                                     <div className="flex items-center gap-6">
                                         <UserPlus className="w-4 h-4 text-content-primary" strokeWidth={1.5} />
-                                        <span className="text-[13px] font-black uppercase tracking-widest text-content-primary">Create Account</span>
+                                        <span className="text-[13px] font-semibold text-content-primary">Create account</span>
                                     </div>
                                     <ArrowUpRight className="w-4 h-4 text-content-secondary group-hover:text-content-primary transition-colors" />
                                 </Link>
@@ -277,7 +277,7 @@ export default function MobileMenuDrawer({ isOpen, onClose }: MobileMenuDrawerPr
 
                     {/* QUICK LINKS */}
                     <div className="mb-10">
-                        <span className="text-[9px] font-black uppercase tracking-[0.5em] text-content-secondary mb-6 block px-4">Quick Links</span>
+                        <span className="text-xs font-semibold text-content-secondary mb-6 block px-4">Quick links</span>
                         {ACTION_ITEMS.map((item) => (
                             <Link 
                                 key={item.href}
@@ -287,7 +287,7 @@ export default function MobileMenuDrawer({ isOpen, onClose }: MobileMenuDrawerPr
                             >
                                 <div className="flex items-center gap-6">
                                     <item.icon className={`w-4 h-4 ${item.color}`} strokeWidth={1.5} />
-                                    <span className="text-[13px] font-black uppercase tracking-widest text-content-primary">{item.name}</span>
+                                    <span className="text-[13px] font-semibold text-content-primary">{item.name}</span>
                                 </div>
                                 <ArrowUpRight className="w-4 h-4 text-content-secondary group-hover:text-content-primary transition-colors" />
                             </Link>
@@ -303,8 +303,8 @@ export default function MobileMenuDrawer({ isOpen, onClose }: MobileMenuDrawerPr
                             <div className="flex items-center gap-6">
                                 <MessageCircle className="w-4 h-4 text-emerald-500" strokeWidth={1.5} />
                                 <div className="flex flex-col">
-                                    <span className="text-[13px] font-black uppercase tracking-widest text-content-primary">WhatsApp Orders</span>
-                                    <span className="text-[8px] font-bold text-content-secondary uppercase tracking-widest italic">Direct Support</span>
+                                    <span className="text-[13px] font-semibold text-content-primary">WhatsApp orders</span>
+                                    <span className="text-xs font-bold text-content-secondary">Direct support</span>
                                 </div>
                             </div>
                             <ArrowUpRight className="w-4 h-4 text-content-secondary group-hover:text-content-primary transition-colors" />
@@ -322,7 +322,7 @@ export default function MobileMenuDrawer({ isOpen, onClose }: MobileMenuDrawerPr
                         >
                             <div className="flex items-center gap-6">
                                 <LayoutGrid className="w-4 h-4 text-content-primary" strokeWidth={1.5} />
-                                <span className="text-[13px] font-black uppercase tracking-[0.2em] text-content-primary">Product Categories</span>
+                                <span className="text-[13px] font-semibold text-content-primary">Product categories</span>
                             </div>
                             {productsOpen ? <Minus className="w-3 h-3 text-content-primary" /> : <Plus className="w-3 h-3 text-content-secondary group-hover:text-content-primary" />}
                         </button>
@@ -343,7 +343,7 @@ export default function MobileMenuDrawer({ isOpen, onClose }: MobileMenuDrawerPr
                                                     className="flex items-center gap-4 flex-grow institutional-focus"
                                                 >
                                                     <Icon className="w-3.5 h-3.5 text-content-secondary shrink-0" strokeWidth={1.5} />
-                                                    <span className="text-[11px] font-black uppercase tracking-widest text-content-secondary hover:text-content-primary">
+                                                    <span className="text-sm font-semibold text-content-secondary hover:text-content-primary">
                                                         {cat.name}
                                                     </span>
                                                 </Link>
@@ -369,7 +369,7 @@ export default function MobileMenuDrawer({ isOpen, onClose }: MobileMenuDrawerPr
                                                                 key={child.id || child.slug}
                                                                 href={childUrl}
                                                                 onClick={(e) => handleLinkClick(childUrl, e)}
-                                                                className="block py-1.5 text-[10px] font-semibold uppercase tracking-wider text-content-secondary hover:text-brand-emerald transition-colors"
+                                                                className="block py-1.5 text-xs font-semibold text-content-secondary hover:text-brand-emerald transition-colors"
                                                             >
                                                                 {child.name}
                                                             </Link>
@@ -395,7 +395,7 @@ export default function MobileMenuDrawer({ isOpen, onClose }: MobileMenuDrawerPr
                         >
                             <div className="flex items-center gap-6">
                                 <Star className="w-4 h-4 text-content-primary" strokeWidth={1.5} />
-                                <span className="text-[13px] font-black uppercase tracking-[0.2em] text-content-primary">Shopping Guide</span>
+                                <span className="text-[13px] font-semibold text-content-primary">Shopping guide</span>
                             </div>
                             {shopOpen ? <Minus className="w-3 h-3 text-content-primary" /> : <Plus className="w-3 h-3 text-content-secondary group-hover:text-content-primary" />}
                         </button>
@@ -406,10 +406,10 @@ export default function MobileMenuDrawer({ isOpen, onClose }: MobileMenuDrawerPr
                                         key={item.name}
                                         href={item.href}
                                         onClick={(e) => handleLinkClick(item.href, e)}
-                                        className="flex items-center gap-6 px-12 py-3 hover:italic transition-all"
+                                        className="flex items-center gap-6 px-12 py-3 transition-all"
                                     >
                                         <item.icon className="w-3.5 h-3.5 text-content-secondary" strokeWidth={1.5} />
-                                        <span className="text-[11px] font-black uppercase tracking-widest text-content-secondary hover:text-content-primary">{item.name}</span>
+                                        <span className="text-sm font-semibold text-content-secondary hover:text-content-primary">{item.name}</span>
                                     </Link>
                                 ))}
                             </div>
@@ -427,7 +427,7 @@ export default function MobileMenuDrawer({ isOpen, onClose }: MobileMenuDrawerPr
                         >
                             <div className="flex items-center gap-6">
                                 <Shield className="w-4 h-4 text-content-primary" strokeWidth={1.5} />
-                                <span className="text-[13px] font-black uppercase tracking-[0.2em] text-content-primary">Our Company</span>
+                                <span className="text-[13px] font-semibold text-content-primary">Our company</span>
                             </div>
                             {supportOpen ? <Minus className="w-3 h-3 text-content-primary" /> : <Plus className="w-3 h-3 text-content-secondary group-hover:text-content-primary" />}
                         </button>
@@ -438,10 +438,10 @@ export default function MobileMenuDrawer({ isOpen, onClose }: MobileMenuDrawerPr
                                         key={item.name}
                                         href={item.href}
                                         onClick={(e) => handleLinkClick(item.href, e)}
-                                        className="flex items-center gap-6 px-12 py-3 hover:italic transition-all"
+                                        className="flex items-center gap-6 px-12 py-3 transition-all"
                                     >
                                         <item.icon className="w-3.5 h-3.5 text-content-secondary" strokeWidth={1.5} />
-                                        <span className="text-[11px] font-black uppercase tracking-widest text-content-secondary hover:text-content-primary">{item.name}</span>
+                                        <span className="text-sm font-semibold text-content-secondary hover:text-content-primary">{item.name}</span>
                                     </Link>
                                 ))}
                             </div>
@@ -456,7 +456,7 @@ export default function MobileMenuDrawer({ isOpen, onClose }: MobileMenuDrawerPr
                         >
                             <div className="flex items-center gap-6 text-surface">
                                 <LogOut className="w-4 h-4" strokeWidth={1.5} />
-                                <span className="text-[11px] font-black uppercase tracking-[0.6em]">Logout</span>
+                                <span className="text-sm font-semibold">Logout</span>
                             </div>
                         </button>
                     )}
@@ -465,7 +465,7 @@ export default function MobileMenuDrawer({ isOpen, onClose }: MobileMenuDrawerPr
                 {/* 3. UTILITY FOOTER (High-Contrast Monochrome) */}
                 <div className="mt-auto border-t border-border-standard pt-10 pb-16 px-8">
                      <div className="flex items-center justify-between mb-10">
-                          <span className="text-[9px] font-black uppercase tracking-[0.4em] text-content-secondary">Dark Mode</span>
+                          <span className="text-xs font-semibold text-content-secondary">Dark mode</span>
                           <ThemeToggle />
                      </div>
                      
@@ -489,7 +489,7 @@ export default function MobileMenuDrawer({ isOpen, onClose }: MobileMenuDrawerPr
                       
                       <div className="flex items-center justify-between opacity-40">
                            <div className="h-px flex-1 bg-border-standard mr-4" />
-                           <span className="text-[10px] font-black text-content-primary uppercase tracking-[0.3em] italic whitespace-nowrap">2026 Service Standard</span>
+                           <span className="text-xs font-semibold text-content-primary whitespace-nowrap">2026 Service Standard</span>
                       </div>
                  </div>
             </div>

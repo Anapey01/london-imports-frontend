@@ -29,7 +29,7 @@ export function ShopHeaderView({ category, featured = false, status }: ShopHeade
 
                     {/* Tagline */}
                     <span
-                        className="inline-block px-4 py-1.5 mb-4 md:mb-10 text-[10px] font-black tracking-[0.5em] uppercase border-x border-border-standard text-content-secondary"
+                        className="inline-block px-4 py-1.5 mb-4 md:mb-10 text-xs font-semibold border-x border-border-standard text-content-secondary"
                     >
                         {isAvailableItems
                             ? 'Instant Availability'
@@ -40,15 +40,15 @@ export function ShopHeaderView({ category, featured = false, status }: ShopHeade
 
                     {/* Main Title */}
                     <h1
-                        className="font-serif font-black tracking-tighter leading-[0.85] text-content-primary text-6xl md:text-8xl lg:text-9xl mb-10"
+                        className="font-semibold leading-tight text-content-primary text-3xl md:text-3xl lg:text-3xl mb-10"
                     >
                         {isAvailableItems
                             ? 'Available'
                             : featured
-                                ? <>The <span className="italic font-light">Featured</span> Drop</>
+                                ? <>The <span className="font-light">Featured</span> Drop</>
                                 : category
-                                    ? <>{categoryTitle} <span className="italic font-light text-content-secondary px-2">&amp;</span> Arrivals</>
-                                    : <>Pre-order <span className="italic font-light text-content-secondary px-2">&amp;</span> Products</>}
+                                    ? <>{categoryTitle} <span className="font-light text-content-secondary px-2">&amp;</span> Arrivals</>
+                                    : <>Pre-order <span className="font-light text-content-secondary px-2">&amp;</span> Products</>}
                     </h1>
 
                     {/* Description */}

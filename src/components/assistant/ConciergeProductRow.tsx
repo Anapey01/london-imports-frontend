@@ -69,7 +69,7 @@ export default function ConciergeProductRow({
                 href={`/products/${product.slug}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="relative w-14 h-14 rounded-lg overflow-hidden bg-slate-100 dark:bg-slate-800 shrink-0 border border-slate-100 dark:border-slate-800"
+                className="relative w-14 h-14 rounded-lg overflow-hidden bg-slate-100 dark:bg-slate-800 shrink-0 border border-slate-200 dark:border-slate-800"
             >
                 {product.image ? (
                     <Image
@@ -92,7 +92,7 @@ export default function ConciergeProductRow({
                     href={`/products/${product.slug}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="block font-serif font-medium text-xs sm:text-sm text-slate-800 dark:text-slate-200 truncate hover:underline"
+                    className="block font-medium text-xs sm:text-sm text-slate-800 dark:text-slate-200 truncate hover:underline"
                 >
                     {product.name}
                 </Link>
@@ -102,12 +102,12 @@ export default function ConciergeProductRow({
                         {formatPrice(product.price)}
                     </span>
                     {product.is_preorder ? (
-                        <span className="text-[9px] font-medium tracking-wide text-slate-400 dark:text-slate-500">
+                        <span className="text-xs font-medium tracking-wide text-slate-400 dark:text-slate-500">
                             Pre-order
                         </span>
                     ) : (
-                        <span className="text-[9px] font-medium tracking-wide text-slate-500 dark:text-slate-400">
-                            In Stock
+                        <span className="text-xs font-medium tracking-wide text-slate-500 dark:text-slate-400">
+                            In stock
                         </span>
                     )}
                 </div>
@@ -118,7 +118,7 @@ export default function ConciergeProductRow({
                 type="button"
                 onClick={handleAdd}
                 disabled={status === 'adding'}
-                className={`shrink-0 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-[10px] font-medium tracking-wider transition-all ${
+                className={`shrink-0 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
                     status === 'added'
                         ? 'bg-slate-700 text-white dark:bg-slate-200 dark:text-slate-900'
                         : 'bg-slate-800 hover:bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white active:scale-95'

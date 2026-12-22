@@ -51,7 +51,7 @@ export default function VendorOrdersPage() {
             <div className="flex items-center justify-between">
                 <div>
                     <h1 className={`text-xl md:text-2xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
-                        Order Fulfillment
+                        Order fulfillment
                     </h1>
                     <p className={`text-xs ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
                         Monitor client purchases and dispatch statuses
@@ -64,13 +64,13 @@ export default function VendorOrdersPage() {
             }`}>
                 <div className="overflow-x-auto">
                     <table className="w-full">
-                        <thead className={`text-[11px] uppercase font-semibold tracking-wider ${
-                            isDark ? 'bg-slate-950/60 text-slate-400 border-b border-slate-800' : 'bg-slate-50 text-slate-500 border-b border-slate-100'
+                        <thead className={`text-sm font-semibold ${
+                            isDark ? 'bg-slate-950/60 text-slate-400 border-b border-slate-800' : 'bg-slate-50 text-slate-500 border-b border-slate-200'
                         }`}>
                             <tr>
-                                <th className="px-6 py-3.5 text-left">Order Reference</th>
-                                <th className="px-6 py-3.5 text-left">Date Placed</th>
-                                <th className="px-6 py-3.5 text-left">Fulfillment Status</th>
+                                <th className="px-6 py-3.5 text-left">Order reference</th>
+                                <th className="px-6 py-3.5 text-left">Date placed</th>
+                                <th className="px-6 py-3.5 text-left">Fulfillment status</th>
                                 <th className="px-6 py-3.5 text-right">Action</th>
                             </tr>
                         </thead>
@@ -111,11 +111,11 @@ export default function VendorOrdersPage() {
                                             })}
                                         </td>
                                         <td className="px-6 py-4">
-                                            <span className={`inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-semibold border ${
+                                            <span className={`inline-flex items-center px-2.5 py-0.5 rounded-md text-sm font-semibold border ${
                                                 order.state === 'DELIVERED'
                                                     ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20'
                                                     : order.state === 'CANCELLED'
-                                                        ? 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20'
+                                                        ? 'bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/20'
                                                         : 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700'
                                             }`}>
                                                 {order.state.replace(/_/g, ' ')}
@@ -130,7 +130,7 @@ export default function VendorOrdersPage() {
                                                         : 'border-slate-200 text-slate-700 hover:bg-slate-100 hover:text-slate-900'
                                                 }`}
                                             >
-                                                <span>View Details</span>
+                                                <span>View details</span>
                                                 <ChevronRight className="w-3.5 h-3.5" />
                                             </Link>
                                         </td>

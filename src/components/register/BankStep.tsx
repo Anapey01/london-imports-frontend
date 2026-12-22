@@ -27,7 +27,7 @@ export const BankStep: React.FC<BankStepProps> = ({ formData, handleChange }) =>
     return (
         <div className="space-y-6">
             <div>
-                <h2 className="text-xl font-serif font-bold text-slate-900 dark:text-white">Payout Settlement Details</h2>
+                <h2 className="text-xl font-bold text-slate-900 dark:text-white">Payout settlement details</h2>
                 <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
                     Where you receive your revenue disbursements after orders are delivered.
                 </p>
@@ -41,7 +41,7 @@ export const BankStep: React.FC<BankStepProps> = ({ formData, handleChange }) =>
             </div>
 
             <div className="space-y-1.5">
-                <label htmlFor="bank_name" className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+                <label htmlFor="bank_name" className="text-xs font-semibold text-slate-600 dark:text-slate-400">
                     Payment Method / Bank Provider <span className="text-red-500">*</span>
                 </label>
                 <select
@@ -52,7 +52,7 @@ export const BankStep: React.FC<BankStepProps> = ({ formData, handleChange }) =>
                     onChange={handleChange}
                     className="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-slate-900 dark:focus:ring-white focus:border-transparent transition-all text-sm"
                 >
-                    <option value="">Select Provider or Network</option>
+                    <option value="">Select provider or network</option>
                     {PAYOUT_PROVIDERS.map((provider) => (
                         <option key={provider} value={provider}>
                             {provider}
@@ -63,7 +63,7 @@ export const BankStep: React.FC<BankStepProps> = ({ formData, handleChange }) =>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                    <label htmlFor="bank_account_number" className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+                    <label htmlFor="bank_account_number" className="text-xs font-semibold text-slate-600 dark:text-slate-400">
                         Account / MoMo Number <span className="text-red-500">*</span>
                     </label>
                     <input
@@ -79,8 +79,8 @@ export const BankStep: React.FC<BankStepProps> = ({ formData, handleChange }) =>
                 </div>
 
                 <div className="space-y-1.5">
-                    <label htmlFor="bank_account_name" className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
-                        Registered Account Name <span className="text-red-500">*</span>
+                    <label htmlFor="bank_account_name" className="text-xs font-semibold text-slate-600 dark:text-slate-400">
+                        Registered account name <span className="text-red-500">*</span>
                     </label>
                     <input
                         id="bank_account_name"

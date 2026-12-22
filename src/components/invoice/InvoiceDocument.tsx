@@ -93,34 +93,34 @@ export default function InvoiceDocument({ order }: InvoiceDocumentProps) {
                         }}
                     />
                 </div>
-                <h1 className="text-base font-bold tracking-tight text-slate-900 uppercase">
+                <h1 className="text-base font-bold tracking-tight text-slate-900">
                     London&apos;s Imports
                 </h1>
                 <div className="text-xs text-slate-500 leading-relaxed space-y-0.5">
                     <p>{siteConfig.supportEmail}</p>
                     <p>+233 54 524 7009</p>
                     <p>{siteConfig.address} &bull; Digital Address: GE-123-4567</p>
-                    <p className="text-[11px] text-slate-400">Registered Business in Ghana</p>
+                    <p className="text-sm text-slate-400">Registered business in Ghana</p>
                 </div>
             </div>
 
             {/* 2. INVOICE Title & Details (Left-aligned, matching reference) */}
             <div className="mt-6 space-y-1">
                 <div className="flex items-center gap-3 flex-wrap">
-                    <h2 className="text-2xl font-serif font-bold tracking-tight text-slate-950 uppercase">
+                    <h2 className="text-2xl font-bold tracking-tight text-slate-950">
                         Invoice
                     </h2>
                     {isFullyPaid ? (
-                        <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 uppercase tracking-wide">
-                            PAID IN FULL
+                        <span className="px-2 py-0.5 rounded text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 tracking-wide">
+                            Paid in full
                         </span>
                     ) : (
-                        <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200 uppercase tracking-wide">
+                        <span className="px-2 py-0.5 rounded text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200 tracking-wide">
                             BALANCE DUE: GH₵ {balanceDueNum.toFixed(2)}
                         </span>
                     )}
                 </div>
-                <p className="text-xs font-mono text-slate-500">
+                <p className="text-xs text-slate-500">
                     INV-{order.order_number}
                 </p>
                 <div className="pt-1 text-xs text-slate-500 space-y-0.5">
@@ -136,9 +136,9 @@ export default function InvoiceDocument({ order }: InvoiceDocumentProps) {
             </div>
 
             {/* 3. BILL TO Box (Soft rounded gray box matching reference) */}
-            <div className="bill-to-card mt-6 bg-[#F8FAFC] border border-slate-100 rounded-xl p-4 sm:p-5">
-                <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-1.5">
-                    BILL TO
+            <div className="bill-to-card mt-6 bg-[#F8FAFC] border border-slate-200 rounded-xl p-4 sm:p-5">
+                <p className="text-xs font-bold text-slate-400 mb-1.5">
+                    Bill to
                 </p>
                 <div className="space-y-0.5 text-xs text-slate-600">
                     <p className="text-sm font-semibold text-slate-900">
@@ -164,10 +164,10 @@ export default function InvoiceDocument({ order }: InvoiceDocumentProps) {
             <div className="mt-6 overflow-x-auto">
                 <table className="w-full border-collapse">
                     <thead>
-                        <tr className="border-b border-slate-200 text-[10px] font-bold uppercase tracking-widest text-slate-400">
+                        <tr className="border-b border-slate-200 text-xs font-bold text-slate-400">
                             <th className="py-2.5 text-left font-semibold">Description</th>
                             <th className="py-2.5 text-center w-16 font-semibold">Qty</th>
-                            <th className="py-2.5 text-right w-28 font-semibold">Unit Price</th>
+                            <th className="py-2.5 text-right w-28 font-semibold">Unit price</th>
                             <th className="py-2.5 text-right w-28 font-semibold">Amount</th>
                         </tr>
                     </thead>
@@ -183,7 +183,7 @@ export default function InvoiceDocument({ order }: InvoiceDocumentProps) {
                                                 {item.product_name}
                                             </p>
                                             {(item.size || item.color) && (
-                                                <p className="text-[11px] text-slate-400 mt-0.5">
+                                                <p className="text-sm text-slate-400 mt-0.5">
                                                     {[item.size && `Size: ${item.size}`, item.color && `Color: ${item.color}`].filter(Boolean).join(' &bull; ')}
                                                 </p>
                                             )}
@@ -202,7 +202,7 @@ export default function InvoiceDocument({ order }: InvoiceDocumentProps) {
                             })
                         ) : (
                             <tr>
-                                <td colSpan={4} className="py-6 text-center text-slate-400 italic">
+                                <td colSpan={4} className="py-6 text-center text-slate-400">
                                     No items recorded for this order.
                                 </td>
                             </tr>
@@ -223,13 +223,13 @@ export default function InvoiceDocument({ order }: InvoiceDocumentProps) {
                                 ? `Paid in full via ${paymentMethodDisplay}` 
                                 : `Partial payment received`}
                         </p>
-                        <p className="text-[11px] text-slate-400 font-mono">
+                        <p className="text-sm text-slate-400">
                             Ref: {paymentRefDisplay} &bull; {formattedPaymentDate}
                         </p>
                     </div>
 
                     {/* Proof of Address note in simple English */}
-                    <div className="text-[11px] text-slate-500 leading-relaxed bg-slate-50/80 p-2.5 rounded-lg border border-slate-100">
+                    <div className="text-sm text-slate-500 leading-relaxed bg-slate-50/80 p-2.5 rounded-lg border border-slate-200">
                         <span className="font-semibold text-slate-700 block mb-0.5">Proof of Address:</span>
                         This invoice confirms delivery to the customer address listed above and serves as official proof of address for banks and verification.
                     </div>
@@ -249,7 +249,7 @@ export default function InvoiceDocument({ order }: InvoiceDocumentProps) {
                     </div>
 
                     <div className="flex justify-between items-center text-slate-500">
-                        <span>Delivery Fee</span>
+                        <span>Delivery fee</span>
                         <span className="text-slate-800 tabular-nums">
                             GH₵ {deliveryFeeNum.toFixed(2)}
                         </span>
@@ -263,14 +263,14 @@ export default function InvoiceDocument({ order }: InvoiceDocumentProps) {
                     </div>
 
                     <div className="flex justify-between items-center text-emerald-700 font-medium pt-0.5">
-                        <span>Amount Paid</span>
+                        <span>Amount paid</span>
                         <span className="tabular-nums">
                             GH₵ {amountPaidNum.toFixed(2)}
                         </span>
                     </div>
 
-                    <div className={`flex justify-between items-center font-medium pt-0.5 ${balanceDueNum > 0 ? 'text-rose-600 font-bold' : 'text-slate-500'}`}>
-                        <span>Balance Due</span>
+                    <div className={`flex justify-between items-center font-medium pt-0.5 ${balanceDueNum > 0 ? 'text-red-600 font-bold' : 'text-slate-500'}`}>
+                        <span>Balance due</span>
                         <span className="tabular-nums">
                             GH₵ {balanceDueNum.toFixed(2)}
                         </span>

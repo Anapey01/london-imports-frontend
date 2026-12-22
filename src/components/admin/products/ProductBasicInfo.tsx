@@ -15,7 +15,7 @@ export const ProductBasicInfo: React.FC<ProductBasicInfoProps> = ({ formData, ha
 
             <div className="space-y-6">
                 <div>
-                    <label htmlFor="name" className={`block text-xs font-semibold uppercase tracking-wider mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                    <label htmlFor="name" className={`block text-xs font-semibold mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
                         Product Title
                     </label>
                     <input
@@ -31,7 +31,7 @@ export const ProductBasicInfo: React.FC<ProductBasicInfoProps> = ({ formData, ha
                 </div>
 
                 <div>
-                    <label htmlFor="description" className={`block text-xs font-semibold uppercase tracking-wider mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                    <label htmlFor="description" className={`block text-xs font-semibold mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
                         Detailed Description
                     </label>
                     <textarea

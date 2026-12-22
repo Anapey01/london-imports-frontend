@@ -53,34 +53,34 @@ export default function PasswordResetPage() {
                 <header className="text-center mb-12">
                     <div className="inline-flex items-center gap-3 mb-6 opacity-40 justify-center">
                          <div className="h-px w-6 bg-content-primary" />
-                         <span className="text-[9px] font-black uppercase tracking-widest text-content-primary">Account Security</span>
+                         <span className="text-xs font-semibold text-content-primary">Account security</span>
                          <div className="h-px w-6 bg-content-primary" />
                     </div>
-                    <h1 className="text-4xl font-serif font-bold text-content-primary mb-4 tracking-tighter leading-none">Reset Password</h1>
-                    <p className="text-content-secondary font-medium text-sm italic">Enter your verified email to receive a secure reset link.</p>
+                    <h1 className="text-3xl font-bold text-content-primary mb-4 leading-tight">Reset password</h1>
+                    <p className="text-content-secondary font-medium text-sm">Enter your verified email to receive a secure reset link.</p>
                 </header>
 
                 {message ? (
                     <div className="text-center space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
-                        <div className="bg-brand-emerald/10 border border-brand-emerald/20 text-brand-emerald px-6 py-6 rounded-2xl text-[11px] font-black uppercase tracking-widest leading-relaxed flex flex-col items-center gap-4">
+                        <div className="bg-brand-emerald/10 border border-brand-emerald/20 text-brand-emerald px-6 py-6 rounded-2xl text-sm font-semibold leading-relaxed flex flex-col items-center gap-4">
                             <CheckCircle2 className="w-8 h-8" />
                             {message}
                         </div>
-                        <p className="text-content-secondary font-medium text-xs italic">
+                        <p className="text-content-secondary font-medium text-xs">
                             Verification link sent. Please check your inbox and spam folder.
                         </p>
                         <Link
                             href="/login"
-                            className="inline-flex items-center gap-3 text-content-primary font-black text-[10px] uppercase tracking-[0.2em] hover:text-brand-emerald transition-all border-b border-border-standard pb-1 hover:border-brand-emerald"
+                            className="inline-flex items-center gap-3 text-content-primary font-semibold text-xs hover:text-brand-emerald transition-all border-b border-border-standard pb-1 hover:border-brand-emerald"
                         >
                             <ArrowLeft className="w-3.5 h-3.5" />
-                            Return to Login
+                            Return to login
                         </Link>
                     </div>
                 ) : (
                     <form onSubmit={handleSubmit} className="space-y-8">
                         {error && (
-                            <div className="bg-rose-500/10 border border-rose-500/20 text-rose-500 px-5 py-4 rounded-2xl text-[10px] font-black uppercase tracking-widest flex items-center gap-3 animate-in shake duration-500">
+                            <div className="bg-red-500/10 border border-red-500/20 text-red-500 px-5 py-4 rounded-2xl text-xs font-semibold flex items-center gap-3 animate-in shake duration-500">
                                 <AlertCircle className="w-4 h-4 flex-shrink-0" />
                                 {error}
                             </div>
@@ -115,7 +115,7 @@ export default function PasswordResetPage() {
                         <button
                             type="submit"
                             disabled={isLoading}
-                            className="w-full bg-content-primary text-surface py-4.5 rounded-2xl font-black text-[11px] uppercase tracking-[0.4em] hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-3 group shadow-2xl shadow-content-primary/10"
+                            className="group relative w-full h-12 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white transition-colors flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed font-semibold text-sm"
                         >
                             {isLoading ? (
                                 <>
@@ -124,7 +124,7 @@ export default function PasswordResetPage() {
                                 </>
                             ) : (
                                 <>
-                                    <span>Send Reset Link</span>
+                                    <span>Send reset link</span>
                                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                                 </>
                             )}
@@ -132,10 +132,10 @@ export default function PasswordResetPage() {
                     </form>
                 )}
 
-                <footer className="mt-12 text-center text-[10px] font-black uppercase tracking-widest text-content-secondary/70 dark:text-content-secondary/80 dark:text-content-secondary/70">
+                <footer className="mt-12 text-center text-xs font-semibold text-content-secondary/70 dark:text-content-secondary/80 dark:text-content-secondary/70">
                     Recovered your credentials?{' '}
                     <Link href="/login" className="text-content-primary hover:text-brand-emerald transition-all border-b border-border-standard hover:border-brand-emerald pb-0.5 ml-1">
-                        Sign In Gateway
+                        Sign in gateway
                     </Link>
                 </footer>
             </div>

@@ -42,19 +42,19 @@ export default function AgentForgotPasswordPage() {
       <div className="max-w-md mx-auto w-full">
         {/* Header Block */}
         <div className="text-center mb-8">
-          <h1 className="font-serif text-3xl font-extrabold text-content-primary mb-2 tracking-tight">
-            Reset Agent Password
+          <h1 className="text-3xl font-bold text-content-primary mb-2 tracking-tight">
+            Reset agent password
           </h1>
-          <p className="text-content-secondary font-normal text-xs uppercase tracking-widest leading-relaxed">
-            Reseller Agent Micro-Store Portal
+          <p className="text-content-secondary font-normal text-xs leading-relaxed">
+            Reseller agent micro-store portal
           </p>
         </div>
 
         {/* Card */}
-        <div className="bg-surface border border-border-standard rounded-none p-8 shadow-diffusion-md space-y-6">
+        <div className="bg-surface border border-border-standard rounded-lg p-8 shadow-diffusion-md space-y-6">
           {message ? (
             <div className="text-center space-y-6 animate-in fade-in duration-500">
-              <div className="p-4 bg-brand-emerald/10 border border-brand-emerald/20 text-brand-emerald rounded-none text-xs font-bold uppercase tracking-wide flex flex-col items-center gap-3">
+              <div className="p-4 bg-brand-emerald/10 border border-brand-emerald/20 text-brand-emerald rounded-lg text-xs font-bold tracking-wide flex flex-col items-center gap-3">
                 <CheckCircle2 className="w-8 h-8 text-brand-emerald" />
                 <span>{message}</span>
               </div>
@@ -64,10 +64,10 @@ export default function AgentForgotPasswordPage() {
               <div className="pt-4 border-t border-slate-200">
                 <Link
                   href="/checker/agent/login"
-                  className="inline-flex items-center gap-2 text-xs font-bold text-content-primary hover:text-brand-emerald transition-colors uppercase tracking-wider"
+                  className="inline-flex items-center gap-2 text-xs font-bold text-content-primary hover:text-brand-emerald transition-colors"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
-                  Back to Agent Sign In
+                  Back to agent sign in
                 </Link>
               </div>
             </div>
@@ -78,15 +78,15 @@ export default function AgentForgotPasswordPage() {
               </p>
 
               {error && (
-                <div className="p-3 bg-red-500/10 border border-red-500/20 text-red-600 rounded-none text-xs font-bold uppercase tracking-wide flex items-center gap-2">
+                <div className="p-3 bg-red-500/10 border border-red-500/20 text-red-600 rounded-lg text-xs font-bold tracking-wide flex items-center gap-2">
                   <AlertCircle className="w-4 h-4 shrink-0" />
                   <span>{error}</span>
                 </div>
               )}
 
               <div>
-                <label className="block text-[10px] font-black text-content-secondary uppercase tracking-[0.2em] mb-1.5">
-                  Registered Agent Email
+                <label className="block text-xs font-semibold text-content-secondary mb-1.5">
+                  Registered agent email
                 </label>
                 <div className="relative">
                   <input
@@ -100,7 +100,7 @@ export default function AgentForgotPasswordPage() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="agent@email.com"
-                    className="w-full bg-slate-50 border border-slate-200 rounded-none px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-emerald/20 focus:border-brand-emerald transition-all font-normal"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-emerald/20 focus:border-brand-emerald transition-all font-normal"
                   />
                 </div>
               </div>
@@ -108,18 +108,18 @@ export default function AgentForgotPasswordPage() {
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full bg-content-primary text-surface py-3.5 px-6 rounded-none font-bold text-xs uppercase tracking-[0.2em] hover:bg-neutral-800 hover:text-white transition-all duration-200 disabled:bg-slate-100 disabled:text-slate-400 disabled:cursor-not-allowed flex items-center justify-center cursor-pointer"
+                className="w-full bg-emerald-700 hover:bg-emerald-800 text-white py-3.5 px-6 rounded-full font-semibold text-sm transition-all duration-200 disabled:bg-slate-100 disabled:text-slate-400 disabled:cursor-not-allowed flex items-center justify-center cursor-pointer"
               >
-                {isLoading ? "Sending Link..." : "Send Reset Link"}
+                {isLoading ? "Sending link..." : "Send reset link"}
               </button>
 
               <div className="pt-4 border-t border-slate-200 text-center">
                 <Link
                   href="/checker/agent/login"
-                  className="inline-flex items-center gap-2 text-xs font-bold text-content-secondary hover:text-content-primary transition-colors uppercase tracking-wider"
+                  className="inline-flex items-center gap-2 text-xs font-bold text-content-secondary hover:text-content-primary transition-colors"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
-                  Return to Agent Sign In
+                  Return to agent sign in
                 </Link>
               </div>
             </form>
@@ -128,7 +128,7 @@ export default function AgentForgotPasswordPage() {
 
         {/* Back Link */}
         <div className="text-center mt-6">
-          <Link href="/checker" className="text-xs font-bold text-content-secondary uppercase tracking-widest hover:text-black transition-colors">
+          <Link href="/checker" className="text-xs font-bold text-content-secondary hover:text-black transition-colors">
             ← Back to Checker Portal
           </Link>
         </div>

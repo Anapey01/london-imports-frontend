@@ -15,7 +15,7 @@ import { AuraAlert, AlertType } from '@/components/AuraAlert';
 import { AnimatePresence, motion } from 'framer-motion';
 import { 
     Plus, Trash2, 
-    Loader2, Sparkles, 
+    Loader2, Lightbulb, 
     Image as ImageIcon, MoveUp, MoveDown, 
     X as CloseIcon 
 } from 'lucide-react';
@@ -534,7 +534,7 @@ export default function AdminBlogPage() {
                 </div>
                 <button
                     onClick={openCreateModal}
-                    className="px-4 py-2.5 rounded-lg bg-pink-500 text-white font-medium text-sm flex items-center gap-2 hover:bg-pink-600 transition-colors"
+                    className="px-4 py-2.5 rounded-lg bg-emerald-500 text-white font-medium text-sm flex items-center gap-2 hover:bg-emerald-600 transition-colors"
                 >
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
@@ -545,14 +545,14 @@ export default function AdminBlogPage() {
 
             {/* Draft Recovery Banner */}
             {draftFound && !showModal && (
-                <div className={`p-4 rounded-xl border flex items-center justify-between animate-in slide-in-from-top-4 duration-500 ${isDark ? 'bg-indigo-500/10 border-indigo-500/20' : 'bg-indigo-50 border-indigo-100'}`}>
+                <div className={`p-4 rounded-xl border flex items-center justify-between animate-in slide-in-from-top-4 duration-500 ${isDark ? 'bg-sky-500/10 border-sky-500/20' : 'bg-sky-50 border-sky-100'}`}>
                     <div className="flex items-center gap-4">
-                        <div className="w-10 h-10 rounded-full bg-indigo-500/20 flex items-center justify-center">
-                            <Sparkles className="w-5 h-5 text-indigo-500" />
+                        <div className="w-10 h-10 rounded-full bg-sky-500/20 flex items-center justify-center">
+                            <Lightbulb className="w-5 h-5 text-sky-500" />
                         </div>
                         <div>
-                            <p className={`text-xs font-black uppercase tracking-widest ${isDark ? 'text-indigo-400' : 'text-indigo-600'}`}>Unsaved Draft Found</p>
-                            <p className={`text-[11px] font-medium opacity-60 ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                            <p className={`text-xs font-semibold ${isDark ? 'text-sky-400' : 'text-sky-600'}`}>Unsaved Draft Found</p>
+                            <p className={`text-sm font-medium opacity-60 ${isDark ? 'text-white' : 'text-slate-900'}`}>
                                 &quot;{draftFound.title}&quot; was auto-saved at {draftFound.date}.
                             </p>
                         </div>
@@ -560,13 +560,13 @@ export default function AdminBlogPage() {
                     <div className="flex items-center gap-3">
                         <button 
                             onClick={clearNewDraft}
-                            className={`px-4 py-2 text-[10px] font-black uppercase tracking-widest hover:opacity-100 transition-opacity ${isDark ? 'text-slate-400 opacity-40' : 'text-slate-500 opacity-60'}`}
+                            className={`px-4 py-2 text-xs font-semibold hover:opacity-100 transition-opacity ${isDark ? 'text-slate-400 opacity-40' : 'text-slate-500 opacity-60'}`}
                         >
                             Discard
                         </button>
                         <button 
                             onClick={openCreateModal}
-                            className="px-6 py-2.5 rounded-lg bg-indigo-600 text-white text-[10px] font-black uppercase tracking-widest shadow-xl shadow-indigo-600/20 hover:scale-105 active:scale-95 transition-all"
+                            className="px-6 py-2.5 rounded-lg bg-sky-600 text-white text-xs font-semibold shadow-xl shadow-sky-600/20 hover:scale-105 active:scale-95 transition-all"
                         >
                             Continue Writing
                         </button>

@@ -36,19 +36,19 @@ export default function DeliveryFeedContent() {
                 <div className="max-w-[1800px] mx-auto px-4 md:px-12">
                     <Link 
                         href="/"
-                        className="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-content-secondary hover:text-content-primary mb-6 transition-colors group"
+                        className="inline-flex items-center gap-2 text-xs font-semibold text-content-secondary hover:text-content-primary mb-6 transition-colors group"
                     >
                         <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform" />
-                        Back to Home
+                        Back to home
                     </Link>
                     
                     <div className="max-w-3xl space-y-4">
                         <div className="flex items-center gap-3">
                             <span className="w-1.5 h-1.5 rounded-full bg-brand-emerald" />
-                            <h2 className="text-[10px] font-black uppercase tracking-[0.3em] text-content-primary">Verified Shipments & Arrivals</h2>
+                            <h2 className="text-xs font-semibold text-content-primary">Verified shipments & arrivals</h2>
                         </div>
-                        <h1 className="text-3xl md:text-5xl font-bold font-sans tracking-tight text-content-primary">
-                            Logistics & <span className="font-serif italic font-normal text-brand-emerald">Delivery Feed</span>
+                        <h1 className="text-3xl md:text-3xl font-bold font-sans tracking-tight text-content-primary">
+                            Logistics & <span className="font-normal text-brand-emerald">Delivery feed</span>
                         </h1>
                         <p className="text-sm md:text-base text-content-secondary font-medium leading-relaxed">
                             Real photos of our weekly air and sea cargo shipments arriving and clearing through our hubs in Accra and Kumasi.
@@ -101,12 +101,12 @@ export default function DeliveryFeedContent() {
                                 {/* Hover overlay for caption */}
                                 <div className="absolute inset-0 bg-slate-950/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
                                     {photo.caption && (
-                                        <p className="text-[10px] font-black uppercase tracking-wider text-white">
+                                        <p className="text-xs font-semibold text-white">
                                             {photo.caption}
                                         </p>
                                     )}
-                                    <span className="text-[8px] font-mono text-emerald-400 tracking-widest uppercase mt-1 flex items-center gap-1.5">
-                                        View Full Proof <ExternalLink className="w-2.5 h-2.5" />
+                                    <span className="text-xs text-emerald-400 mt-1 flex items-center gap-1.5">
+                                        View full proof <ExternalLink className="w-2.5 h-2.5" />
                                     </span>
                                 </div>
                             </div>
@@ -116,7 +116,7 @@ export default function DeliveryFeedContent() {
                     /* Empty State */
                     <div className="max-w-md mx-auto py-20 text-center border border-dashed border-border-standard rounded-3xl bg-primary-surface/20">
                         <Package className="w-12 h-12 text-content-secondary/35 mx-auto mb-4" />
-                        <h3 className="text-sm font-black uppercase tracking-[0.2em] text-content-primary mb-2">No Photos Loaded</h3>
+                        <h3 className="text-sm font-semibold text-content-primary mb-2">No photos loaded</h3>
                         <p className="text-xs text-content-secondary max-w-[280px] mx-auto leading-relaxed">
                             Logistics feed is updating shortly. Check back soon for the latest shipment photos.
                         </p>
@@ -165,7 +165,7 @@ export default function DeliveryFeedContent() {
 
                         {lightboxImage.caption && (
                             <div className="mt-4 px-6 py-2.5 bg-slate-900/80 backdrop-blur-md border border-white/5 text-center rounded-xl">
-                                <p className="text-[10px] font-black uppercase tracking-widest text-white">
+                                <p className="text-xs font-semibold text-white">
                                     {lightboxImage.caption}
                                 </p>
                             </div>

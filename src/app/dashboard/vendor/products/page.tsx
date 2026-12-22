@@ -76,7 +76,7 @@ export default function VendorProductsPage() {
     const handleDeleteClick = (productId: string) => {
         setConfirmModal({
             isOpen: true,
-            title: 'Delete Product',
+            title: 'Delete product',
             message: 'Permanently remove this product from your inventory? This cannot be undone.',
             variant: 'danger',
             onConfirm: async () => {
@@ -98,20 +98,20 @@ export default function VendorProductsPage() {
 
         if (isOutOfStock) {
             return (
-                <span className="inline-flex items-center px-2 py-0.5 text-[10px] font-bold rounded-md uppercase tracking-wider bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20">
-                    Out of Stock
+                <span className="inline-flex items-center px-2 py-0.5 text-xs font-bold rounded-md bg-red-500/10 text-red-600 dark:text-red-400 border border-red-500/20">
+                    Out of stock
                 </span>
             );
         }
         if (isLive) {
             return (
-                <span className="inline-flex items-center px-2 py-0.5 text-[10px] font-bold rounded-md uppercase tracking-wider bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-                    In Stock
+                <span className="inline-flex items-center px-2 py-0.5 text-xs font-bold rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                    In stock
                 </span>
             );
         }
         return (
-            <span className="inline-flex items-center px-2 py-0.5 text-[10px] font-bold rounded-md uppercase tracking-wider bg-slate-500/10 text-slate-600 dark:text-slate-400 border border-slate-500/20">
+            <span className="inline-flex items-center px-2 py-0.5 text-xs font-bold rounded-md bg-slate-500/10 text-slate-600 dark:text-slate-400 border border-slate-500/20">
                 Draft
             </span>
         );
@@ -145,7 +145,7 @@ export default function VendorProductsPage() {
                     }`}
                 >
                     <Plus className="w-4 h-4" />
-                    Add Product
+                    Add product
                 </Link>
             </div>
 
@@ -182,7 +182,7 @@ export default function VendorProductsPage() {
                         }`}
                     >
                         <Plus className="w-4 h-4" />
-                        Create Listing
+                        Create listing
                     </Link>
                 </div>
             ) : (
@@ -217,7 +217,7 @@ export default function VendorProductsPage() {
                                     <div className="flex-1 min-w-0">
                                         <div className="flex items-center justify-between gap-2 mb-1">
                                             {getStatusBadge(product.status, product.is_active)}
-                                            <span className={`font-black text-sm tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                                            <span className={`font-semibold text-sm tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
                                                 GH₵ {parseFloat(product.price).toFixed(2)}
                                             </span>
                                         </div>
@@ -227,7 +227,7 @@ export default function VendorProductsPage() {
                                         </h3>
 
                                         {/* Persistent Mobile Action Bar */}
-                                        <div className="flex items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800/80">
+                                        <div className="flex items-center gap-2 pt-2 border-t border-slate-200 dark:border-slate-800/80">
                                             <Link
                                                 href={`/dashboard/vendor/products/${product.id}/edit`}
                                                 className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg text-xs font-semibold transition-all ${
@@ -247,14 +247,14 @@ export default function VendorProductsPage() {
                                                         ? 'border-slate-800 hover:bg-slate-800 text-slate-400 hover:text-white' 
                                                         : 'border-slate-200 hover:bg-slate-100 text-slate-600 hover:text-slate-900'
                                                 }`}
-                                                title="View Listing"
+                                                title="View listing"
                                             >
                                                 <Eye className="w-3.5 h-3.5" />
                                             </Link>
                                             <button
                                                 onClick={() => handleDeleteClick(product.id)}
-                                                className="p-1.5 rounded-lg border border-rose-200 dark:border-rose-900/40 text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-all"
-                                                title="Delete Product"
+                                                className="p-1.5 rounded-lg border border-red-200 dark:border-red-900/40 text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30 transition-all"
+                                                title="Delete product"
                                             >
                                                 <Trash2 className="w-3.5 h-3.5" />
                                             </button>
@@ -288,7 +288,7 @@ export default function VendorProductsPage() {
                                     ) : (
                                         <div className="absolute inset-0 flex flex-col items-center justify-center text-slate-400 gap-1">
                                             <Package className="w-8 h-8 opacity-40" />
-                                            <span className="text-xs">No Image</span>
+                                            <span className="text-xs">No image</span>
                                         </div>
                                     )}
 
@@ -312,7 +312,7 @@ export default function VendorProductsPage() {
                                     </div>
 
                                     {/* Persistent Action Buttons */}
-                                    <div className="flex items-center gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+                                    <div className="flex items-center gap-2 pt-3 border-t border-slate-200 dark:border-slate-800">
                                         <Link
                                             href={`/dashboard/vendor/products/${product.id}/edit`}
                                             className={`flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-semibold transition-all ${
@@ -332,7 +332,7 @@ export default function VendorProductsPage() {
                                                     ? 'border-slate-800 hover:bg-slate-800 text-slate-400 hover:text-white'
                                                     : 'border-slate-200 hover:bg-slate-100 text-slate-600 hover:text-slate-900'
                                             }`}
-                                            title="View Live Listing"
+                                            title="View live listing"
                                         >
                                             <Eye className="w-4 h-4" />
                                         </Link>
@@ -340,10 +340,10 @@ export default function VendorProductsPage() {
                                             onClick={() => handleDeleteClick(product.id)}
                                             className={`p-2 rounded-xl border transition-all ${
                                                 isDark
-                                                    ? 'border-slate-800 text-rose-400 hover:bg-rose-950/40'
-                                                    : 'border-slate-200 text-rose-600 hover:bg-rose-50'
+                                                    ? 'border-slate-800 text-red-400 hover:bg-red-950/40'
+                                                    : 'border-slate-200 text-red-600 hover:bg-red-50'
                                             }`}
-                                            title="Delete Listing"
+                                            title="Delete listing"
                                         >
                                             <Trash2 className="w-4 h-4" />
                                         </button>

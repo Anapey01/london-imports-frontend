@@ -52,7 +52,7 @@ export function ProductVariantEditor({
             {!hasVariants ? (
                 <div className="grid grid-cols-2 gap-4">
                     <div>
-                        <label htmlFor="price" className={`block text-xs font-semibold uppercase tracking-wider mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                        <label htmlFor="price" className={`block text-xs font-semibold mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
                             Price (GH₵)
                         </label>
                         <input
@@ -67,8 +67,8 @@ export function ProductVariantEditor({
                         />
                     </div>
                     <div>
-                        <label htmlFor="stock_quantity" className={`block text-xs font-semibold uppercase tracking-wider mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
-                            In-Stock Units
+                        <label htmlFor="stock_quantity" className={`block text-xs font-semibold mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                            In-stock units
                         </label>
                         <input
                             id="stock_quantity"
@@ -85,7 +85,7 @@ export function ProductVariantEditor({
             ) : (
                 <div className="space-y-4">
                     <div className={`p-4 rounded-xl border ${isDark ? 'bg-slate-800/60 border-slate-700' : 'bg-slate-50 border-slate-200'}`}>
-                        <h4 className={`text-xs font-bold uppercase tracking-wider mb-3 ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>Product Variations</h4>
+                        <h4 className={`text-xs font-bold mb-3 ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>Product variations</h4>
                         <div className="space-y-2.5">
                             {variants.map((variant, index) => (
                                 <div key={index} className="grid grid-cols-2 sm:flex sm:flex-row gap-2 items-start">
@@ -152,7 +152,7 @@ export function ProductVariantEditor({
                                                     setVariants(newVariants);
                                                 }
                                             }}
-                                            className="p-2.5 text-rose-500 hover:bg-rose-500/10 rounded-lg transition-colors shrink-0"
+                                            className="p-2.5 text-red-500 hover:bg-red-500/10 rounded-lg transition-colors shrink-0"
                                         >
                                             <X className="w-4 h-4" />
                                         </button>
@@ -165,7 +165,7 @@ export function ProductVariantEditor({
                             onClick={() => setVariants([...variants, { name: '', price: '', stock_quantity: '10' }])}
                             className="mt-3 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white flex items-center gap-1.5 transition-colors"
                         >
-                            <Plus className="w-3.5 h-3.5" /> Add Another Option
+                            <Plus className="w-3.5 h-3.5" /> Add another option
                         </button>
                     </div>
                 </div>

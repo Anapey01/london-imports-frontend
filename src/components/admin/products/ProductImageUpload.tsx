@@ -32,7 +32,7 @@ export const ProductImageUpload: React.FC<ProductImageUploadProps> = ({
 
             {/* Main Image */}
             <div>
-                <label className={`block text-xs font-semibold uppercase tracking-wider mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                <label className={`block text-xs font-semibold mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
                     Primary Cover Photo
                 </label>
                 <div className={`relative border-2 border-dashed rounded-2xl p-4 sm:p-6 flex flex-col items-center justify-center cursor-pointer transition-colors ${
@@ -60,7 +60,7 @@ export const ProductImageUpload: React.FC<ProductImageUploadProps> = ({
                                     <span className="text-white text-xs font-semibold px-3 py-1.5 rounded-lg bg-black/60">
                                         Click to replace cover photo
                                     </span>
-                                    <span className="text-white/80 text-[11px] truncate max-w-[80%]">{formData.image.name}</span>
+                                    <span className="text-white/80 text-sm truncate max-w-[80%]">{formData.image.name}</span>
                                 </div>
                                 <button
                                     type="button"
@@ -69,7 +69,7 @@ export const ProductImageUpload: React.FC<ProductImageUploadProps> = ({
                                         e.stopPropagation();
                                         setFormData(prev => ({ ...prev, image: null }));
                                     }}
-                                    className="absolute top-2 right-2 p-1.5 bg-rose-600 hover:bg-rose-700 text-white rounded-lg shadow-md cursor-pointer transition-colors"
+                                    className="absolute top-2 right-2 p-1.5 bg-red-600 hover:bg-red-700 text-white rounded-lg shadow-md cursor-pointer transition-colors"
                                     title="Remove cover photo"
                                     aria-label="Remove cover photo"
                                 >
@@ -93,7 +93,7 @@ export const ProductImageUpload: React.FC<ProductImageUploadProps> = ({
 
             {/* Additional Images */}
             <div>
-                <label className={`block text-xs font-semibold uppercase tracking-wider mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                <label className={`block text-xs font-semibold mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
                     Gallery Photos
                 </label>
                 <div className={`border-2 border-dashed rounded-2xl p-6 flex flex-col items-center justify-center cursor-pointer transition-colors mb-4 ${
@@ -137,7 +137,7 @@ export const ProductImageUpload: React.FC<ProductImageUploadProps> = ({
                                     alt={file.name}
                                     className="w-full h-full object-cover"
                                 />
-                                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-1.5 text-[10px] text-white truncate">
+                                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-1.5 text-xs text-white truncate">
                                     {file.name}
                                 </div>
                                 <button
@@ -148,7 +148,7 @@ export const ProductImageUpload: React.FC<ProductImageUploadProps> = ({
                                         ...prev,
                                         images: prev.images.filter((_, i) => i !== index)
                                     }))}
-                                    className="absolute top-1.5 right-1.5 p-1.5 bg-rose-600 hover:bg-rose-700 text-white rounded-lg shadow-sm transition-colors cursor-pointer"
+                                    className="absolute top-1.5 right-1.5 p-1.5 bg-red-600 hover:bg-red-700 text-white rounded-lg shadow-sm transition-colors cursor-pointer"
                                 >
                                     <X className="w-3.5 h-3.5" />
                                 </button>
@@ -160,7 +160,7 @@ export const ProductImageUpload: React.FC<ProductImageUploadProps> = ({
 
             {/* Product Video Section */}
             <div className="pt-2 border-t border-slate-200 dark:border-slate-800">
-                <label className={`block text-xs font-semibold uppercase tracking-wider mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                <label className={`block text-xs font-semibold mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
                     Product Video (Optional)
                 </label>
                 <div className={`border-2 border-dashed rounded-2xl p-6 flex flex-col items-center justify-center transition-colors mb-3 ${
@@ -186,7 +186,7 @@ export const ProductImageUpload: React.FC<ProductImageUploadProps> = ({
                             <button
                                 type="button"
                                 onClick={() => setFormData(prev => ({ ...prev, video: null }))}
-                                className="text-rose-500 hover:text-rose-700 p-1"
+                                className="text-red-500 hover:text-red-700 p-1"
                                 title="Remove video"
                             >
                                 <X className="w-4 h-4" />
@@ -208,7 +208,7 @@ export const ProductImageUpload: React.FC<ProductImageUploadProps> = ({
                 </div>
 
                 <div>
-                    <label htmlFor="video_url" className={`block text-xs font-semibold uppercase tracking-wider mb-1.5 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                    <label htmlFor="video_url" className={`block text-xs font-semibold mb-1.5 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
                         Or Video Link (YouTube / Vimeo)
                     </label>
                     <input

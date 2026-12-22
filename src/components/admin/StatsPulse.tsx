@@ -58,7 +58,7 @@ export default function StatsPulse({ stats, isDark }: StatsPulseProps) {
     ];
 
     return (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-slate-100 border border-slate-100">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-slate-100 border border-slate-200">
             {cards.map((card, idx) => (
                 <motion.div
                     initial={{ opacity: 0 }}
@@ -76,12 +76,12 @@ export default function StatsPulse({ stats, isDark }: StatsPulseProps) {
 
                     <div className="relative z-10">
                         <div className="flex items-center gap-3 mb-4 sm:mb-6">
-                            <span className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400 group-hover:text-slate-900 dark:group-hover:text-white transition-colors">
+                            <span className="text-xs font-semibold text-slate-400 group-hover:text-slate-900 dark:group-hover:text-white transition-colors">
                                 {idx === 0 ? 'CUSTOMERS' : idx === 1 ? 'SALES' : idx === 2 ? 'UNPAID' : 'STORE'}
                             </span>
                             <div className="flex-1 h-px bg-slate-100 dark:bg-slate-800 group-hover:bg-slate-200 dark:group-hover:bg-slate-700 transition-colors" />
                             {card.trend !== 0 && (
-                                <span className={`text-[11px] font-black tabular-nums ${card.trend > 0 ? 'text-emerald-500' : 'text-slate-500'}`}>
+                                <span className={`text-sm font-semibold tabular-nums ${card.trend > 0 ? 'text-emerald-500' : 'text-slate-500'}`}>
                                     {card.trend > 0 ? '+' : ''}{card.trend}%
                                 </span>
                             )}
@@ -90,22 +90,22 @@ export default function StatsPulse({ stats, isDark }: StatsPulseProps) {
                         <div className="flex flex-col gap-2">
                             <div className="flex items-baseline gap-1 min-w-0">
                                 {card.prefix && (
-                                    <span className="text-sm font-black text-slate-400 uppercase">{card.prefix}</span>
+                                    <span className="text-sm font-semibold text-slate-400">{card.prefix}</span>
                                 )}
-                                <p className={`text-2xl sm:text-3xl lg:text-4xl font-serif font-bold tracking-tighter leading-none group-hover:italic transition-all duration-700 truncate ${
+                                <p className={`text-2xl sm:text-3xl lg:text-3xl font-bold leading-none transition-all duration-700 truncate ${
                                     isDark ? 'text-white' : 'text-slate-900'
                                 }`}>
                                     {card.value}
                                 </p>
                             </div>
-                            <h2 className={`text-xs font-black uppercase tracking-[0.2em] sm:tracking-[0.4em] mt-2 truncate ${
+                            <h2 className={`text-xs font-semibold mt-2 truncate ${
                                 isDark ? 'text-white' : 'text-slate-900'
                             }`}>
                                 {card.label}
                             </h2>
-                            <div className="flex items-center gap-2 mt-3 sm:mt-4 pt-3 sm:pt-4 border-t border-slate-100 dark:border-slate-800">
+                            <div className="flex items-center gap-2 mt-3 sm:mt-4 pt-3 sm:pt-4 border-t border-slate-200 dark:border-slate-800">
                                 <div className="w-1 h-1 rounded-full bg-emerald-500 shrink-0" />
-                                <p className="text-[10px] sm:text-[11px] font-bold text-slate-500 uppercase tracking-widest italic truncate">
+                                <p className="text-xs sm:text-sm font-bold text-slate-500 truncate">
                                     {card.subtitle}
                                 </p>
                             </div>

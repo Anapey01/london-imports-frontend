@@ -11,8 +11,8 @@ const PlaceholderView = ({ title, icon }: { title: string; icon: React.ReactNode
                     {icon}
                 </div>
             </div>
-            <h2 className="text-xl font-black uppercase tracking-tight mb-2 text-content-primary italic">{title}</h2>
-            <p className="text-[10px] font-black uppercase tracking-[0.2em] max-w-sm text-content-secondary leading-relaxed">
+            <h2 className="text-xl font-semibold tracking-tight mb-2 text-content-primary">{title}</h2>
+            <p className="text-xs font-semibold max-w-sm text-content-secondary leading-relaxed">
                 This feature is currently under development. We&apos;re working to bring you the best {(title || '').toLowerCase()} experience.
             </p>
         </div>

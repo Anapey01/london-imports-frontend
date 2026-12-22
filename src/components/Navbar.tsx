@@ -101,7 +101,7 @@ export default function Navbar() {
     }, [fetchCart, isAuthenticated]);
 
     // Shell matches for SSR stability
-    const authText = mounted && isAuthenticated ? (user?.first_name || 'Profile') : 'Sign In';
+    const authText = mounted && isAuthenticated ? (user?.first_name || 'Profile') : 'Sign in';
     const authLink = mounted && isAuthenticated ? "/profile" : "/login";
 
     // Determine if mobile search should be shown
@@ -133,10 +133,10 @@ export default function Navbar() {
                                     />
                                 </div>
                                 <div className="flex flex-col leading-none">
-                                    <span className="home-ink text-xl md:text-2xl font-serif font-bold tracking-tighter text-content-primary group-hover:italic transition-all duration-700">
+                                    <span className="home-ink text-xl md:text-2xl font-serif font-bold text-content-primary">
                                         LONDON&apos;S
                                     </span>
-                                    <span className="home-ink text-[8px] md:text-[9px] font-bold tracking-[0.3em] uppercase text-brand-emerald italic">Imports</span>
+                                    <span className="home-ink text-sm font-semibold text-emerald-700 dark:text-emerald-400">Imports</span>
                                 </div>
                             </Link>
 
@@ -146,14 +146,14 @@ export default function Navbar() {
                                         setMobileMenuOpen(true);
                                     });
                                 }}
-                                className="hidden lg:flex items-center gap-3 group uppercase tracking-[0.4em] text-[10px] font-black text-content-secondary hover:text-content-primary transition-all"
+                                className="hidden lg:flex items-center gap-3 group text-xs font-semibold text-content-secondary hover:text-content-primary transition-all"
                             >
                                 <Menu className="w-4 h-4" strokeWidth={1} />
                                 <span>Index</span>
                             </button>
 
                             {/* Catalog Switcher: Preorder Store vs Local Market */}
-                            <div className="hidden xl:flex items-center p-0.5 rounded-full border border-slate-200 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-900/80 text-[10px] font-bold uppercase tracking-wider">
+                            <div className="hidden xl:flex items-center p-0.5 rounded-full border border-slate-200 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-900/80 text-xs font-bold">
                                 <Link
                                     href={process.env.NODE_ENV === 'production' ? siteConfig.baseUrl : '/'}
                                     className={`px-3 py-1 rounded-full transition-all ${
@@ -162,7 +162,7 @@ export default function Navbar() {
                                             : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
                                     }`}
                                 >
-                                    Preorder Store
+                                    Preorder store
                                 </Link>
                                 <Link
                                     href={process.env.NODE_ENV === 'production' ? siteConfig.marketUrl : '/market'}
@@ -172,7 +172,7 @@ export default function Navbar() {
                                             : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
                                     }`}
                                 >
-                                    Local Market
+                                    Local market
                                 </Link>
                             </div>
                         </div>
@@ -210,7 +210,7 @@ export default function Navbar() {
                                         aria-expanded={isDropdownOpen}
                                     >
                                         <span className="truncate max-w-[95px]">
-                                            {selectedCategory ? (categories.find(c => c.slug === selectedCategory)?.name || 'Category') : 'All Categories'}
+                                            {selectedCategory ? (categories.find(c => c.slug === selectedCategory)?.name || 'Category') : 'All categories'}
                                         </span>
                                         <ChevronDown className={`w-3.5 h-3.5 text-content-secondary transition-transform duration-300 ${isDropdownOpen ? 'rotate-180' : 'opacity-60'}`} />
                                     </button>
@@ -239,7 +239,7 @@ export default function Navbar() {
                                                     role="option"
                                                     aria-selected={!selectedCategory}
                                                 >
-                                                    <span>All Categories</span>
+                                                    <span>All categories</span>
                                                     {!selectedCategory && (
                                                         <span className="w-1.5 h-1.5 rounded-full bg-brand-emerald dark:bg-emerald-400" />
                                                     )}
@@ -306,7 +306,7 @@ export default function Navbar() {
                                                                                 handleCategoryChange(child.slug);
                                                                                 setIsDropdownOpen(false);
                                                                             }}
-                                                                            className={`w-full text-left pl-8 pr-5 py-1.5 text-[11px] transition-all duration-150 flex items-center justify-between ${
+                                                                            className={`w-full text-left pl-8 pr-5 py-1.5 text-sm transition-all duration-150 flex items-center justify-between ${
                                                                                 isChildSelected
                                                                                     ? 'text-brand-emerald font-bold'
                                                                                     : 'text-content-secondary hover:text-content-primary hover:bg-slate-50 dark:hover:bg-slate-900/40'
@@ -340,7 +340,7 @@ export default function Navbar() {
                                     />
                                     <button 
                                         type="submit"
-                                        className="bg-slate-950 dark:bg-slate-800 text-white dark:text-white px-8 py-2 rounded-full text-[9px] font-black uppercase tracking-widest hover:bg-slate-800 dark:hover:bg-brand-emerald transition-all active:scale-95 border border-transparent dark:border-slate-700 shrink-0"
+                                        className="bg-slate-950 dark:bg-slate-800 text-white dark:text-white px-8 py-2 rounded-full text-xs font-semibold hover:bg-slate-800 dark:hover:bg-brand-emerald transition-all active:scale-95 border border-transparent dark:border-slate-700 shrink-0"
                                     >
                                         Search
                                     </button>
@@ -351,16 +351,16 @@ export default function Navbar() {
                         {/* Right Group: Personal Actions */}
                         <div className="flex items-center gap-6 md:gap-10 shrink-0">
                             <div className="flex items-center gap-6 md:gap-10">
-                                <Link href={authLink} className="hidden md:flex items-center gap-3 group uppercase tracking-[0.4em] text-[10px] font-black text-content-secondary hover:text-content-primary transition-all">
+                                <Link href={authLink} className="hidden md:flex items-center gap-3 group text-xs font-semibold text-content-secondary hover:text-content-primary transition-all">
                                     <User className="w-4 h-4" strokeWidth={1} />
                                     <span className="hidden xl:block">{authText}</span>
                                 </Link>
 
-                                <Link href="/cart" className="hidden md:flex items-center gap-3 relative group uppercase tracking-[0.4em] text-[10px] font-black text-content-secondary hover:text-content-primary transition-all">
+                                <Link href="/cart" className="hidden md:flex items-center gap-3 relative group text-xs font-semibold text-content-secondary hover:text-content-primary transition-all">
                                     <div className="relative">
                                         <ShoppingBag className="w-4 h-4" strokeWidth={1} />
                                         {mounted && itemCount > 0 && (
-                                            <span className="absolute -top-1 -right-1.5 bg-brand-emerald text-white text-[7px] w-3 h-3 rounded-full flex items-center justify-center font-bold">
+                                            <span className="absolute -top-1 -right-1.5 bg-brand-emerald text-white text-xs w-3 h-3 rounded-full flex items-center justify-center font-bold">
                                                 {itemCount}
                                             </span>
                                         )}
@@ -375,7 +375,7 @@ export default function Navbar() {
                                         });
                                     }}
                                     className="home-ink md:hidden w-10 h-10 flex items-center justify-center text-content-primary"
-                                    aria-label="Open Mobile Menu"
+                                    aria-label="Open mobile menu"
                                 >
                                     <Menu className="w-6 h-6" strokeWidth={1} />
                                 </button>

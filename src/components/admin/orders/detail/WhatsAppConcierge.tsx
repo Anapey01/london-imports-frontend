@@ -146,7 +146,7 @@ London's Imports Team`
     const hasPhone = !!order.phone;
 
     return (
-        <section className={`border ${isDark ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-100 shadow-sm'} relative group`}>
+        <section className={`border ${isDark ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200 shadow-sm'} relative group`}>
             <div className="absolute top-0 left-0 w-1 h-full bg-[#25D366]" />
             
             {/* Clickable Accordion Header */}
@@ -158,16 +158,16 @@ London's Imports Team`
                 <div className="flex items-center gap-3 sm:gap-4 min-w-0">
                     <MessageSquare className="w-5 h-5 opacity-40 text-[#25D366] shrink-0" />
                     <div>
-                        <h2 className="text-[11px] font-black uppercase tracking-[0.4em] opacity-60">WhatsApp Concierge</h2>
+                        <h2 className="text-sm font-semibold opacity-60">WhatsApp Concierge</h2>
                         {!isExpanded && (
-                            <p className="text-[10px] text-slate-500 font-mono mt-0.5 truncate max-w-[180px] sm:max-w-none">
+                            <p className="text-xs text-slate-500 mt-0.5 truncate max-w-[180px] sm:max-w-none">
                                 {order.phone ? `To: ${order.phone}` : 'No phone number'}
                             </p>
                         )}
                     </div>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
-                    <span className="text-[9px] font-bold uppercase tracking-wider text-slate-400 lg:hidden">
+                    <span className="text-xs font-bold text-slate-400 lg:hidden">
                         {isExpanded ? 'Compress' : 'Expand'}
                     </span>
                     <motion.div
@@ -191,14 +191,14 @@ London's Imports Team`
                         <div className="p-4 sm:p-6 md:p-8 space-y-4 sm:space-y-5">
                 {/* Template Selector */}
                 <div className="space-y-2">
-                    <label className="text-[8px] font-black uppercase tracking-widest opacity-30 block ml-1">
+                    <label className="text-xs font-semibold opacity-30 block ml-1">
                         Select Template Type
                     </label>
                     <div className="relative">
                         <select
                             value={selectedTemplateId}
                             onChange={(e) => setSelectedTemplateId(e.target.value)}
-                            className={`w-full p-3 sm:p-4 pr-10 border border-inherit text-[10px] font-bold tracking-wider outline-none transition-all uppercase rounded-none appearance-none cursor-pointer ${
+                            className={`w-full p-3 sm:p-4 pr-10 border border-inherit text-xs font-bold outline-none transition-all rounded-lg appearance-none cursor-pointer ${
                                 isDark 
                                     ? 'bg-slate-950 text-white focus:border-[#25D366]/40' 
                                     : 'bg-slate-50 text-slate-800 focus:border-[#25D366]/30'
@@ -214,7 +214,7 @@ London's Imports Team`
                             <ChevronDownIcon className="w-3.5 h-3.5" />
                         </div>
                     </div>
-                    <p className={`text-[9px] italic pl-1 leading-relaxed ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>
+                    <p className={`text-xs pl-1 leading-relaxed ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>
                         {templates.find(t => t.id === selectedTemplateId)?.description}
                     </p>
                 </div>
@@ -222,12 +222,12 @@ London's Imports Team`
                 {/* Message Customization Area */}
                 <div className="space-y-2">
                     <div className="flex items-center justify-between ml-1">
-                        <label className="text-[8px] font-black uppercase tracking-widest opacity-30">
+                        <label className="text-xs font-semibold opacity-30">
                             Compose Message Content
                         </label>
                         <div className="flex items-center gap-1 opacity-20 hover:opacity-40 transition-opacity cursor-help" title="Double check dynamic fields before dispatching.">
                             <HelpCircle className="w-3 h-3" />
-                            <span className="text-[8px] font-black uppercase tracking-widest">Guide</span>
+                            <span className="text-xs font-semibold">Guide</span>
                         </div>
                     </div>
                     <textarea
@@ -247,13 +247,13 @@ London's Imports Team`
                 {hasPhone ? (
                     <button
                         onClick={handleSend}
-                        className="w-full flex items-center justify-between p-3.5 sm:p-5 md:p-6 bg-[#25D366] hover:bg-[#20ba59] active:scale-[0.98] text-white font-black text-[10px] uppercase tracking-widest hover:brightness-110 transition-all shadow-lg shadow-[#25D366]/10 cursor-pointer"
+                        className="w-full flex items-center justify-between p-3.5 sm:p-5 md:p-6 bg-[#25D366] hover:bg-[#20ba59] active:scale-[0.98] text-white font-semibold text-xs hover:brightness-110 transition-all shadow-lg shadow-[#25D366]/10 cursor-pointer"
                     >
                         WhatsApp Customer
                         <Send className="w-4 h-4" />
                     </button>
                 ) : (
-                    <div className="w-full p-3.5 sm:p-4 border border-rose-500/20 bg-rose-500/5 text-rose-500 text-[9px] font-black uppercase tracking-widest text-center">
+                    <div className="w-full p-3.5 sm:p-4 border border-red-500/20 bg-red-500/5 text-red-500 text-xs font-semibold text-center">
                         Recipient phone number missing
                     </div>
                 )}

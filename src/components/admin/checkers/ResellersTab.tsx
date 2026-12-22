@@ -85,45 +85,45 @@ export default function ResellersTab({
         <div className="space-y-12">
             {/* Telemetry Stat Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <div className="bg-white border border-slate-100 p-8 space-y-2">
-                    <p className="text-[9px] font-black uppercase tracking-[0.4em] text-slate-400">Total Agents</p>
-                    <p className="text-3xl font-serif font-bold text-slate-950 tracking-tight">{agents.length}</p>
-                    <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Active Reseller Partners</p>
+                <div className="bg-white border border-slate-200 p-8 space-y-2">
+                    <p className="text-xs font-semibold text-slate-400">Total Agents</p>
+                    <p className="text-3xl font-bold text-slate-950 tracking-tight">{agents.length}</p>
+                    <p className="text-xs font-bold text-slate-500">Active Reseller Partners</p>
                 </div>
 
-                <div className="bg-white border border-slate-100 p-8 space-y-2">
+                <div className="bg-white border border-slate-200 p-8 space-y-2">
                     <div className="flex items-center justify-between">
-                        <p className="text-[9px] font-black uppercase tracking-[0.4em] text-slate-400">Pending Withdrawals</p>
+                        <p className="text-xs font-semibold text-slate-400">Pending Withdrawals</p>
                         {pendingPayoutsCount > 0 && (
-                            <span className="px-2 py-0.5 rounded-full text-[9px] font-black uppercase bg-[#8B5E3C]/10 text-[#8B5E3C]">
-                                ACTION NEEDED
+                            <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-[#8B5E3C]/10 text-[#8B5E3C]">
+                                Action needed
                             </span>
                         )}
                     </div>
-                    <p className="text-3xl font-serif font-bold text-[#8B5E3C] tracking-tight">
+                    <p className="text-3xl font-bold text-[#8B5E3C] tracking-tight">
                         GH₵ {pendingPayoutsTotalSum.toFixed(2)}
                     </p>
-                    <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">
+                    <p className="text-xs font-bold text-slate-500">
                         {pendingPayoutsCount} {pendingPayoutsCount === 1 ? 'Request' : 'Requests'} Waiting
                     </p>
                 </div>
 
-                <div className="bg-white border border-slate-100 p-8 space-y-2">
-                    <p className="text-[9px] font-black uppercase tracking-[0.4em] text-slate-400">Completed Payouts</p>
-                    <p className="text-3xl font-serif font-bold text-emerald-700 tracking-tight">
+                <div className="bg-white border border-slate-200 p-8 space-y-2">
+                    <p className="text-xs font-semibold text-slate-400">Completed Payouts</p>
+                    <p className="text-3xl font-bold text-emerald-700 tracking-tight">
                         GH₵ {parseFloat(totalCompletedPayoutsVal || '0').toFixed(2)}
                     </p>
-                    <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">
+                    <p className="text-xs font-bold text-slate-500">
                         {completedPayoutsList.length} Disbursed to Date
                     </p>
                 </div>
 
-                <div className="bg-white border border-slate-100 p-8 space-y-2">
-                    <p className="text-[9px] font-black uppercase tracking-[0.4em] text-slate-400">Total Agent Sales</p>
-                    <p className="text-3xl font-serif font-bold text-slate-950 tracking-tight">
+                <div className="bg-white border border-slate-200 p-8 space-y-2">
+                    <p className="text-xs font-semibold text-slate-400">Total Agent Sales</p>
+                    <p className="text-3xl font-bold text-slate-950 tracking-tight">
                         GH₵ {totalSalesVolumeSum.toFixed(2)}
                     </p>
-                    <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">
+                    <p className="text-xs font-bold text-slate-500">
                         {totalUnitsSoldSum} Units Sold Overall
                     </p>
                 </div>
@@ -134,10 +134,10 @@ export default function ResellersTab({
                 <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
                     <button
                         onClick={() => setResellerSubTab('agents')}
-                        className={`px-6 py-2.5 text-[10px] font-black uppercase tracking-[0.2em] transition-all border ${
+                        className={`px-6 py-2.5 text-xs font-semibold transition-all border ${
                             resellerSubTab === 'agents'
                                 ? 'bg-slate-950 text-white border-slate-950'
-                                : 'bg-white text-slate-400 border-slate-100 hover:border-slate-900 hover:text-slate-900'
+                                : 'bg-white text-slate-400 border-slate-200 hover:border-slate-900 hover:text-slate-900'
                         }`}
                     >
                         All Reseller Agents ({agents.length})
@@ -145,10 +145,10 @@ export default function ResellersTab({
 
                     <button
                         onClick={() => setResellerSubTab('pending')}
-                        className={`px-6 py-2.5 text-[10px] font-black uppercase tracking-[0.2em] transition-all border ${
+                        className={`px-6 py-2.5 text-xs font-semibold transition-all border ${
                             resellerSubTab === 'pending'
                                 ? 'bg-slate-950 text-white border-slate-950'
-                                : 'bg-white text-slate-400 border-slate-100 hover:border-slate-900 hover:text-slate-900'
+                                : 'bg-white text-slate-400 border-slate-200 hover:border-slate-900 hover:text-slate-900'
                         }`}
                     >
                         Pending Withdrawals ({pendingPayoutsCount})
@@ -156,10 +156,10 @@ export default function ResellersTab({
 
                     <button
                         onClick={() => setResellerSubTab('history')}
-                        className={`px-6 py-2.5 text-[10px] font-black uppercase tracking-[0.2em] transition-all border ${
+                        className={`px-6 py-2.5 text-xs font-semibold transition-all border ${
                             resellerSubTab === 'history'
                                 ? 'bg-slate-950 text-white border-slate-950'
-                                : 'bg-white text-slate-400 border-slate-100 hover:border-slate-900 hover:text-slate-900'
+                                : 'bg-white text-slate-400 border-slate-200 hover:border-slate-900 hover:text-slate-900'
                         }`}
                     >
                         Payout History ({completedPayoutsList.length})
@@ -174,7 +174,7 @@ export default function ResellersTab({
                             placeholder="SEARCH AGENTS BY NAME, NUMBER..."
                             value={agentSearch}
                             onChange={(e) => setAgentSearch(e.target.value)}
-                            className="w-full pl-12 pr-6 py-3.5 bg-slate-50 border border-slate-100 text-[10px] font-black uppercase tracking-widest outline-none focus:bg-white focus:border-slate-900 transition-all"
+                            className="w-full pl-12 pr-6 py-3.5 bg-slate-50 border border-slate-200 text-xs font-semibold outline-none focus:bg-white focus:border-slate-900 transition-all"
                         />
                     </div>
                 )}
@@ -182,16 +182,16 @@ export default function ResellersTab({
 
             {/* SUBVIEW 1: ALL AGENTS TABLE */}
             {resellerSubTab === 'agents' && (
-                <div className="bg-white border border-slate-100 overflow-hidden">
+                <div className="bg-white border border-slate-200 overflow-hidden">
                     <div className="overflow-x-auto">
                         <table className="w-full border-collapse">
                             <thead>
-                                <tr className="bg-slate-50/50 border-b border-slate-100">
-                                    <th className="px-8 py-6 text-left text-[9px] font-black uppercase tracking-[0.4em] text-slate-400">Reseller Agent</th>
-                                    <th className="px-8 py-6 text-left text-[9px] font-black uppercase tracking-[0.4em] text-slate-400">MoMo Account</th>
-                                    <th className="px-8 py-6 text-left text-[9px] font-black uppercase tracking-[0.4em] text-slate-400">Sales Volume</th>
-                                    <th className="px-8 py-6 text-left text-[9px] font-black uppercase tracking-[0.4em] text-slate-400">Wallet Balance</th>
-                                    <th className="px-8 py-6 text-right text-[9px] font-black uppercase tracking-[0.4em] text-slate-400">Action</th>
+                                <tr className="bg-slate-50/50 border-b border-slate-200">
+                                    <th className="px-8 py-6 text-left text-xs font-semibold text-slate-400">Reseller Agent</th>
+                                    <th className="px-8 py-6 text-left text-xs font-semibold text-slate-400">MoMo Account</th>
+                                    <th className="px-8 py-6 text-left text-xs font-semibold text-slate-400">Sales Volume</th>
+                                    <th className="px-8 py-6 text-left text-xs font-semibold text-slate-400">Wallet Balance</th>
+                                    <th className="px-8 py-6 text-right text-xs font-semibold text-slate-400">Action</th>
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-slate-50">
@@ -202,19 +202,19 @@ export default function ResellersTab({
                                             <div className="space-y-1">
                                                 <div className="flex items-center gap-2">
                                                     <span className="font-bold text-slate-950 text-sm">{agent.store_name}</span>
-                                                    <span className="text-[9px] font-mono text-slate-400">/{agent.slug}</span>
+                                                    <span className="text-xs text-slate-400">/{agent.slug}</span>
                                                 </div>
-                                                <p className="text-[11px] text-slate-500 font-mono">{agent.email}</p>
+                                                <p className="text-sm text-slate-500">{agent.email}</p>
                                             </div>
                                         </td>
 
                                         {/* MoMo Info */}
                                         <td className="px-8 py-6">
                                             <div className="flex items-center gap-3">
-                                                <span className={`px-2.5 py-1 text-[9px] font-black uppercase tracking-wider border rounded-none ${getNetworkBadgeStyle(agent.momo_network)}`}>
+                                                <span className={`px-2.5 py-1 text-xs font-semibold border rounded-lg ${getNetworkBadgeStyle(agent.momo_network)}`}>
                                                     {agent.momo_network}
                                                 </span>
-                                                <span className="font-mono text-xs font-bold text-slate-900 tracking-wider">
+                                                <span className="text-xs font-bold text-slate-900">
                                                     {agent.momo_number}
                                                 </span>
                                                 <button
@@ -237,7 +237,7 @@ export default function ResellersTab({
                                                 <p className="font-bold text-slate-950 text-sm">
                                                     {agent.total_checkers_sold} units sold
                                                 </p>
-                                                <p className="text-[11px] font-mono font-bold text-slate-500">
+                                                <p className="text-sm font-bold text-slate-500">
                                                     GH₵ {parseFloat(agent.total_sales_value || '0').toFixed(2)} sales
                                                 </p>
                                             </div>
@@ -245,7 +245,7 @@ export default function ResellersTab({
 
                                         {/* Wallet Balance */}
                                         <td className="px-8 py-6">
-                                            <span className="text-base font-bold text-emerald-700 font-mono">
+                                            <span className="text-base font-bold text-emerald-700">
                                                 GH₵ {parseFloat(agent.wallet_balance || '0').toFixed(2)}
                                             </span>
                                         </td>
@@ -254,7 +254,7 @@ export default function ResellersTab({
                                         <td className="px-8 py-6 text-right">
                                             <button
                                                 onClick={() => onOpenDirectPay(agent)}
-                                                className="inline-flex items-center gap-2 px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-black uppercase tracking-widest transition-all shadow-sm active:scale-95"
+                                                className="inline-flex items-center gap-2 px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-all shadow-sm active:scale-95"
                                             >
                                                 <CheckCircle className="w-3.5 h-3.5" />
                                                 Payment Made
@@ -269,7 +269,7 @@ export default function ResellersTab({
                     {filteredAgents.length === 0 && (
                         <div className="py-24 text-center">
                             <Users className="w-10 h-10 mx-auto mb-4 text-slate-200" strokeWidth={1} />
-                            <p className="text-[11px] font-black uppercase tracking-[0.4em] text-slate-400">No Reseller Agents Found</p>
+                            <p className="text-sm font-semibold text-slate-400">No Reseller Agents Found</p>
                         </div>
                     )}
                 </div>
@@ -277,40 +277,40 @@ export default function ResellersTab({
 
             {/* SUBVIEW 2: PENDING WITHDRAWALS TABLE */}
             {resellerSubTab === 'pending' && (
-                <div className="bg-white border border-slate-100 overflow-hidden">
+                <div className="bg-white border border-slate-200 overflow-hidden">
                     <div className="overflow-x-auto">
                         <table className="w-full border-collapse">
                             <thead>
-                                <tr className="bg-slate-50/50 border-b border-slate-100">
-                                    <th className="px-8 py-6 text-left text-[9px] font-black uppercase tracking-[0.4em] text-slate-400">Reference</th>
-                                    <th className="px-8 py-6 text-left text-[9px] font-black uppercase tracking-[0.4em] text-slate-400">Agent</th>
-                                    <th className="px-8 py-6 text-left text-[9px] font-black uppercase tracking-[0.4em] text-slate-400">Send To (MoMo)</th>
-                                    <th className="px-8 py-6 text-left text-[9px] font-black uppercase tracking-[0.4em] text-slate-400">Requested Amount</th>
-                                    <th className="px-8 py-6 text-left text-[9px] font-black uppercase tracking-[0.4em] text-slate-400">Total Sales</th>
-                                    <th className="px-8 py-6 text-right text-[9px] font-black uppercase tracking-[0.4em] text-slate-400">Action</th>
+                                <tr className="bg-slate-50/50 border-b border-slate-200">
+                                    <th className="px-8 py-6 text-left text-xs font-semibold text-slate-400">Reference</th>
+                                    <th className="px-8 py-6 text-left text-xs font-semibold text-slate-400">Agent</th>
+                                    <th className="px-8 py-6 text-left text-xs font-semibold text-slate-400">Send To (MoMo)</th>
+                                    <th className="px-8 py-6 text-left text-xs font-semibold text-slate-400">Requested Amount</th>
+                                    <th className="px-8 py-6 text-left text-xs font-semibold text-slate-400">Total Sales</th>
+                                    <th className="px-8 py-6 text-right text-xs font-semibold text-slate-400">Action</th>
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-slate-50">
                                 {pendingPayoutsList.map((payout) => (
                                     <tr key={payout.id} className="hover:bg-slate-50/50 transition-colors">
                                         <td className="px-8 py-6">
-                                            <span className="font-mono text-xs font-bold text-slate-900">{payout.reference}</span>
-                                            <p className="text-[10px] text-slate-400 mt-0.5">
+                                            <span className="text-xs font-bold text-slate-900">{payout.reference}</span>
+                                            <p className="text-xs text-slate-400 mt-0.5">
                                                 {new Date(payout.created_at).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' })}
                                             </p>
                                         </td>
 
                                         <td className="px-8 py-6">
                                             <p className="font-bold text-slate-950 text-sm">{payout.agent.store_name}</p>
-                                            <p className="text-[11px] text-slate-500 font-mono">{payout.agent.email}</p>
+                                            <p className="text-sm text-slate-500">{payout.agent.email}</p>
                                         </td>
 
                                         <td className="px-8 py-6">
                                             <div className="flex items-center gap-3">
-                                                <span className={`px-2.5 py-1 text-[9px] font-black uppercase tracking-wider border ${getNetworkBadgeStyle(payout.momo_network)}`}>
+                                                <span className={`px-2.5 py-1 text-xs font-semibold border ${getNetworkBadgeStyle(payout.momo_network)}`}>
                                                     {payout.momo_network}
                                                 </span>
-                                                <span className="font-mono text-xs font-bold text-slate-900">
+                                                <span className="text-xs font-bold text-slate-900">
                                                     {payout.momo_number}
                                                 </span>
                                                 <button
@@ -327,7 +327,7 @@ export default function ResellersTab({
                                         </td>
 
                                         <td className="px-8 py-6">
-                                            <span className="text-lg font-bold text-emerald-700 font-mono">
+                                            <span className="text-lg font-bold text-emerald-700">
                                                 GH₵ {parseFloat(payout.amount || '0').toFixed(2)}
                                             </span>
                                         </td>
@@ -336,7 +336,7 @@ export default function ResellersTab({
                                             <span className="text-xs font-bold text-slate-700">
                                                 {payout.agent.total_checkers_sold} units sold
                                             </span>
-                                            <p className="text-[11px] font-mono text-slate-500">
+                                            <p className="text-sm text-slate-500">
                                                 GH₵ {parseFloat(payout.agent.total_sales_value || '0').toFixed(2)}
                                             </p>
                                         </td>
@@ -344,7 +344,7 @@ export default function ResellersTab({
                                         <td className="px-8 py-6 text-right">
                                             <button
                                                 onClick={() => onOpenPendingPayout(payout)}
-                                                className="inline-flex items-center gap-2 px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-black uppercase tracking-widest transition-all shadow-sm"
+                                                className="inline-flex items-center gap-2 px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-all shadow-sm"
                                             >
                                                 <CheckCircle className="w-3.5 h-3.5" />
                                                 I Have Paid
@@ -359,8 +359,8 @@ export default function ResellersTab({
                     {pendingPayoutsList.length === 0 && (
                         <div className="py-24 text-center">
                             <CheckCircle2 className="w-10 h-10 mx-auto mb-4 text-emerald-500" strokeWidth={1} />
-                            <p className="text-[11px] font-black uppercase tracking-[0.4em] text-slate-400">All Payout Requests Cleared</p>
-                            <p className="text-[10px] text-slate-400 mt-2 font-bold uppercase tracking-widest">No pending withdrawals at this moment</p>
+                            <p className="text-sm font-semibold text-slate-400">All Payout Requests Cleared</p>
+                            <p className="text-xs text-slate-400 mt-2 font-bold">No pending withdrawals at this moment</p>
                         </div>
                     )}
                 </div>
@@ -368,41 +368,41 @@ export default function ResellersTab({
 
             {/* SUBVIEW 3: PAYOUT HISTORY */}
             {resellerSubTab === 'history' && (
-                <div className="bg-white border border-slate-100 overflow-hidden">
+                <div className="bg-white border border-slate-200 overflow-hidden">
                     <div className="overflow-x-auto">
                         <table className="w-full border-collapse">
                             <thead>
-                                <tr className="bg-slate-50/50 border-b border-slate-100">
-                                    <th className="px-8 py-6 text-left text-[9px] font-black uppercase tracking-[0.4em] text-slate-400">Reference</th>
-                                    <th className="px-8 py-6 text-left text-[9px] font-black uppercase tracking-[0.4em] text-slate-400">Agent</th>
-                                    <th className="px-8 py-6 text-left text-[9px] font-black uppercase tracking-[0.4em] text-slate-400">Paid To</th>
-                                    <th className="px-8 py-6 text-left text-[9px] font-black uppercase tracking-[0.4em] text-slate-400">Amount</th>
-                                    <th className="px-8 py-6 text-left text-[9px] font-black uppercase tracking-[0.4em] text-slate-400">Status</th>
-                                    <th className="px-8 py-6 text-right text-[9px] font-black uppercase tracking-[0.4em] text-slate-400">Date Paid</th>
+                                <tr className="bg-slate-50/50 border-b border-slate-200">
+                                    <th className="px-8 py-6 text-left text-xs font-semibold text-slate-400">Reference</th>
+                                    <th className="px-8 py-6 text-left text-xs font-semibold text-slate-400">Agent</th>
+                                    <th className="px-8 py-6 text-left text-xs font-semibold text-slate-400">Paid To</th>
+                                    <th className="px-8 py-6 text-left text-xs font-semibold text-slate-400">Amount</th>
+                                    <th className="px-8 py-6 text-left text-xs font-semibold text-slate-400">Status</th>
+                                    <th className="px-8 py-6 text-right text-xs font-semibold text-slate-400">Date Paid</th>
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-slate-50">
                                 {completedPayoutsList.map((payout) => (
                                     <tr key={payout.id} className="hover:bg-slate-50/50 transition-colors">
-                                        <td className="px-8 py-6 font-mono text-xs font-bold text-slate-900">
+                                        <td className="px-8 py-6 text-xs font-bold text-slate-900">
                                             {payout.reference}
                                         </td>
                                         <td className="px-8 py-6">
                                             <p className="font-bold text-slate-950 text-sm">{payout.agent.store_name}</p>
-                                            <p className="text-[11px] text-slate-500 font-mono">{payout.agent.email}</p>
+                                            <p className="text-sm text-slate-500">{payout.agent.email}</p>
                                         </td>
-                                        <td className="px-8 py-6 font-mono text-xs text-slate-700">
+                                        <td className="px-8 py-6 text-xs text-slate-700">
                                             {payout.momo_network} • {payout.momo_number}
                                         </td>
-                                        <td className="px-8 py-6 font-mono font-bold text-emerald-700 text-sm">
+                                        <td className="px-8 py-6 font-bold text-emerald-700 text-sm">
                                             GH₵ {parseFloat(payout.amount || '0').toFixed(2)}
                                         </td>
                                         <td className="px-8 py-6">
-                                            <span className="px-2.5 py-1 text-[9px] font-black uppercase tracking-wider bg-emerald-100 text-emerald-800">
-                                                PAID & EMAILED
+                                            <span className="px-2.5 py-1 text-xs font-semibold bg-emerald-100 text-emerald-800">
+                                                Paid & emailed
                                             </span>
                                         </td>
-                                        <td className="px-8 py-6 text-right font-mono text-xs text-slate-500">
+                                        <td className="px-8 py-6 text-right text-xs text-slate-500">
                                             {new Date(payout.updated_at || payout.created_at).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' })}
                                         </td>
                                     </tr>
@@ -414,7 +414,7 @@ export default function ResellersTab({
                     {completedPayoutsList.length === 0 && (
                         <div className="py-24 text-center">
                             <CreditCard className="w-10 h-10 mx-auto mb-4 text-slate-200" strokeWidth={1} />
-                            <p className="text-[11px] font-black uppercase tracking-[0.4em] text-slate-400">No Payout History Yet</p>
+                            <p className="text-sm font-semibold text-slate-400">No Payout History Yet</p>
                         </div>
                     )}
                 </div>

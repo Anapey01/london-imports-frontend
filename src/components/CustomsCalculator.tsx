@@ -58,13 +58,13 @@ export default function CustomsCalculator() {
             <header className="border-b border-slate-900 pb-12 mb-16">
                 <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-10">
                     <div className="max-w-2xl">
-                        <span className="text-[10px] font-black uppercase tracking-[0.5em] text-emerald-700 dark:text-emerald-500 block mb-6 italic">Tax Estimator 2026</span>
-                        <h2 className="text-4xl md:text-7xl font-serif font-bold tracking-tight text-slate-900 leading-[0.85]">
+                        <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-500 block mb-6">Tax estimator 2026</span>
+                        <h2 className="text-3xl md:text-3xl font-bold tracking-tight text-slate-900 leading-tight">
                             Estimated <br />
-                            Import Tax.
+                            Import tax.
                         </h2>
                     </div>
-                    <div className="text-[9px] font-black uppercase tracking-[0.3em] text-slate-300 space-y-1 text-right tabular-nums">
+                    <div className="text-xs font-semibold text-slate-300 space-y-1 text-right tabular-nums">
                         <div>Ref: LI-ACCRA-EST</div>
                         <div>Updated: 2026</div>
                     </div>
@@ -77,37 +77,37 @@ export default function CustomsCalculator() {
                     <div className="space-y-16">
                         {/* 01. FOB */}
                         <div className="group border-b border-slate-200 focus-within:border-slate-900 transition-colors pb-6">
-                            <label className="block text-[9px] font-black tracking-[0.4em] uppercase text-slate-400 mb-8">01. Item Price (GHS)</label>
+                            <label className="block text-xs font-semibold text-slate-400 mb-8">01. Item Price (GHS)</label>
                             <input
                                 type="number"
                                 value={fobValue}
                                 onChange={(e) => setFobValue(e.target.value === '' ? '' : Number(e.target.value))}
                                 placeholder="0.00"
-                                className="w-full bg-transparent text-4xl font-serif text-slate-900 outline-none placeholder:text-slate-100 tabular-nums"
+                                className="w-full bg-transparent text-3xl text-slate-900 outline-none placeholder:text-slate-100 tabular-nums"
                             />
                         </div>
 
                         {/* 02. Freight */}
                         <div className="group border-b border-slate-200 focus-within:border-slate-900 transition-colors pb-6">
-                            <label className="block text-[9px] font-black tracking-[0.4em] uppercase text-slate-400 mb-8">02. Combined Logistics & Insurance (GHS)</label>
+                            <label className="block text-xs font-semibold text-slate-400 mb-8">02. Combined Logistics & Insurance (GHS)</label>
                             <input
                                 type="number"
                                 value={shippingCost}
                                 onChange={(e) => setShippingCost(e.target.value === '' ? '' : Number(e.target.value))}
                                 placeholder="0.00"
-                                className="w-full bg-transparent text-4xl font-serif text-slate-900 outline-none placeholder:text-slate-100 tabular-nums"
+                                className="w-full bg-transparent text-3xl text-slate-900 outline-none placeholder:text-slate-100 tabular-nums"
                             />
                         </div>
 
                         {/* 03. Category */}
                         <div className="group border-b border-slate-200 focus-within:border-slate-900 transition-colors pb-6">
-                             <label className="block text-[9px] font-black tracking-[0.4em] uppercase text-slate-400 mb-8">03. Item Category</label>
+                             <label className="block text-xs font-semibold text-slate-400 mb-8">03. Item Category</label>
                              <div className="relative">
                                 <select
                                     value={category}
                                     title="Classification"
                                     onChange={(e) => setCategory(e.target.value)}
-                                    className="w-full bg-transparent text-[11px] font-black tracking-[0.3em] uppercase text-slate-900 outline-none appearance-none cursor-pointer pr-10"
+                                    className="w-full bg-transparent text-sm font-semibold text-slate-900 outline-none appearance-none cursor-pointer pr-10"
                                 >
                                     {Object.entries(RATES).map(([key, val]) => (
                                         <option key={key} value={key}>{val.name}</option>
@@ -122,7 +122,7 @@ export default function CustomsCalculator() {
                         </div>
                     </div>
 
-                    <p className="text-[10px] leading-relaxed text-slate-300 max-w-sm italic">
+                    <p className="text-xs leading-relaxed text-slate-300 max-w-sm">
                         Calculations derived from the prevailing WTO valuation principles used by the Ghana Revenue Authority (GRA). Projections are indicative.
                     </p>
                 </div>
@@ -130,30 +130,30 @@ export default function CustomsCalculator() {
                 {/* 3. ASSESSMENT (High-Contrast Clean Vertical Summary) */}
                 <div className="lg:col-span-5 flex flex-col">
                     <div className="bg-slate-50 p-10 md:p-12 h-full flex flex-col">
-                        <span className="text-[10px] font-black tracking-[0.4em] uppercase text-slate-300 mb-12 block">Assessment Summary</span>
+                        <span className="text-xs font-semibold text-slate-300 mb-12 block">Assessment summary</span>
                         
                         <div className="flex-1 space-y-8">
                             <div className="flex justify-between items-baseline border-b border-white pb-6">
-                                <span className="text-[10px] font-black tracking-widest uppercase text-slate-400">Total Value</span>
-                                <span className="text-xl font-bold text-slate-900 font-mono tracking-tight tabular-nums">
+                                <span className="text-xs font-semibold text-slate-400">Total value</span>
+                                <span className="text-xl font-bold text-slate-900 tracking-tight tabular-nums">
                                     {results.cif.toLocaleString(undefined, { minimumFractionDigits: 2 })}
                                 </span>
                             </div>
                             <div className="flex justify-between items-baseline border-b border-white pb-6">
-                                <span className="text-[10px] font-black tracking-widest uppercase text-slate-400">Import Duty</span>
-                                <span className="text-xl font-bold text-slate-900 font-mono tracking-tight tabular-nums">
+                                <span className="text-xs font-semibold text-slate-400">Import duty</span>
+                                <span className="text-xl font-bold text-slate-900 tracking-tight tabular-nums">
                                     {results.duty.toLocaleString(undefined, { minimumFractionDigits: 2 })}
                                 </span>
                             </div>
                             <div className="flex justify-between items-baseline border-b border-white pb-6">
-                                <span className="text-[10px] font-black tracking-widest uppercase text-slate-400">VAT Component</span>
-                                <span className="text-xl font-bold text-slate-900 font-mono tracking-tight tabular-nums">
+                                <span className="text-xs font-semibold text-slate-400">VAT Component</span>
+                                <span className="text-xl font-bold text-slate-900 tracking-tight tabular-nums">
                                     {results.vat.toLocaleString(undefined, { minimumFractionDigits: 2 })}
                                 </span>
                             </div>
                             <div className="flex justify-between items-baseline border-b border-white pb-6">
-                                <span className="text-[10px] font-black tracking-widest uppercase text-slate-400">Total Levies</span>
-                                <span className="text-xl font-bold text-slate-900 font-mono tracking-tight tabular-nums">
+                                <span className="text-xs font-semibold text-slate-400">Total levies</span>
+                                <span className="text-xl font-bold text-slate-900 tracking-tight tabular-nums">
                                     {results.levies.toLocaleString(undefined, { minimumFractionDigits: 2 })}
                                 </span>
                             </div>
@@ -161,16 +161,16 @@ export default function CustomsCalculator() {
 
                         <div className="mt-16 pt-12 border-t border-slate-200">
                             <div className="flex flex-col gap-4 mb-16 px-2">
-                                <span className="text-[10px] font-black tracking-widest uppercase text-emerald-700 dark:text-emerald-500 block italic leading-none">Total Estimated Tax</span>
-                                <div className="text-6xl md:text-8xl font-serif font-bold tracking-tighter text-slate-900 leading-[0.8]">
+                                <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-500 block leading-tight">Total estimated tax</span>
+                                <div className="text-3xl md:text-3xl font-bold text-slate-900 leading-tight">
                                     {results.totalTaxes.toLocaleString(undefined, { maximumFractionDigits: 0 })}
-                                    <span className="text-2xl ml-1 font-mono opacity-20">.{(results.totalTaxes % 1).toFixed(2).substring(2)}</span>
+                                    <span className="text-2xl ml-1 opacity-20">.{(results.totalTaxes % 1).toFixed(2).substring(2)}</span>
                                 </div>
                             </div>
 
                             {/* SAVINGS CALLOUT */}
-                            <div className="pt-10 border-t border-slate-100 group/cta">
-                                <h5 className="text-3xl font-serif font-bold italic mb-6 text-slate-900 leading-tight">
+                            <div className="pt-10 border-t border-slate-200 group/cta">
+                                <h5 className="text-3xl font-bold mb-6 text-slate-900 leading-tight">
                                     Why pay individual <br /> 
                                     <span className="text-slate-300">fees?</span>
                                 </h5>
@@ -179,10 +179,10 @@ export default function CustomsCalculator() {
                                 </p>
                                 <button
                                     onClick={() => router.push('/products')}
-                                    className="group/link inline-flex items-center gap-4 text-[10px] font-black uppercase tracking-[0.3em] text-slate-900 border-b border-black pb-2 hover:opacity-60 transition-all"
+                                    className="group/link inline-flex items-center gap-4 text-xs font-semibold text-slate-900 border-b border-black pb-2 hover:opacity-60 transition-all"
                                 >
                                     <Zap className="w-4 h-4 fill-emerald-500 text-emerald-500" />
-                                    Optimize Now
+                                    Optimize now
                                     <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
                                 </button>
                             </div>

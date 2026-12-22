@@ -23,7 +23,7 @@ export default function ThemeToggle({ className = '' }: ThemeToggleProps) {
             {/* Toggle Circle */}
             <div
                 className={`absolute top-1 w-4 h-4 rounded-full transition-all duration-300 flex items-center justify-center ${theme === 'dark'
-                        ? 'left-7 bg-indigo-500'
+                        ? 'left-7 bg-sky-500'
                         : 'left-1 bg-amber-400'
                     }`}
             >

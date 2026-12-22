@@ -52,7 +52,7 @@ export default function BirthdayClubPage() {
     if (isAuthLoading) {
         return (
             <div className="min-h-screen bg-surface flex items-center justify-center">
-                <div className="animate-pulse text-[10px] font-black uppercase tracking-[0.5em] text-content-secondary">
+                <div className="animate-pulse text-xs font-semibold text-content-secondary">
                     Loading London&apos;s Imports...
                 </div>
             </div>
@@ -67,16 +67,16 @@ export default function BirthdayClubPage() {
                 <div className="relative z-10">
                     <div className="flex items-center gap-4 mb-20 opacity-30">
                         <div className="h-px w-8 bg-white" />
-                        <span className="text-[9px] font-black uppercase tracking-[0.4em] text-white">Member Services</span>
+                        <span className="text-xs font-semibold text-white">Member services</span>
                     </div>
                     
-                    <h1 className="text-8xl font-serif font-bold text-white/5 leading-none select-none italic pointer-events-none absolute -left-10 top-20 rotate-90 origin-top-left">
-                        CELEBRATE
+                    <h1 className="text-3xl font-bold text-white/5 leading-tight select-none pointer-events-none absolute -left-10 top-20 rotate-90 origin-top-left">
+                        Celebrate
                     </h1>
                 </div>
 
                 <div className="relative z-10">
-                    <p className="text-sm font-medium text-slate-400 leading-relaxed italic border-l border-brand-emerald pl-8 max-w-xs">
+                    <p className="text-sm font-medium text-slate-400 leading-relaxed border-l border-brand-emerald pl-8 max-w-xs">
                         Personal milestones are the true currency of our community. Share your day, and we&apos;ll handle the rest.
                     </p>
                 </div>
@@ -109,18 +109,18 @@ export default function BirthdayClubPage() {
                             {/* Form Column */}
                             <div>
                                 <header className="mb-10 text-center">
-                                    <h2 className="text-5xl font-serif font-bold text-content-primary mb-4 tracking-tighter leading-none">
-                                        The Birthday Club.
+                                    <h2 className="text-3xl font-bold text-content-primary mb-4 leading-tight">
+                                        The birthday club.
                                     </h2>
-                                    <p className="text-xs font-medium text-content-secondary uppercase tracking-[0.2em] leading-relaxed">
+                                    <p className="text-xs font-medium text-content-secondary leading-relaxed">
                                         Drop your birthday here and we&apos;ll send you something special every year.
                                     </p>
                                 </header>
 
                                 <form onSubmit={handleSubmit} className="space-y-8">
                                     <div className="group">
-                                        <label htmlFor="dob" className="block text-[10px] font-black uppercase tracking-[0.4em] text-content-secondary/80 dark:text-content-secondary/70 mb-4 transition-colors group-focus-within:text-brand-emerald">
-                                            Select Date
+                                        <label htmlFor="dob" className="block text-xs font-semibold text-content-secondary/80 dark:text-content-secondary/70 mb-4 transition-colors group-focus-within:text-brand-emerald">
+                                            Select date
                                         </label>
                                         <div className="relative">
                                             <Calendar className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-content-secondary/60 dark:text-content-secondary/50" />
@@ -130,13 +130,13 @@ export default function BirthdayClubPage() {
                                                 value={dob}
                                                 onChange={(e) => setDob(e.target.value)}
                                                 required
-                                                className="w-full bg-surface-card border border-border-standard py-4 pl-12 pr-4 text-[12px] font-black uppercase tracking-widest institutional-focus rounded-none"
+                                                className="w-full bg-surface-card border border-border-standard py-4 pl-12 pr-4 text-[12px] font-semibold institutional-focus rounded-lg"
                                             />
                                         </div>
                                     </div>
 
                                     {error && (
-                                        <p className="text-[10px] font-black text-rose-500 uppercase tracking-widest animate-in fade-in slide-in-from-top-2">
+                                        <p className="text-xs font-semibold text-red-500 animate-in fade-in slide-in-from-top-2">
                                             {error}
                                         </p>
                                     )}
@@ -144,14 +144,14 @@ export default function BirthdayClubPage() {
                                     <button
                                         type="submit"
                                         disabled={isSubmitting || !dob}
-                                        className="group/btn relative w-full h-16 bg-content-primary text-surface font-black uppercase tracking-[0.5em] text-[11px] flex items-center justify-center gap-4 transition-all hover:scale-[1.01] active:scale-[0.98] disabled:opacity-50"
+                                        className="group/btn relative w-full h-16 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm flex items-center justify-center gap-4 transition-all hover:scale-[1.01] active:scale-[0.98] disabled:opacity-50"
                                     >
                                         {isSubmitting ? 'Joining...' : 'Count me in'}
                                         <ArrowRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-1" />
                                     </button>
                                 </form>
 
-                                <p className="mt-12 text-[9px] font-bold text-content-secondary/70 dark:text-content-secondary/80 dark:text-content-secondary/70 uppercase tracking-[0.2em] leading-relaxed italic">
+                                <p className="mt-12 text-xs font-bold text-content-secondary/70 dark:text-content-secondary/80 dark:text-content-secondary/70 leading-relaxed">
                                     Your info is safe with us. We only use your order history to pick a gift you&apos;ll actually love.
                                 </p>
                             </div>
@@ -161,18 +161,18 @@ export default function BirthdayClubPage() {
                             <div className="w-24 h-24 bg-brand-emerald/10 rounded-full flex items-center justify-center mx-auto mb-10">
                                 <CheckCircle2 className="w-12 h-12 text-brand-emerald" />
                             </div>
-                            <h2 className="text-5xl font-serif font-bold text-content-primary mb-6 tracking-tighter leading-none">
+                            <h2 className="text-3xl font-bold text-content-primary mb-6 leading-tight">
                                 You&apos;re in!
                             </h2>
-                            <p className="text-sm font-medium text-content-secondary uppercase tracking-[0.3em] mb-12">
+                            <p className="text-sm font-medium text-content-secondary mb-12">
                                 We&apos;ll be in touch on your special day.
                             </p>
                             
                             <button
                                 onClick={() => router.push('/')}
-                                className="inline-flex items-center gap-4 text-[11px] font-black text-brand-emerald hover:text-content-primary transition-colors uppercase tracking-[0.4em] border-b border-brand-emerald/30 pb-2"
+                                className="inline-flex items-center gap-4 text-sm font-semibold text-brand-emerald hover:text-content-primary transition-colors border-b border-brand-emerald/30 pb-2"
                             >
-                                Return to Shopping
+                                Return to shopping
                                 <ArrowRight className="w-4 h-4" />
                             </button>
                         </div>

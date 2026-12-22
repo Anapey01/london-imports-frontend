@@ -1,6 +1,6 @@
- /**
+/**
  * London's Imports - Admin Dashboard Sidebar
- * Navigation for admin dashboard
+ * Navigation for admin dashboard, styled like the store's account pages
  */
 'use client';
 
@@ -8,7 +8,6 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import NextImage from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
-import { useTheme } from '@/providers/ThemeProvider';
 import { useAuthStore } from '@/stores/authStore';
 import { authAPI, adminAPI } from '@/lib/api';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -25,12 +24,12 @@ import {
     LogOut,
     Truck,
     X,
-    ShieldCheck,
     LayoutPanelTop,
     Mail,
     ArrowRightLeft,
     Image,
-    Ticket
+    Ticket,
+    ExternalLink,
 } from 'lucide-react';
 
 interface AdminSidebarProps {
@@ -38,12 +37,18 @@ interface AdminSidebarProps {
     onClose?: () => void;
 }
 
+type NavLink = {
+    name: string;
+    href: string;
+    icon: typeof LayoutDashboard;
+    isMissLondon?: boolean;
+    badge?: number;
+};
+
 export default function AdminSidebar({ isOpen = false, onClose }: AdminSidebarProps) {
     const { logout } = useAuthStore();
-    const { theme } = useTheme();
     const pathname = usePathname();
     const router = useRouter();
-    const isDark = theme === 'dark';
 
     const [pendingClaimsCount, setPendingClaimsCount] = useState<number>(0);
 
@@ -56,7 +61,7 @@ export default function AdminSidebar({ isOpen = false, onClose }: AdminSidebarPr
             try {
                 const res = await adminAPI.getUSSDClaims();
                 if (isMounted && res.data?.claims) {
-                    const pending = res.data.claims.filter((c: any) => c.status === 'PENDING_AUDIT');
+                    const pending = res.data.claims.filter((c: { status: string }) => c.status === 'PENDING_AUDIT');
                     setPendingClaimsCount(pending.length);
                 }
             } catch {
@@ -64,7 +69,7 @@ export default function AdminSidebar({ isOpen = false, onClose }: AdminSidebarPr
             }
         };
         checkClaims();
-        // Relax interval from 25s to 3 minutes (180s) to prevent exhausting server & database compute limits
+        // Every 3 minutes, to spare the server
         const interval = setInterval(checkClaims, 180000);
 
         const onVisibilityChange = () => {
@@ -81,29 +86,49 @@ export default function AdminSidebar({ isOpen = false, onClose }: AdminSidebarPr
         };
     }, []);
 
-    const links = [
-        { name: 'DASHBOARD', href: '/dashboard/admin', icon: LayoutDashboard },
-        { name: 'CUSTOMERS', href: '/dashboard/admin/users', icon: Users },
-        { name: 'SELLERS', href: '/dashboard/admin/vendors', icon: Store },
-        { name: 'ORDERS', href: '/dashboard/admin/orders', icon: ShoppingBag },
-        { 
-            name: 'MISS LONDON (AI OPS)', 
-            href: '/dashboard/admin/claims', 
-            icon: ShieldCheck,
-            isMissLondon: true,
-            badge: pendingClaimsCount > 0 ? pendingClaimsCount : undefined
+    const groups: { title: string; links: NavLink[] }[] = [
+        {
+            title: 'Shop',
+            links: [
+                { name: 'Dashboard', href: '/dashboard/admin', icon: LayoutDashboard },
+                { name: 'Orders', href: '/dashboard/admin/orders', icon: ShoppingBag },
+                { name: 'Products', href: '/dashboard/admin/products', icon: Package },
+                { name: 'Customers', href: '/dashboard/admin/users', icon: Users },
+                { name: 'Sellers', href: '/dashboard/admin/vendors', icon: Store },
+            ],
         },
-        { name: 'CHECKERS & AGENTS', href: '/dashboard/admin/checkers', icon: Ticket },
-        { name: 'MONEY TRANSFERS', href: '/dashboard/admin/payments/transfer', icon: ArrowRightLeft },
-        { name: 'DELIVERIES', href: '/dashboard/admin/logistics', icon: Truck },
-        { name: 'PRODUCTS', href: '/dashboard/admin/products', icon: Package },
-        { name: 'BLOG POSTS', href: '/dashboard/admin/blog', icon: FileText },
-        { name: 'SEND MESSAGES', href: '/dashboard/admin/broadcast', icon: Mail },
-        { name: 'SALES REPORTS', href: '/dashboard/admin/analytics', icon: BarChart3 },
-        { name: 'BANNERS', href: '/dashboard/admin/banners', icon: LayoutPanelTop },
-        { name: 'DELIVERY PHOTOS', href: '/dashboard/admin/gallery', icon: Image },
-        { name: 'SETTINGS', href: '/dashboard/admin/settings', icon: Settings },
-        { name: 'HELP & GUIDES', href: '/dashboard/admin/tutorials', icon: PlayCircle },
+        {
+            title: 'Money & delivery',
+            links: [
+                { name: 'Money transfers', href: '/dashboard/admin/payments/transfer', icon: ArrowRightLeft },
+                { name: 'Deliveries', href: '/dashboard/admin/logistics', icon: Truck },
+                { name: 'Checkers & agents', href: '/dashboard/admin/checkers', icon: Ticket },
+                { name: 'Sales reports', href: '/dashboard/admin/analytics', icon: BarChart3 },
+            ],
+        },
+        {
+            title: 'Content',
+            links: [
+                { name: 'Banners', href: '/dashboard/admin/banners', icon: LayoutPanelTop },
+                { name: 'Blog posts', href: '/dashboard/admin/blog', icon: FileText },
+                { name: 'Delivery photos', href: '/dashboard/admin/gallery', icon: Image },
+                { name: 'Send messages', href: '/dashboard/admin/broadcast', icon: Mail },
+            ],
+        },
+        {
+            title: 'Help',
+            links: [
+                {
+                    name: 'Miss London',
+                    href: '/dashboard/admin/claims',
+                    icon: LayoutDashboard,
+                    isMissLondon: true,
+                    badge: pendingClaimsCount > 0 ? pendingClaimsCount : undefined,
+                },
+                { name: 'Settings', href: '/dashboard/admin/settings', icon: Settings },
+                { name: 'Help & guides', href: '/dashboard/admin/tutorials', icon: PlayCircle },
+            ],
+        },
     ];
 
     const handleLogout = async () => {
@@ -125,116 +150,105 @@ export default function AdminSidebar({ isOpen = false, onClose }: AdminSidebarPr
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
-                        className={`fixed inset-0 z-[50] md:hidden backdrop-blur-sm ${isDark ? 'bg-black/80' : 'bg-slate-900/60'}`}
+                        className="fixed inset-0 z-[50] md:hidden bg-slate-900/50"
                         onClick={onClose}
                     />
                 )}
             </AnimatePresence>
 
             <aside
-                className={`w-64 max-w-[85vw] h-[100dvh] border-r flex flex-col fixed left-0 top-0 z-[60] transition-transform duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] ${
+                className={`w-64 max-w-[85vw] h-[100dvh] border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 flex flex-col fixed left-0 top-0 z-[60] transition-transform duration-300 ${
                     isOpen ? 'translate-x-0' : '-translate-x-full'
-                } md:translate-x-0 ${isDark ? 'bg-slate-950 border-slate-800' : 'bg-white border-slate-50'}`}
+                } md:translate-x-0`}
             >
-                {/* 1. BRAND TERMINAL HEADER */}
-                <div className={`px-6 py-6 sm:px-8 sm:py-8 border-b ${isDark ? 'border-slate-800' : 'border-slate-50'}`}>
-                    <div className="flex items-center justify-between mb-6 sm:mb-8">
-                        <div className="flex items-center gap-3">
-                            <div className={`w-8 h-8 rounded-none border flex items-center justify-center ${isDark ? 'border-slate-700 text-white' : 'border-slate-900 text-slate-900'}`}>
-                                <ShieldCheck className={`w-4 h-4 ${isDark ? 'text-white' : 'text-slate-900'}`} strokeWidth={1.5} />
-                            </div>
-                            <span className={`text-[11px] font-black tracking-[0.4em] uppercase ${isDark ? 'text-white' : 'text-slate-900'}`}>Menu</span>
+                {/* Brand */}
+                <div className="px-5 h-16 flex items-center justify-between border-b border-slate-200 dark:border-slate-800 shrink-0">
+                    <Link href="/dashboard/admin" onClick={onClose} className="flex items-center gap-3 min-w-0">
+                        <div className="relative w-9 h-9 border border-slate-900 dark:border-slate-600 overflow-hidden shrink-0">
+                            <NextImage src="/logo.jpg" alt="London's Imports" fill sizes="36px" className="object-cover" />
                         </div>
-                        <button 
-                            onClick={onClose} 
-                            aria-label="Close Navigation Menu"
-                            className="md:hidden p-2 min-w-[44px] min-h-[44px] flex items-center justify-center -mr-2 text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"
-                        >
-                            <X className="w-5 h-5" />
-                        </button>
-                    </div>
-                    
-                    <div className="space-y-1">
-                        <h2 className={`text-xs font-black tracking-widest uppercase ${isDark ? 'text-white' : 'text-slate-900'}`}>Administrator</h2>
-                        <div className="flex items-center gap-2">
-                            <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                            <span className="text-[10px] font-bold text-slate-500 uppercase tracking-tighter">Secure Session</span>
+                        <div className="flex flex-col leading-none min-w-0">
+                            <span className="text-lg font-serif font-bold text-slate-900 dark:text-white">LONDON&apos;S</span>
+                            <span className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Imports admin</span>
                         </div>
-                    </div>
+                    </Link>
+                    <button
+                        onClick={onClose}
+                        aria-label="Close menu"
+                        className="md:hidden p-2 -mr-2 text-slate-500 hover:text-slate-900 dark:hover:text-white"
+                    >
+                        <X className="w-5 h-5" />
+                    </button>
                 </div>
 
-                {/* 2. OPERATIONAL NAVIGATION */}
-                <nav className="flex-1 py-8 px-4 space-y-1 overflow-y-auto custom-scrollbar">
-                    {links.map((link) => {
-                        const isActive = pathname === link.href || (link.href !== '/dashboard/admin' && pathname.startsWith(link.href));
-                        return (
-                            <Link
-                                key={link.name}
-                                href={link.href}
-                                onClick={() => {
-                                    if (onClose) onClose();
-                                    if (link.isMissLondon) {
-                                        window.dispatchEvent(new CustomEvent('open-admin-concierge'));
-                                    }
-                                }}
-                                className={`flex items-center justify-between px-4 py-3 group transition-all duration-300 ${
-                                    isActive
-                                        ? 'bg-slate-900 text-white'
-                                        : 'text-slate-400 hover:text-slate-900 hover:translate-x-1'
-                                }`}
-                            >
-                                <div className="flex items-center gap-4 min-w-0">
-                                    {link.isMissLondon ? (
-                                        <div className="relative w-4 h-4 rounded-full overflow-hidden shrink-0 border border-slate-700 bg-slate-900">
-                                            <NextImage
-                                                src="/logo.jpg"
-                                                alt="Miss London"
-                                                fill
-                                                sizes="16px"
-                                                className="object-cover object-top"
-                                            />
-                                        </div>
-                                    ) : (
-                                        <link.icon className={`w-4 h-4 transition-colors ${
-                                            isActive ? 'text-emerald-400' : 'text-slate-400 group-hover:text-slate-900'
-                                        }`} strokeWidth={isActive ? 2 : 1.5} />
-                                    )}
-                                    <span className="text-[11px] font-black uppercase tracking-[0.2em] truncate">{link.name}</span>
-                                </div>
-                                <div className="flex items-center gap-2 shrink-0">
-                                    {link.badge !== undefined && link.badge > 0 && (
-                                        <span className="px-1.5 py-0.5 text-[9px] font-bold rounded-full bg-rose-500 text-white shadow-xs animate-pulse">
-                                            {link.badge}
+                {/* Navigation */}
+                <nav className="flex-1 py-4 px-3 overflow-y-auto custom-scrollbar">
+                    {groups.map((group) => (
+                        <div key={group.title} className="mb-4">
+                            <p className="px-3 mb-1 text-xs font-semibold text-slate-500 dark:text-slate-400">{group.title}</p>
+                            {group.links.map((link) => {
+                                const isActive =
+                                    pathname === link.href ||
+                                    (link.href !== '/dashboard/admin' && pathname.startsWith(link.href));
+                                return (
+                                    <Link
+                                        key={link.href}
+                                        href={link.href}
+                                        onClick={() => {
+                                            if (onClose) onClose();
+                                            if (link.isMissLondon) {
+                                                window.dispatchEvent(new CustomEvent('open-admin-concierge'));
+                                            }
+                                        }}
+                                        className={`flex items-center justify-between gap-3 px-3 py-2 rounded-lg border-l-4 text-sm transition-colors ${
+                                            isActive
+                                                ? 'border-emerald-700 bg-emerald-50 text-emerald-800 font-semibold dark:bg-emerald-950/40 dark:text-emerald-300'
+                                                : 'border-transparent text-slate-700 hover:bg-slate-50 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-900 dark:hover:text-white'
+                                        }`}
+                                    >
+                                        <span className="flex items-center gap-3 min-w-0">
+                                            {link.isMissLondon ? (
+                                                <span className="relative w-5 h-5 rounded-full overflow-hidden shrink-0 border border-slate-200">
+                                                    <NextImage src="/images/miss-london.png" alt="" fill sizes="20px" className="object-cover object-top" />
+                                                </span>
+                                            ) : (
+                                                <link.icon
+                                                    className={`w-[18px] h-[18px] shrink-0 ${isActive ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-500'}`}
+                                                    strokeWidth={1.75}
+                                                />
+                                            )}
+                                            <span className="truncate">{link.name}</span>
                                         </span>
-                                    )}
-                                    {isActive && (
-                                        <motion.div 
-                                            layoutId="active-indicator"
-                                            className="w-1 h-1 bg-emerald-400"
-                                        />
-                                    )}
-                                </div>
-                            </Link>
-                        );
-                    })}
+                                        {link.badge !== undefined && link.badge > 0 && (
+                                            <span className="min-w-5 px-1.5 py-0.5 text-xs font-semibold text-center rounded-full bg-red-600 text-white">
+                                                {link.badge}
+                                            </span>
+                                        )}
+                                    </Link>
+                                );
+                            })}
+                        </div>
+                    ))}
                 </nav>
 
-                {/* 3. TERMINAL FOOTER */}
-                <div className={`p-6 border-t ${isDark ? 'border-slate-800' : 'border-slate-50'}`}>
+                {/* Footer */}
+                <div className="p-3 border-t border-slate-200 dark:border-slate-800 space-y-1 shrink-0">
+                    <a
+                        href="/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-sky-800 dark:text-sky-400 hover:bg-slate-50 dark:hover:bg-slate-900"
+                    >
+                        <ExternalLink className="w-[18px] h-[18px]" strokeWidth={1.75} />
+                        View the shop
+                    </a>
                     <button
                         onClick={handleLogout}
-                        className="flex items-center justify-between px-4 py-4 w-full transition-all group hover:bg-red-50"
+                        className="flex items-center gap-3 px-3 py-2 w-full rounded-lg text-sm text-slate-700 dark:text-slate-300 hover:bg-red-50 hover:text-red-700 dark:hover:bg-red-950/30"
                     >
-                        <div className="flex items-center gap-4">
-                            <LogOut className="w-4 h-4 text-slate-400 group-hover:text-red-500 transition-colors" strokeWidth={1.5} />
-                            <span className="text-[11px] font-black uppercase tracking-[0.2em] text-slate-500 group-hover:text-red-600 transition-colors">Log Out</span>
-                        </div>
+                        <LogOut className="w-[18px] h-[18px]" strokeWidth={1.75} />
+                        Sign out
                     </button>
-                    
-                    <div className="mt-6 pt-6 border-t border-slate-50 opacity-40">
-                        <p className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-950">London&apos;s Imports Hub</p>
-                        <p className="text-[9px] font-bold text-slate-500 uppercase tracking-widest mt-1">Operational Environment v2.4</p>
-                    </div>
                 </div>
             </aside>
         </>

@@ -33,7 +33,7 @@ export default function TrustStrip() {
     const doubleItems = [...items, ...items];
 
     return (
-        <section className="md:hidden w-full overflow-hidden bg-white dark:bg-slate-950 border-y border-slate-100/80 dark:border-slate-900/80 py-3 relative z-20 select-none opacity-50 hover:opacity-100 transition-opacity duration-300">
+        <section className="md:hidden w-full overflow-hidden bg-white dark:bg-slate-950 border-y border-slate-200/80 dark:border-slate-900/80 py-3 relative z-20 select-none opacity-50 hover:opacity-100 transition-opacity duration-300">
 
             <div className="w-full overflow-hidden relative">
                 {/* Faded edges overlay for premium depth */}
@@ -46,14 +46,14 @@ export default function TrustStrip() {
                         const Icon = item.icon;
                         return (
                             <div key={index} className="flex items-center gap-3 shrink-0">
-                                <div className="w-5 h-5 rounded-full bg-slate-50 dark:bg-slate-900 flex items-center justify-center shrink-0 border border-slate-100 dark:border-slate-800">
+                                <div className="w-5 h-5 rounded-full bg-slate-50 dark:bg-slate-900 flex items-center justify-center shrink-0 border border-slate-200 dark:border-slate-800">
                                     <Icon className="w-3 h-3 text-slate-400 dark:text-slate-500" strokeWidth={2.5} />
                                 </div>
                                 <div className="flex items-center gap-1.5 whitespace-nowrap">
-                                    <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+                                    <span className="text-sm font-bold text-slate-600 dark:text-slate-400">
                                         {item.title}
                                     </span>
-                                    <span className="text-[10px] text-slate-400 dark:text-slate-500 font-normal">
+                                    <span className="text-xs text-slate-400 dark:text-slate-500 font-normal">
                                         ({item.description})
                                     </span>
                                 </div>

@@ -36,11 +36,11 @@ export default function StoreSettingsTab({
   return (
     <div className="space-y-6 max-w-xl">
       <div className="space-y-2">
-        <h3 className="font-serif text-lg font-bold text-content-primary">
-          Store & Account Settings
+        <h3 className="text-lg font-bold text-content-primary">
+          Store & account settings
         </h3>
         <p className="text-content-secondary text-xs leading-relaxed font-normal">
-          Update your public shop name, custom storefront link URL, and Mobile Money payout account.
+          Update your public shop name, custom storefront link URL, and mobile money payout account.
         </p>
       </div>
 
@@ -56,9 +56,9 @@ export default function StoreSettingsTab({
             value={storeNameInput}
             onChange={(e) => setStoreNameInput(e.target.value)}
             placeholder="e.g. ERICHECK GH"
-            className="w-full bg-surface border border-slate-200 rounded-none px-3 py-2 text-sm font-semibold focus:outline-none"
+            className="w-full bg-surface border border-slate-200 rounded-lg px-3 py-2 text-sm font-semibold focus:outline-none"
           />
-          <p className="text-[11px] text-content-secondary">
+          <p className="text-sm text-content-secondary">
             Displayed on your public storefront header, browser title, and customer receipts.
           </p>
         </div>
@@ -69,7 +69,7 @@ export default function StoreSettingsTab({
             Storefront Web Address (Slug) <span className="text-red-500">*</span>
           </label>
           <div className="flex items-center">
-            <span className="bg-slate-200 border border-r-0 border-slate-200 px-3 py-2 text-xs font-mono text-content-secondary select-none">
+            <span className="bg-slate-200 border border-r-0 border-slate-200 px-3 py-2 text-xs text-content-secondary select-none">
               /checker/s/
             </span>
             <input
@@ -78,10 +78,10 @@ export default function StoreSettingsTab({
               value={slugInput}
               onChange={(e) => setSlugInput(e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, '-'))}
               placeholder="ericheck-gh"
-              className="flex-grow bg-surface border border-slate-200 rounded-none px-3 py-2 text-sm font-mono font-semibold focus:outline-none"
+              className="flex-grow bg-surface border border-slate-200 rounded-lg px-3 py-2 text-sm font-semibold focus:outline-none"
             />
           </div>
-          <p className="text-[11px] text-content-secondary">
+          <p className="text-sm text-content-secondary">
             Lowercase letters, numbers, and hyphens only. Changing this changes your shareable link.
           </p>
         </div>
@@ -89,10 +89,10 @@ export default function StoreSettingsTab({
         {/* Mobile Money Details */}
         <div className="border border-border-standard p-4 space-y-4 bg-slate-50">
           <div>
-            <h4 className="text-xs font-bold text-content-primary uppercase tracking-wider mb-1">
-              Mobile Money Payout Account
+            <h4 className="text-xs font-bold text-content-primary mb-1">
+              Mobile money payout account
             </h4>
-            <p className="text-[11px] text-content-secondary">
+            <p className="text-sm text-content-secondary">
               The MoMo account where your withdrawal earnings will be disbursed.
             </p>
           </div>
@@ -100,14 +100,14 @@ export default function StoreSettingsTab({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-bold text-content-primary mb-1">
-                Network Provider <span className="text-red-500">*</span>
+                Network provider <span className="text-red-500">*</span>
               </label>
               <select
                 value={momoNetworkInput}
                 onChange={(e) => setMomoNetworkInput(e.target.value)}
-                className="w-full bg-surface border border-slate-200 rounded-none px-3 py-2 text-sm font-semibold focus:outline-none"
+                className="w-full bg-surface border border-slate-200 rounded-lg px-3 py-2 text-sm font-semibold focus:outline-none"
               >
-                <option value="MTN">MTN Mobile Money</option>
+                <option value="MTN">MTN mobile money</option>
                 <option value="Telecel">Telecel Cash (Vodafone)</option>
                 <option value="AT">AT Money (AirtelTigo)</option>
               </select>
@@ -115,7 +115,7 @@ export default function StoreSettingsTab({
 
             <div>
               <label className="block text-xs font-bold text-content-primary mb-1">
-                MoMo Number <span className="text-red-500">*</span>
+                MoMo number <span className="text-red-500">*</span>
               </label>
               <input
                 type="tel"
@@ -123,7 +123,7 @@ export default function StoreSettingsTab({
                 value={momoNumberInput}
                 onChange={(e) => setMomoNumberInput(e.target.value)}
                 placeholder="024XXXXXXX"
-                className="w-full bg-surface border border-slate-200 rounded-none px-3 py-2 text-sm font-semibold focus:outline-none"
+                className="w-full bg-surface border border-slate-200 rounded-lg px-3 py-2 text-sm font-semibold focus:outline-none"
               />
             </div>
           </div>
@@ -133,26 +133,26 @@ export default function StoreSettingsTab({
         <div className="border border-border-standard p-4 bg-slate-50 flex justify-between items-center">
           <div>
             <span className="block text-xs font-bold text-content-primary">
-              Account Email Address
+              Account email address
             </span>
-            <span className="text-[11px] text-content-secondary">
+            <span className="text-sm text-content-secondary">
               Used for account login and withdrawal notifications
             </span>
           </div>
-          <span className="font-mono text-xs text-content-secondary font-bold">
+          <span className="text-xs text-content-secondary font-bold">
             {agentEmail || '—'}
           </span>
         </div>
 
         {/* Feedback Messages */}
         {settingsSuccess && (
-          <div className="p-3 bg-brand-emerald/10 border border-brand-emerald/20 text-brand-emerald font-bold rounded-none text-xs uppercase tracking-wide">
+          <div className="p-3 bg-brand-emerald/10 border border-brand-emerald/20 text-brand-emerald font-bold rounded-lg text-xs tracking-wide">
             Store settings updated successfully!
           </div>
         )}
 
         {settingsError && (
-          <div className="p-3 bg-red-50 border border-red-200 text-red-600 font-bold rounded-none text-xs">
+          <div className="p-3 bg-red-50 border border-red-200 text-red-600 font-bold rounded-lg text-xs">
             {settingsError}
           </div>
         )}
@@ -161,9 +161,9 @@ export default function StoreSettingsTab({
         <button
           type="submit"
           disabled={settingsLoading}
-          className="w-full bg-content-primary text-surface py-3 px-6 rounded-none font-bold text-xs uppercase tracking-widest hover:bg-brand-emerald transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+          className="w-full bg-emerald-700 hover:bg-emerald-800 text-white py-3 px-6 rounded-full font-semibold text-sm transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
         >
-          {settingsLoading ? 'Saving Changes...' : 'Save Settings'}
+          {settingsLoading ? 'Saving changes...' : 'Save settings'}
         </button>
       </form>
     </div>

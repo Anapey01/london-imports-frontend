@@ -6,16 +6,16 @@
 
 import { Suspense, useState, useEffect } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { useTheme } from '@/providers/ThemeProvider';
 import { authAPI } from '@/lib/api';
 import Link from 'next/link';
 import { useToast } from '@/components/Toast';
+import { Check } from 'lucide-react';
+import AdminAuthShell from '@/components/admin/AdminAuthShell';
+import { fieldClass, labelClass, primaryButton } from '@/components/checkout/CheckoutStep';
 
 function ResetPasswordForm() {
     const { showToast } = useToast();
-    const { theme } = useTheme();
     const searchParams = useSearchParams();
-    const isDark = theme === 'dark';
 
     const uid = searchParams.get('uid');
     const token = searchParams.get('token');
@@ -71,21 +71,15 @@ function ResetPasswordForm() {
 
     if (success) {
         return (
-            <div className="text-center">
-                <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-green-500/10 flex items-center justify-center">
-                    <svg className="w-8 h-8 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                    </svg>
+            <div>
+                <div className="w-12 h-12 mb-4 rounded-full bg-emerald-50 dark:bg-emerald-950/40 flex items-center justify-center">
+                    <Check className="w-6 h-6 text-emerald-700" />
                 </div>
-                <h2 className={`text-xl font-bold mb-2 ${isDark ? 'text-white' : 'text-gray-900'}`}>Success!</h2>
-                <p className={`mb-6 ${isDark ? 'text-slate-300' : 'text-gray-700'}`}>
-                    Your password has been reset successfully. You can now login with your new password.
+                <p className="text-sm text-slate-700 dark:text-slate-300">
+                    Your password has been changed. You can now sign in with your new password.
                 </p>
-                <Link
-                    href="/admin/login"
-                    className="inline-block px-6 py-2.5 rounded-lg bg-green-500 text-white font-medium hover:bg-green-600 transition-colors"
-                >
-                    Return to Login
+                <Link href="/admin/login" className={`${primaryButton} w-full mt-6 inline-flex items-center justify-center`}>
+                    Go to sign in
                 </Link>
             </div>
         );
@@ -94,82 +88,64 @@ function ResetPasswordForm() {
     return (
         <form onSubmit={handleSubmit} className="space-y-4">
             {error && (
-                <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/20 text-sm text-red-500">
+                <div role="alert" className="p-3 rounded-lg bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900/50 text-sm text-red-700 dark:text-red-300">
                     {error}
                 </div>
             )}
 
             <div>
-                <label className={`block text-sm font-medium mb-1.5 ${isDark ? 'text-slate-300' : 'text-gray-700'}`}>
-                    New Password
-                </label>
+                <label htmlFor="new-password" className={labelClass}>New password</label>
                 <input
+                    id="new-password"
                     type="password"
                     value={formData.new_password}
                     onChange={(e) => setFormData({ ...formData, new_password: e.target.value })}
                     required
                     minLength={8}
-                    className={`w-full px-4 py-2.5 rounded-xl border text-sm transition-colors ${isDark
-                        ? 'bg-slate-900 border-slate-700 text-white placeholder:text-slate-500 focus:border-pink-500'
-                        : 'bg-gray-50 border-gray-200 text-gray-900 placeholder:text-gray-400 focus:border-pink-500'
-                        } focus:outline-none focus:ring-2 focus:ring-pink-500/20`}
-                    placeholder="Enter new password"
+                    autoComplete="new-password"
+                    className={fieldClass}
                 />
+                <p className="mt-1 text-xs text-slate-500">At least 8 characters</p>
             </div>
 
             <div>
-                <label className={`block text-sm font-medium mb-1.5 ${isDark ? 'text-slate-300' : 'text-gray-700'}`}>
-                    Confirm Password
-                </label>
+                <label htmlFor="confirm-password" className={labelClass}>Type it again</label>
                 <input
+                    id="confirm-password"
                     type="password"
                     value={formData.confirm_password}
                     onChange={(e) => setFormData({ ...formData, confirm_password: e.target.value })}
                     required
                     minLength={8}
-                    className={`w-full px-4 py-2.5 rounded-xl border text-sm transition-colors ${isDark
-                        ? 'bg-slate-900 border-slate-700 text-white placeholder:text-slate-500 focus:border-pink-500'
-                        : 'bg-gray-50 border-gray-200 text-gray-900 placeholder:text-gray-400 focus:border-pink-500'
-                        } focus:outline-none focus:ring-2 focus:ring-pink-500/20`}
-                    placeholder="Confirm new password"
+                    autoComplete="new-password"
+                    className={fieldClass}
                 />
             </div>
 
             <button
                 type="submit"
                 disabled={loading || !!error} // Disable if error (like missing token)
-                className="w-full mt-4 py-3 rounded-xl bg-gradient-to-r from-pink-500 to-rose-500 text-white font-semibold shadow-lg shadow-pink-500/25 hover:shadow-pink-500/40 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                className={`${primaryButton} w-full`}
             >
-                {loading ? 'Resetting...' : 'Set New Password'}
+                {loading ? 'Saving…' : 'Save new password'}
             </button>
         </form>
     );
 }
 
 export default function ResetPasswordPage() {
-    const { theme } = useTheme();
-    const isDark = theme === 'dark';
-
     return (
-        <div
-            className={`min-h-screen flex items-center justify-center px-4 ${isDark ? 'bg-slate-900' : 'bg-slate-50'}`}
+        <AdminAuthShell
+            title="Set a new password"
+            footer={
+                <Link href="/admin/login" className="text-sky-800 dark:text-sky-400 hover:underline">
+                    ‹ Back to sign in
+                </Link>
+            }
         >
-            <div className={`w-full max-w-md`}>
-                <div className="text-center mb-8">
-                    <h1 className={`text-2xl font-bold ${isDark ? 'text-white' : 'text-gray-900'}`}>
-                        Set New Password
-                    </h1>
-                    <p className={`text-sm mt-1 ${isDark ? 'text-slate-400' : 'text-gray-500'}`}>
-                        Enter your new password below
-                    </p>
-                </div>
-
-                <div className={`rounded-2xl border p-8 ${isDark ? 'bg-slate-800/50 border-slate-700' : 'bg-white border-gray-100'} shadow-xl`}>
-                    <Suspense fallback={<div className="text-center">Loading...</div>}>
-                        <ResetPasswordForm />
-                    </Suspense>
-                </div>
-            </div>
-        </div>
+            <Suspense fallback={<p className="text-sm text-slate-500">Loading…</p>}>
+                <ResetPasswordForm />
+            </Suspense>
+        </AdminAuthShell>
     );
 }

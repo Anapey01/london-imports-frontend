@@ -20,11 +20,10 @@ export default function PricingPage() {
                     <div className="mb-16">
                         <div className="flex items-center gap-4 mb-8">
                             <div className="h-px w-12 bg-slate-900 dark:bg-white" />
-                            <span className="text-[10px] font-black uppercase tracking-[0.4em] text-slate-400 dark:text-slate-500">Policies / 05</span>
+                            <span className="text-xs font-semibold text-slate-400 dark:text-slate-500">Policies / 05</span>
                         </div>
-                        <h1 className="text-6xl md:text-8xl font-serif font-bold leading-[0.85] tracking-tighter text-slate-900 dark:text-white mb-8">
-                            Pricing <br />
-                            <span className="italic font-light text-slate-200 dark:text-slate-800 uppercase tracking-widest text-[0.4em] block mt-4">Clear & Honest Prices.</span>
+                        <h1 className="text-3xl md:text-3xl font-bold leading-tight text-slate-900 dark:text-white mb-8">
+                            Clear &amp; honest pricing
                         </h1>
                     </div>
                     <div className="max-w-3xl">
@@ -39,16 +38,16 @@ export default function PricingPage() {
             <section className="py-24 border-b border-slate-50 dark:border-slate-900 bg-slate-50/20 dark:bg-slate-900/10">
                 <div className="max-w-7xl mx-auto px-6">
                     <header className="mb-16">
-                        <span className="text-[9px] font-black uppercase tracking-[0.5em] text-slate-400 dark:text-slate-500 mb-4 block">Cost Breakdown</span>
-                        <h2 className="text-4xl md:text-5xl font-serif font-bold text-slate-900 dark:text-white leading-none tracking-tighter italic">What You Pay For</h2>
+                        <span className="text-xs font-semibold text-slate-400 dark:text-slate-500 mb-4 block">Cost breakdown</span>
+                        <h2 className="text-3xl md:text-3xl font-bold text-slate-900 dark:text-white leading-tight">What you pay for</h2>
                     </header>
 
                     <div className="grid md:grid-cols-2 gap-px bg-slate-200 dark:bg-slate-800 border border-slate-200 dark:bg-slate-800">
                         {/* Cost Item 1: Product Cost */}
                         <div className="bg-white dark:bg-slate-950 p-12 md:p-16 flex flex-col justify-between">
                             <div>
-                                <span className="text-[9px] font-black uppercase tracking-[0.4em] text-slate-400 block mb-6">Component 01</span>
-                                <h3 className="text-2xl font-serif font-bold text-slate-900 dark:text-white mb-4 italic">Product Cost</h3>
+                                <span className="text-xs font-semibold text-slate-400 block mb-6">Component 01</span>
+                                <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">Product cost</h3>
                                 <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
                                     This represents the direct cost charged by the supplier or manufacturer in China. It includes the product price only, unless explicitly stated otherwise on your invoice.
                                 </p>
@@ -58,8 +57,8 @@ export default function PricingPage() {
                         {/* Cost Item 2: Service & Sourcing Fee */}
                         <div className="bg-white dark:bg-slate-950 p-12 md:p-16 flex flex-col justify-between border-l border-slate-200 dark:border-slate-800">
                             <div>
-                                <span className="text-[9px] font-black uppercase tracking-[0.4em] text-slate-400 block mb-6">Component 02</span>
-                                <h3 className="text-2xl font-serif font-bold text-slate-900 dark:text-white mb-4 italic">Service & Sourcing Fee</h3>
+                                <span className="text-xs font-semibold text-slate-400 block mb-6">Component 02</span>
+                                <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">Service & sourcing fee</h3>
                                 <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
                                     Covers professional services including supplier verification, order placement, secure payment processing, customer support, and local order coordination across Guangzhou and Accra.
                                 </p>
@@ -69,8 +68,8 @@ export default function PricingPage() {
                         {/* Cost Item 3: Shipping & Freight Fee */}
                         <div className="bg-white dark:bg-slate-950 p-12 md:p-16 flex flex-col justify-between border-t border-slate-200 dark:border-slate-800">
                             <div>
-                                <span className="text-[9px] font-black uppercase tracking-[0.4em] text-slate-400 block mb-6">Component 03</span>
-                                <h3 className="text-2xl font-serif font-bold text-slate-900 dark:text-white mb-4 italic">International Shipping Fee</h3>
+                                <span className="text-xs font-semibold text-slate-400 block mb-6">Component 03</span>
+                                <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">International shipping fee</h3>
                                 <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
                                     Covers transportation charges from China to Ghana. This cost is calculated strictly based on the actual physical shipment characteristics (weight, dimensions, and cargo type).
                                 </p>
@@ -80,8 +79,8 @@ export default function PricingPage() {
                         {/* Cost Item 4: Customs & Port Clearance */}
                         <div className="bg-white dark:bg-slate-950 p-12 md:p-16 flex flex-col justify-between border-l border-t border-slate-200 dark:border-slate-800">
                             <div>
-                                <span className="text-[9px] font-black uppercase tracking-[0.4em] text-slate-400 block mb-6">Component 04</span>
-                                <h3 className="text-2xl font-serif font-bold text-slate-900 dark:text-white mb-4 italic">Customs & Port Clearance</h3>
+                                <span className="text-xs font-semibold text-slate-400 block mb-6">Component 04</span>
+                                <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">Customs & port clearance</h3>
                                 <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
                                     Covers import-related charges, customs processing, port handling, and clearing agent brokerage expenses where applicable. Flat rates are utilized to prevent extra clearing fees at collection.
                                 </p>
@@ -94,10 +93,10 @@ export default function PricingPage() {
             {/* 3. Explanation of Guangzhou Warehouse Calculation */}
             <section className="py-24 border-b border-slate-50 dark:border-slate-900">
                 <div className="max-w-7xl mx-auto px-6">
-                    <div className="p-8 border border-slate-100 dark:border-slate-900 bg-white dark:bg-slate-950/50 flex gap-6">
+                    <div className="p-8 border border-slate-200 dark:border-slate-900 bg-white dark:bg-slate-950/50 flex gap-6">
                         <Info className="w-8 h-8 text-slate-900 dark:text-white flex-shrink-0 mt-0.5" strokeWidth={1.5} />
                         <div>
-                            <h4 className="text-xl font-serif font-bold text-slate-900 dark:text-white mb-2 italic">How Sourcing Costs are Finalized</h4>
+                            <h4 className="text-xl font-bold text-slate-900 dark:text-white mb-2">How sourcing costs are finalized</h4>
                             <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
                                 Shipping and clearance charges are estimated before purchase and finalized after the goods arrive at our Guangzhou warehouse, where the actual weight, dimensions, packaging requirements, and shipment method can be confirmed.
                             </p>
@@ -117,7 +116,7 @@ export default function PricingPage() {
                         <div className="space-y-6">
                             <div className="flex items-center gap-4 mb-4">
                                 <ShieldCheck className="w-6 h-6 text-slate-900 dark:text-white" strokeWidth={1.5} />
-                                <h3 className="text-2xl font-serif font-bold italic text-slate-900 dark:text-white">Transaction Security</h3>
+                                <h3 className="text-2xl font-bold text-slate-900 dark:text-white">Transaction security</h3>
                             </div>
                             <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
                                 All online transactions are securely routed through our integrated payment partner Hubtel, utilizing bank-grade encryption and supporting MTN MoMo, Telecel Cash, AT Money, and Visa/Mastercard payments. London&apos;s Imports does not store your card details.
@@ -128,7 +127,7 @@ export default function PricingPage() {
                         <div className="space-y-6">
                             <div className="flex items-center gap-4 mb-4">
                                 <Coins className="w-6 h-6 text-slate-900 dark:text-white" strokeWidth={1.5} />
-                                <h3 className="text-2xl font-serif font-bold italic text-slate-900 dark:text-white">Flat-Rate Guarantee</h3>
+                                <h3 className="text-2xl font-bold text-slate-900 dark:text-white">Flat-rate guarantee</h3>
                             </div>
                             <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
                                 Once your final invoice (which includes the product cost, sourcing fee, shipping, and port clearance) is generated and paid, **no additional charges will be added at pickup**. You will never be asked to pay unexpected port levies or local handling markups.
@@ -137,7 +136,7 @@ export default function PricingPage() {
                     </div>
                     
                     {/* Legal illustration disclaimer */}
-                    <div className="mt-12 text-[10px] text-slate-400 dark:text-slate-600 font-medium italic border-t border-slate-200 dark:border-slate-800 pt-8">
+                    <div className="mt-12 text-xs text-slate-400 dark:text-slate-600 font-medium border-t border-slate-200 dark:border-slate-800 pt-8">
                         * Pricing examples are provided for illustration purposes only and may vary depending on supplier pricing, product specifications, shipment size, customs requirements, and exchange rate fluctuations.
                     </div>
                 </div>
@@ -147,16 +146,16 @@ export default function PricingPage() {
             <section className="py-24 bg-slate-900 text-white">
                 <div className="max-w-7xl mx-auto px-6 text-center">
                     <HelpCircle className="w-12 h-12 text-emerald-500 mx-auto mb-8" strokeWidth={1} />
-                    <h2 className="text-4xl md:text-5xl font-serif font-bold italic text-white tracking-tighter mb-6">Have Pricing Questions?</h2>
+                    <h2 className="text-3xl md:text-3xl font-bold text-white mb-6">Have pricing questions?</h2>
                     <p className="text-xs text-slate-400 font-medium leading-relaxed max-w-md mx-auto mb-8">
                         Our customer support team is ready to help you with bulk orders, shipping estimates, and product costs.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                        <Link href="/customs-estimator" className="inline-block px-8 py-3 border border-white text-white uppercase tracking-widest text-[10px] font-black hover:bg-white hover:text-slate-900 transition-colors">
-                            Use Duty Estimator
+                        <Link href="/customs-estimator" className="inline-block px-8 py-3 border border-white text-white text-xs font-semibold hover:bg-white hover:text-slate-900 transition-colors">
+                            Use duty estimator
                         </Link>
-                        <a href="https://wa.me/233541096372" target="_blank" rel="noopener" className="inline-block px-8 py-3 bg-emerald-500 text-slate-950 uppercase tracking-widest text-[10px] font-black hover:bg-emerald-700 transition-colors">
-                            Sourcing Concierge
+                        <a href="https://wa.me/233541096372" target="_blank" rel="noopener" className="inline-block px-8 py-3 bg-emerald-500 text-slate-950 text-xs font-semibold hover:bg-emerald-700 transition-colors">
+                            Sourcing concierge
                         </a>
                     </div>
                 </div>

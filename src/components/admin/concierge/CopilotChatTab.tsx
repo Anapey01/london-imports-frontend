@@ -71,7 +71,7 @@ function renderStyledTokens(str: string) {
         }
         if (part.startsWith('*') && part.endsWith('*')) {
             return (
-                <em key={i} className="italic text-slate-600 dark:text-slate-300">
+                <em key={i} className="text-slate-600 dark:text-slate-300">
                     {part.slice(1, -1)}
                 </em>
             );
@@ -468,12 +468,12 @@ export default function CopilotChatTab({ orders, pendingClaimsCount, onSwitchTab
             {/* Live Operational KPI Ticker & Reset Header */}
             <div className="pb-2.5 space-y-2 border-b border-slate-200 dark:border-slate-800">
                 <div className="flex items-center justify-between">
-                    <span className="text-[10px] uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400">
+                    <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                         Live Operations Snapshot
                     </span>
                     <button
                         onClick={handleResetSession}
-                        className="inline-flex items-center gap-1 text-[11px] text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"
+                        className="inline-flex items-center gap-1 text-sm text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"
                         title="Reset conversation session"
                     >
                         <RotateCcw className="w-3 h-3" />
@@ -489,12 +489,12 @@ export default function CopilotChatTab({ orders, pendingClaimsCount, onSwitchTab
                     >
                         <div className="flex items-center gap-1 text-slate-500 dark:text-slate-400 mb-0.5">
                             <CreditCard className="w-3 h-3" />
-                            <span className="text-[10px] uppercase tracking-wide">Receivables</span>
+                            <span className="text-xs tracking-wide">Receivables</span>
                         </div>
                         <div className="text-xs font-semibold text-slate-900 dark:text-white truncate">
                             GH₵ {totalOutstanding.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}
                         </div>
-                        <div className="text-[10px] text-slate-500 dark:text-slate-400">
+                        <div className="text-xs text-slate-500 dark:text-slate-400">
                             {allDebtors.length} debtor{allDebtors.length === 1 ? '' : 's'}
                         </div>
                     </button>
@@ -506,12 +506,12 @@ export default function CopilotChatTab({ orders, pendingClaimsCount, onSwitchTab
                     >
                         <div className="flex items-center gap-1 text-slate-500 dark:text-slate-400 mb-0.5">
                             <Package className="w-3 h-3" />
-                            <span className="text-[10px] uppercase tracking-wide">Sourcing</span>
+                            <span className="text-xs tracking-wide">Sourcing</span>
                         </div>
                         <div className="text-xs font-semibold text-slate-900 dark:text-white truncate">
                             {totalUnits} units
                         </div>
-                        <div className="text-[10px] text-slate-500 dark:text-slate-400">
+                        <div className="text-xs text-slate-500 dark:text-slate-400">
                             {sourcingItems.length} product{sourcingItems.length === 1 ? '' : 's'}
                         </div>
                     </button>
@@ -523,12 +523,12 @@ export default function CopilotChatTab({ orders, pendingClaimsCount, onSwitchTab
                     >
                         <div className="flex items-center gap-1 text-slate-500 dark:text-slate-400 mb-0.5">
                             <ShieldCheck className="w-3 h-3" />
-                            <span className="text-[10px] uppercase tracking-wide">Claims</span>
+                            <span className="text-xs tracking-wide">Claims</span>
                         </div>
                         <div className="text-xs font-semibold text-slate-900 dark:text-white truncate">
                             {pendingClaimsCount} pending
                         </div>
-                        <div className="text-[10px] text-slate-500 dark:text-slate-400">
+                        <div className="text-xs text-slate-500 dark:text-slate-400">
                             USSD audit
                         </div>
                     </button>
@@ -539,25 +539,25 @@ export default function CopilotChatTab({ orders, pendingClaimsCount, onSwitchTab
             <div className="flex flex-wrap gap-1.5 py-2">
                 <button
                     onClick={() => handleSendMessage("Summarize outstanding debts")}
-                    className="text-[11px] font-medium bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 px-2.5 py-1 rounded border border-slate-200 dark:border-slate-800 transition-colors"
+                    className="text-sm font-medium bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 px-2.5 py-1 rounded border border-slate-200 dark:border-slate-800 transition-colors"
                 >
                     Top Debtors
                 </button>
                 <button
                     onClick={() => handleSendMessage("Consolidate China sourcing")}
-                    className="text-[11px] font-medium bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 px-2.5 py-1 rounded border border-slate-200 dark:border-slate-800 transition-colors"
+                    className="text-sm font-medium bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 px-2.5 py-1 rounded border border-slate-200 dark:border-slate-800 transition-colors"
                 >
                     China Manifest
                 </button>
                 <button
                     onClick={() => handleSendMessage("Show pending Hubtel claims")}
-                    className="text-[11px] font-medium bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 px-2.5 py-1 rounded border border-slate-200 dark:border-slate-800 transition-colors"
+                    className="text-sm font-medium bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 px-2.5 py-1 rounded border border-slate-200 dark:border-slate-800 transition-colors"
                 >
                     Audit Claims ({pendingClaimsCount})
                 </button>
                 <button
                     onClick={() => handleSendMessage("Audit recent order statuses")}
-                    className="text-[11px] font-medium bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 px-2.5 py-1 rounded border border-slate-200 dark:border-slate-800 transition-colors"
+                    className="text-sm font-medium bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 px-2.5 py-1 rounded border border-slate-200 dark:border-slate-800 transition-colors"
                 >
                     Order Health
                 </button>
@@ -604,7 +604,7 @@ export default function CopilotChatTab({ orders, pendingClaimsCount, onSwitchTab
                             {/* Interactive Debtor Action Cards */}
                             {msg.debtors && msg.debtors.length > 0 && (
                                 <div className="pt-1 space-y-1.5 border-t border-slate-200 dark:border-slate-800">
-                                    <div className="text-[10px] uppercase font-semibold text-slate-500 dark:text-slate-400">
+                                    <div className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                                         Actionable Debtor Records
                                     </div>
                                     {msg.debtors.map((d, idx) => {
@@ -620,24 +620,24 @@ export default function CopilotChatTab({ orders, pendingClaimsCount, onSwitchTab
                                         return (
                                             <div 
                                                 key={idx} 
-                                                className="p-2.5 rounded-lg bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1.5 text-[11px]"
+                                                className="p-2.5 rounded-lg bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1.5 text-sm"
                                             >
                                                 <div className="flex items-center justify-between">
                                                     <span className="font-semibold text-slate-900 dark:text-white">{d.customerName}</span>
-                                                    <span className="font-mono text-slate-500 dark:text-slate-400 text-[10px]">#{d.orderNumber}</span>
+                                                    <span className="text-slate-500 dark:text-slate-400 text-xs">#{d.orderNumber}</span>
                                                 </div>
                                                 <div className="flex items-center justify-between text-slate-600 dark:text-slate-300">
                                                     <span>Balance Due: <strong className="text-slate-900 dark:text-white">GH₵ {d.balanceDue.toFixed(2)}</strong></span>
                                                     <span className="text-slate-500 dark:text-slate-400">Paid: GH₵ {d.amountPaid.toFixed(2)}</span>
                                                 </div>
                                                 <div className="pt-1 flex items-center justify-between">
-                                                    <span className="text-[10px] text-slate-500 dark:text-slate-400">{d.customerPhone || 'No phone on file'}</span>
+                                                    <span className="text-xs text-slate-500 dark:text-slate-400">{d.customerPhone || 'No phone on file'}</span>
                                                     {d.customerPhone ? (
                                                         <a
                                                             href={waUrl}
                                                             target="_blank"
                                                             rel="noopener noreferrer"
-                                                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-900 dark:text-white text-[10px] font-medium border border-slate-200 dark:border-slate-700 transition-colors"
+                                                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-900 dark:text-white text-xs font-medium border border-slate-200 dark:border-slate-700 transition-colors"
                                                         >
                                                             <MessageSquare className="w-2.5 h-2.5" />
                                                             <span>WhatsApp Reminder</span>
@@ -653,7 +653,7 @@ export default function CopilotChatTab({ orders, pendingClaimsCount, onSwitchTab
                             {/* Interactive Sourcing Action Cards */}
                             {msg.sourcingItems && msg.sourcingItems.length > 0 && (
                                 <div className="pt-1 space-y-1.5 border-t border-slate-200 dark:border-slate-800">
-                                    <div className="text-[10px] uppercase font-semibold text-slate-500 dark:text-slate-400">
+                                    <div className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                                         Consolidated Procurement Items
                                     </div>
                                     {msg.sourcingItems.map((item, idx) => {
@@ -662,13 +662,13 @@ export default function CopilotChatTab({ orders, pendingClaimsCount, onSwitchTab
                                         return (
                                             <div 
                                                 key={idx} 
-                                                className="p-2.5 rounded-lg bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1 text-[11px]"
+                                                className="p-2.5 rounded-lg bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1 text-sm"
                                             >
                                                 <div className="flex items-center justify-between">
                                                     <span className="font-semibold text-slate-900 dark:text-white truncate max-w-[160px]">{item.name}</span>
                                                     <span className="font-semibold text-slate-900 dark:text-white">{item.totalQuantity} units</span>
                                                 </div>
-                                                <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 text-[10px]">
+                                                <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs">
                                                     <span>Variant: {item.variant}</span>
                                                     <span>{item.ordersCount} customer order{item.ordersCount === 1 ? '' : 's'}</span>
                                                 </div>
@@ -677,7 +677,7 @@ export default function CopilotChatTab({ orders, pendingClaimsCount, onSwitchTab
                                                         href={item.supplierUrl || s1688Url}
                                                         target="_blank"
                                                         rel="noopener noreferrer"
-                                                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-900 dark:text-white text-[10px] font-medium border border-slate-200 dark:border-slate-700 transition-colors"
+                                                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-900 dark:text-white text-xs font-medium border border-slate-200 dark:border-slate-700 transition-colors"
                                                     >
                                                         <span>Search 1688 / Supplier</span>
                                                         <ExternalLink className="w-2.5 h-2.5" />
@@ -692,15 +692,15 @@ export default function CopilotChatTab({ orders, pendingClaimsCount, onSwitchTab
                             {/* Matched Orders */}
                             {msg.orders && msg.orders.length > 0 && (
                                 <div className="pt-1 space-y-1 border-t border-slate-200 dark:border-slate-800">
-                                    <div className="text-[10px] uppercase font-semibold text-slate-500 dark:text-slate-400">
+                                    <div className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                                         Matched Orders
                                     </div>
                                     {msg.orders.map((ord, idx) => (
-                                        <div key={idx} className="p-2 rounded-lg bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-center justify-between text-[11px]">
-                                            <span className="font-mono text-slate-700 dark:text-slate-300">#{ord.order_number}</span>
+                                        <div key={idx} className="p-2 rounded-lg bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-center justify-between text-sm">
+                                            <span className="text-slate-700 dark:text-slate-300">#{ord.order_number}</span>
                                             <div className="flex items-center gap-2">
                                                 <span className="text-slate-500 dark:text-slate-400">GH₵ {ord.total.toFixed(2)}</span>
-                                                <span className="px-1.5 py-0.5 rounded text-[10px] uppercase font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                                                <span className="px-1.5 py-0.5 rounded text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
                                                     {ord.state_display}
                                                 </span>
                                             </div>
@@ -718,7 +718,7 @@ export default function CopilotChatTab({ orders, pendingClaimsCount, onSwitchTab
                                             href={`/products/${prod.slug}`}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="inline-flex items-center gap-1 px-2 py-1 rounded bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-[11px] text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:border-slate-400 dark:hover:border-slate-700 transition-colors"
+                                            className="inline-flex items-center gap-1 px-2 py-1 rounded bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:border-slate-400 dark:hover:border-slate-700 transition-colors"
                                         >
                                             <span className="truncate max-w-[140px]">{prod.name}</span>
                                             <ExternalLink className="w-2.5 h-2.5 shrink-0" />
@@ -734,7 +734,7 @@ export default function CopilotChatTab({ orders, pendingClaimsCount, onSwitchTab
                                         href={msg.actionLink.href}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-white bg-slate-900 hover:bg-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 px-2.5 py-1 rounded border border-slate-900 dark:border-slate-700 transition-colors"
+                                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 px-2.5 py-1 rounded border border-slate-900 dark:border-slate-700 transition-colors"
                                     >
                                         {msg.actionLink.label}
                                         <ArrowRight className="w-3 h-3" />
@@ -746,7 +746,7 @@ export default function CopilotChatTab({ orders, pendingClaimsCount, onSwitchTab
                             {msg.actionRedirectTab && (
                                 <button
                                     onClick={() => onSwitchTab(msg.actionRedirectTab!)}
-                                    className="mt-1 inline-flex items-center gap-1.5 text-[11px] font-semibold text-white bg-slate-900 hover:bg-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 px-2.5 py-1 rounded border border-slate-900 dark:border-slate-700 transition-colors"
+                                    className="mt-1 inline-flex items-center gap-1.5 text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 px-2.5 py-1 rounded border border-slate-900 dark:border-slate-700 transition-colors"
                                 >
                                     Open {msg.actionRedirectTab.toUpperCase()} Tab
                                     <ArrowRight className="w-3 h-3" />
@@ -760,7 +760,7 @@ export default function CopilotChatTab({ orders, pendingClaimsCount, onSwitchTab
                                         <button
                                             key={idx}
                                             onClick={() => handleSendMessage(qr.query)}
-                                            className="text-[10px] font-medium bg-slate-50 dark:bg-slate-950 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white px-2 py-0.5 rounded border border-slate-200 dark:border-slate-800 transition-colors"
+                                            className="text-xs font-medium bg-slate-50 dark:bg-slate-950 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white px-2 py-0.5 rounded border border-slate-200 dark:border-slate-800 transition-colors"
                                         >
                                             {qr.label}
                                         </button>

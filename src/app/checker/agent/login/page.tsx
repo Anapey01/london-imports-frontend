@@ -49,40 +49,40 @@ export default function AgentLoginPage() {
       <div className="max-w-md mx-auto w-full">
         {/* Header Block */}
         <div className="text-center mb-8">
-          <h1 className="font-serif text-3xl font-extrabold text-content-primary mb-2 tracking-tight">
-            Reseller Agent Portal
+          <h1 className="text-3xl font-bold text-content-primary mb-2 tracking-tight">
+            Reseller agent portal
           </h1>
-          <p className="text-content-secondary font-normal text-xs uppercase tracking-widest leading-relaxed">
+          <p className="text-content-secondary font-normal text-xs leading-relaxed">
             Access your results checker micro-store dashboard
           </p>
         </div>
 
         {/* Login Card */}
-        <div className="bg-surface border border-border-standard rounded-none p-8 shadow-diffusion-md space-y-6">
+        <div className="bg-surface border border-border-standard rounded-lg p-8 shadow-diffusion-md space-y-6">
           <form onSubmit={handleSubmit} className="space-y-4">
             {/* Email Input */}
             <div>
-              <label className="block text-[10px] font-black text-content-secondary uppercase tracking-[0.2em] mb-1.5">
-                Email Address
+              <label className="block text-xs font-semibold text-content-secondary mb-1.5">
+                Email address
               </label>
               <input
                 ref={emailRef}
                 type="email"
                 required
                 placeholder="agent@email.com"
-                className="w-full bg-slate-50 border border-slate-200 rounded-none px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-emerald/20 focus:border-brand-emerald transition-all"
+                className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-emerald/20 focus:border-brand-emerald transition-all"
               />
             </div>
 
             {/* Password Input */}
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="block text-[10px] font-black text-content-secondary uppercase tracking-[0.2em]">
+                <label className="block text-xs font-semibold text-content-secondary">
                   Password
                 </label>
                 <Link
                   href="/checker/agent/forgot-password"
-                  className="text-[10px] font-bold text-content-secondary hover:text-brand-emerald transition-colors uppercase tracking-wider"
+                  className="text-xs font-bold text-content-secondary hover:text-brand-emerald transition-colors"
                 >
                   Forgot password?
                 </Link>
@@ -93,7 +93,7 @@ export default function AgentLoginPage() {
                   type={showPassword ? "text" : "password"}
                   required
                   placeholder="Enter password"
-                  className="w-full bg-slate-50 border border-slate-200 rounded-none px-4 py-2.5 pr-10 text-sm focus:outline-none focus:ring-2 focus:ring-brand-emerald/20 focus:border-brand-emerald transition-all"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2.5 pr-10 text-sm focus:outline-none focus:ring-2 focus:ring-brand-emerald/20 focus:border-brand-emerald transition-all"
                 />
                 <button
                   type="button"
@@ -113,7 +113,7 @@ export default function AgentLoginPage() {
 
             {/* Error message */}
             {error && (
-              <div className="p-3 bg-red-500/10 border border-red-500/20 text-red-600 rounded-none text-xs font-bold uppercase tracking-wide">
+              <div className="p-3 bg-red-500/10 border border-red-500/20 text-red-600 rounded-lg text-xs font-bold tracking-wide">
                 {error}
               </div>
             )}
@@ -122,9 +122,9 @@ export default function AgentLoginPage() {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full bg-content-primary text-surface py-3.5 px-6 rounded-none font-bold text-xs uppercase tracking-[0.2em] hover:bg-neutral-800 hover:text-white transition-all duration-200 disabled:bg-slate-100 disabled:text-slate-400 disabled:cursor-not-allowed flex items-center justify-center cursor-pointer"
+              className="w-full bg-emerald-700 hover:bg-emerald-800 text-white py-3.5 px-6 rounded-full font-semibold text-sm transition-all duration-200 disabled:bg-slate-100 disabled:text-slate-400 disabled:cursor-not-allowed flex items-center justify-center cursor-pointer"
             >
-              {isLoading ? 'Authenticating...' : 'Sign In'}
+              {isLoading ? 'Authenticating...' : 'Sign in'}
             </button>
           </form>
 
@@ -140,7 +140,7 @@ export default function AgentLoginPage() {
 
         {/* Back Link */}
         <div className="text-center mt-6">
-          <Link href="/checker" className="text-xs font-bold text-content-secondary uppercase tracking-widest hover:text-black transition-colors">
+          <Link href="/checker" className="text-xs font-bold text-content-secondary hover:text-black transition-colors">
             ← Back to Checker Portal
           </Link>
         </div>

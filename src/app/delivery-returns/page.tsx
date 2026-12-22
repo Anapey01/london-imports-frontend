@@ -19,11 +19,10 @@ export default function DeliveryReturnsPage() {
                     <div className="mb-16">
                         <div className="flex items-center gap-4 mb-8">
                             <div className="h-px w-12 bg-slate-900 dark:bg-white" />
-                            <span className="text-[10px] font-black uppercase tracking-[0.4em] text-slate-400 dark:text-slate-500">Policies / 04</span>
+                            <span className="text-xs font-semibold text-slate-400 dark:text-slate-500">Policies / 04</span>
                         </div>
-                        <h1 className="text-6xl md:text-8xl font-serif font-bold leading-[0.85] tracking-tighter text-slate-900 dark:text-white mb-8">
-                            Delivery & <br />
-                            <span className="italic font-light text-slate-200 dark:text-slate-800 uppercase tracking-widest text-[0.4em] block mt-4">Returns Policy.</span>
+                        <h1 className="text-3xl md:text-3xl font-bold leading-tight text-slate-900 dark:text-white mb-8">
+                            Delivery & <span className="text-slate-500 dark:text-slate-400">returns policy.</span>
                         </h1>
                     </div>
                     <div className="max-w-3xl">
@@ -38,35 +37,35 @@ export default function DeliveryReturnsPage() {
             <section className="py-24 border-b border-slate-50 dark:border-slate-900 bg-slate-50/20 dark:bg-slate-900/10">
                 <div className="max-w-7xl mx-auto px-6">
                     <header className="mb-16">
-                        <span className="text-[9px] font-black uppercase tracking-[0.5em] text-slate-400 dark:text-slate-500 mb-4 block">Logistics Zones</span>
-                        <h2 className="text-4xl md:text-5xl font-serif font-bold text-slate-900 dark:text-white leading-none tracking-tighter italic">Local Delivery Timelines</h2>
+                        <span className="text-xs font-semibold text-slate-400 dark:text-slate-500 mb-4 block">Logistics zones</span>
+                        <h2 className="text-3xl md:text-3xl font-bold text-slate-900 dark:text-white leading-tight">Local delivery timelines</h2>
                     </header>
 
                     <div className="grid md:grid-cols-3 gap-12 border-t border-slate-900 dark:border-slate-800 pt-16 mb-16">
                         <div className="space-y-4">
-                            <span className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400 dark:text-slate-500 block">Zone 01: Greater Accra & Tema</span>
-                            <h3 className="text-xl font-serif font-bold text-slate-900 dark:text-white italic">1 – 3 Business Days</h3>
+                            <span className="text-xs font-semibold text-slate-400 dark:text-slate-500 block">Zone 01: Greater Accra & Tema</span>
+                            <h3 className="text-xl font-bold text-slate-900 dark:text-white">1 – 3 Business Days</h3>
                             <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
                                 Delivered to your door or available for self-pickup at our Accra operating hub.
                             </p>
                         </div>
                         <div className="space-y-4">
-                            <span className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400 dark:text-slate-500 block">Zone 02: Regional Capitals</span>
-                            <h3 className="text-xl font-serif font-bold text-slate-900 dark:text-white italic">3 – 5 Business Days</h3>
+                            <span className="text-xs font-semibold text-slate-400 dark:text-slate-500 block">Zone 02: Regional Capitals</span>
+                            <h3 className="text-xl font-bold text-slate-900 dark:text-white">3 – 5 Business Days</h3>
                             <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
                                 Forwarded to main regional transit stations for client collection or regional delivery.
                             </p>
                         </div>
                         <div className="space-y-4">
-                            <span className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400 dark:text-slate-500 block">Zone 03: Remote Areas</span>
-                            <h3 className="text-xl font-serif font-bold text-slate-900 dark:text-white italic">5 – 7 Business Days</h3>
+                            <span className="text-xs font-semibold text-slate-400 dark:text-slate-500 block">Zone 03: Remote Areas</span>
+                            <h3 className="text-xl font-bold text-slate-900 dark:text-white">5 – 7 Business Days</h3>
                             <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
                                 Handled through secondary logistics networks. Delivery dates depend on carrier schedules.
                             </p>
                         </div>
                     </div>
 
-                    <div className="p-8 border border-slate-100 dark:border-slate-900 bg-white dark:bg-slate-950/50 flex gap-6">
+                    <div className="p-8 border border-slate-200 dark:border-slate-900 bg-white dark:bg-slate-950/50 flex gap-6">
                         <Truck className="w-6 h-6 text-slate-900 dark:text-white flex-shrink-0 mt-0.5" strokeWidth={1.5} />
                         <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
                             <strong>Standard Attempt Limits:</strong> Door deliveries will be attempted up to **3 times** over 3 consecutive business days. If undelivered, items are returned to our Accra warehouse. Items held at pickup stations must be collected within **5 days** of notification.
@@ -79,8 +78,8 @@ export default function DeliveryReturnsPage() {
             <section className="py-24 border-b border-slate-50 dark:border-slate-900">
                 <div className="max-w-7xl mx-auto px-6">
                     <header className="mb-16">
-                        <span className="text-[9px] font-black uppercase tracking-[0.5em] text-slate-400 dark:text-slate-500 mb-4 block">Return Policy Rules</span>
-                        <h2 className="text-4xl md:text-5xl font-serif font-bold text-slate-900 dark:text-white leading-none tracking-tighter italic">Returns & Sourcing Liabilities</h2>
+                        <span className="text-xs font-semibold text-slate-400 dark:text-slate-500 mb-4 block">Return policy rules</span>
+                        <h2 className="text-3xl md:text-3xl font-bold text-slate-900 dark:text-white leading-tight">Returns & sourcing liabilities</h2>
                     </header>
 
                     <div className="grid md:grid-cols-2 gap-px bg-slate-200 dark:bg-slate-800 border border-slate-200 dark:bg-slate-800">
@@ -89,16 +88,16 @@ export default function DeliveryReturnsPage() {
                             <div className="space-y-10">
                                 <div>
                                     <div className="flex justify-between items-start mb-6">
-                                        <span className="text-[9px] font-black uppercase tracking-[0.4em] text-slate-400">Section 01</span>
+                                        <span className="text-xs font-semibold text-slate-400">Section 01</span>
                                         <AlertOctagon className="w-6 h-6 text-slate-400" strokeWidth={1.5} />
                                     </div>
-                                    <h3 className="text-2xl font-serif font-bold text-slate-900 dark:text-white mb-4 italic">Returns to China</h3>
+                                    <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">Returns to China</h3>
                                     <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
                                         Due to international shipping costs, supplier policies, and customs regulations, Londonsimports does not generally facilitate returns of goods back to China after delivery to Ghana. Sourcing risks should be considered prior to order payment.
                                     </p>
                                 </div>
                                 <div className="border-t border-slate-50 dark:border-slate-900 pt-8">
-                                    <h3 className="text-2xl font-serif font-bold text-slate-900 dark:text-white mb-4 italic">Return Shipping Responsibility</h3>
+                                    <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">Return shipping responsibility</h3>
                                     <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
                                         Customers may return approved items directly to the Accra warehouse at no cost. Where a customer chooses to use a courier service, the customer is responsible for local return shipping costs unless otherwise agreed by Londonsimports. Sourcing and transaction handling fees are strictly non-refundable once incurred.
                                     </p>
@@ -111,16 +110,16 @@ export default function DeliveryReturnsPage() {
                             <div className="space-y-10">
                                 <div>
                                     <div className="flex justify-between items-start mb-6">
-                                        <span className="text-[9px] font-black uppercase tracking-[0.4em] text-slate-400">Section 02</span>
+                                        <span className="text-xs font-semibold text-slate-400">Section 02</span>
                                         <RotateCcw className="w-6 h-6 text-slate-400" strokeWidth={1.5} />
                                     </div>
-                                    <h3 className="text-2xl font-serif font-bold text-slate-900 dark:text-white mb-4 italic">Damaged & Defective Claims</h3>
+                                    <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">Damaged & defective claims</h3>
                                     <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
                                         Claims relating to damaged, defective, missing, or incorrect items must be reported **within 72 hours of delivery or collection**. Claims submitted outside this 72-hour window will be rejected.
                                     </p>
                                 </div>
                                 <div className="border-t border-slate-50 dark:border-slate-900 pt-8">
-                                    <h3 className="text-2xl font-serif font-bold text-slate-900 dark:text-white mb-4 italic">Wrong Goods Received</h3>
+                                    <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">Wrong goods received</h3>
                                     <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
                                         If you receive an incorrect item (wrong size, color, or model different from your invoice), report it **within 72 hours**. The product must remain **completely unused, in its original packaging, and with all labels/tags intact** to qualify for local exchange or refund processing.
                                     </p>
@@ -139,7 +138,7 @@ export default function DeliveryReturnsPage() {
                         <div className="space-y-6">
                             <div className="flex items-center gap-4 mb-4">
                                 <FileText className="w-6 h-6 text-slate-900 dark:text-white" strokeWidth={1.5} />
-                                <h3 className="text-2xl font-serif font-bold italic text-slate-900 dark:text-white">Evidence Requirements</h3>
+                                <h3 className="text-2xl font-bold text-slate-900 dark:text-white">Evidence requirements</h3>
                             </div>
                             <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
                                 Please provide clear photos, videos, or pictures of the box label and receipt when submitting a claim. The photos should clearly show the damaged or missing item alongside the shipping label on the package.
@@ -149,8 +148,8 @@ export default function DeliveryReturnsPage() {
                         {/* Exclusions */}
                         <div className="space-y-6">
                             <div className="flex items-center gap-4 mb-4">
-                                <XCircle className="w-6 h-6 text-rose-500" strokeWidth={1.5} />
-                                <h3 className="text-2xl font-serif font-bold italic text-slate-900 dark:text-white">Claim Exclusions</h3>
+                                <XCircle className="w-6 h-6 text-red-500" strokeWidth={1.5} />
+                                <h3 className="text-2xl font-bold text-slate-900 dark:text-white">Claim exclusions</h3>
                             </div>
                             <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
                                 Claims may be rejected where:
@@ -170,35 +169,35 @@ export default function DeliveryReturnsPage() {
             <section className="py-24 border-b border-slate-50 dark:border-slate-900">
                 <div className="max-w-7xl mx-auto px-6">
                     <header className="mb-16">
-                        <span className="text-[9px] font-black uppercase tracking-[0.5em] text-slate-400 dark:text-slate-500 mb-4 block">Resolution Framework</span>
-                        <h2 className="text-4xl md:text-5xl font-serif font-bold text-slate-900 dark:text-white leading-none tracking-tighter italic">Dispute Handling Process</h2>
+                        <span className="text-xs font-semibold text-slate-400 dark:text-slate-500 mb-4 block">Resolution framework</span>
+                        <h2 className="text-3xl md:text-3xl font-bold text-slate-900 dark:text-white leading-tight">Dispute handling process</h2>
                     </header>
 
                     <div className="grid md:grid-cols-4 gap-12 border-t border-slate-900 dark:border-slate-800 pt-16">
                         <div className="space-y-4">
-                            <span className="text-[10px] font-black uppercase tracking-[0.3em] text-emerald-500 block">Step 01: Submission</span>
-                            <h3 className="text-lg font-serif font-bold text-slate-900 dark:text-white italic">How & Where to File</h3>
+                            <span className="text-xs font-semibold text-emerald-500 block">Step 01: Submission</span>
+                            <h3 className="text-lg font-bold text-slate-900 dark:text-white">How & where to file</h3>
                             <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
                                 Customers must file claims in writing via our official WhatsApp Concierge (+233 54 524 7009), support email (info@londonsimports.com), or the online contact form at /contact.
                             </p>
                         </div>
                         <div className="space-y-4">
-                            <span className="text-[10px] font-black uppercase tracking-[0.3em] text-emerald-500 block">Step 02: Verification</span>
-                            <h3 className="text-lg font-serif font-bold text-slate-900 dark:text-white italic">Required Information</h3>
+                            <span className="text-xs font-semibold text-emerald-500 block">Step 02: Verification</span>
+                            <h3 className="text-lg font-bold text-slate-900 dark:text-white">Required information</h3>
                             <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
                                 Please provide your order number (#LI-XXXXX), a detailed description of the issue, and clear photo/video evidence of the packaging, shipping label, and the product itself.
                             </p>
                         </div>
                         <div className="space-y-4">
-                            <span className="text-[10px] font-black uppercase tracking-[0.3em] text-emerald-500 block">Step 03: Review Timeline</span>
-                            <h3 className="text-lg font-serif font-bold text-slate-900 dark:text-white italic">24 – 48 Hours Response</h3>
+                            <span className="text-xs font-semibold text-emerald-500 block">Step 03: Review Timeline</span>
+                            <h3 className="text-lg font-bold text-slate-900 dark:text-white">24 – 48 Hours Response</h3>
                             <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
                                 Our support audit team will review your ticket and respond within 24 to 48 hours to confirm receipt and provide an initial assessment or request additional details.
                             </p>
                         </div>
                         <div className="space-y-4">
-                            <span className="text-[10px] font-black uppercase tracking-[0.3em] text-emerald-500 block">Step 04: Resolution</span>
-                            <h3 className="text-lg font-serif font-bold text-slate-900 dark:text-white italic">Outcome & Settlement</h3>
+                            <span className="text-xs font-semibold text-emerald-500 block">Step 04: Resolution</span>
+                            <h3 className="text-lg font-bold text-slate-900 dark:text-white">Outcome & settlement</h3>
                             <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
                                 Approved claims will result in either a full refund (sent to your MoMo or bank) or a replacement item sent in the next shipment to Ghana.
                             </p>
@@ -211,15 +210,15 @@ export default function DeliveryReturnsPage() {
             <section className="py-24 bg-slate-900 text-white">
                 <div className="max-w-7xl mx-auto px-6 text-center">
                     <HelpCircle className="w-12 h-12 text-emerald-500 mx-auto mb-8" strokeWidth={1} />
-                    <h2 className="text-4xl md:text-5xl font-serif font-bold italic text-white tracking-tighter mb-6">Need Sourcing Assistance?</h2>
+                    <h2 className="text-3xl md:text-3xl font-bold text-white mb-6">Need sourcing assistance?</h2>
                     <p className="text-xs text-slate-400 font-medium leading-relaxed max-w-md mx-auto mb-8">
                         Our support team is available to assist with order tracking, supplier clarifications, and claims audits.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                        <a href="mailto:info@londonsimports.com" className="inline-block px-8 py-3 border border-white text-white uppercase tracking-widest text-[10px] font-black hover:bg-white hover:text-slate-900 transition-colors">
-                            Email Support
+                        <a href="mailto:info@londonsimports.com" className="inline-block px-8 py-3 border border-white text-white text-xs font-semibold hover:bg-white hover:text-slate-900 transition-colors">
+                            Email support
                         </a>
-                        <a href="https://wa.me/233545247009" target="_blank" rel="noopener" className="inline-block px-8 py-3 bg-emerald-500 text-slate-950 uppercase tracking-widest text-[10px] font-black hover:bg-emerald-700 transition-colors">
+                        <a href="https://wa.me/233545247009" target="_blank" rel="noopener" className="inline-block px-8 py-3 bg-emerald-500 text-slate-950 text-xs font-semibold hover:bg-emerald-700 transition-colors">
                             Contact WhatsApp
                         </a>
                     </div>

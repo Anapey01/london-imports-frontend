@@ -18,12 +18,12 @@ export default function DownloadPage() {
                 <header className="mb-10">
                     <div className="flex items-center gap-3 mb-6 opacity-60">
                         <div className="h-px w-8 bg-content-primary" />
-                        <span className="text-[9px] font-black uppercase tracking-[0.3em] text-content-primary">
-                            Official Mobile Application
+                        <span className="text-xs font-semibold text-content-primary">
+                            Official mobile application
                         </span>
                     </div>
 
-                    <h1 className="text-4xl sm:text-5xl font-serif font-bold text-content-primary tracking-tight leading-tight mb-4">
+                    <h1 className="text-3xl sm:text-3xl font-bold text-content-primary tracking-tight leading-tight mb-4">
                         London&apos;s Imports
                     </h1>
 
@@ -37,10 +37,10 @@ export default function DownloadPage() {
                     <a
                         href="/londons-imports.apk"
                         download="londons-imports.apk"
-                        className="flex items-center justify-between w-full p-5 bg-slate-900 text-white dark:bg-white dark:text-slate-900 hover:opacity-90 transition-opacity rounded-none shadow-sm"
+                        className="flex items-center justify-between w-full p-5 bg-slate-900 text-white dark:bg-white dark:text-slate-900 hover:opacity-90 transition-opacity rounded-lg shadow-sm"
                     >
                         <div className="text-left">
-                            <span className="text-[9px] font-black uppercase tracking-widest block opacity-70 mb-0.5">
+                            <span className="text-xs font-semibold block opacity-70 mb-0.5">
                                 Android Package (APK)
                             </span>
                             <span className="text-base font-semibold tracking-wide">
@@ -50,13 +50,13 @@ export default function DownloadPage() {
                         <ArrowDown className="w-5 h-5" />
                     </a>
 
-                    <p className="text-[11px] text-content-secondary mt-3">
-                        After downloading, tap the file in your notifications or Downloads folder to install.
+                    <p className="text-sm text-content-secondary mt-3">
+                        After downloading, tap the file in your notifications or downloads folder to install.
                     </p>
                 </div>
 
                 {/* Minimalist Specs */}
-                <div className="border-t border-border-standard pt-6 space-y-2.5 text-[11px] text-content-secondary font-mono">
+                <div className="border-t border-border-standard pt-6 space-y-2.5 text-sm text-content-secondary">
                     <div className="flex justify-between">
                         <span>Package:</span>
                         <span className="text-content-primary font-bold">com.londonsimports.app</span>
@@ -71,12 +71,12 @@ export default function DownloadPage() {
                     </div>
                     <div className="flex justify-between">
                         <span>Architecture:</span>
-                        <span className="text-content-primary">Self-Contained Native</span>
+                        <span className="text-content-primary">Self-contained native</span>
                     </div>
                     <div className="flex justify-between">
                         <span>Verification:</span>
                         <span className="text-brand-emerald font-semibold inline-flex items-center gap-1">
-                            <ShieldCheck className="w-3.5 h-3.5 inline" /> Verified Release
+                            <ShieldCheck className="w-3.5 h-3.5 inline" /> Verified release
                         </span>
                     </div>
                 </div>
@@ -85,7 +85,7 @@ export default function DownloadPage() {
                 <div className="mt-10 pt-6 border-t border-border-standard">
                     <Link
                         href="/"
-                        className="text-[11px] font-semibold text-content-secondary hover:text-content-primary transition-colors"
+                        className="text-sm font-semibold text-content-secondary hover:text-content-primary transition-colors"
                     >
                         &larr; Back to londonsimports.com
                     </Link>

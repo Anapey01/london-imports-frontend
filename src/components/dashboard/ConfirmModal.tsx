@@ -74,23 +74,23 @@ export function ConfirmModal({
 
                         <div className="flex flex-col items-start text-left">
                             <div className="flex items-center gap-2 mb-3">
-                                <span className={`w-1.5 h-1.5 rounded-full ${variant === 'danger' ? 'bg-rose-500' : 'bg-[#8B5E3C]'}`} />
-                                <span className="text-[9px] font-black uppercase tracking-[0.3em] text-slate-400 dark:text-slate-500">
+                                <span className={`w-1.5 h-1.5 rounded-full ${variant === 'danger' ? 'bg-red-500' : 'bg-[#8B5E3C]'}`} />
+                                <span className="text-xs font-semibold text-slate-400 dark:text-slate-500">
                                     {variant === 'danger' ? 'ACTION REQUIRED' : 'CONFIRMATION'}
                                 </span>
                             </div>
 
-                            <h3 className="text-xl font-serif font-bold text-slate-950 dark:text-white mb-2">
+                            <h3 className="text-xl font-bold text-slate-950 dark:text-white mb-2">
                                 {title}
                             </h3>
                             <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-8">
                                 {message}
                             </p>
 
-                            <div className="flex w-full gap-3 pt-2 border-t border-slate-100 dark:border-slate-900">
+                            <div className="flex w-full gap-3 pt-2 border-t border-slate-200 dark:border-slate-900">
                                 <button
                                     onClick={onClose}
-                                    className="flex-1 py-3 px-5 font-black text-[10px] uppercase tracking-widest text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-900 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer"
+                                    className="flex-1 py-3 px-5 font-semibold text-xs text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-900 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer"
                                 >
                                     {cancelText}
                                 </button>
@@ -100,9 +100,9 @@ export function ConfirmModal({
                                         onConfirm();
                                         onClose();
                                     }}
-                                    className={`flex-1 py-3 px-5 font-black text-[10px] uppercase tracking-widest text-white transition-all cursor-pointer ${
+                                    className={`flex-1 py-3 px-5 font-semibold text-xs text-white transition-all cursor-pointer ${
                                         variant === 'danger'
-                                            ? 'bg-rose-600 hover:bg-rose-700'
+                                            ? 'bg-red-600 hover:bg-red-700'
                                             : 'bg-slate-950 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-200 dark:text-slate-950'
                                     }`}
                                 >

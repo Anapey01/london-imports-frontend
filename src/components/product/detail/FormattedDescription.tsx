@@ -12,7 +12,7 @@ export function FormattedDescription({ text }: { text: string }) {
                     return (
                         <div key={i} className="w-full py-4 flex items-center gap-4">
                             <div className="h-px flex-1 bg-border-standard opacity-50" />
-                            <span className="text-[10px] font-black uppercase tracking-[0.3em] text-content-secondary whitespace-nowrap">
+                            <span className="text-xs font-semibold text-content-secondary whitespace-nowrap">
                                 {segment.replace(/—/g, '').trim()}
                             </span>
                             <div className="h-px flex-1 bg-border-standard opacity-50" />
@@ -25,7 +25,7 @@ export function FormattedDescription({ text }: { text: string }) {
                     return (
                         <div key={i} className="flex flex-wrap gap-x-4 gap-y-2 mb-2">
                             {segment.split('|').map((part, pi) => (
-                                <span key={pi} className="text-[11px] font-bold uppercase tracking-widest text-[#006B5A] bg-[#006B5A]/5 px-3 py-1 rounded-full border border-[#006B5A]/10">
+                                <span key={pi} className="text-sm font-bold text-[#006B5A] bg-[#006B5A]/5 px-3 py-1 rounded-full border border-[#006B5A]/10">
                                     {part.trim()}
                                 </span>
                             ))}
@@ -51,7 +51,7 @@ export function FormattedDescription({ text }: { text: string }) {
                 
                 if (isHeader) {
                     return (
-                        <h3 key={i} className="text-[10px] font-black text-[#006B5A] uppercase tracking-[0.4em] mt-6 mb-1">
+                        <h3 key={i} className="text-xs font-semibold text-[#006B5A] mt-6 mb-1">
                             {segment}
                         </h3>
                     );

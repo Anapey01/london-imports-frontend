@@ -78,13 +78,13 @@ export default function ShipmentTracker({ currentState }: ShipmentTrackerProps) 
             <div className="flex items-center justify-between mb-8 opacity-60">
                 <div className="flex items-center gap-2">
                     <Globe size={12} className="text-emerald-700 dark:text-emerald-500" />
-                    <span className="text-[9px] font-black uppercase tracking-widest text-slate-900 dark:text-white">
-                        Global Logistics Pipeline: GZ <span className="text-emerald-700 dark:text-emerald-500 mx-1">→</span> ACCRA
+                    <span className="text-xs font-semibold text-slate-900 dark:text-white">
+                        Global Logistics Pipeline: GZ <span className="text-emerald-700 dark:text-emerald-500 mx-1">→</span> Accra
                     </span>
                 </div>
                 <div className="flex items-center gap-1.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                    <span className="text-[8px] font-black uppercase tracking-widest text-emerald-700 dark:text-emerald-500">Live Status</span>
+                    <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-500">Live status</span>
                 </div>
             </div>
 
@@ -114,7 +114,7 @@ export default function ShipmentTracker({ currentState }: ShipmentTrackerProps) 
                                 <div className={`
                                     w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-500 mb-4
                                     ${isActive ? 'bg-slate-950 dark:bg-white text-white dark:text-slate-950 shadow-lg scale-110 ring-4 ring-emerald-500/10' : 
-                                      isCompleted ? 'bg-emerald-500 text-white' : 'bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 text-slate-300'}
+                                      isCompleted ? 'bg-emerald-500 text-white' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-300'}
                                 `}>
                                     {isCompleted ? (
                                         <CheckCircle2 size={16} />
@@ -125,10 +125,10 @@ export default function ShipmentTracker({ currentState }: ShipmentTrackerProps) 
 
                                 {/* Labels - High Density */}
                                 <div className="text-center px-2">
-                                    <h4 className={`text-[9px] font-black uppercase tracking-tight leading-tight transition-colors mb-1 ${isPast ? 'text-slate-900 dark:text-white' : 'text-slate-300'}`}>
+                                    <h4 className={`text-xs font-semibold tracking-tight leading-tight transition-colors mb-1 ${isPast ? 'text-slate-900 dark:text-white' : 'text-slate-300'}`}>
                                         {milestone.label}
                                     </h4>
-                                    <p className={`text-[8px] font-bold uppercase tracking-widest opacity-60 ${isActive ? 'text-emerald-700 dark:text-emerald-500 opacity-100' : 'text-slate-400'}`}>
+                                    <p className={`text-xs font-bold opacity-60 ${isActive ? 'text-emerald-700 dark:text-emerald-500 opacity-100' : 'text-slate-400'}`}>
                                         {milestone.sublabel}
                                     </p>
                                 </div>
@@ -141,8 +141,8 @@ export default function ShipmentTracker({ currentState }: ShipmentTrackerProps) 
             {/* Bottom Status Feed (Optional/Compact) */}
             <div className="mt-6 flex items-center justify-center">
                 <div className="px-4 py-1.5 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center gap-3">
-                    <span className="text-[8px] font-black uppercase tracking-widest text-slate-500">Current Phase:</span>
-                    <span className="text-[8px] font-black uppercase tracking-widest text-slate-900 dark:text-white">
+                    <span className="text-xs font-semibold text-slate-500">Current Phase:</span>
+                    <span className="text-xs font-semibold text-slate-900 dark:text-white">
                         {MILESTONES[effectiveIndex].label}
                     </span>
                 </div>

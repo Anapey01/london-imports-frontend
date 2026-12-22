@@ -60,10 +60,10 @@ export default function StickyMobileCart({ product, isAdding, onAddToCart, trigg
             <div className="flex items-center justify-between gap-4 max-w-7xl mx-auto">
                 {/* Product Info (Truncated) */}
                 <div className="flex-1 min-w-0">
-                    <p className="text-[9px] font-black nuclear-text opacity-40 uppercase tracking-[0.2em] truncate mb-0.5">
+                    <p className="text-xs font-semibold nuclear-text opacity-40 truncate mb-0.5">
                         {cleanProductName(product)}
                     </p>
-                    <p className="text-[15px] font-black nuclear-text tabular-nums tracking-tighter leading-none">
+                    <p className="text-[15px] font-semibold nuclear-text tabular-nums leading-tight">
                         {product.price?.toLocaleString('en-GH', { style: 'currency', currency: 'GHS' })}
                     </p>
                 </div>
@@ -73,7 +73,7 @@ export default function StickyMobileCart({ product, isAdding, onAddToCart, trigg
                     onClick={onAddToCart}
                     disabled={isAdding || (product.preorder_status === 'SOLD_OUT')}
                     className="
-                        bg-slate-950 text-white dark:bg-white dark:text-slate-950 px-6 h-10 rounded-xl font-black text-[10px] uppercase tracking-[0.2em] shadow-diffusion
+                        bg-slate-950 text-white dark:bg-white dark:text-slate-950 px-6 h-10 rounded-xl font-semibold text-xs shadow-diffusion
                         active:scale-95 transition-all disabled:opacity-30 disabled:active:scale-100
                         flex items-center gap-3
                     "

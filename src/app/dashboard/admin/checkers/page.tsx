@@ -177,24 +177,24 @@ export default function AdminCheckersAnalyticsPage() {
             {/* 1. COMMAND HEADER */}
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 border-b border-slate-50 pb-12">
                 <div>
-                    <h1 className="text-4xl font-serif font-bold text-slate-950 tracking-tighter">Results Checkers & Resellers</h1>
+                    <h1 className="text-3xl font-bold text-slate-950">Results Checkers & Resellers</h1>
                     <div className="flex items-center gap-4 mt-4 flex-wrap">
                         <div className="flex items-center gap-2">
                             <span className="w-1.5 h-1.5 rounded-full bg-slate-900" />
-                            <span className="text-[10px] font-black uppercase tracking-[0.4em] text-slate-900">
+                            <span className="text-xs font-semibold text-slate-900">
                                 {agents.length} RESELLER AGENTS
                             </span>
                         </div>
                         {pendingPayoutsCount > 0 && (
                             <>
                                 <span className="h-4 w-px bg-slate-200" />
-                                <span className="text-[10px] font-black uppercase tracking-[0.4em] text-[#8B5E3C] animate-pulse">
+                                <span className="text-xs font-semibold text-[#8B5E3C] animate-pulse">
                                     {pendingPayoutsCount} WITHDRAWALS PENDING
                                 </span>
                             </>
                         )}
                         <span className="h-4 w-px bg-slate-200" />
-                        <span className="text-[10px] font-bold text-slate-400 font-mono">
+                        <span className="text-xs font-bold text-slate-400">
                             SYNCED: {lastRefreshed.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                         </span>
                     </div>
@@ -206,7 +206,7 @@ export default function AdminCheckersAnalyticsPage() {
                             if (mainTab === 'resellers') fetchResellersData();
                             else fetchAnalytics();
                         }}
-                        className="flex items-center gap-2 px-6 py-3.5 bg-slate-50 border border-slate-100 text-[10px] font-black uppercase tracking-widest text-slate-900 hover:bg-slate-100 transition-colors"
+                        className="flex items-center gap-2 px-6 py-3.5 bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-900 hover:bg-slate-100 transition-colors"
                     >
                         <RefreshCw className={`w-3.5 h-3.5 ${analyticsLoading || resellersLoading ? 'animate-spin' : ''}`} />
                         Sync Data
@@ -227,7 +227,7 @@ export default function AdminCheckersAnalyticsPage() {
                         ) : (
                             <AlertCircle className="w-5 h-5 text-red-600 shrink-0" />
                         )}
-                        <p className="text-[10px] font-black uppercase tracking-widest">{notificationMessage.text}</p>
+                        <p className="text-xs font-semibold">{notificationMessage.text}</p>
                     </div>
                     <button onClick={() => setNotificationMessage(null)} className="text-slate-400 hover:text-slate-900">
                         <X className="w-4 h-4" />
@@ -236,23 +236,23 @@ export default function AdminCheckersAnalyticsPage() {
             )}
 
             {/* 2. PRIMARY PROTOCOL TABS */}
-            <div className="flex gap-4 overflow-x-auto pb-2 scrollbar-hide border-b border-slate-100">
+            <div className="flex gap-4 overflow-x-auto pb-2 scrollbar-hide border-b border-slate-200">
                 <button
                     onClick={() => setMainTab('resellers')}
-                    className={`px-8 py-3 text-[10px] font-black uppercase tracking-[0.3em] transition-all border ${
+                    className={`px-8 py-3 text-xs font-semibold transition-all border ${
                         mainTab === 'resellers'
                             ? 'bg-slate-950 text-white border-slate-950 shadow-lg'
-                            : 'bg-white text-slate-400 border-slate-100 hover:border-slate-900 hover:text-slate-900'
+                            : 'bg-white text-slate-400 border-slate-200 hover:border-slate-900 hover:text-slate-900'
                     }`}
                 >
                     Reseller Agents & Payouts {pendingPayoutsCount > 0 && `(${pendingPayoutsCount})`}
                 </button>
                 <button
                     onClick={() => setMainTab('vouchers')}
-                    className={`px-8 py-3 text-[10px] font-black uppercase tracking-[0.3em] transition-all border ${
+                    className={`px-8 py-3 text-xs font-semibold transition-all border ${
                         mainTab === 'vouchers'
                             ? 'bg-slate-950 text-white border-slate-950 shadow-lg'
-                            : 'bg-white text-slate-400 border-slate-100 hover:border-slate-900 hover:text-slate-900'
+                            : 'bg-white text-slate-400 border-slate-200 hover:border-slate-900 hover:text-slate-900'
                     }`}
                 >
                     Voucher Sales & Inventory

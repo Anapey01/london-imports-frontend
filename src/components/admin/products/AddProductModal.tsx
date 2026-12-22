@@ -61,11 +61,11 @@ const AddProductModal = ({
                 <div className="space-y-4">
                     <div>
                         <label htmlFor="add-name" className={`block text-sm font-medium mb-1.5 ${isDark ? 'text-slate-300' : 'text-gray-700'}`}>Product Name</label>
-                        <input id="add-name" type="text" value={newProduct.name || ''} onChange={(e) => setNewProduct({ ...newProduct, name: e.target.value })} className={`w-full px-4 py-2.5 rounded-lg border ${isDark ? 'bg-slate-800 border-slate-700 text-white' : 'bg-white border-gray-200'} focus:outline-none focus:ring-2 focus:ring-pink-500/20`} placeholder="e.g., iPhone 16 Pro Max" />
+                        <input id="add-name" type="text" value={newProduct.name || ''} onChange={(e) => setNewProduct({ ...newProduct, name: e.target.value })} className={`w-full px-4 py-2.5 rounded-lg border ${isDark ? 'bg-slate-800 border-slate-700 text-white' : 'bg-white border-gray-200'} focus:outline-none focus:ring-2 focus:ring-emerald-500/20`} placeholder="e.g., iPhone 16 Pro Max" />
                     </div>
                     <div>
                         <label htmlFor="add-desc" className={`block text-sm font-medium mb-1.5 ${isDark ? 'text-slate-300' : 'text-gray-700'}`}>Description</label>
-                        <textarea id="add-desc" value={newProduct.description || ''} onChange={(e) => setNewProduct({ ...newProduct, description: e.target.value })} rows={2} className={`w-full px-4 py-2.5 rounded-lg border ${isDark ? 'bg-slate-800 border-slate-700 text-white' : 'bg-white border-gray-200'} focus:outline-none focus:ring-2 focus:ring-pink-500/20`} placeholder="Brief product description" />
+                        <textarea id="add-desc" value={newProduct.description || ''} onChange={(e) => setNewProduct({ ...newProduct, description: e.target.value })} rows={2} className={`w-full px-4 py-2.5 rounded-lg border ${isDark ? 'bg-slate-800 border-slate-700 text-white' : 'bg-white border-gray-200'} focus:outline-none focus:ring-2 focus:ring-emerald-500/20`} placeholder="Brief product description" />
                     </div>
                     <div className="grid grid-cols-2 gap-4">
                         <div>
@@ -83,12 +83,12 @@ const AddProductModal = ({
                         <div>
                             <label htmlFor="add-date" className={`block text-sm font-medium mb-1.5 ${isDark ? 'text-slate-300' : 'text-gray-700'}`}>Pre-order Cutoff Date</label>
                             <input id="add-date" type="date" value={newProduct.expectedDate || ''} onChange={(e) => setNewProduct({ ...newProduct, expectedDate: e.target.value })} className={`w-full px-4 py-2.5 rounded-lg border ${isDark ? 'bg-slate-800 border-slate-700 text-white' : 'bg-white border-gray-200'}`} />
-                            <p className="text-[11px] mt-1 text-slate-500">When pre-orders close</p>
+                            <p className="text-sm mt-1 text-slate-500">When pre-orders close</p>
                         </div>
                         <div>
                             <label htmlFor="add-weeks" className={`block text-sm font-medium mb-1.5 ${isDark ? 'text-slate-300' : 'text-gray-700'}`}>Delivery Time (Weeks)</label>
                             <input id="add-weeks" type="number" min="1" max="52" value={newProduct.estimatedWeeks || 3} onChange={(e) => setNewProduct({ ...newProduct, estimatedWeeks: parseInt(e.target.value) || 3 })} className={`w-full px-4 py-2.5 rounded-lg border ${isDark ? 'bg-slate-800 border-slate-700 text-white' : 'bg-white border-gray-200'}`} />
-                            <p className="text-[11px] mt-1 text-slate-500">Weeks after cutoff</p>
+                            <p className="text-sm mt-1 text-slate-500">Weeks after cutoff</p>
                         </div>
                     </div>
                     <div>
@@ -101,11 +101,11 @@ const AddProductModal = ({
                     </div>
                     <div className={`flex items-center gap-6 py-2 px-4 rounded-lg ${isDark ? 'bg-slate-800/50' : 'bg-gray-50'}`}>
                         <label className="flex items-center gap-2 cursor-pointer">
-                            <input type="checkbox" checked={newProduct.preOrder || false} onChange={(e) => setNewProduct({ ...newProduct, preOrder: e.target.checked })} className="w-4 h-4 rounded border-gray-300 text-pink-500 focus:ring-pink-500" />
+                            <input type="checkbox" checked={newProduct.preOrder || false} onChange={(e) => setNewProduct({ ...newProduct, preOrder: e.target.checked })} className="w-4 h-4 rounded border-gray-300 text-emerald-500 focus:ring-emerald-500" />
                             <span className={`text-sm ${isDark ? 'text-slate-300' : 'text-gray-700'}`}>Pre-Order Item</span>
                         </label>
                         <label className="flex items-center gap-2 cursor-pointer">
-                            <input type="checkbox" checked={newProduct.featured || false} onChange={(e) => setNewProduct({ ...newProduct, featured: e.target.checked })} className="w-4 h-4 rounded border-gray-300 text-pink-500 focus:ring-pink-500" />
+                            <input type="checkbox" checked={newProduct.featured || false} onChange={(e) => setNewProduct({ ...newProduct, featured: e.target.checked })} className="w-4 h-4 rounded border-gray-300 text-emerald-500 focus:ring-emerald-500" />
                             <span className={`text-sm ${isDark ? 'text-slate-300' : 'text-gray-700'}`}>Featured Product</span>
                         </label>
                     </div>
@@ -115,7 +115,7 @@ const AddProductModal = ({
                     <button onClick={onClose} className={`flex-1 py-2.5 rounded-lg border font-medium transition-colors ${isDark ? 'border-slate-700 text-slate-400 hover:bg-slate-800' : 'border-gray-200 text-gray-600 hover:bg-gray-50'}`}>
                         Cancel
                     </button>
-                    <button onClick={onAdd} disabled={!newProduct.name || !newProduct.price} className="flex-1 py-2.5 rounded-lg bg-pink-500 text-white font-medium hover:bg-pink-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+                    <button onClick={onAdd} disabled={!newProduct.name || !newProduct.price} className="flex-1 py-2.5 rounded-lg bg-emerald-500 text-white font-medium hover:bg-emerald-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
                         Add Product
                     </button>
                 </div>

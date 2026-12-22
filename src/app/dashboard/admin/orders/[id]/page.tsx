@@ -284,7 +284,7 @@ export default function AdminOrderDetailPage() {
     if (loading) {
         return (
             <div className="flex items-center justify-center min-h-screen">
-                <Loader2 className="w-8 h-8 animate-spin text-pink-500" />
+                <Loader2 className="w-8 h-8 animate-spin text-emerald-500" />
             </div>
         );
     }
@@ -298,13 +298,13 @@ export default function AdminOrderDetailPage() {
 
     return (
         <div className={`min-h-screen pb-32 ${isDark ? 'bg-slate-950 text-white' : 'bg-[#FAFAFA] text-slate-900'}`}>
-            <div className={`sticky top-0 z-[60] px-4 sm:px-8 py-3 sm:py-4 border-b backdrop-blur-xl ${isDark ? 'bg-slate-950/90 border-slate-800' : 'bg-white/90 border-slate-100'}`}>
+            <div className={`sticky top-0 z-[60] px-4 sm:px-8 py-3 sm:py-4 border-b backdrop-blur-xl ${isDark ? 'bg-slate-950/90 border-slate-800' : 'bg-white/90 border-slate-200'}`}>
                 <div className="max-w-[1600px] mx-auto flex flex-col md:flex-row md:items-center justify-between gap-3 md:gap-6">
                     {/* Top Row / Left Column: Navigation and Order Number */}
                     <div className="flex items-center justify-between sm:justify-start gap-3 sm:gap-6 min-w-0">
                         <button 
                             onClick={() => router.back()} 
-                            className="flex items-center gap-2 text-[10px] sm:text-[11px] font-black uppercase tracking-wider opacity-60 hover:opacity-100 transition-all whitespace-nowrap shrink-0 py-1.5 px-2.5 -ml-2 rounded-lg hover:bg-slate-500/10 cursor-pointer"
+                            className="flex items-center gap-2 text-xs sm:text-sm font-semibold opacity-60 hover:opacity-100 transition-all whitespace-nowrap shrink-0 py-1.5 px-2.5 -ml-2 rounded-lg hover:bg-slate-500/10 cursor-pointer"
                         >
                             <ChevronLeft className="w-4 h-4 shrink-0" />
                             Back to Orders
@@ -313,8 +313,8 @@ export default function AdminOrderDetailPage() {
                         <div className="hidden sm:block w-px h-4 bg-slate-300 dark:bg-slate-700 shrink-0" />
                         
                         <div className="flex items-center gap-2 min-w-0">
-                            <span className="font-mono text-[10px] tracking-wider opacity-30 uppercase shrink-0 hidden xs:inline">ORDER:</span>
-                            <h1 className="font-mono text-xs sm:text-base md:text-lg font-bold tracking-tight truncate">
+                            <span className="text-xs opacity-30 shrink-0 hidden xs:inline">Order:</span>
+                            <h1 className="text-xs sm:text-base md:text-lg font-bold tracking-tight truncate">
                                 #{order.order_number}
                             </h1>
                         </div>
@@ -323,23 +323,23 @@ export default function AdminOrderDetailPage() {
                     {/* Bottom Row / Right Column: Badges and Receipt Button */}
                     <div className="flex items-center justify-between md:justify-end gap-2 sm:gap-4 flex-wrap sm:flex-nowrap">
                         <div className="flex items-center gap-2 flex-wrap">
-                            <div className={`px-3 py-1 sm:px-4 sm:py-1.5 rounded-full border text-[9px] font-black uppercase tracking-wider whitespace-nowrap ${
+                            <div className={`px-3 py-1 sm:px-4 sm:py-1.5 rounded-full border text-xs font-semibold whitespace-nowrap ${
                                 order.payment_status === 'PAID' 
                                     ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-500' 
                                     : order.payment_status === 'PARTIAL'
-                                        ? 'bg-purple-500/10 border-purple-500/20 text-purple-500'
-                                        : 'bg-rose-500/10 border-rose-500/20 text-rose-500'
+                                        ? 'bg-sky-500/10 border-sky-500/20 text-sky-500'
+                                        : 'bg-red-500/10 border-red-500/20 text-red-500'
                             }`}>
                                 {order.payment_status}
                             </div>
-                            <div className={`px-3 py-1 sm:px-4 sm:py-1.5 rounded-full border border-slate-200 dark:border-slate-800 text-[9px] font-black uppercase tracking-wider whitespace-nowrap ${isDark ? 'bg-white/5' : 'bg-slate-100'}`}>
+                            <div className={`px-3 py-1 sm:px-4 sm:py-1.5 rounded-full border border-slate-200 dark:border-slate-800 text-xs font-semibold whitespace-nowrap ${isDark ? 'bg-white/5' : 'bg-slate-100'}`}>
                                 {displayStatus.replace(/_/g, ' ')}
                             </div>
                         </div>
 
                         <Link 
                             href={`/dashboard/admin/orders/${order.id}/receipt`}
-                            className="flex items-center gap-2 px-3.5 sm:px-5 py-1.5 sm:py-2 bg-slate-900 text-white text-[9px] sm:text-[10px] font-black uppercase tracking-wider hover:bg-pink-600 transition-all rounded-lg shadow-sm whitespace-nowrap shrink-0 ml-auto md:ml-0 cursor-pointer"
+                            className="flex items-center gap-2 px-3.5 sm:px-5 py-1.5 sm:py-2 bg-slate-900 text-white text-xs sm:text-xs font-semibold hover:bg-emerald-600 transition-all rounded-lg shadow-sm whitespace-nowrap shrink-0 ml-auto md:ml-0 cursor-pointer"
                         >
                             <FileText className="w-3.5 h-3.5 shrink-0" />
                             Invoice
@@ -351,12 +351,12 @@ export default function AdminOrderDetailPage() {
             <main className="max-w-[1600px] mx-auto px-4 sm:px-8 py-6 sm:py-12">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
                     <div className="lg:col-span-8 space-y-8 sm:space-y-12">
-                        <section className={`p-6 sm:p-10 border ${isDark ? 'bg-slate-900/40 border-slate-800' : 'bg-white border-slate-100 shadow-sm'}`}>
+                        <section className={`p-6 sm:p-10 border ${isDark ? 'bg-slate-900/40 border-slate-800' : 'bg-white border-slate-200 shadow-sm'}`}>
                             <div className="flex items-center justify-between mb-12">
                                 <div className="flex items-center gap-4">
-                                    <h2 className="text-[11px] font-black uppercase tracking-[0.4em] opacity-40">Shipping Status</h2>
+                                    <h2 className="text-sm font-semibold opacity-40">Shipping Status</h2>
                                 </div>
-                                <span className="text-[10px] font-mono opacity-30 uppercase">Tracking Update</span>
+                                <span className="text-xs opacity-30">Tracking Update</span>
                             </div>
                             <LogisticsStepper status={displayStatus} isDark={isDark} />
                         </section>

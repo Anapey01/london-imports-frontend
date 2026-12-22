@@ -57,7 +57,7 @@ export default function ShareButton({ title, url, className = '' }: ShareButtonP
 
             <button
                 onClick={handleShare}
-                className="h-9 sm:h-11 flex items-center gap-2 px-3 sm:pr-5 sm:pl-4 text-[9px] uppercase tracking-[0.3em] font-semibold text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-600 hover:text-slate-900 transition-all font-sans whitespace-nowrap"
+                className="h-9 sm:h-11 flex items-center gap-2 px-3 sm:pr-5 sm:pl-4 text-xs font-semibold text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-600 hover:text-slate-900 transition-all font-sans whitespace-nowrap"
             >
                 {copied ? (
                     <>

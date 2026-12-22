@@ -105,32 +105,32 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
             </div>
 
             {/* 1. ARCHITECTURAL EDITORIAL HEADER */}
-            <header className="max-w-4xl mx-auto pt-24 md:pt-36 pb-16 px-6 border-b border-slate-100">
+            <header className="max-w-4xl mx-auto pt-24 md:pt-36 pb-16 px-6 border-b border-slate-200">
                 <div className="flex items-center justify-between mb-12">
                     <Link
                         href="/blog"
-                        className="group inline-flex items-center gap-3 text-[10px] font-black text-slate-400 hover:text-slate-900 transition-colors uppercase tracking-[0.3em]"
+                        className="group inline-flex items-center gap-3 text-xs font-semibold text-slate-400 hover:text-slate-900 transition-colors"
                     >
                         <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-1" />
-                        Back to Journal
+                        Back to journal
                     </Link>
                     
-                    <span className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400">
+                    <span className="text-xs font-semibold text-slate-400">
                         {article.category_display || 'Editorial Publication'}
                     </span>
                 </div>
 
-                <h1 className="text-4xl md:text-6xl lg:text-7xl font-serif font-bold text-slate-900 mb-12 tracking-tighter leading-[0.95]">
+                <h1 className="text-3xl md:text-3xl lg:text-3xl font-bold text-slate-900 mb-12 leading-tight">
                     {article.title}
                 </h1>
 
-                <p className="text-lg md:text-2xl text-slate-500 font-medium leading-relaxed mb-12 italic border-l border-slate-900 pl-6">
+                <p className="text-lg md:text-2xl text-slate-500 font-medium leading-relaxed mb-12 border-l border-slate-900 pl-6">
                     &quot;{article.excerpt}&quot;
                 </p>
 
-                <div className="flex flex-wrap items-center justify-between gap-6 pt-8 border-t border-slate-100 text-[10px] font-black text-slate-400 uppercase tracking-[0.3em]">
+                <div className="flex flex-wrap items-center justify-between gap-6 pt-8 border-t border-slate-200 text-xs font-semibold text-slate-400">
                     <div className="flex items-center gap-6">
-                        <span>Author: <strong className="text-slate-900 font-black">{article.author_name || 'Editorial Board'}</strong></span>
+                        <span>Author: <strong className="text-slate-900 font-semibold">{article.author_name || 'Editorial Board'}</strong></span>
                         <span>•</span>
                         <span>{new Date(article.published_at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</span>
                     </div>
@@ -168,11 +168,11 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
                 {isCheckerArticle && (
                     <div className="mb-12 p-6 md:p-8 bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
                         <div>
-                            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 block mb-1">
-                                Official Result Checker Portal
+                            <span className="text-xs font-semibold text-slate-400 block mb-1">
+                                Official result checker portal
                             </span>
-                            <h3 className="text-xl md:text-2xl font-serif font-bold text-slate-900 mb-1 tracking-tight">
-                                Buy Authentic WAEC BECE Result Checker
+                            <h3 className="text-xl md:text-2xl font-bold text-slate-900 mb-1 tracking-tight">
+                                Buy authentic WAEC BECE result checker
                             </h3>
                             <p className="text-slate-500 text-sm leading-relaxed">
                                 Instant delivery of serial &amp; PIN via SMS and immediate screen view.
@@ -180,9 +180,9 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
                         </div>
                         <Link 
                             href="/checker"
-                            className="inline-flex items-center gap-2 px-6 py-3 bg-slate-900 text-white hover:bg-slate-800 text-xs font-bold uppercase tracking-wider transition-colors shrink-0 border border-slate-900"
+                            className="inline-flex items-center gap-2 px-6 py-3 bg-slate-900 text-white hover:bg-slate-800 text-xs font-bold transition-colors shrink-0 border border-slate-900"
                         >
-                            Buy Checker GHS 17.00
+                            Buy checker GHS 17.00
                             <ArrowUpRight className="w-3.5 h-3.5" />
                         </Link>
                     </div>
@@ -193,44 +193,44 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
                     <div 
                         className="blog-content prose prose-slate max-w-none 
                         prose-p:text-slate-600 prose-p:text-base md:prose-p:text-lg prose-p:leading-relaxed prose-p:mb-8 prose-p:font-medium
-                        prose-headings:font-serif prose-headings:font-bold prose-headings:tracking-tighter 
-                        prose-h2:text-3xl md:prose-h2:text-4xl prose-h2:text-slate-900 prose-h2:mt-12 prose-h2:mb-6 prose-h2:border-b prose-h2:border-slate-100 prose-h2:pb-4
+                        prose-headings:font-bold 
+                        prose-h2:text-3xl md:prose-h2:text-3xl prose-h2:text-slate-900 prose-h2:mt-12 prose-h2:mb-6 prose-h2:border-b prose-h2:border-slate-200 prose-h2:pb-4
                         prose-h3:text-xl md:prose-h3:text-2xl prose-h3:text-slate-900 prose-h3:mt-8 prose-h3:mb-4
-                        prose-strong:text-slate-900 prose-strong:font-black
-                        prose-blockquote:border-l-2 prose-blockquote:border-slate-900 prose-blockquote:bg-slate-50 prose-blockquote:font-serif prose-blockquote:italic prose-blockquote:py-6 prose-blockquote:px-8
-                        prose-img:border prose-img:border-slate-100 prose-img:my-10"
+                        prose-strong:text-slate-900 prose-strong:font-semibold
+                        prose-blockquote:border-l-2 prose-blockquote:border-slate-900 prose-blockquote:bg-slate-50 prose-blockquote:py-6 prose-blockquote:px-8
+                        prose-img:border prose-img:border-slate-200 prose-img:my-10"
                         dangerouslySetInnerHTML={{ __html: fixHtmlContent(article.content) }}
                     />
                 </div>
 
                 {/* Architectural Document Footer */}
-                <div className="mt-32 pt-16 border-t border-slate-100 grid md:grid-cols-2 gap-px bg-slate-100 border border-slate-100">
+                <div className="mt-32 pt-16 border-t border-slate-200 grid md:grid-cols-2 gap-px bg-slate-100 border border-slate-200">
                     <div className="bg-white p-10 md:p-14 flex flex-col justify-between group">
                         <div>
-                            <span className="text-[10px] font-black uppercase tracking-[0.4em] text-slate-400 mb-6 block">Document Index</span>
-                            <h3 className="text-3xl font-serif font-bold text-slate-900 mb-6 tracking-tighter leading-tight">
+                            <span className="text-xs font-semibold text-slate-400 mb-6 block">Document index</span>
+                            <h3 className="text-3xl font-bold text-slate-900 mb-6 leading-tight">
                                 End of <br /> 
-                                <span className="italic font-light text-slate-400">Journal Entry.</span>
+                                <span className="text-slate-500">Journal entry.</span>
                             </h3>
                         </div>
                         <Link
                             href="/blog"
-                            className="inline-flex items-center gap-3 text-[11px] font-black text-slate-900 border-b border-slate-900 pb-1 self-start hover:opacity-60 transition-opacity uppercase tracking-widest"
+                            className="inline-flex items-center gap-3 text-sm font-semibold text-slate-900 border-b border-slate-900 pb-1 self-start hover:opacity-60 transition-opacity"
                         >
-                            Return to All Articles
+                            Return to all articles
                             <ArrowUpRight className="w-3.5 h-3.5 text-slate-900" />
                         </Link>
                     </div>
 
-                    <div className="bg-slate-50 p-10 md:p-14 flex flex-col justify-center border-l border-slate-100">
+                    <div className="bg-slate-50 p-10 md:p-14 flex flex-col justify-center border-l border-slate-200">
                         <div className="space-y-6">
                             <div className="flex items-center justify-between border-b border-slate-200 pb-4">
-                                <span className="text-[9px] font-black uppercase tracking-widest text-slate-400">Publication Ref</span>
-                                <span className="text-[9px] font-black uppercase tracking-widest text-slate-900 font-mono">#JOURNAL-{article.id}</span>
+                                <span className="text-xs font-semibold text-slate-400">Publication ref</span>
+                                <span className="text-xs font-semibold text-slate-900">#JOURNAL-{article.id}</span>
                             </div>
                             <div className="flex items-center justify-between">
-                                <span className="text-[9px] font-black uppercase tracking-widest text-slate-400">Security Audit</span>
-                                <span className="text-[9px] font-black uppercase tracking-widest text-slate-900 italic">Verified Logistics Strategy</span>
+                                <span className="text-xs font-semibold text-slate-400">Security audit</span>
+                                <span className="text-xs font-semibold text-slate-900">Verified logistics strategy</span>
                             </div>
                         </div>
                     </div>

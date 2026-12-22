@@ -63,17 +63,17 @@ export default function ConciergeOrderCard({
             <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-1.5 min-w-0">
                     <Package className="w-3.5 h-3.5 text-slate-400 shrink-0" strokeWidth={1.5} />
-                    <span className="font-mono font-medium text-xs text-slate-800 dark:text-slate-200 truncate">
+                    <span className="font-medium text-xs text-slate-800 dark:text-slate-200 truncate">
                         #{order.order_number}
                     </span>
                 </div>
                 {isVerifying ? (
-                    <span className="inline-flex items-center gap-1 text-[10px] font-medium tracking-wide text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/60 border border-amber-200/80 dark:border-amber-800/60 px-2 py-0.5 rounded-full shrink-0">
+                    <span className="inline-flex items-center gap-1 text-xs font-medium tracking-wide text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/60 border border-amber-200/80 dark:border-amber-800/60 px-2 py-0.5 rounded-full shrink-0">
                         <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
-                        Payment Verifying
+                        Payment verifying
                     </span>
                 ) : (
-                    <span className="text-[10px] font-medium tracking-wide text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800/80 px-2 py-0.5 rounded-full shrink-0">
+                    <span className="text-xs font-medium tracking-wide text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800/80 px-2 py-0.5 rounded-full shrink-0">
                         {hasBalanceDue ? (order.balance_due > 0 ? `GH₵ ${order.balance_due.toFixed(2)} due` : 'Pending') : order.state_display}
                     </span>
                 )}
@@ -91,7 +91,7 @@ export default function ConciergeOrderCard({
                     </div>
                 )}
 
-                <div className="flex items-center gap-1.5 text-[11px] text-slate-400 dark:text-slate-500">
+                <div className="flex items-center gap-1.5 text-sm text-slate-400 dark:text-slate-500">
                     {order.delivery_window && <span>Est: {order.delivery_window}</span>}
                     {order.delivery_window && <span>•</span>}
                     <span>Total: {formatPrice(order.total)}</span>
@@ -99,7 +99,7 @@ export default function ConciergeOrderCard({
             </div>
 
             {/* Actions: Monochromatic, quiet buttons */}
-            <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800/60 flex items-center gap-2">
+            <div className="mt-3 pt-2.5 border-t border-slate-200 dark:border-slate-800/60 flex items-center gap-2">
                 {isVerifying ? (
                     <div className="w-full space-y-1.5">
                         <button
@@ -107,10 +107,10 @@ export default function ConciergeOrderCard({
                             onClick={handleTrack}
                             className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-medium transition-all cursor-pointer"
                         >
-                            <span>Track Order Status</span>
+                            <span>Track order status</span>
                             <ArrowRight className="w-3 h-3" />
                         </button>
-                        <p className="text-[11px] text-center text-slate-500 dark:text-slate-400">
+                        <p className="text-sm text-center text-slate-500 dark:text-slate-400">
                             {order.claimed_amount
                                 ? `GH₵ ${order.claimed_amount.toFixed(2)} claim logged • Awaiting Hubtel settlement`
                                 : 'Payment claim logged • Awaiting Hubtel settlement'}
@@ -140,18 +140,18 @@ export default function ConciergeOrderCard({
                         onClick={handleTrack}
                         className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-medium transition-all cursor-pointer"
                     >
-                        <span>Track Shipment</span>
+                        <span>Track shipment</span>
                         <ArrowRight className="w-3 h-3" />
                     </button>
                 )}
             </div>
 
             {hasBalanceDue && !isVerifying && (
-                <div className="mt-2 pt-2 border-t border-dashed border-slate-100 dark:border-slate-800/40 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
-                    <span className="font-mono text-[10px]">USSD: *713*7453#</span>
+                <div className="mt-2 pt-2 border-t border-dashed border-slate-200 dark:border-slate-800/40 flex items-center justify-between text-sm text-slate-500 dark:text-slate-400">
+                    <span className="text-xs">USSD: *713*7453#</span>
                     <a
                         href="tel:*713*7453%23"
-                        className="text-[10px] font-semibold text-slate-700 dark:text-slate-300 hover:underline"
+                        className="text-xs font-semibold text-slate-700 dark:text-slate-300 hover:underline"
                         title="Dial USSD on your phone"
                     >
                         Dial to pay

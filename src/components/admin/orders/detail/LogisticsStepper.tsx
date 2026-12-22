@@ -20,7 +20,7 @@ export function LogisticsStepper({ status, isDark }: { status: string; isDark: b
                 <motion.div 
                     initial={{ width: 0 }}
                     animate={{ width: `${(currentStepIndex / (STEPS.length - 1)) * 100}%` }}
-                    className="absolute top-4 left-0 h-px bg-pink-500"
+                    className="absolute top-4 left-0 h-px bg-emerald-500"
                 />
 
                 {STEPS.map((step, idx) => {
@@ -38,14 +38,14 @@ export function LogisticsStepper({ status, isDark }: { status: string; isDark: b
                                 }}
                                 className={`w-8 h-8 rounded-full border-2 flex items-center justify-center transition-all duration-500`}
                             >
-                                <div className={`w-1 h-1 rounded-full ${isCompleted ? 'bg-pink-500' : isDark ? 'bg-white/10' : 'bg-slate-300'}`} />
+                                <div className={`w-1 h-1 rounded-full ${isCompleted ? 'bg-emerald-500' : isDark ? 'bg-white/10' : 'bg-slate-300'}`} />
                             </motion.div>
                             
                             <div className="mt-4 flex flex-col items-center text-center">
-                                <span className={`text-[8px] font-mono tracking-[0.2em] uppercase mb-1 transition-all duration-500 ${isCurrent ? 'opacity-100 text-pink-500 font-black' : 'opacity-20'}`}>
+                                <span className={`text-xs mb-1 transition-all duration-500 ${isCurrent ? 'opacity-100 text-emerald-500 font-semibold' : 'opacity-20'}`}>
                                     {isCurrent ? 'Current' : `Stage ${idx + 1}`}
                                 </span>
-                                <span className={`text-[9px] font-black uppercase tracking-widest transition-all duration-500 ${isCurrent ? 'opacity-100' : 'opacity-30'}`}>
+                                <span className={`text-xs font-semibold transition-all duration-500 ${isCurrent ? 'opacity-100' : 'opacity-30'}`}>
                                     {step.label}
                                 </span>
                             </div>

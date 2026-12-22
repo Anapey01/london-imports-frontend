@@ -30,7 +30,7 @@ export const LocationStep: React.FC<LocationStepProps> = ({ formData, handleChan
     return (
         <div className="space-y-6">
             <div>
-                <h2 className="text-xl font-serif font-bold text-slate-900 dark:text-white">Store Location & Hub</h2>
+                <h2 className="text-xl font-bold text-slate-900 dark:text-white">Store location & hub</h2>
                 <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
                     Where is your business or warehouse located for dispatch coordination?
                 </p>
@@ -38,7 +38,7 @@ export const LocationStep: React.FC<LocationStepProps> = ({ formData, handleChan
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                    <label htmlFor="region" className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+                    <label htmlFor="region" className="text-xs font-semibold text-slate-600 dark:text-slate-400">
                         Region <span className="text-red-500">*</span>
                     </label>
                     <select
@@ -49,7 +49,7 @@ export const LocationStep: React.FC<LocationStepProps> = ({ formData, handleChan
                         onChange={handleChange}
                         className="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-slate-900 dark:focus:ring-white focus:border-transparent transition-all text-sm"
                     >
-                        <option value="">Select Region</option>
+                        <option value="">Select region</option>
                         {GHANA_REGIONS.map((region) => (
                             <option key={region} value={region}>
                                 {region}
@@ -59,7 +59,7 @@ export const LocationStep: React.FC<LocationStepProps> = ({ formData, handleChan
                 </div>
 
                 <div className="space-y-1.5">
-                    <label htmlFor="city" className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+                    <label htmlFor="city" className="text-xs font-semibold text-slate-600 dark:text-slate-400">
                         City / Town <span className="text-red-500">*</span>
                     </label>
                     <input
@@ -76,7 +76,7 @@ export const LocationStep: React.FC<LocationStepProps> = ({ formData, handleChan
             </div>
 
             <div className="space-y-1.5">
-                <label htmlFor="address" className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+                <label htmlFor="address" className="text-xs font-semibold text-slate-600 dark:text-slate-400">
                     Physical Address / Shop Location
                 </label>
                 <textarea

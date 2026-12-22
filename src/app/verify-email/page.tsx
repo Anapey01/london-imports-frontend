@@ -141,8 +141,8 @@ function VerifyEmailContent() {
                     <div className="w-24 h-24 bg-brand-emerald/10 rounded-full flex items-center justify-center mx-auto mb-8 animate-bounce">
                         <CheckCircle2 className="w-12 h-12 text-brand-emerald" />
                     </div>
-                    <h1 className="text-4xl font-serif font-bold text-content-primary mb-4 tracking-tighter">You&apos;re verified!</h1>
-                    <p className="text-sm font-medium text-content-secondary uppercase tracking-[0.2em]">Just a second, redirecting you...</p>
+                    <h1 className="text-3xl font-bold text-content-primary mb-4">You&apos;re verified!</h1>
+                    <p className="text-sm font-medium text-content-secondary">Just a second, redirecting you...</p>
                 </div>
             </div>
         );
@@ -155,17 +155,17 @@ function VerifyEmailContent() {
                 <div>
                     <div className="flex items-center gap-4 mb-12 opacity-30">
                         <div className="h-px w-8 bg-white" />
-                        <span className="text-[9px] font-black uppercase tracking-[0.4em]">Email Verification</span>
+                        <span className="text-xs font-semibold">Email verification</span>
                     </div>
-                    <h2 className="text-4xl font-serif font-bold italic opacity-30 leading-none tracking-tighter mb-8">Secure Account.</h2>
-                    <p className="text-xs font-medium text-slate-400 leading-relaxed border-l border-slate-700 pl-6 italic">
+                    <h2 className="text-3xl font-bold opacity-30 leading-tight mb-8">Secure account.</h2>
+                    <p className="text-xs font-medium text-slate-400 leading-relaxed border-l border-slate-700 pl-6">
                         We do this to keep your account safe and make sure your birthday gifts always reach the right person.
                     </p>
                 </div>
                 
                 <div className="pt-12 border-t border-white/10 opacity-30">
-                    <span className="text-[9px] font-black uppercase tracking-widest block mb-2">Member Support</span>
-                    <p className="text-[10px] font-medium text-slate-400">Not receiving the email? Check your spam folder or contact our support team on WhatsApp.</p>
+                    <span className="text-xs font-semibold block mb-2">Member support</span>
+                    <p className="text-xs font-medium text-slate-400">Not receiving the email? Check your spam folder or contact our support team on WhatsApp.</p>
                 </div>
             </div>
 
@@ -173,16 +173,16 @@ function VerifyEmailContent() {
             <div className="flex-1 flex items-center justify-center p-8 md:p-16 lg:p-24">
                 <div className="w-full max-w-md">
                     <header className="mb-12">
-                        <h1 className="text-5xl font-serif font-bold text-content-primary mb-4 tracking-tighter leading-none">Check your inbox</h1>
+                        <h1 className="text-3xl font-bold text-content-primary mb-4 leading-tight">Check your inbox</h1>
                         <p className="text-sm font-medium text-content-secondary leading-relaxed">
-                            We just sent a 6-digit code to <span className="text-content-primary font-bold italic">{user?.email || 'your email'}</span>. Pop it in below to finish up.
+                            We just sent a 6-digit code to <span className="text-content-primary font-bold">{user?.email || 'your email'}</span>. Pop it in below to finish up.
                         </p>
                     </header>
 
                     {error && (
-                        <div className="p-6 bg-rose-500/10 border border-rose-500/20 flex items-start gap-4 rounded-none mb-10 animate-in shake duration-500">
-                            <AlertCircle className="w-4 h-4 text-rose-500 mt-0.5" />
-                            <p className="text-xs font-black text-rose-500 leading-relaxed uppercase tracking-widest">{error}</p>
+                        <div className="p-6 bg-red-500/10 border border-red-500/20 flex items-start gap-4 rounded-lg mb-10 animate-in shake duration-500">
+                            <AlertCircle className="w-4 h-4 text-red-500 mt-0.5" />
+                            <p className="text-xs font-semibold text-red-500 leading-relaxed">{error}</p>
                         </div>
                     )}
 
@@ -201,7 +201,7 @@ function VerifyEmailContent() {
                                     onChange={e => handleChange(index, e.target.value)}
                                     onKeyDown={e => handleKeyDown(index, e)}
                                     onPaste={index === 0 ? handlePaste : undefined}
-                                    className="w-full aspect-square text-center text-2xl font-black bg-surface-card border border-border-standard rounded-none institutional-focus transition-all text-content-primary focus:border-brand-emerald focus:ring-1 focus:ring-brand-emerald/20"
+                                    className="w-full aspect-square text-center text-2xl font-semibold bg-surface-card border border-border-standard rounded-lg institutional-focus transition-all text-content-primary focus:border-brand-emerald focus:ring-1 focus:ring-brand-emerald/20"
                                 />
                             ))}
                         </div>
@@ -210,19 +210,19 @@ function VerifyEmailContent() {
                             <button
                                 type="submit"
                                 disabled={isLoading || otp.some(d => d === '')}
-                                className="group/btn relative w-full h-16 bg-content-primary disabled:opacity-50 disabled:cursor-not-allowed rounded-none transition-all flex items-center justify-center gap-4 overflow-hidden shadow-2xl shadow-content-primary/10"
+                                className="group/btn relative w-full h-12 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white transition-colors flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
                             >
-                                <span className="relative z-10 text-[11px] font-black text-surface uppercase tracking-[0.5em]">
+                                <span className="relative z-10 text-sm font-semibold text-white">
                                     {isLoading ? 'Checking...' : 'Verify'}
                                 </span>
-                                {!isLoading && <ArrowRight className="relative z-10 w-4 h-4 text-surface group-hover/btn:translate-x-1 transition-transform" />}
+                                {!isLoading && <ArrowRight className="relative z-10 w-4 h-4 text-white group-hover/btn:translate-x-1 transition-transform" />}
                             </button>
 
                             <button
                                 type="button"
                                 onClick={handleResend}
                                 disabled={resendTimer > 0 || isResending}
-                                className="group/resend flex items-center justify-center gap-3 text-[10px] font-black uppercase tracking-widest text-content-secondary hover:text-content-primary transition-colors disabled:opacity-40"
+                                className="group/resend flex items-center justify-center gap-3 text-xs font-semibold text-content-secondary hover:text-content-primary transition-colors disabled:opacity-40"
                             >
                                 {resendTimer > 0 ? (
                                     <span>Resend code in {resendTimer}s</span>
@@ -245,8 +245,8 @@ export default function VerifyEmailPage() {
     return (
         <Suspense fallback={
             <div className="min-h-screen bg-surface flex items-center justify-center">
-                <div className="animate-pulse text-[10px] font-black uppercase tracking-widest text-content-secondary">
-                    Verifying Email...
+                <div className="animate-pulse text-xs font-semibold text-content-secondary">
+                    Verifying email...
                 </div>
             </div>
         }>

@@ -27,7 +27,7 @@ export default function SearchField({ value, onChange }: SearchFieldProps) {
                 placeholder="SEARCH ORDERS..."
                 value={localValue}
                 onChange={(e) => setLocalValue(e.target.value)}
-                className="w-full pl-12 pr-6 py-4 bg-slate-50 border border-slate-50 text-[10px] font-black uppercase tracking-widest outline-none focus:bg-white focus:border-slate-900 transition-all"
+                className="w-full pl-12 pr-6 py-4 bg-slate-50 border border-slate-50 text-xs font-semibold outline-none focus:bg-white focus:border-slate-900 transition-all"
             />
         </div>
     );

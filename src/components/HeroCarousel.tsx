@@ -114,7 +114,7 @@ export default function HeroCarousel({ initialProducts = [], initialBanners = []
                 id: banner.id,
                 title: banner.title || "Promotional Drop",
                 subtitle: banner.subtitle || "The latest curations from our suppliers.",
-                ctaText: banner.cta_text || "Shop Collection",
+                ctaText: banner.cta_text || "Shop collection",
                 ctaLink: banner.cta_link || "/products",
                 image: banner.image,
                 bgClass: "bg-surface"
@@ -129,7 +129,7 @@ export default function HeroCarousel({ initialProducts = [], initialBanners = []
                 id: product.id,
                 title: copy.title,
                 subtitle: copy.subtitle,
-                ctaText: "Shop Now",
+                ctaText: "Shop now",
                 ctaLink: `/products/${product.slug}`,
                 image: product.image || "/assets/placeholder-product.png",
                 bgClass: "bg-surface",
@@ -175,7 +175,7 @@ export default function HeroCarousel({ initialProducts = [], initialBanners = []
             onBlur={() => setIsHovered(false)}
         >
             {/* 0. SEO Authority Header - Visually Hidden H1 for WCAG 1.3.1 */}
-            <h1 className="sr-only">London&apos;s Imports - Global Sourcing &amp; International Shipping</h1>
+            <h1 className="sr-only">London&apos;s Imports - global sourcing &amp; international shipping</h1>
 
             <div className="relative h-[400px] sm:h-[500px] md:h-[600px]">
                 {slides.map((slide, index) => {
@@ -192,14 +192,14 @@ export default function HeroCarousel({ initialProducts = [], initialBanners = []
                                     <div className="max-w-xl animate-fade-in">
                                         <div className="mb-6 overflow-hidden">
                                             {/* 'Perceivable' Hardened: Removed opacity for absolute 4.5:1 contrast */}
-                                            <span className="block text-[10px] font-black uppercase tracking-[0.4em] text-content-secondary mb-4 animate-slide-right">
+                                            <span className="block text-xs font-semibold text-content-secondary mb-4 animate-slide-right">
                                                 London&apos;s Imports
                                             </span>
-                                            <h2 className="text-4xl sm:text-6xl md:text-7xl lg:text-7xl font-bold text-content-primary leading-[0.9] tracking-tighter mb-8 max-w-md">
+                                            <h2 className="text-3xl sm:text-3xl md:text-3xl lg:text-3xl font-bold text-content-primary leading-tight mb-8 max-w-md">
                                                 {slide.title}
                                             </h2>
                                             {/* 'Perceivable' Hardened: Solid text for subtitle readability */}
-                                            <p className="text-sm md:text-lg text-content-secondary font-medium leading-relaxed max-w-sm mb-12 italic">
+                                            <p className="text-sm md:text-lg text-content-secondary font-medium leading-relaxed max-w-sm mb-12">
                                                 {slide.subtitle}
                                             </p>
                                             <Link
@@ -214,7 +214,7 @@ export default function HeroCarousel({ initialProducts = [], initialBanners = []
                                                 }}
                                                 className="group inline-flex items-center min-h-[48px] min-w-[48px] focus-visible:ring-2 focus-visible:ring-brand-emerald focus-visible:ring-offset-2 focus-visible:ring-offset-surface rounded-sm"
                                             >
-                                                <span className="inline-flex items-center gap-4 text-[11px] font-black uppercase tracking-[0.2em] text-content-primary border-b border-current pb-2 group-hover:opacity-60 transition-all">
+                                                <span className="inline-flex items-center gap-4 text-sm font-semibold text-content-primary border-b border-current pb-2 group-hover:opacity-60 transition-all">
                                                     {slide.ctaText}
                                                     <ArrowUpRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                                                 </span>
@@ -267,8 +267,8 @@ export default function HeroCarousel({ initialProducts = [], initialBanners = []
                             {/* Industrial Pause/Play Protocol */}
                             <button
                                 onClick={() => setIsPaused(!isPaused)}
-                                className="text-[10px] font-black uppercase tracking-[0.4em] text-content-secondary hover:text-content-primary transition-colors standard-focus flex items-center justify-center min-h-[48px] min-w-[48px] gap-3 px-2"
-                                aria-label={isPaused ? "Play Carousel" : "Pause Carousel"}
+                                className="text-xs font-semibold text-content-secondary hover:text-content-primary transition-colors standard-focus flex items-center justify-center min-h-[48px] min-w-[48px] gap-3 px-2"
+                                aria-label={isPaused ? "Play carousel" : "Pause carousel"}
                             >
                                 <div className="w-1.5 h-1.5 rounded-full bg-current animate-pulse" />
                                 {isPaused ? 'RESUME' : 'PAUSE'}

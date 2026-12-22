@@ -91,7 +91,7 @@ export default function DashboardSidebar({ isOpen, onClose }: DashboardSidebarPr
                 }`}
             >
                 {/* Mobile Header */}
-                <div className={`md:hidden p-5 flex items-center justify-between border-b ${isDark ? 'border-slate-800' : 'border-slate-100'}`}>
+                <div className={`md:hidden p-5 flex items-center justify-between border-b ${isDark ? 'border-slate-800' : 'border-slate-200'}`}>
                     <div className="flex items-center gap-2.5">
                         <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${isDark ? 'bg-slate-800 text-white' : 'bg-slate-900 text-white'}`}>
                             <Store className="w-4 h-4" />
@@ -100,7 +100,7 @@ export default function DashboardSidebar({ isOpen, onClose }: DashboardSidebarPr
                             <span className={`font-bold text-sm tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>Merchant Hub</span>
                             <div className="flex items-center gap-1.5">
                                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                                <span className="text-[10px] uppercase font-semibold tracking-wider text-slate-400">Active Store</span>
+                                <span className="text-xs font-semibold text-slate-400">Active Store</span>
                             </div>
                         </div>
                     </div>
@@ -147,7 +147,7 @@ export default function DashboardSidebar({ isOpen, onClose }: DashboardSidebarPr
                 </nav>
 
                 {/* Footer / Sign Out */}
-                <div className={`p-4 border-t ${isDark ? 'border-slate-800/80' : 'border-slate-100'}`}>
+                <div className={`p-4 border-t ${isDark ? 'border-slate-800/80' : 'border-slate-200'}`}>
                     <button
                         onClick={handleLogout}
                         className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl w-full text-sm font-medium transition-colors ${
@@ -160,8 +160,8 @@ export default function DashboardSidebar({ isOpen, onClose }: DashboardSidebarPr
                         <span>Sign Out</span>
                     </button>
 
-                    <div className="mt-4 px-3.5 pt-3 border-t border-slate-100 dark:border-slate-800/50">
-                        <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+                    <div className="mt-4 px-3.5 pt-3 border-t border-slate-200 dark:border-slate-800/50">
+                        <p className="text-xs font-bold text-slate-400 dark:text-slate-500">
                             London&apos;s Imports Merchant
                         </p>
                     </div>

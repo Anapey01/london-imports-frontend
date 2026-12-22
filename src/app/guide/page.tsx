@@ -55,8 +55,8 @@ export default function GuidePage() {
         <div className="min-h-screen bg-white relative pb-32">
             {/* 1. LAYERED BACKGROUND TYPOGRAPHY */}
             <div className="absolute top-10 right-0 pointer-events-none select-none overflow-hidden aria-hidden opacity-[0.07]">
-                <span className="text-[15rem] md:text-[30rem] font-black text-slate-100 uppercase leading-none tracking-tighter block -mr-20 italic">
-                    MASTER
+                <span className="text-[15rem] md:text-[30rem] font-semibold text-slate-100 leading-tight block -mr-20">
+                    Master
                 </span>
             </div>
 
@@ -68,16 +68,16 @@ export default function GuidePage() {
                 <div className="mb-32">
                     <div className="flex items-center gap-4 mb-10">
                         <span className="h-px w-10 bg-emerald-700/30" />
-                        <span className="text-[10px] font-black tracking-[0.3em] uppercase text-emerald-800">
-                            Educational Core <span className="text-slate-200 mx-1">/</span> Strategic Shopping 2026
+                        <span className="text-xs font-semibold text-emerald-800">
+                            Educational core <span className="text-slate-200 mx-1">/</span> Strategic shopping 2026
                         </span>
                     </div>
 
                     <div className="grid lg:grid-cols-12 gap-12 items-end">
                         <div className="lg:col-span-8">
-                            <h1 className="text-5xl md:text-8xl font-serif font-black leading-[0.9] tracking-tighter text-slate-900 mb-10">
+                            <h1 className="text-3xl md:text-3xl font-semibold leading-tight text-slate-900 mb-10">
                                 Global <br />
-                                <span className="italic font-light text-slate-400 opacity-40">Shopping Manual</span>.
+                                <span className="text-slate-500">shopping manual</span>.
                             </h1>
                             <p className="max-w-xl text-xl md:text-2xl text-slate-600 font-medium leading-relaxed">
                                 Everything you need to know to start shopping from China and building a profitable business in Accra & beyond.
@@ -93,7 +93,7 @@ export default function GuidePage() {
                 </div>
 
                 {/* Quick Stats Block (Editorial Style) */}
-                <div className="grid md:grid-cols-4 gap-12 bg-slate-50 p-12 rounded-[3.5rem] border border-slate-100 mb-40">
+                <div className="grid md:grid-cols-4 gap-12 bg-slate-50 p-12 rounded-[3.5rem] border border-slate-200 mb-40">
                     {[
                         { label: "Market Size", value: "$2B+" },
                         { label: "Local Handling", value: "7-14 Days*" },
@@ -101,13 +101,13 @@ export default function GuidePage() {
                         { label: "Success Rate", value: "98%" }
                     ].map((stat, i) => (
                         <div key={i} className="flex flex-col gap-1 border-l-2 border-slate-200 pl-6 first:border-none">
-                            <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest leading-none mb-2">
+                            <p className="text-xs font-semibold text-slate-400 leading-tight mb-2">
                                 {stat.label}
                                 {stat.label === "Local Handling" && (
-                                    <span className="block text-[8px] normal-case font-medium text-slate-400 mt-1 opacity-60">*(After landing in GH)</span>
+                                    <span className="block text-xs normal-case font-medium text-slate-400 mt-1 opacity-60">*(After landing in GH)</span>
                                 )}
                             </p>
-                            <p className="text-3xl font-black text-slate-900 tracking-tighter">{stat.value}</p>
+                            <p className="text-3xl font-semibold text-slate-900">{stat.value}</p>
                         </div>
                     ))}
                 </div>
@@ -115,8 +115,8 @@ export default function GuidePage() {
                 {/* ASYMMETRICAL ROADMAP */}
                 <div className="mb-40">
                     <div className="flex flex-col items-center text-center mb-32">
-                        <span className="text-[10px] font-black tracking-[0.4em] uppercase text-emerald-800 mb-6 underline decoration-emerald-200 decoration-4 underline-offset-8">THE 4-STEP ROADMAP</span>
-                        <h2 className="text-4xl md:text-6xl font-black text-slate-900 tracking-tighter max-w-2xl">From Guangzhou factory to Accra doorstep.</h2>
+                        <span className="text-xs font-semibold text-emerald-800 mb-6 underline decoration-emerald-200 decoration-4 underline-offset-8">The 4-step roadmap</span>
+                        <h2 className="text-3xl md:text-3xl font-semibold text-slate-900 max-w-2xl">From Guangzhou factory to Accra doorstep.</h2>
                     </div>
 
                     <div className="space-y-4 md:space-y-0">
@@ -126,13 +126,13 @@ export default function GuidePage() {
                                 className={`flex flex-col ${step.align === 'end' ? 'md:items-end' : 'md:items-start'} mb-16 md:mb-32 group`}
                             >
                                 <div className="max-w-2xl relative">
-                                    <div className="absolute -top-12 -left-12 lg:-left-20 text-[6rem] lg:text-[10rem] font-sans font-black text-slate-100 select-none opacity-0 group-hover:opacity-100 transition-opacity aria-hidden">
+                                    <div className="absolute -top-12 -left-12 lg:-left-20 text-[6rem] lg:text-[10rem] font-sans font-semibold text-slate-100 select-none opacity-0 group-hover:opacity-100 transition-opacity aria-hidden">
                                         0{i+1}
                                     </div>
                                     <div className={`relative z-10 w-24 h-24 ${step.bg} rounded-[2.5rem] flex items-center justify-center mb-10 border border-white shadow-xl transition-transform group-hover:scale-110 group-hover:rotate-6 duration-500`}>
                                         <step.icon className={`w-10 h-10 ${step.color}`} strokeWidth={1.5} />
                                     </div>
-                                    <h3 className="text-3xl lg:text-5xl font-black text-slate-900 mb-6 tracking-tighter underline lg:no-underline decoration-emerald-100 decoration-8 underline-offset-8">{step.title}</h3>
+                                    <h3 className="text-3xl lg:text-3xl font-semibold text-slate-900 mb-6 underline lg:no-underline decoration-emerald-100 decoration-8 underline-offset-8">{step.title}</h3>
                                     <p className="text-lg lg:text-xl text-slate-500 font-medium leading-relaxed mb-8">{step.desc}</p>
                                     <div className="h-px w-20 bg-slate-200" />
                                 </div>
@@ -146,25 +146,25 @@ export default function GuidePage() {
                     <div className="bg-slate-900 p-12 lg:p-16 rounded-[4rem] text-white shadow-2xl relative overflow-hidden group">
                          <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-500/10 rounded-full -mr-16 -mt-16 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
                          <div className="flex items-center gap-3 mb-10">
-                            <span className="w-5 h-5 border border-emerald-400/20 rounded-full flex items-center justify-center text-[10px] text-emerald-400">GH</span>
-                            <h4 className="text-xs font-black uppercase tracking-widest text-emerald-400">Inventory Secret</h4>
+                            <span className="w-5 h-5 border border-emerald-400/20 rounded-full flex items-center justify-center text-xs text-emerald-400">GH</span>
+                            <h4 className="text-xs font-semibold text-emerald-400">Inventory secret</h4>
                          </div>
-                         <h3 className="text-2xl lg:text-4xl font-serif font-black italic mb-6 leading-tight">Skip Alibaba. <br />Go Factory Direct.</h3>
+                         <h3 className="text-2xl lg:text-3xl font-semibold mb-6 leading-tight">Skip Alibaba. <br />Go factory direct.</h3>
                          <p className="text-slate-400 font-medium leading-relaxed mb-8">Most Alibaba suppliers are middlemen. Use 1688.com for direct factory prices. We translate the Chinese interface and negotiate the MOQ for you.</p>
-                         <Link href="/product-finder" className="inline-flex items-center gap-3 text-[11px] font-black uppercase tracking-widest text-white border-b border-white pb-2 hover:gap-6 transition-all duration-300">
-                             AI Search System <ArrowRight className="w-4 h-4" />
+                         <Link href="/product-finder" className="inline-flex items-center gap-3 text-sm font-semibold text-white border-b border-white pb-2 hover:gap-6 transition-all duration-300">
+                             AI search system <ArrowRight className="w-4 h-4" />
                          </Link>
                     </div>
 
                     <div className="bg-emerald-50 p-12 lg:p-16 rounded-[4rem] border border-emerald-100 group relative">
                          <div className="flex items-center gap-3 mb-10">
                             <ShieldCheck className="w-5 h-5 text-emerald-700" />
-                            <h4 className="text-xs font-black uppercase tracking-widest text-emerald-700">Risk Mitigation</h4>
+                            <h4 className="text-xs font-semibold text-emerald-700">Risk mitigation</h4>
                          </div>
-                         <h3 className="text-2xl lg:text-4xl font-black mb-6 leading-tight tracking-tighter">Inspect Before <br />Departure.</h3>
-                         <p className="text-emerald-900/60 font-medium leading-relaxed mb-8">Never pay for poor quality. We offer high-res photos and physical inspections at our GZ Office before your items ever touch a plane or ship.</p>
-                         <Link href="/customs" className="inline-flex items-center gap-3 text-[11px] font-black uppercase tracking-widest text-emerald-700 border-b border-emerald-700 pb-2 hover:gap-6 transition-all duration-300">
-                             Customs Knowledge <ArrowRight className="w-4 h-4" />
+                         <h3 className="text-2xl lg:text-3xl font-semibold mb-6 leading-tight">Inspect before <br />Departure.</h3>
+                         <p className="text-emerald-900/60 font-medium leading-relaxed mb-8">Never pay for poor quality. We offer high-res photos and physical inspections at our GZ office before your items ever touch a plane or ship.</p>
+                         <Link href="/customs" className="inline-flex items-center gap-3 text-sm font-semibold text-emerald-700 border-b border-emerald-700 pb-2 hover:gap-6 transition-all duration-300">
+                             Customs knowledge <ArrowRight className="w-4 h-4" />
                          </Link>
                     </div>
                 </div>
@@ -174,13 +174,13 @@ export default function GuidePage() {
                     <div className="absolute inset-0 bg-gradient-to-b from-white/0 to-white/50" />
                     <div className="relative z-10">
                         <TrendingUp className="w-12 h-12 text-slate-200 mx-auto mb-10" />
-                        <h2 className="text-5xl md:text-8xl font-black mb-16 tracking-tighter text-slate-900 leading-[0.9]">Start Your <br />Empire Today.</h2>
+                        <h2 className="text-3xl md:text-3xl font-semibold mb-16 text-slate-900 leading-tight">Start your <br />Empire today.</h2>
                         <div className="flex flex-col sm:flex-row gap-6 justify-center max-w-xl mx-auto px-6">
-                            <Link href="/register" className="h-20 bg-slate-900 text-white flex items-center justify-center rounded-[2rem] font-black uppercase tracking-widest text-xs hover:scale-105 active:scale-95 transition-all shadow-2xl flex-1">
-                                Join Now
+                            <Link href="/register" className="h-20 bg-slate-900 text-white flex items-center justify-center rounded-[2rem] font-semibold text-xs hover:scale-105 active:scale-95 transition-all shadow-2xl flex-1">
+                                Join now
                             </Link>
-                            <Link href="/product-finder" className="h-20 bg-white border-2 border-slate-100 text-slate-900 flex items-center justify-center rounded-[2rem] font-black uppercase tracking-widest text-xs hover:border-slate-300 transition-all flex-1">
-                                Shopping Desk
+                            <Link href="/product-finder" className="h-20 bg-white border-2 border-slate-200 text-slate-900 flex items-center justify-center rounded-[2rem] font-semibold text-xs hover:border-slate-300 transition-all flex-1">
+                                Shopping desk
                             </Link>
                         </div>
                     </div>

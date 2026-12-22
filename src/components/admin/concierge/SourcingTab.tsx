@@ -51,11 +51,11 @@ export default function SourcingTab({ orders, isLoading }: SourcingTabProps) {
             {/* KPI Banner */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xs">
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500 block">
+                    <span className="text-xs text-slate-500 block">
                         Total Units to Procure
                     </span>
                     <div className="mt-1 flex items-baseline gap-2">
-                        <span className="text-2xl font-bold font-mono text-slate-900 dark:text-white">
+                        <span className="text-2xl font-bold text-slate-900 dark:text-white">
                             {totalUnits}
                         </span>
                         <span className="text-xs text-slate-400">
@@ -66,7 +66,7 @@ export default function SourcingTab({ orders, isLoading }: SourcingTabProps) {
 
                 <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xs flex items-center justify-between">
                     <div>
-                        <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500 block">
+                        <span className="text-xs text-slate-500 block">
                             Procurement Manifest
                         </span>
                         <p className="text-xs text-slate-400 mt-1">
@@ -94,7 +94,7 @@ export default function SourcingTab({ orders, isLoading }: SourcingTabProps) {
                     placeholder="Search sourcing product or variant..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full text-xs pl-8 pr-3.5 py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-slate-900 dark:focus:border-slate-100 font-mono shadow-2xs"
+                    className="w-full text-xs pl-8 pr-3.5 py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-slate-900 dark:focus:border-slate-200 shadow-2xs"
                 />
             </div>
 
@@ -129,20 +129,20 @@ export default function SourcingTab({ orders, isLoading }: SourcingTabProps) {
                                     </div>
 
                                     <div className="text-left sm:text-right">
-                                        <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500 block">
+                                        <span className="text-xs text-slate-500 block">
                                             Required Batch
                                         </span>
-                                        <span className="text-base font-bold font-mono text-slate-900 dark:text-white">
+                                        <span className="text-base font-bold text-slate-900 dark:text-white">
                                             {item.totalQuantity} pcs
                                         </span>
                                     </div>
                                 </div>
 
-                                <div className="flex items-center justify-between text-xs px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-950/60 border border-slate-100 dark:border-slate-800/80">
-                                    <span className="text-slate-500 dark:text-slate-400 truncate max-w-[260px] font-mono">
+                                <div className="flex items-center justify-between text-xs px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800/80">
+                                    <span className="text-slate-500 dark:text-slate-400 truncate max-w-[260px]">
                                         Orders: {item.orderNumbers.slice(0, 4).join(', ')}{item.orderNumbers.length > 4 ? ` +${item.orderNumbers.length - 4}` : ''}
                                     </span>
-                                    <span className="text-slate-700 dark:text-slate-300 font-mono font-medium">
+                                    <span className="text-slate-700 dark:text-slate-300 font-medium">
                                         Ref: GH₵ {item.samplePrice.toFixed(2)}
                                     </span>
                                 </div>

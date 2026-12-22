@@ -60,19 +60,19 @@ function AgentResetPasswordForm() {
       <div className="max-w-md mx-auto w-full">
         {/* Header Block */}
         <div className="text-center mb-8">
-          <h1 className="font-serif text-3xl font-extrabold text-content-primary mb-2 tracking-tight">
-            Create New Password
+          <h1 className="text-3xl font-bold text-content-primary mb-2 tracking-tight">
+            Create new password
           </h1>
-          <p className="text-content-secondary font-normal text-xs uppercase tracking-widest leading-relaxed">
-            Reseller Agent Micro-Store Portal
+          <p className="text-content-secondary font-normal text-xs leading-relaxed">
+            Reseller agent micro-store portal
           </p>
         </div>
 
         {/* Card */}
-        <div className="bg-surface border border-border-standard rounded-none p-8 shadow-diffusion-md space-y-6">
+        <div className="bg-surface border border-border-standard rounded-lg p-8 shadow-diffusion-md space-y-6">
           {!uid || !token ? (
             <div className="text-center space-y-4">
-              <div className="p-4 bg-red-500/10 border border-red-500/20 text-red-600 rounded-none text-xs font-bold uppercase tracking-wide flex items-center justify-center gap-2">
+              <div className="p-4 bg-red-500/10 border border-red-500/20 text-red-600 rounded-lg text-xs font-bold tracking-wide flex items-center justify-center gap-2">
                 <AlertCircle className="w-5 h-5 shrink-0" />
                 <span>Invalid or expired password reset link.</span>
               </div>
@@ -82,17 +82,17 @@ function AgentResetPasswordForm() {
               <div className="pt-2">
                 <Link
                   href="/checker/agent/forgot-password"
-                  className="w-full inline-block bg-content-primary text-surface py-3 px-6 rounded-none font-bold text-xs uppercase tracking-widest hover:bg-neutral-800 transition-colors text-center"
+                  className="w-full inline-block bg-emerald-700 hover:bg-emerald-800 text-white py-3 px-6 rounded-full font-semibold text-sm transition-colors text-center"
                 >
-                  Request New Reset Link
+                  Request new reset link
                 </Link>
               </div>
             </div>
           ) : success ? (
             <div className="text-center space-y-6 animate-in fade-in duration-500">
-              <div className="p-4 bg-brand-emerald/10 border border-brand-emerald/20 text-brand-emerald rounded-none text-xs font-bold uppercase tracking-wide flex flex-col items-center gap-3">
+              <div className="p-4 bg-brand-emerald/10 border border-brand-emerald/20 text-brand-emerald rounded-lg text-xs font-bold tracking-wide flex flex-col items-center gap-3">
                 <CheckCircle2 className="w-8 h-8 text-brand-emerald" />
-                <span>Password Reset Successful!</span>
+                <span>Password reset successful!</span>
               </div>
               <p className="text-content-secondary text-xs leading-relaxed">
                 Your agent password has been updated. You can now sign in to your micro-store dashboard.
@@ -100,24 +100,24 @@ function AgentResetPasswordForm() {
               <div className="pt-2">
                 <Link
                   href="/checker/agent/login"
-                  className="w-full inline-block bg-content-primary text-surface py-3.5 px-6 rounded-none font-bold text-xs uppercase tracking-[0.2em] hover:bg-brand-emerald transition-colors text-center"
+                  className="w-full inline-block bg-emerald-700 hover:bg-emerald-800 text-white py-3.5 px-6 rounded-full font-semibold text-sm transition-colors text-center"
                 >
-                  Sign In to Agent Portal
+                  Sign in to agent portal
                 </Link>
               </div>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
               {error && (
-                <div className="p-3 bg-red-500/10 border border-red-500/20 text-red-600 rounded-none text-xs font-bold uppercase tracking-wide flex items-center gap-2">
+                <div className="p-3 bg-red-500/10 border border-red-500/20 text-red-600 rounded-lg text-xs font-bold tracking-wide flex items-center gap-2">
                   <AlertCircle className="w-4 h-4 shrink-0" />
                   <span>{error}</span>
                 </div>
               )}
 
               <div>
-                <label className="block text-[10px] font-black text-content-secondary uppercase tracking-[0.2em] mb-1.5">
-                  New Password
+                <label className="block text-xs font-semibold text-content-secondary mb-1.5">
+                  New password
                 </label>
                 <input
                   type="password"
@@ -125,13 +125,13 @@ function AgentResetPasswordForm() {
                   placeholder="Enter at least 6 characters"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-none px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-emerald/20 focus:border-brand-emerald transition-all"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-emerald/20 focus:border-brand-emerald transition-all"
                 />
               </div>
 
               <div>
-                <label className="block text-[10px] font-black text-content-secondary uppercase tracking-[0.2em] mb-1.5">
-                  Confirm New Password
+                <label className="block text-xs font-semibold text-content-secondary mb-1.5">
+                  Confirm new password
                 </label>
                 <input
                   type="password"
@@ -139,16 +139,16 @@ function AgentResetPasswordForm() {
                   placeholder="Re-enter password"
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-none px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-emerald/20 focus:border-brand-emerald transition-all"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-emerald/20 focus:border-brand-emerald transition-all"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full bg-content-primary text-surface py-3.5 px-6 rounded-none font-bold text-xs uppercase tracking-[0.2em] hover:bg-neutral-800 hover:text-white transition-all duration-200 disabled:bg-slate-100 disabled:text-slate-400 disabled:cursor-not-allowed flex items-center justify-center cursor-pointer"
+                className="w-full bg-emerald-700 hover:bg-emerald-800 text-white py-3.5 px-6 rounded-full font-semibold text-sm transition-all duration-200 disabled:bg-slate-100 disabled:text-slate-400 disabled:cursor-not-allowed flex items-center justify-center cursor-pointer"
               >
-                {isLoading ? "Updating Password..." : "Set New Password"}
+                {isLoading ? "Updating password..." : "Set new password"}
               </button>
             </form>
           )}
@@ -156,10 +156,10 @@ function AgentResetPasswordForm() {
           <div className="pt-4 border-t border-slate-200 text-center">
             <Link
               href="/checker/agent/login"
-              className="inline-flex items-center gap-2 text-xs font-bold text-content-secondary hover:text-content-primary transition-colors uppercase tracking-wider"
+              className="inline-flex items-center gap-2 text-xs font-bold text-content-secondary hover:text-content-primary transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
-              Return to Agent Sign In
+              Return to agent sign in
             </Link>
           </div>
         </div>

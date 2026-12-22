@@ -69,8 +69,8 @@ export default function GlobalError({
                     {isChunkError ? (
                         <>
                             <div className="w-12 h-12 border-2 border-slate-900 border-t-transparent rounded-full animate-spin mx-auto mb-6" />
-                            <h2 className="text-2xl font-bold text-gray-900 mb-2 font-serif">
-                                {isUpdating ? "Updating Store..." : "New Update Available"}
+                            <h2 className="text-2xl font-bold text-gray-900 mb-2">
+                                {isUpdating ? "Updating store..." : "New Update Available"}
                             </h2>
                             <p className="text-gray-600 mb-6 text-sm">
                                 A newer version of London&apos;s Imports is ready. Refreshing your application to load the latest catalog...
@@ -79,17 +79,17 @@ export default function GlobalError({
                                 onClick={handleHardReload}
                                 className="bg-slate-900 text-white px-6 py-3.5 rounded-xl font-medium hover:bg-slate-800 transition-colors w-full cursor-pointer text-sm font-semibold tracking-wide"
                             >
-                                Update Now
+                                Update now
                             </button>
                         </>
                     ) : (
                         <>
-                            <h2 className="text-2xl font-bold text-gray-900 mb-2 font-serif">Application Interrupted</h2>
+                            <h2 className="text-2xl font-bold text-gray-900 mb-2">Application interrupted</h2>
                             <p className="text-gray-600 mb-6 text-sm">
                                 A temporary issue occurred while loading this page. Tap below to reload.
                             </p>
                             {error?.message && (
-                                <div className="mb-6 p-3 bg-red-50 text-red-700 text-xs text-left rounded-lg overflow-x-auto font-mono max-h-24">
+                                <div className="mb-6 p-3 bg-red-50 text-red-700 text-xs text-left rounded-lg overflow-x-auto max-h-24">
                                     {error.message}
                                 </div>
                             )}
@@ -97,7 +97,7 @@ export default function GlobalError({
                                 onClick={handleHardReload}
                                 className="bg-slate-900 text-white px-6 py-3.5 rounded-xl font-medium hover:bg-slate-800 transition-colors w-full cursor-pointer text-sm font-semibold tracking-wide"
                             >
-                                Reload Application
+                                Reload application
                             </button>
                         </>
                     )}

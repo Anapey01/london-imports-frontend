@@ -110,36 +110,36 @@ export default async function CategoryPage({ params }: Props) {
             {/* Slim Editorial Header */}
             <div className="bg-white border-b border-slate-50 relative overflow-hidden">
                 {/* Background Decorative Initial (Ultra-Faint) */}
-                <div className="absolute top-1/2 left-1/4 -translate-y-1/2 -translate-x-1/2 text-[20vw] font-black text-slate-500/[0.03] select-none pointer-events-none uppercase">
+                <div className="absolute top-1/2 left-1/4 -translate-y-1/2 -translate-x-1/2 text-[20vw] font-semibold text-slate-500/[0.03] select-none pointer-events-none">
                     {category.name.charAt(0)}
                 </div>
 
                 <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-12 md:py-20 relative z-10">
                     {/* Minimalist Breadcrumbs */}
-                    <nav className="flex items-center text-[9px] font-bold uppercase tracking-[0.3em] text-slate-300 mb-6 overflow-x-auto whitespace-nowrap no-scrollbar">
+                    <nav className="flex items-center text-xs font-bold text-slate-300 mb-6 overflow-x-auto whitespace-nowrap no-scrollbar">
                         <Link href="/" className="hover:text-slate-900 transition-colors">
-                            HOME
+                            Home
                         </Link>
                         <div className="w-1 h-1 rounded-full bg-slate-100 mx-3 shrink-0" />
                         <Link href="/products" className="hover:text-slate-900 transition-colors">
-                            ALL PRODUCTS
+                            All products
                         </Link>
                         <div className="w-1 h-1 rounded-full bg-slate-100 mx-3 shrink-0" />
-                        <span className="text-slate-900 font-black">{category.name}</span>
+                        <span className="text-slate-900 font-semibold">{category.name}</span>
                     </nav>
 
                     <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-4">
                         <div className="space-y-3">
-                            <h1 className="text-4xl md:text-6xl font-bold text-slate-950 tracking-tight leading-tight">
+                            <h1 className="text-3xl md:text-3xl font-bold text-slate-950 tracking-tight leading-tight">
                                 {category.name}
-                                <div className="mt-1 text-xl md:text-2xl font-light text-slate-300 tracking-normal italic flex items-center gap-2">
+                                <div className="mt-1 text-xl md:text-2xl font-light text-slate-300 tracking-normal flex items-center gap-2">
                                     <div className="h-px w-6 bg-slate-100" /> Collection
                                 </div>
                             </h1>
                         </div>
                         <div className="flex flex-col items-start md:items-end">
-                            <span className="text-[9px] font-black text-slate-900 border-b border-pink-500/20 pb-0.5 uppercase tracking-widest mb-2">
-                                EXCLUSIVE ACCESS
+                            <span className="text-xs font-semibold text-slate-900 border-b border-emerald-500/20 pb-0.5 mb-2">
+                                Exclusive access
                             </span>
                             <p className="text-[13px] md:text-right text-slate-400 font-medium max-w-[240px] leading-relaxed">
                                 Professional logistics and doorstep delivery across <span className="text-slate-900 font-semibold">Ghana</span>.
@@ -155,12 +155,12 @@ export default async function CategoryPage({ params }: Props) {
                     <>
                         {/* Refined Stats Bar */}
                         <div className="flex items-center gap-3 mb-10 border-b border-slate-50 pb-4">
-                            <div className="px-2.5 py-0.5 bg-slate-950 text-white text-[9px] font-black tracking-widest rounded-full">
+                            <div className="px-2.5 py-0.5 bg-slate-950 text-white text-xs font-semibold rounded-full">
                                 {products.length} PRODUCTS
                             </div>
                             <div className="hidden sm:block h-px flex-1 bg-slate-100/50" />
-                            <div className="text-[9px] font-bold text-slate-300 uppercase tracking-[0.2em]">
-                                UPDATED ARRIVALS
+                            <div className="text-xs font-bold text-slate-300">
+                                Updated arrivals
                             </div>
                         </div>
 
@@ -180,22 +180,22 @@ export default async function CategoryPage({ params }: Props) {
                          <div className="w-16 h-16 bg-slate-50 rounded-full flex items-center justify-center mx-auto mb-8">
                             <Package className="w-6 h-6 text-slate-200" strokeWidth={1.5} />
                         </div>
-                        <h2 className="text-xl font-bold text-slate-950 mb-4 tracking-[0.2em] uppercase leading-tight">Arriving Soon</h2>
+                        <h2 className="text-xl font-bold text-slate-950 mb-4 leading-tight">Arriving soon</h2>
                         <p className="text-slate-400 mb-10 leading-relaxed text-[15px] font-light max-w-md mx-auto">
                             The <span className="font-semibold text-slate-900">{category.name}</span> collection is currently in transit from our mainland suppliers. New drops every week.
                         </p>
                         <div className="flex flex-col sm:flex-row gap-3 justify-center items-center">
                             <Link 
                                 href="/product-finder" 
-                                className="bg-slate-950 text-white px-8 py-4 rounded-xl font-bold hover:bg-slate-800 transition-all active:scale-95 shadow-xl shadow-slate-200 text-[11px] tracking-widest uppercase"
+                                className="bg-slate-950 text-white px-8 py-4 rounded-xl font-bold hover:bg-slate-800 transition-all active:scale-95 shadow-xl shadow-slate-200 text-sm"
                             >
-                                Custom Request
+                                Custom request
                             </Link>
                             <Link 
                                 href="/products" 
-                                className="text-slate-300 px-8 py-4 rounded-xl font-bold hover:text-slate-950 transition-all active:scale-95 text-[10px] tracking-widest uppercase"
+                                className="text-slate-300 px-8 py-4 rounded-xl font-bold hover:text-slate-950 transition-all active:scale-95 text-xs"
                             >
-                                Browse All
+                                Browse all
                             </Link>
                         </div>
                     </div>
@@ -207,13 +207,13 @@ export default async function CategoryPage({ params }: Props) {
                 {/* Subtle noise pattern overlay & gradient glows */}
                 <div className="absolute inset-0 opacity-[0.015] pointer-events-none bg-[url('https://www.transparenttextures.com/patterns/p6.png')]" />
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-brand-emerald/10 blur-[120px] rounded-full pointer-events-none" />
-                <div className="absolute top-1/3 left-1/4 w-[300px] h-[300px] bg-pink-500/5 blur-[100px] rounded-full pointer-events-none" />
+                <div className="absolute top-1/3 left-1/4 w-[300px] h-[300px] bg-emerald-500/5 blur-[100px] rounded-full pointer-events-none" />
 
                 <div className="max-w-7xl mx-auto px-6 relative z-10 text-center">
                     <div className="flex items-center justify-center gap-3 mb-4">
                         <span className="h-[1px] w-8 bg-brand-emerald/40" />
-                        <span className="text-[9px] font-black tracking-[0.4em] uppercase text-brand-emerald">
-                            Value Proposition
+                        <span className="text-xs font-semibold text-brand-emerald">
+                            Value proposition
                         </span>
                         <span className="h-[1px] w-8 bg-brand-emerald/40" />
                     </div>
@@ -221,24 +221,24 @@ export default async function CategoryPage({ params }: Props) {
                     <div 
                         role="heading" 
                         aria-level={3} 
-                        className="text-3xl md:text-5xl font-bold font-sans tracking-tight text-white mb-20 leading-tight"
+                        className="text-3xl md:text-3xl font-bold font-sans tracking-tight text-white mb-20 leading-tight"
                     >
-                        Why shop <span className="font-serif italic font-normal text-brand-emerald">{category.name}</span> with London&apos;s?
+                        Why shop <span className="font-normal text-brand-emerald">{category.name}</span> with London&apos;s?
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10 max-w-6xl mx-auto">
                         {/* Pillar 1 */}
                         <div className="flex flex-col items-center text-center p-8 rounded-[2rem] border border-white/[0.03] bg-white/[0.01] hover:bg-white/[0.03] hover:border-white/[0.08] hover:shadow-2xl hover:shadow-emerald-950/10 hover:-translate-y-1 transition-all duration-500 group">
                             <div className="flex items-baseline gap-2 mb-6">
-                                <span className="text-5xl font-serif font-light text-pink-500 transition-transform duration-500 group-hover:scale-110">01</span>
-                                <span className="text-[9px] font-mono font-black tracking-widest text-slate-500 uppercase">/ sourcing</span>
+                                <span className="text-3xl font-light text-emerald-500 transition-transform duration-500 group-hover:scale-110">01</span>
+                                <span className="text-xs font-semibold text-slate-500">/ sourcing</span>
                             </div>
                             <div 
                                 role="heading" 
                                 aria-level={4} 
                                 className="text-lg font-bold text-white tracking-tight font-sans mb-3"
                             >
-                                Direct Sourcing Links
+                                Direct sourcing links
                             </div>
                             <p className="text-slate-400 text-xs md:text-sm font-light leading-relaxed max-w-[240px]">
                                 We source straight from global manufacturing hubs at wholesale rates.
@@ -248,15 +248,15 @@ export default async function CategoryPage({ params }: Props) {
                         {/* Pillar 2 */}
                         <div className="flex flex-col items-center text-center p-8 rounded-[2rem] border border-white/[0.03] bg-white/[0.01] hover:bg-white/[0.03] hover:border-white/[0.08] hover:shadow-2xl hover:shadow-emerald-950/10 hover:-translate-y-1 transition-all duration-500 group">
                             <div className="flex items-baseline gap-2 mb-6">
-                                <span className="text-5xl font-serif font-light text-pink-500 transition-transform duration-500 group-hover:scale-110">02</span>
-                                <span className="text-[9px] font-mono font-black tracking-widest text-slate-500 uppercase">/ logistics</span>
+                                <span className="text-3xl font-light text-emerald-500 transition-transform duration-500 group-hover:scale-110">02</span>
+                                <span className="text-xs font-semibold text-slate-500">/ logistics</span>
                             </div>
                             <div 
                                 role="heading" 
                                 aria-level={4} 
                                 className="text-lg font-bold text-white tracking-tight font-sans mb-3"
                             >
-                                Hassle-Free Shipping
+                                Hassle-free shipping
                             </div>
                             <p className="text-slate-400 text-xs md:text-sm font-light leading-relaxed max-w-[240px]">
                                 No port drama. We handle customs and deliver straight to your doorstep.
@@ -266,8 +266,8 @@ export default async function CategoryPage({ params }: Props) {
                         {/* Pillar 3 */}
                         <div className="flex flex-col items-center text-center p-8 rounded-[2rem] border border-white/[0.03] bg-white/[0.01] hover:bg-white/[0.03] hover:border-white/[0.08] hover:shadow-2xl hover:shadow-emerald-950/10 hover:-translate-y-1 transition-all duration-500 group">
                             <div className="flex items-baseline gap-2 mb-6">
-                                <span className="text-5xl font-serif font-light text-pink-500 transition-transform duration-500 group-hover:scale-110">03</span>
-                                <span className="text-[9px] font-mono font-black tracking-widest text-slate-500 uppercase">/ currency</span>
+                                <span className="text-3xl font-light text-emerald-500 transition-transform duration-500 group-hover:scale-110">03</span>
+                                <span className="text-xs font-semibold text-slate-500">/ currency</span>
                             </div>
                             <div 
                                 role="heading" 
@@ -277,7 +277,7 @@ export default async function CategoryPage({ params }: Props) {
                                 Pay in GHS
                             </div>
                             <p className="text-slate-400 text-xs md:text-sm font-light leading-relaxed max-w-[240px]">
-                                Pay with MTN or Vodafone Momo. No international credit card needed.
+                                Pay with MTN or Vodafone MoMo. No international credit card needed.
                             </p>
                         </div>
                     </div>

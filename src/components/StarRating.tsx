@@ -119,8 +119,8 @@ export default function StarRating({
                 );
             })}
             {!readOnly && hasRated && (
-                <span className="text-[10px] font-black uppercase tracking-widest text-emerald-500 ml-2 animate-fade-in">
-                    Thank You
+                <span className="text-xs font-semibold text-emerald-500 ml-2 animate-fade-in">
+                    Thank you
                 </span>
             )}
         </div>

@@ -12,18 +12,18 @@ export default function SellPage() {
         <div className={`min-h-screen transition-colors ${isDark ? 'bg-slate-950 text-white' : 'bg-white text-slate-900'} selection:bg-slate-200 dark:selection:bg-slate-800 pb-32`}>
 
             {/* Hero Section */}
-            <section className="pt-36 sm:pt-44 pb-20 border-b border-slate-100 dark:border-slate-900">
+            <section className="pt-36 sm:pt-44 pb-20 border-b border-slate-200 dark:border-slate-900">
                 <div className="max-w-6xl mx-auto px-6">
                     <div className="flex items-center gap-3 mb-6">
                         <div className="h-px w-10 bg-slate-900 dark:bg-white" />
-                        <span className="text-[10px] font-black uppercase tracking-[0.4em] text-slate-400 dark:text-slate-500">
-                            Sell With Us
+                        <span className="text-xs font-semibold text-slate-400 dark:text-slate-500">
+                            Sell with us
                         </span>
                     </div>
 
-                    <h1 className="text-5xl sm:text-6xl md:text-7xl font-serif font-bold text-slate-900 dark:text-white leading-[0.95] tracking-tight mb-6">
+                    <h1 className="text-3xl sm:text-3xl md:text-3xl font-bold text-slate-900 dark:text-white leading-tight tracking-tight mb-6">
                         Grow with <br />
-                        <span className="italic font-light text-slate-400 dark:text-slate-600">London&apos;s Imports.</span>
+                        <span className="font-light text-slate-400 dark:text-slate-600">London&apos;s Imports.</span>
                     </h1>
 
                     <p className="text-lg sm:text-xl text-slate-600 dark:text-slate-400 max-w-2xl font-normal leading-relaxed">
@@ -44,17 +44,17 @@ export default function SellPage() {
                                     <Store className="w-6 h-6" strokeWidth={1.5} />
                                 </div>
 
-                                <span className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400 dark:text-slate-500 block mb-2">
+                                <span className="text-xs font-semibold text-slate-400 dark:text-slate-500 block mb-2">
                                     Option 01 · Individual Sellers
                                 </span>
-                                <h2 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900 dark:text-white mb-4">
-                                    Marketplace Seller
+                                <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-4">
+                                    Marketplace seller
                                 </h2>
                                 <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed mb-8">
                                     Great if you have products to sell. Put your items on our marketplace, start getting orders from customers across Ghana, and let us handle the delivery.
                                 </p>
 
-                                <ul className="space-y-3.5 mb-10 border-t border-slate-100 dark:border-slate-800/80 pt-6">
+                                <ul className="space-y-3.5 mb-10 border-t border-slate-200 dark:border-slate-800/80 pt-6">
                                     {[
                                         'Show your items to thousands of active shoppers on web & mobile',
                                         'Simple and quick way to add products and manage your stock',
@@ -73,20 +73,20 @@ export default function SellPage() {
                                 </ul>
                             </div>
 
-                            <div className="space-y-3 pt-4 border-t border-slate-100 dark:border-slate-800/80">
+                            <div className="space-y-3 pt-4 border-t border-slate-200 dark:border-slate-800/80">
                                 <Link
                                     href="/register/seller"
-                                    className="flex items-center justify-center gap-2 w-full py-3.5 px-6 rounded-xl text-xs font-semibold uppercase tracking-widest bg-slate-950 text-white dark:bg-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-slate-100 transition-all active:scale-[0.99] shadow-sm"
+                                    className="flex items-center justify-center gap-2 w-full py-3.5 px-6 rounded-xl text-xs font-semibold bg-slate-950 text-white dark:bg-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-slate-100 transition-all active:scale-[0.99] shadow-sm"
                                 >
-                                    Start Selling
+                                    Start selling
                                     <ArrowRight className="w-4 h-4" />
                                 </Link>
                                 <Link
                                     href="/login?role=vendor&redirect=/dashboard/vendor"
-                                    className="flex items-center justify-center gap-2 w-full py-3 px-6 rounded-xl text-xs font-semibold uppercase tracking-widest border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/80 transition-all active:scale-[0.99]"
+                                    className="flex items-center justify-center gap-2 w-full py-3 px-6 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/80 transition-all active:scale-[0.99]"
                                 >
                                     <LogIn className="w-4 h-4" />
-                                    Seller Login
+                                    Seller login
                                 </Link>
                             </div>
                         </div>
@@ -98,22 +98,22 @@ export default function SellPage() {
                                     <div className="w-12 h-12 rounded-xl bg-slate-950 text-white dark:bg-white dark:text-slate-950 flex items-center justify-center">
                                         <Briefcase className="w-6 h-6" strokeWidth={1.5} />
                                     </div>
-                                    <span className="text-[9px] font-black uppercase tracking-[0.25em] px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700">
-                                        Your Own Store
+                                    <span className="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700">
+                                        Your own store
                                     </span>
                                 </div>
 
-                                <span className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400 dark:text-slate-500 block mb-2">
+                                <span className="text-xs font-semibold text-slate-400 dark:text-slate-500 block mb-2">
                                     Option 02 · For Registered Brands
                                 </span>
-                                <h2 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900 dark:text-white mb-4">
-                                    Branded Partner
+                                <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-4">
+                                    Branded partner
                                 </h2>
                                 <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed mb-8">
                                     For registered businesses and brands. Get your own custom store link, verified badge, and priority shipping from China to Ghana.
                                 </p>
 
-                                <ul className="space-y-3.5 mb-10 border-t border-slate-100 dark:border-slate-800/80 pt-6">
+                                <ul className="space-y-3.5 mb-10 border-t border-slate-200 dark:border-slate-800/80 pt-6">
                                     {[
                                         'Your own custom store link to share (londonsimports.com/store/your-name)',
                                         'Add your business logo, custom banners, and collections',
@@ -133,20 +133,20 @@ export default function SellPage() {
                                 </ul>
                             </div>
 
-                            <div className="space-y-3 pt-4 border-t border-slate-100 dark:border-slate-800/80">
+                            <div className="space-y-3 pt-4 border-t border-slate-200 dark:border-slate-800/80">
                                 <Link
                                     href="/register/seller"
-                                    className="flex items-center justify-center gap-2 w-full py-3.5 px-6 rounded-xl text-xs font-semibold uppercase tracking-widest bg-slate-950 text-white dark:bg-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-slate-100 transition-all active:scale-[0.99] shadow-sm"
+                                    className="flex items-center justify-center gap-2 w-full py-3.5 px-6 rounded-xl text-xs font-semibold bg-slate-950 text-white dark:bg-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-slate-100 transition-all active:scale-[0.99] shadow-sm"
                                 >
-                                    Open a Branded Store
+                                    Open a branded store
                                     <ArrowRight className="w-4 h-4" />
                                 </Link>
                                 <Link
                                     href="/login?role=vendor&redirect=/dashboard/vendor"
-                                    className="flex items-center justify-center gap-2 w-full py-3 px-6 rounded-xl text-xs font-semibold uppercase tracking-widest border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/80 transition-all active:scale-[0.99]"
+                                    className="flex items-center justify-center gap-2 w-full py-3 px-6 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/80 transition-all active:scale-[0.99]"
                                 >
                                     <LogIn className="w-4 h-4" />
-                                    Partner Login
+                                    Partner login
                                 </Link>
                             </div>
                         </div>
@@ -156,13 +156,13 @@ export default function SellPage() {
             </section>
 
             {/* Value Proposition Grid */}
-            <section className="py-20 border-t border-slate-100 dark:border-slate-900 bg-slate-50/50 dark:bg-slate-900/20">
+            <section className="py-20 border-t border-slate-200 dark:border-slate-900 bg-slate-50/50 dark:bg-slate-900/20">
                 <div className="max-w-6xl mx-auto px-6">
                     <div className="mb-12">
-                        <span className="text-[10px] font-black uppercase tracking-[0.4em] text-slate-400 dark:text-slate-500 block mb-3">
-                            Why Sell With Us
+                        <span className="text-xs font-semibold text-slate-400 dark:text-slate-500 block mb-3">
+                            Why sell with us
                         </span>
-                        <h3 className="text-3xl sm:text-4xl font-serif font-bold text-slate-900 dark:text-white">
+                        <h3 className="text-3xl sm:text-3xl font-bold text-slate-900 dark:text-white">
                             Built for everyday business in Ghana
                         </h3>
                     </div>
@@ -173,8 +173,8 @@ export default function SellPage() {
                             <div className="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-900 dark:text-white mb-6">
                                 <ShieldCheck className="w-5 h-5" strokeWidth={1.5} />
                             </div>
-                            <h4 className="text-lg font-serif font-bold text-slate-900 dark:text-white mb-2">
-                                Safe &amp; Guaranteed Payouts
+                            <h4 className="text-lg font-bold text-slate-900 dark:text-white mb-2">
+                                Safe &amp; guaranteed payouts
                             </h4>
                             <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed font-normal">
                                 Buyers pay upfront. We hold the money safely and send it straight to you as soon as the item is delivered. No fake orders, no lost money.
@@ -186,8 +186,8 @@ export default function SellPage() {
                             <div className="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-900 dark:text-white mb-6">
                                 <Truck className="w-5 h-5" strokeWidth={1.5} />
                             </div>
-                            <h4 className="text-lg font-serif font-bold text-slate-900 dark:text-white mb-2">
-                                We Handle Delivery
+                            <h4 className="text-lg font-bold text-slate-900 dark:text-white mb-2">
+                                We handle delivery
                             </h4>
                             <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed font-normal">
                                 From shipping items from China to sending delivery riders to your customer&apos;s doorstep in Accra, Kumasi, or anywhere in Ghana, we do the heavy lifting.
@@ -199,8 +199,8 @@ export default function SellPage() {
                             <div className="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-900 dark:text-white mb-6">
                                 <MessageCircle className="w-5 h-5" strokeWidth={1.5} />
                             </div>
-                            <h4 className="text-lg font-serif font-bold text-slate-900 dark:text-white mb-2">
-                                Miss London Helps You Sell
+                            <h4 className="text-lg font-bold text-slate-900 dark:text-white mb-2">
+                                Miss London helps you sell
                             </h4>
                             <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed font-normal">
                                 Miss London answers customer questions, helps people find your products, and tracks their orders day and night so you can focus on your business.

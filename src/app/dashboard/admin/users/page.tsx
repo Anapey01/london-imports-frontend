@@ -83,7 +83,7 @@ export default function AdminUsersPage() {
         return (
             <div className="space-y-4 p-8">
                 {[...Array(5)].map((_, i) => (
-                    <div key={i} className="h-20 bg-slate-50 animate-pulse border border-slate-100"></div>
+                    <div key={i} className="h-20 bg-slate-50 animate-pulse border border-slate-200"></div>
                 ))}
             </div>
         );
@@ -92,13 +92,13 @@ export default function AdminUsersPage() {
     return (
         <div className="space-y-6 sm:space-y-8 md:space-y-12 pb-32">
             {/* 1. COMMAND HEADER */}
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 sm:gap-8 border-b border-slate-100 pb-6 sm:pb-8 md:pb-12">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 sm:gap-8 border-b border-slate-200 pb-6 sm:pb-8 md:pb-12">
                 <div>
-                    <h1 className="text-2xl sm:text-3xl md:text-4xl font-serif font-bold text-slate-950 tracking-tighter">User Management</h1>
+                    <h1 className="text-2xl sm:text-3xl md:text-3xl font-bold text-slate-950">User Management</h1>
                     <div className="flex items-center gap-4 mt-2 sm:mt-4">
                         <div className="flex items-center gap-2">
                             <span className="w-1.5 h-1.5 rounded-full bg-slate-900" />
-                            <span className="text-[9px] sm:text-[10px] font-black uppercase tracking-[0.3em] sm:tracking-[0.4em] text-slate-900">{users.length} TOTAL USERS</span>
+                            <span className="text-xs sm:text-xs font-semibold text-slate-900">{users.length} TOTAL USERS</span>
                         </div>
                     </div>
                 </div>
@@ -111,7 +111,7 @@ export default function AdminUsersPage() {
                             placeholder="SEARCH USERS..."
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
-                            className="w-full pl-11 pr-4 py-2.5 sm:py-3.5 bg-slate-50 border border-slate-100 text-[10px] font-black uppercase tracking-widest outline-none focus:bg-white focus:border-slate-900 transition-all rounded-none"
+                            className="w-full pl-11 pr-4 py-2.5 sm:py-3.5 bg-slate-50 border border-slate-200 text-xs font-semibold outline-none focus:bg-white focus:border-slate-900 transition-all rounded-lg"
                         />
                     </div>
                 </div>
@@ -121,7 +121,7 @@ export default function AdminUsersPage() {
             {error && (
                 <div className="bg-red-50 border border-red-100 text-red-600 p-4 sm:p-6 flex items-center gap-4 animate-in fade-in slide-in-from-top-4">
                     <Activity className="w-4 h-4 shrink-0" />
-                    <span className="text-[10px] font-black uppercase tracking-widest">{error}</span>
+                    <span className="text-xs font-semibold">{error}</span>
                     <button onClick={() => setError('')} className="ml-auto text-red-400 hover:text-red-600 transition-colors p-1">
                         <Trash2 className="w-4 h-4" />
                     </button>
@@ -139,9 +139,9 @@ export default function AdminUsersPage() {
                     <button
                         key={role.key}
                         onClick={() => setRoleFilter(role.key)}
-                        className={`px-4 sm:px-8 py-2 sm:py-3 text-[9px] sm:text-[10px] font-black uppercase tracking-[0.2em] sm:tracking-[0.3em] transition-all border shrink-0 cursor-pointer ${roleFilter === role.key
+                        className={`px-4 sm:px-8 py-2 sm:py-3 text-xs sm:text-xs font-semibold transition-all border shrink-0 cursor-pointer ${roleFilter === role.key
                             ? 'bg-slate-950 text-white border-slate-950 shadow-lg'
-                            : 'bg-white text-slate-400 border-slate-100 hover:border-slate-900 hover:text-slate-900'
+                            : 'bg-white text-slate-400 border-slate-200 hover:border-slate-900 hover:text-slate-900'
                             }`}
                     >
                         {role.label}
@@ -150,17 +150,17 @@ export default function AdminUsersPage() {
             </div>
 
             {/* 3. MASTER REGISTRY TABLE */}
-            <div className="bg-white border border-slate-100 overflow-hidden">
+            <div className="bg-white border border-slate-200 overflow-hidden">
                 <div className="overflow-x-auto">
                     <table className="w-full border-collapse">
                         <thead>
-                            <tr className="bg-slate-50/50 border-b border-slate-100">
-                                <th className="px-3 sm:px-6 md:px-8 py-3 sm:py-4 md:py-6 text-left text-[9px] font-black uppercase tracking-[0.25em] sm:tracking-[0.4em] text-slate-400">User</th>
-                                <th className="px-3 sm:px-6 md:px-8 py-3 sm:py-4 md:py-6 text-left text-[9px] font-black uppercase tracking-[0.25em] sm:tracking-[0.4em] text-slate-400">Email Address</th>
-                                <th className="px-3 sm:px-6 md:px-8 py-3 sm:py-4 md:py-6 text-left text-[9px] font-black uppercase tracking-[0.25em] sm:tracking-[0.4em] text-slate-400 hidden lg:table-cell">Join Date</th>
-                                <th className="px-3 sm:px-6 md:px-8 py-3 sm:py-4 md:py-6 text-left text-[9px] font-black uppercase tracking-[0.25em] sm:tracking-[0.4em] text-slate-400 hidden lg:table-cell">Role</th>
-                                <th className="px-3 sm:px-6 md:px-8 py-3 sm:py-4 md:py-6 text-left text-[9px] font-black uppercase tracking-[0.25em] sm:tracking-[0.4em] text-slate-400 hidden lg:table-cell">Status</th>
-                                <th className="px-3 sm:px-6 md:px-8 py-3 sm:py-4 md:py-6 text-right text-[9px] font-black uppercase tracking-[0.25em] sm:tracking-[0.4em] text-slate-400">Actions</th>
+                            <tr className="bg-slate-50/50 border-b border-slate-200">
+                                <th className="px-3 sm:px-6 md:px-8 py-3 sm:py-4 md:py-6 text-left text-xs font-semibold text-slate-400">User</th>
+                                <th className="px-3 sm:px-6 md:px-8 py-3 sm:py-4 md:py-6 text-left text-xs font-semibold text-slate-400">Email Address</th>
+                                <th className="px-3 sm:px-6 md:px-8 py-3 sm:py-4 md:py-6 text-left text-xs font-semibold text-slate-400 hidden lg:table-cell">Join Date</th>
+                                <th className="px-3 sm:px-6 md:px-8 py-3 sm:py-4 md:py-6 text-left text-xs font-semibold text-slate-400 hidden lg:table-cell">Role</th>
+                                <th className="px-3 sm:px-6 md:px-8 py-3 sm:py-4 md:py-6 text-left text-xs font-semibold text-slate-400 hidden lg:table-cell">Status</th>
+                                <th className="px-3 sm:px-6 md:px-8 py-3 sm:py-4 md:py-6 text-right text-xs font-semibold text-slate-400">Actions</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-slate-50">
@@ -178,7 +178,7 @@ export default function AdminUsersPage() {
                 {filteredUsers.length === 0 && (
                     <div className="py-32 text-center">
                         <User className="w-12 h-12 mx-auto mb-6 text-slate-100" strokeWidth={1} />
-                        <p className="text-[11px] font-black uppercase tracking-[0.5em] text-slate-300">No Users Found</p>
+                        <p className="text-sm font-semibold text-slate-300">No Users Found</p>
                     </div>
                 )}
             </div>
@@ -190,23 +190,23 @@ export default function AdminUsersPage() {
                         className="w-full max-w-sm bg-white p-12 text-center space-y-8"
                         onClick={(e) => e.stopPropagation()}
                     >
-                        <h3 className="text-[12px] font-black uppercase tracking-[0.4em] text-slate-900">Confirm Deletion</h3>
-                        <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest leading-relaxed">
-                            Permanently delete account records for <span className="text-slate-900 font-black">{deleteUser.first_name} {deleteUser.last_name}</span>?
+                        <h3 className="text-[12px] font-semibold text-slate-900">Confirm Deletion</h3>
+                        <p className="text-xs font-bold text-slate-400 leading-relaxed">
+                            Permanently delete account records for <span className="text-slate-900 font-semibold">{deleteUser.first_name} {deleteUser.last_name}</span>?
                         </p>
                         <div className="flex flex-col gap-3">
                             <button
                                 onClick={handleDeleteUser}
                                 disabled={isDeleting}
-                                className="w-full py-4 bg-red-600 text-white text-[10px] font-black uppercase tracking-[0.3em] hover:bg-red-700 transition-all disabled:opacity-50"
+                                className="w-full py-4 bg-red-600 text-white text-xs font-semibold hover:bg-red-700 transition-all disabled:opacity-50"
                             >
                                 {isDeleting ? 'DELETING...' : 'DELETE ACCOUNT'}
                             </button>
                             <button
                                 onClick={() => setDeleteUser(null)}
-                                className="w-full py-4 bg-slate-50 text-slate-400 text-[10px] font-black uppercase tracking-[0.3em] hover:text-slate-900 transition-all"
+                                className="w-full py-4 bg-slate-50 text-slate-400 text-xs font-semibold hover:text-slate-900 transition-all"
                             >
-                                CANCEL
+                                Cancel
                             </button>
                         </div>
                     </div>
@@ -220,46 +220,46 @@ export default function AdminUsersPage() {
                         className="w-full max-w-md bg-white p-12 space-y-10"
                         onClick={(e) => e.stopPropagation()}
                     >
-                        <h3 className="text-[12px] font-black uppercase tracking-[0.4em] text-slate-900">Update User Status</h3>
+                        <h3 className="text-[12px] font-semibold text-slate-900">Update User Status</h3>
                         <div className="space-y-8">
                             <div className="space-y-3">
-                                <label className="text-[9px] font-black text-slate-300 uppercase tracking-[0.3em]">User Role</label>
+                                <label className="text-xs font-semibold text-slate-300">User Role</label>
                                 <select
                                     defaultValue={selectedUser.role}
-                                    className="w-full p-4 bg-slate-50 border-none text-[10px] font-black uppercase tracking-widest focus:ring-1 focus:ring-slate-900 transition-all"
+                                    className="w-full p-4 bg-slate-50 border-none text-xs font-semibold focus:ring-1 focus:ring-slate-900 transition-all"
                                     aria-label="Select user role"
                                     title="User role"
                                 >
-                                    <option value="CUSTOMER">CUSTOMER</option>
-                                    <option value="VENDOR">VENDOR</option>
-                                    <option value="ADMIN">ADMIN</option>
+                                    <option value="CUSTOMER">Customer</option>
+                                    <option value="VENDOR">Vendor</option>
+                                    <option value="ADMIN">Admin</option>
                                 </select>
                             </div>
                             <div className="space-y-3">
-                                <label className="text-[9px] font-black text-slate-300 uppercase tracking-[0.3em]">Account Status</label>
+                                <label className="text-xs font-semibold text-slate-300">Account Status</label>
                                 <select
                                     defaultValue={selectedUser.is_active ? 'active' : 'suspended'}
-                                    className="w-full p-4 bg-slate-50 border-none text-[10px] font-black uppercase tracking-widest focus:ring-1 focus:ring-slate-900 transition-all"
+                                    className="w-full p-4 bg-slate-50 border-none text-xs font-semibold focus:ring-1 focus:ring-slate-900 transition-all"
                                     aria-label="Select user status"
                                     title="User status"
                                 >
-                                    <option value="active">ACTIVE</option>
-                                    <option value="suspended">SUSPENDED</option>
+                                    <option value="active">Active</option>
+                                    <option value="suspended">Suspended</option>
                                 </select>
                             </div>
                         </div>
                         <div className="flex flex-col gap-3 pt-6">
                             <button
                                 onClick={() => setSelectedUser(null)}
-                                className="w-full py-4 bg-slate-950 text-white text-[10px] font-black uppercase tracking-[0.3em] hover:bg-emerald-700 transition-all"
+                                className="w-full py-4 bg-slate-950 text-white text-xs font-semibold hover:bg-emerald-700 transition-all"
                             >
-                                SAVE CHANGES
+                                Save changes
                             </button>
                             <button
                                 onClick={() => setSelectedUser(null)}
-                                className="w-full py-4 bg-slate-50 text-slate-400 text-[10px] font-black uppercase tracking-[0.3em] hover:text-slate-900 transition-all"
+                                className="w-full py-4 bg-slate-50 text-slate-400 text-xs font-semibold hover:text-slate-900 transition-all"
                             >
-                                CANCEL
+                                Cancel
                             </button>
                         </div>
                     </div>
@@ -292,39 +292,39 @@ const UserRow = React.memo(({
         <tr className="group hover:bg-slate-50/50 transition-all duration-500">
             <td className="px-3 sm:px-6 md:px-8 py-3.5 sm:py-5 md:py-8">
                 <div className="flex items-center gap-3 sm:gap-6">
-                    <div className="w-8 h-8 sm:w-10 sm:h-10 border border-slate-100 flex items-center justify-center text-[9px] sm:text-[10px] font-black text-slate-400 group-hover:border-slate-900 group-hover:text-slate-900 transition-all shrink-0">
+                    <div className="w-8 h-8 sm:w-10 sm:h-10 border border-slate-200 flex items-center justify-center text-xs sm:text-xs font-semibold text-slate-400 group-hover:border-slate-900 group-hover:text-slate-900 transition-all shrink-0">
                         {initials}
                     </div>
                     <div className="min-w-0">
-                        <p className="text-[10px] sm:text-[11px] font-black uppercase tracking-widest text-slate-950 truncate max-w-[120px] sm:max-w-none">{user.first_name} {user.last_name}</p>
-                        <p className="text-[8px] sm:text-[9px] font-bold text-slate-400 uppercase tracking-tighter italic truncate">@{user.username}</p>
+                        <p className="text-xs sm:text-sm font-semibold text-slate-950 truncate max-w-[120px] sm:max-w-none">{user.first_name} {user.last_name}</p>
+                        <p className="text-xs sm:text-xs font-bold text-slate-400 truncate">@{user.username}</p>
                     </div>
                 </div>
             </td>
             <td className="px-3 sm:px-6 md:px-8 py-3.5 sm:py-5 md:py-8">
-                <p className="text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-slate-500 italic truncate max-w-[140px] sm:max-w-[200px]">{user.email}</p>
+                <p className="text-xs sm:text-xs font-semibold text-slate-500 truncate max-w-[140px] sm:max-w-[200px]">{user.email}</p>
             </td>
             <td className="px-3 sm:px-6 md:px-8 py-3.5 sm:py-5 md:py-8 hidden lg:table-cell">
-                <p className="text-[10px] font-black text-slate-300 uppercase tabular-nums">{formattedDate}</p>
+                <p className="text-xs font-semibold text-slate-300 tabular-nums">{formattedDate}</p>
             </td>
             <td className="px-3 sm:px-6 md:px-8 py-3.5 sm:py-5 md:py-8 hidden lg:table-cell">
-                <span className={`text-[9px] font-black uppercase tracking-[0.3em] ${roleColor}`}>
+                <span className={`text-xs font-semibold ${roleColor}`}>
                     {user.role}
                 </span>
             </td>
             <td className="px-3 sm:px-6 md:px-8 py-3.5 sm:py-5 md:py-8 hidden lg:table-cell">
                 <div className="flex items-center gap-3">
                     <div className={`w-1.5 h-1.5 rounded-full ${user.is_active ? 'bg-emerald-500 animate-pulse' : 'bg-slate-200'}`} />
-                    <span className="text-[9px] font-black uppercase tracking-widest text-slate-400">{user.is_active ? 'ACTIVE' : 'OFFLINE'}</span>
+                    <span className="text-xs font-semibold text-slate-400">{user.is_active ? 'ACTIVE' : 'OFFLINE'}</span>
                 </div>
             </td>
             <td className="px-3 sm:px-6 md:px-8 py-3.5 sm:py-5 md:py-8 text-right whitespace-nowrap">
                 <div className="flex justify-end items-center gap-2 sm:gap-6 sm:opacity-0 sm:group-hover:opacity-100 transition-all sm:transform sm:translate-x-4 sm:group-hover:translate-x-0">
                     <button
                         onClick={onUpdate}
-                        className="text-[8px] sm:text-[9px] font-black uppercase tracking-widest text-slate-400 hover:text-slate-900 transition-colors p-1 cursor-pointer"
+                        className="text-xs sm:text-xs font-semibold text-slate-400 hover:text-slate-900 transition-colors p-1 cursor-pointer"
                     >
-                        EDIT STATUS
+                        Edit status
                     </button>
                     <button
                         onClick={onDelete}

@@ -128,7 +128,7 @@ export default function VendorDashboardPage() {
                             }`}>
                                 <card.icon className="w-5 h-5" />
                             </div>
-                            <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-md ${
+                            <span className={`text-sm font-semibold px-2 py-0.5 rounded-md ${
                                 isDark ? 'bg-slate-800 text-slate-300' : 'bg-slate-100 text-slate-600'
                             }`}>
                                 {card.badge}
@@ -145,7 +145,7 @@ export default function VendorDashboardPage() {
                             }`}>
                                 {card.label}
                             </div>
-                            <div className={`text-[11px] mt-0.5 ${
+                            <div className={`text-sm mt-0.5 ${
                                 isDark ? 'text-slate-500' : 'text-slate-400'
                             }`}>
                                 {card.subtitle}
@@ -164,7 +164,7 @@ export default function VendorDashboardPage() {
                     <div className="flex items-center justify-between mb-6">
                         <div>
                             <h3 className={`font-bold text-lg tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
-                                Fulfillment Trajectory
+                                Fulfillment trajectory
                             </h3>
                             <p className={`text-xs ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
                                 Weekly dispatched orders and client fulfillment activity
@@ -173,7 +173,7 @@ export default function VendorDashboardPage() {
                         <div className={`text-xs font-medium px-3 py-1.5 rounded-lg border ${
                             isDark ? 'border-slate-700 text-slate-300 bg-slate-800' : 'border-slate-200 text-slate-600 bg-slate-50'
                         }`}>
-                            Current Cycle
+                            Current cycle
                         </div>
                     </div>
 
@@ -227,7 +227,7 @@ export default function VendorDashboardPage() {
                     <div>
                         <div className="flex items-center justify-between mb-4">
                             <h3 className={`font-bold text-lg tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
-                                Merchant Shortcuts
+                                Merchant shortcuts
                             </h3>
                             <Store className={`w-5 h-5 ${isDark ? 'text-slate-500' : 'text-slate-400'}`} />
                         </div>
@@ -252,9 +252,9 @@ export default function VendorDashboardPage() {
                                     </div>
                                     <div>
                                         <div className={`text-sm font-semibold ${isDark ? 'text-white' : 'text-slate-900'}`}>
-                                            Add New Product
+                                            Add new product
                                         </div>
-                                        <div className={`text-[11px] ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+                                        <div className={`text-sm ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
                                             Create listing & variants
                                         </div>
                                     </div>
@@ -280,9 +280,9 @@ export default function VendorDashboardPage() {
                                     </div>
                                     <div>
                                         <div className={`text-sm font-semibold ${isDark ? 'text-white' : 'text-slate-900'}`}>
-                                            Catalog Inventory
+                                            Catalog inventory
                                         </div>
-                                        <div className={`text-[11px] ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+                                        <div className={`text-sm ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
                                             Manage listings & stock
                                         </div>
                                     </div>
@@ -308,9 +308,9 @@ export default function VendorDashboardPage() {
                                     </div>
                                     <div>
                                         <div className={`text-sm font-semibold ${isDark ? 'text-white' : 'text-slate-900'}`}>
-                                            Incoming Orders
+                                            Incoming orders
                                         </div>
-                                        <div className={`text-[11px] ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+                                        <div className={`text-sm ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
                                             Fulfill orders & tracking
                                         </div>
                                     </div>
@@ -322,7 +322,7 @@ export default function VendorDashboardPage() {
                         </div>
                     </div>
 
-                    <div className="pt-4 mt-4 border-t border-slate-100 dark:border-slate-800">
+                    <div className="pt-4 mt-4 border-t border-slate-200 dark:border-slate-800">
                         <Link
                             href="/dashboard/vendor/settings"
                             className={`flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl text-xs font-semibold border transition-colors ${
@@ -332,7 +332,7 @@ export default function VendorDashboardPage() {
                             }`}
                         >
                             <Settings className="w-3.5 h-3.5" />
-                            Store Configuration & Branding
+                            Store configuration & branding
                         </Link>
                     </div>
                 </div>

@@ -9,8 +9,8 @@ const ToggleSwitch = ({ enabled, onChange, label, description }: ToggleSwitchPro
     <div className={`flex items-center justify-between ${label || description ? 'py-6' : ''}`}>
         {(label || description) && (
             <div className="space-y-1">
-                {label && <p className="text-[11px] font-black uppercase tracking-widest text-content-primary">{label}</p>}
-                {description && <p className="text-[10px] font-black uppercase tracking-widest text-content-secondary/80 dark:text-content-secondary/70 italic">{description}</p>}
+                {label && <p className="text-sm font-semibold text-content-primary">{label}</p>}
+                {description && <p className="text-xs font-semibold text-content-secondary/80 dark:text-content-secondary/70">{description}</p>}
             </div>
         )}
         <button

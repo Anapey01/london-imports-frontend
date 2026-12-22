@@ -108,7 +108,7 @@ export default function AdminVendorsPage() {
     const handleVerify = (vendor: Vendor) => {
         setConfirmModal({
             isOpen: true,
-            title: 'AUTHORIZE & ACTIVATE VENDOR',
+            title: 'Authorize & activate vendor',
             message: `Authorize ${vendor.business_name} for active participation on London's Imports? Their branded storefront and product listings will be published.`,
             variant: 'warning',
             onConfirm: async () => {
@@ -286,7 +286,7 @@ export default function AdminVendorsPage() {
                             }`}
                         >
                             <span>{tab.label}</span>
-                            <span className={`px-1.5 py-0.5 rounded-md text-[10px] ${
+                            <span className={`px-1.5 py-0.5 rounded-md text-xs ${
                                 statusFilter === tab.key
                                     ? isDark ? 'bg-slate-200 text-slate-900' : 'bg-slate-800 text-white'
                                     : isDark ? 'bg-slate-800 text-slate-400' : 'bg-slate-100 text-slate-600'
@@ -323,8 +323,8 @@ export default function AdminVendorsPage() {
             }`}>
                 <div className="overflow-x-auto">
                     <table className="w-full">
-                        <thead className={`text-[11px] uppercase font-semibold tracking-wider ${
-                            isDark ? 'bg-slate-950/60 text-slate-400 border-b border-slate-800' : 'bg-slate-50 text-slate-500 border-b border-slate-100'
+                        <thead className={`text-sm font-semibold ${
+                            isDark ? 'bg-slate-950/60 text-slate-400 border-b border-slate-800' : 'bg-slate-50 text-slate-500 border-b border-slate-200'
                         }`}>
                             <tr>
                                 <th className="px-6 py-3.5 text-left">Business Entity</th>
@@ -400,12 +400,12 @@ export default function AdminVendorsPage() {
                                             {formatDate(vendor.created_at)}
                                         </td>
                                         <td className="px-6 py-4">
-                                            <span className={`inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-semibold border ${
+                                            <span className={`inline-flex items-center px-2.5 py-0.5 rounded-md text-sm font-semibold border ${
                                                 vendor.status === 'VERIFIED'
                                                     ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20'
                                                     : vendor.status === 'PENDING'
                                                         ? 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20'
-                                                        : 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20'
+                                                        : 'bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/20'
                                             }`}>
                                                 {vendor.status}
                                             </span>
@@ -451,18 +451,18 @@ export default function AdminVendorsPage() {
                         onClick={(e) => e.stopPropagation()}
                     >
                         {/* Header */}
-                        <div className="flex items-start justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
+                        <div className="flex items-start justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
                             <div>
                                 <div className="flex items-center gap-2 mb-1">
                                     <h3 className="text-xl font-bold tracking-tight">
                                         {selectedVendor.business_name}
                                     </h3>
-                                    <span className={`inline-flex items-center px-2.5 py-0.5 rounded-md text-[10px] font-semibold border ${
+                                    <span className={`inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold border ${
                                         selectedVendor.status === 'VERIFIED'
                                             ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20'
                                             : selectedVendor.status === 'PENDING'
                                                 ? 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20'
-                                                : 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20'
+                                                : 'bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/20'
                                     }`}>
                                         {selectedVendor.status}
                                     </span>
@@ -526,7 +526,7 @@ export default function AdminVendorsPage() {
 
                         {/* Compliance & Legal Credentials Inspection */}
                         <div className="space-y-3">
-                            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                            <h4 className="text-xs font-bold text-slate-400">
                                 Legal Compliance & Settlement Audit
                             </h4>
                             <div className={`rounded-xl border divide-y overflow-hidden ${
@@ -538,12 +538,12 @@ export default function AdminVendorsPage() {
                                         <FileText className="w-4 h-4 text-slate-400" />
                                         <div>
                                             <span className="font-semibold">Ghana Card Number</span>
-                                            <div className="text-[11px] text-slate-400 font-mono">
+                                            <div className="text-sm text-slate-400">
                                                 {selectedVendor.documents?.ghana_card || 'Not provided'}
                                             </div>
                                         </div>
                                     </div>
-                                    <span className={`px-2 py-0.5 rounded-md text-[10px] font-semibold border ${
+                                    <span className={`px-2 py-0.5 rounded-md text-xs font-semibold border ${
                                         selectedVendor.documents?.ghana_card
                                             ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20'
                                             : 'bg-slate-100 text-slate-500 border-slate-200 dark:bg-slate-800 dark:text-slate-400 dark:border-slate-700'
@@ -558,12 +558,12 @@ export default function AdminVendorsPage() {
                                         <FileText className="w-4 h-4 text-slate-400" />
                                         <div>
                                             <span className="font-semibold">Business Registration Certificate</span>
-                                            <div className="text-[11px] text-slate-400 font-mono">
+                                            <div className="text-sm text-slate-400">
                                                 {selectedVendor.documents?.business_cert || 'Not provided'}
                                             </div>
                                         </div>
                                     </div>
-                                    <span className={`px-2 py-0.5 rounded-md text-[10px] font-semibold border ${
+                                    <span className={`px-2 py-0.5 rounded-md text-xs font-semibold border ${
                                         selectedVendor.documents?.business_cert
                                             ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20'
                                             : 'bg-slate-100 text-slate-500 border-slate-200 dark:bg-slate-800 dark:text-slate-400 dark:border-slate-700'
@@ -578,14 +578,14 @@ export default function AdminVendorsPage() {
                                         <CreditCard className="w-4 h-4 text-slate-400" />
                                         <div>
                                             <span className="font-semibold">Escrow Settlement Destination</span>
-                                            <div className="text-[11px] text-slate-400">
+                                            <div className="text-sm text-slate-400">
                                                 {selectedVendor.documents?.bank_name
                                                     ? `${selectedVendor.documents.bank_name} • ${selectedVendor.documents.bank_account_number || ''}`
                                                     : 'No payout account on file'}
                                             </div>
                                         </div>
                                     </div>
-                                    <span className={`px-2 py-0.5 rounded-md text-[10px] font-semibold border ${
+                                    <span className={`px-2 py-0.5 rounded-md text-xs font-semibold border ${
                                         selectedVendor.documents?.has_payout_setup
                                             ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20'
                                             : 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20'
@@ -597,7 +597,7 @@ export default function AdminVendorsPage() {
                         </div>
 
                         {/* 1-Click Moderation Actions */}
-                        <div className="flex flex-col sm:flex-row gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+                        <div className="flex flex-col sm:flex-row gap-3 pt-4 border-t border-slate-200 dark:border-slate-800">
                             {selectedVendor.status === 'PENDING' ? (
                                 <>
                                     <button
@@ -611,7 +611,7 @@ export default function AdminVendorsPage() {
                                     <button
                                         onClick={() => handleReject(selectedVendor)}
                                         disabled={actionLoading}
-                                        className="flex-1 py-3 px-4 rounded-xl text-xs font-semibold border border-rose-600/30 text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors disabled:opacity-50"
+                                        className="flex-1 py-3 px-4 rounded-xl text-xs font-semibold border border-red-600/30 text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors disabled:opacity-50"
                                     >
                                         Reject Application
                                     </button>
@@ -622,7 +622,7 @@ export default function AdminVendorsPage() {
                                     disabled={actionLoading}
                                     className={`w-full py-3 px-4 rounded-xl text-xs font-semibold transition-colors disabled:opacity-50 ${
                                         selectedVendor.status === 'VERIFIED'
-                                            ? 'border border-rose-600/30 text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30'
+                                            ? 'border border-red-600/30 text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30'
                                             : isDark
                                                 ? 'bg-white text-slate-950 hover:bg-slate-100'
                                                 : 'bg-slate-900 text-white hover:bg-slate-800'

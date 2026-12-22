@@ -23,12 +23,12 @@ export default function ProhibitedItemsPage() {
                     <div className="w-12 h-px bg-slate-900 dark:bg-white mb-10" />
                     <div className="flex flex-col md:flex-row justify-between items-end gap-10">
                         <div className="max-w-2xl">
-                            <span className="text-[10px] font-black uppercase tracking-[0.4em] text-slate-300 dark:text-slate-500 block mb-4">Logistics Compliance</span>
-                            <h1 className="text-5xl md:text-7xl font-serif font-bold text-slate-900 dark:text-white tracking-tighter leading-none">
-                                Prohibited <span className="italic font-normal">Items.</span>
+                            <span className="text-xs font-semibold text-slate-300 dark:text-slate-500 block mb-4">Logistics compliance</span>
+                            <h1 className="text-3xl md:text-3xl font-bold text-slate-900 dark:text-white leading-tight">
+                                Prohibited <span className="font-normal">Items.</span>
                             </h1>
                         </div>
-                        <p className="text-slate-400 dark:text-slate-500 text-[10px] uppercase tracking-[0.3em] max-w-sm leading-relaxed text-right font-black">
+                        <p className="text-slate-400 dark:text-slate-500 text-xs max-w-sm leading-relaxed text-right font-semibold">
                             Customs & payment regulations. <br /> Strictly restricted trade goods.
                         </p>
                     </div>
@@ -38,13 +38,13 @@ export default function ProhibitedItemsPage() {
             <div className="max-w-4xl mx-auto px-10 py-24">
                 <div className="space-y-12 text-slate-900 dark:text-white">
                     <div className="border-l-[3px] border-emerald-500/20 dark:border-emerald-500/40 pl-8">
-                        <p className="text-xl font-serif italic text-slate-500 dark:text-slate-400 font-medium">
+                        <p className="text-xl text-slate-500 dark:text-slate-400 font-medium">
                             To ensure seamless customs clearance, compliance with Ghana Revenue Authority (GRA) laws, and approval from secure payment gateways, certain items are strictly prohibited or restricted from import.
                         </p>
                     </div>
 
                     <section className="space-y-6">
-                        <h2 className="text-2xl font-serif font-bold tracking-tight">1. Weapons, Ammunition & Tactical Gear</h2>
+                        <h2 className="text-2xl font-bold tracking-tight">1. Weapons, Ammunition & Tactical Gear</h2>
                         <p className="text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
                             We operate under a zero-tolerance policy for weapons and military-grade equipment. Buying or shipping the following items is strictly prohibited:
                         </p>
@@ -57,7 +57,7 @@ export default function ProhibitedItemsPage() {
                     </section>
 
                     <section className="space-y-6">
-                        <h2 className="text-2xl font-serif font-bold tracking-tight">2. Counterfeit, Replica & Trademarked Goods</h2>
+                        <h2 className="text-2xl font-bold tracking-tight">2. Counterfeit, Replica & Trademarked Goods</h2>
                         <p className="text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
                             We respect intellectual property rights. The import of counterfeit brands and unauthorized replicas violates international shipping laws and payment gateway terms of service:
                         </p>
@@ -69,7 +69,7 @@ export default function ProhibitedItemsPage() {
                     </section>
 
                     <section className="space-y-6">
-                        <h2 className="text-2xl font-serif font-bold tracking-tight">3. Illegal Imports & Contraband</h2>
+                        <h2 className="text-2xl font-bold tracking-tight">3. Illegal Imports & Contraband</h2>
                         <p className="text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
                             Under Ghana Customs regulations, the following categories of items are classified as illegal imports:
                         </p>
@@ -82,7 +82,7 @@ export default function ProhibitedItemsPage() {
                     </section>
 
                     <section className="space-y-6">
-                        <h2 className="text-2xl font-serif font-bold tracking-tight">4. Restricted Electronics & Chemicals</h2>
+                        <h2 className="text-2xl font-bold tracking-tight">4. Restricted Electronics & Chemicals</h2>
                         <p className="text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
                             Electronics containing hazardous parts and unstable chemical compounds pose risk to air cargo transport and require pre-clearance or are entirely banned:
                         </p>
@@ -94,7 +94,7 @@ export default function ProhibitedItemsPage() {
                     </section>
 
                     <section className="space-y-6">
-                        <h2 className="text-2xl font-serif font-bold tracking-tight">5. Liabilities & Customs Seizures</h2>
+                        <h2 className="text-2xl font-bold tracking-tight">5. Liabilities & Customs Seizures</h2>
                         <p className="text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
                             Customers are solely responsible for ensuring the compliance of their orders. If a package contains prohibited or restricted items:
                         </p>
@@ -105,7 +105,7 @@ export default function ProhibitedItemsPage() {
                         </ul>
                     </section>
 
-                    <p className="text-[10px] font-black uppercase tracking-[0.4em] text-slate-300 dark:text-slate-600 mt-20 border-t border-slate-50 dark:border-slate-900 pt-10">Last updated: June 2026</p>
+                    <p className="text-xs font-semibold text-slate-300 dark:text-slate-600 mt-20 border-t border-slate-50 dark:border-slate-900 pt-10">Last updated: June 2026</p>
                 </div>
             </div>
         </div>

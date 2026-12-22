@@ -234,7 +234,7 @@ export default function EditProductPage() {
                 </Link>
                 <div>
                     <h1 className={`text-lg sm:text-2xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
-                        Edit Product
+                        Edit product
                     </h1>
                     <p className={`text-xs ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
                         Update listing information and inventory specifications
@@ -245,13 +245,13 @@ export default function EditProductPage() {
             <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
                 {/* Basic Info */}
                 <div className={`p-4 sm:p-6 rounded-2xl border ${isDark ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200/80 shadow-sm'}`}>
-                    <h3 className={`text-sm sm:text-base font-bold mb-4 sm:mb-6 ${isDark ? 'text-white' : 'text-slate-900'}`}>Basic Information</h3>
+                    <h3 className={`text-sm sm:text-base font-bold mb-4 sm:mb-6 ${isDark ? 'text-white' : 'text-slate-900'}`}>Basic information</h3>
 
                     <div className="space-y-4 sm:space-y-5">
                         {/* Name */}
                         <div>
-                            <label htmlFor="name" className={`block text-xs font-semibold uppercase tracking-wider mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
-                                Product Title
+                            <label htmlFor="name" className={`block text-xs font-semibold mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                                Product title
                             </label>
                             <input
                                 id="name"
@@ -266,8 +266,8 @@ export default function EditProductPage() {
 
                         {/* Description */}
                         <div>
-                            <label htmlFor="description" className={`block text-xs font-semibold uppercase tracking-wider mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
-                                Detailed Description
+                            <label htmlFor="description" className={`block text-xs font-semibold mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                                Detailed description
                             </label>
                             <textarea
                                 id="description"
@@ -296,7 +296,7 @@ export default function EditProductPage() {
                         {/* Category + Availability — 2-col on sm+ */}
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                                <label htmlFor="category_id" className={`block text-xs font-semibold uppercase tracking-wider mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                                <label htmlFor="category_id" className={`block text-xs font-semibold mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
                                     Category
                                 </label>
                                 <select
@@ -307,7 +307,7 @@ export default function EditProductPage() {
                                     onChange={handleChange}
                                     className={inputClasses}
                                 >
-                                    <option value="">Select a Category</option>
+                                    <option value="">Select a category</option>
                                     {categories.map(cat => (
                                         <option key={cat.id} value={cat.id}>{cat.name}</option>
                                     ))}
@@ -315,8 +315,8 @@ export default function EditProductPage() {
                             </div>
 
                             <div>
-                                <label htmlFor="preorder_status" className={`block text-xs font-semibold uppercase tracking-wider mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
-                                    Availability Mode
+                                <label htmlFor="preorder_status" className={`block text-xs font-semibold mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                                    Availability mode
                                 </label>
                                 <select
                                     id="preorder_status"
@@ -328,7 +328,7 @@ export default function EditProductPage() {
                                 >
                                     <option value="PREORDER">Pre-order (Standard Batch)</option>
                                     <option value="READY_TO_SHIP">Ready in Stock (Instant Purchase)</option>
-                                    <option value="CLOSING_SOON">Closing Soon</option>
+                                    <option value="CLOSING_SOON">Closing soon</option>
                                 </select>
                             </div>
                         </div>
@@ -336,7 +336,7 @@ export default function EditProductPage() {
                         {/* Sizes + Colors — 2-col on sm+ */}
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                                <label htmlFor="sizes" className={`block text-xs font-semibold uppercase tracking-wider mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                                <label htmlFor="sizes" className={`block text-xs font-semibold mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
                                     Available Sizes (comma-separated)
                                 </label>
                                 <input
@@ -350,7 +350,7 @@ export default function EditProductPage() {
                                 />
                             </div>
                             <div>
-                                <label htmlFor="colors" className={`block text-xs font-semibold uppercase tracking-wider mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                                <label htmlFor="colors" className={`block text-xs font-semibold mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
                                     Available Colors (comma-separated)
                                 </label>
                                 <input
@@ -367,8 +367,8 @@ export default function EditProductPage() {
 
                         {/* Shipping Origin — full width */}
                         <div>
-                            <label htmlFor="shipping_origin" className={`block text-xs font-semibold uppercase tracking-wider mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
-                                Shipping Origin
+                            <label htmlFor="shipping_origin" className={`block text-xs font-semibold mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                                Shipping origin
                             </label>
                             <input
                                 id="shipping_origin"
@@ -448,7 +448,7 @@ export default function EditProductPage() {
                         ) : (
                             <>
                                 <Save className="w-4 h-4" />
-                                <span>Save Changes</span>
+                                <span>Save changes</span>
                             </>
                         )}
                     </button>

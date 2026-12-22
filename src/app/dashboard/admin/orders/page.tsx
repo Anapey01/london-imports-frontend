@@ -368,7 +368,7 @@ export default function AdminOrdersPage() {
             PENDING_PAYMENT: isDark ? 'bg-amber-900/30 text-amber-400' : 'bg-amber-100 text-amber-600',
             PAID: isDark ? 'bg-emerald-900/30 text-emerald-400' : 'bg-emerald-100 text-emerald-700 dark:text-emerald-500',
             PROCESSING: isDark ? 'bg-blue-900/30 text-blue-400' : 'bg-blue-100 text-blue-600',
-            IN_TRANSIT: isDark ? 'bg-indigo-900/30 text-indigo-400' : 'bg-indigo-100 text-indigo-600',
+            IN_TRANSIT: isDark ? 'bg-sky-900/30 text-sky-400' : 'bg-sky-100 text-sky-600',
             ARRIVED: isDark ? 'bg-emerald-900/30 text-emerald-400' : 'bg-emerald-100 text-emerald-700 dark:text-emerald-500',
             OUT_FOR_DELIVERY: isDark ? 'bg-orange-900/30 text-orange-400' : 'bg-orange-100 text-orange-600',
             DELIVERED: isDark ? 'bg-green-900/30 text-green-400' : 'bg-green-100 text-green-600',
@@ -382,7 +382,7 @@ export default function AdminOrdersPage() {
             PAID: isDark ? 'bg-green-900/30 text-green-400' : 'bg-green-100 text-green-600',
             PARTIAL: isDark ? 'bg-amber-900/30 text-amber-400' : 'bg-amber-100 text-amber-600',
             PENDING: isDark ? 'bg-slate-900/30 text-slate-400' : 'bg-gray-100 text-gray-500',
-            REFUNDED: isDark ? 'bg-purple-900/30 text-purple-400' : 'bg-purple-100 text-purple-600',
+            REFUNDED: isDark ? 'bg-sky-900/30 text-sky-400' : 'bg-sky-100 text-sky-600',
         };
         return colors[status] || colors.PENDING;
     }, [isDark]);
@@ -469,8 +469,8 @@ export default function AdminOrdersPage() {
                 <div className="h-12 w-full bg-slate-50" />
 
                 {/* 4. MASTER REGISTRY TABLE SKELETON */}
-                <div className="bg-white border border-slate-100 overflow-hidden opacity-100">
-                    <div className="h-16 bg-slate-50/50 border-b border-slate-100" />
+                <div className="bg-white border border-slate-200 overflow-hidden opacity-100">
+                    <div className="h-16 bg-slate-50/50 border-b border-slate-200" />
                     <div className="divide-y divide-slate-50">
                         {[...Array(8)].map((_, i) => (
                             <div key={i} className="flex gap-4 h-24 items-center px-8 bg-white">
@@ -488,14 +488,14 @@ export default function AdminOrdersPage() {
             {/* 1. ORDERS HEADER */}
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 sm:gap-8 border-b border-slate-50 dark:border-slate-800 pb-8 sm:pb-12">
                 <div>
-                    <h1 className="text-3xl sm:text-4xl font-serif font-bold text-slate-950 dark:text-white tracking-tighter">Customer Orders</h1>
+                    <h1 className="text-3xl sm:text-3xl font-bold text-slate-950 dark:text-white">Customer Orders</h1>
                     <div className="flex items-center gap-4 mt-3 sm:mt-4">
                         <div className="flex items-center gap-2">
                             <span className="w-1.5 h-1.5 rounded-full bg-slate-900 dark:bg-slate-200" />
-                            <span className="text-[10px] font-black uppercase tracking-[0.3em] sm:tracking-[0.4em] text-slate-900 dark:text-white">{totalCount} ORDERS</span>
+                            <span className="text-xs font-semibold text-slate-900 dark:text-white">{totalCount} ORDERS</span>
                         </div>
                         <span className="h-4 w-px bg-slate-200 dark:bg-slate-800" />
-                        <span className="text-[10px] font-black uppercase tracking-[0.2em] sm:tracking-[0.4em] text-slate-400 italic">Total Sales: ₵{orders.reduce((sum, o) => sum + o.total_amount, 0).toLocaleString()}</span>
+                        <span className="text-xs font-semibold text-slate-400">Total Sales: ₵{orders.reduce((sum, o) => sum + o.total_amount, 0).toLocaleString()}</span>
                     </div>
                 </div>
 
@@ -509,23 +509,23 @@ export default function AdminOrdersPage() {
                     />
                     <button
                         onClick={() => setShowRevalidateModal(true)}
-                        className="flex items-center justify-center gap-2 px-5 py-3.5 sm:px-6 sm:py-4 bg-white dark:bg-slate-900 border border-slate-900 dark:border-slate-700 text-slate-900 dark:text-white hover:bg-slate-950 hover:text-white transition-all text-[10px] font-black uppercase tracking-widest w-full sm:w-auto shadow-sm shrink-0"
+                        className="flex items-center justify-center gap-2 px-5 py-3.5 sm:px-6 sm:py-4 bg-white dark:bg-slate-900 border border-slate-900 dark:border-slate-700 text-slate-900 dark:text-white hover:bg-slate-950 hover:text-white transition-all text-xs font-semibold w-full sm:w-auto shadow-sm shrink-0"
                         title="Revalidate August - October orders against new catalog prices"
                     >
                         <RefreshCw className="w-4 h-4 text-emerald-600 shrink-0" />
-                        <span>REVALIDATE PRICES</span>
+                        <span>Revalidate prices</span>
                     </button>
                     <button
                         onClick={() => setShowReconcileModal(true)}
-                        className="flex items-center justify-center gap-2 px-5 py-3.5 sm:px-6 sm:py-4 bg-slate-950 text-white hover:bg-emerald-600 transition-all text-[10px] font-black uppercase tracking-widest w-full sm:w-auto shadow-sm shrink-0"
+                        className="flex items-center justify-center gap-2 px-5 py-3.5 sm:px-6 sm:py-4 bg-slate-950 text-white hover:bg-emerald-600 transition-all text-xs font-semibold w-full sm:w-auto shadow-sm shrink-0"
                         title="Scan orders to credit missing payments"
                     >
                         <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-                        <span>RECONCILE PAYMENTS</span>
+                        <span>Reconcile payments</span>
                     </button>
                     <button
                         onClick={handleClearPending}
-                        className="flex items-center justify-center gap-2.5 px-5 py-3.5 sm:px-6 sm:py-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-400 hover:text-red-600 hover:border-red-200 transition-all text-[10px] font-black uppercase tracking-widest w-full sm:w-auto shrink-0"
+                        className="flex items-center justify-center gap-2.5 px-5 py-3.5 sm:px-6 sm:py-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-400 hover:text-red-600 hover:border-red-200 transition-all text-xs font-semibold w-full sm:w-auto shrink-0"
                     >
                         <X className="w-3.5 h-3.5 shrink-0" />
                         <span>DELETE UNPAID ({statusCounts.PENDING})</span>
@@ -557,27 +557,27 @@ export default function AdminOrdersPage() {
             {selectedIds.size > 0 && (
                 <div className="bg-slate-900 text-white p-4 rounded-xl border border-slate-800 flex flex-wrap items-center justify-between gap-4 shadow-lg transition-all animate-fade-in">
                     <div className="flex items-center gap-3">
-                        <span className="w-7 h-7 rounded-lg bg-emerald-500 text-slate-950 font-black text-xs flex items-center justify-center">
+                        <span className="w-7 h-7 rounded-lg bg-emerald-500 text-slate-950 font-semibold text-xs flex items-center justify-center">
                             {selectedIds.size}
                         </span>
-                        <span className="text-xs font-black uppercase tracking-wider text-white">
+                        <span className="text-xs font-semibold text-white">
                             {selectedIds.size} of {filteredOrders.length} orders selected
                         </span>
                         <button
                             onClick={toggleSelectAll}
-                            className="text-[10px] font-bold underline text-slate-300 hover:text-white ml-2 cursor-pointer"
+                            className="text-xs font-bold underline text-slate-300 hover:text-white ml-2 cursor-pointer"
                         >
                             {selectedIds.size === filteredOrders.length ? 'Deselect All' : 'Select All'}
                         </button>
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-[10px] font-black uppercase tracking-widest text-slate-400 mr-1 hidden sm:inline">
+                        <span className="text-xs font-semibold text-slate-400 mr-1 hidden sm:inline">
                             Move To:
                         </span>
                         <button
                             onClick={() => handleBulkStatus('PENDING_PAYMENT')}
                             disabled={bulkUpdating}
-                            className="px-3 py-1.5 bg-rose-700 hover:bg-rose-600 text-white text-[10px] font-black uppercase tracking-wider rounded transition-all cursor-pointer disabled:opacity-50"
+                            className="px-3 py-1.5 bg-red-700 hover:bg-red-600 text-white text-xs font-semibold rounded transition-all cursor-pointer disabled:opacity-50"
                             title="Reset selected orders to Unpaid (Pending Payment)"
                         >
                             → Mark as Unpaid
@@ -585,42 +585,42 @@ export default function AdminOrdersPage() {
                         <button
                             onClick={() => handleBulkStatus('OPEN_FOR_BATCH')}
                             disabled={bulkUpdating}
-                            className="px-3 py-1.5 bg-blue-600 hover:bg-blue-500 text-white text-[10px] font-black uppercase tracking-wider rounded transition-all cursor-pointer disabled:opacity-50"
+                            className="px-3 py-1.5 bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold rounded transition-all cursor-pointer disabled:opacity-50"
                         >
                             → Processing
                         </button>
                         <button
                             onClick={() => handleBulkStatus('IN_TRANSIT')}
                             disabled={bulkUpdating}
-                            className="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white text-[10px] font-black uppercase tracking-wider rounded transition-all cursor-pointer disabled:opacity-50"
+                            className="px-3 py-1.5 bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold rounded transition-all cursor-pointer disabled:opacity-50"
                         >
                             → Ship
                         </button>
                         <button
                             onClick={() => handleBulkStatus('ARRIVED')}
                             disabled={bulkUpdating}
-                            className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-black uppercase tracking-wider rounded transition-all cursor-pointer disabled:opacity-50"
+                            className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold rounded transition-all cursor-pointer disabled:opacity-50"
                         >
                             → Arrive
                         </button>
                         <button
                             onClick={() => handleBulkStatus('OUT_FOR_DELIVERY')}
                             disabled={bulkUpdating}
-                            className="px-3 py-1.5 bg-amber-600 hover:bg-amber-500 text-white text-[10px] font-black uppercase tracking-wider rounded transition-all cursor-pointer disabled:opacity-50"
+                            className="px-3 py-1.5 bg-slate-900 hover:bg-black text-white text-xs font-semibold rounded transition-all cursor-pointer disabled:opacity-50"
                         >
                             → Delivery
                         </button>
                         <button
                             onClick={() => handleBulkStatus('DELIVERED')}
                             disabled={bulkUpdating}
-                            className="px-3 py-1.5 bg-slate-700 hover:bg-slate-600 text-white text-[10px] font-black uppercase tracking-wider rounded transition-all cursor-pointer disabled:opacity-50"
+                            className="px-3 py-1.5 bg-slate-700 hover:bg-slate-600 text-white text-xs font-semibold rounded transition-all cursor-pointer disabled:opacity-50"
                         >
                             → Delivered
                         </button>
                         <button
                             onClick={() => setSelectedIds(new Set())}
                             disabled={bulkUpdating}
-                            className="px-2.5 py-1.5 text-slate-400 hover:text-white text-[10px] font-bold uppercase transition-colors cursor-pointer"
+                            className="px-2.5 py-1.5 text-slate-400 hover:text-white text-xs font-bold transition-colors cursor-pointer"
                         >
                             Clear
                         </button>
@@ -629,11 +629,11 @@ export default function AdminOrdersPage() {
             )}
 
             {/* 4. MASTER REGISTRY TABLE */}
-            <div className="bg-white dark:bg-slate-950 border border-slate-100 dark:border-slate-800 overflow-hidden transition-opacity duration-300 opacity-100">
+            <div className="bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 overflow-hidden transition-opacity duration-300 opacity-100">
                 <div className="overflow-x-auto">
                     <table className="w-full border-collapse min-w-[640px] sm:min-w-full">
                         <thead>
-                            <tr className="bg-slate-50/50 dark:bg-slate-900/50 border-b border-slate-100 dark:border-slate-800">
+                            <tr className="bg-slate-50/50 dark:bg-slate-900/50 border-b border-slate-200 dark:border-slate-800">
                                 <th className="px-3 sm:px-6 md:px-8 py-3.5 sm:py-5 md:py-6 w-12 sm:w-16">
                                     <button onClick={toggleSelectAll} className="flex items-center justify-center min-w-[32px] min-h-[32px]">
                                         {selectedIds.size === filteredOrders.length && filteredOrders.length > 0
@@ -642,12 +642,12 @@ export default function AdminOrdersPage() {
                                         }
                                     </button>
                                 </th>
-                                <th className="px-3 sm:px-6 md:px-8 py-3.5 sm:py-5 md:py-6 text-left text-[9px] font-black uppercase tracking-[0.25em] sm:tracking-[0.4em] text-slate-400">Order ID</th>
-                                <th className="px-3 sm:px-6 md:px-8 py-3.5 sm:py-5 md:py-6 text-left text-[9px] font-black uppercase tracking-[0.25em] sm:tracking-[0.4em] text-slate-400">Item</th>
-                                <th className="px-3 sm:px-6 md:px-8 py-3.5 sm:py-5 md:py-6 text-left text-[9px] font-black uppercase tracking-[0.25em] sm:tracking-[0.4em] text-slate-400">Customer</th>
-                                <th className="px-3 sm:px-6 md:px-8 py-3.5 sm:py-5 md:py-6 text-left text-[9px] font-black uppercase tracking-[0.25em] sm:tracking-[0.4em] text-slate-400 hidden lg:table-cell">Date</th>
-                                <th className="px-3 sm:px-6 md:px-8 py-3.5 sm:py-5 md:py-6 text-left text-[9px] font-black uppercase tracking-[0.25em] sm:tracking-[0.4em] text-slate-400 hidden lg:table-cell">Status</th>
-                                <th className="px-3 sm:px-6 md:px-8 py-3.5 sm:py-5 md:py-6 text-right text-[9px] font-black uppercase tracking-[0.25em] sm:tracking-[0.4em] text-slate-400">
+                                <th className="px-3 sm:px-6 md:px-8 py-3.5 sm:py-5 md:py-6 text-left text-xs font-semibold text-slate-400">Order ID</th>
+                                <th className="px-3 sm:px-6 md:px-8 py-3.5 sm:py-5 md:py-6 text-left text-xs font-semibold text-slate-400">Item</th>
+                                <th className="px-3 sm:px-6 md:px-8 py-3.5 sm:py-5 md:py-6 text-left text-xs font-semibold text-slate-400">Customer</th>
+                                <th className="px-3 sm:px-6 md:px-8 py-3.5 sm:py-5 md:py-6 text-left text-xs font-semibold text-slate-400 hidden lg:table-cell">Date</th>
+                                <th className="px-3 sm:px-6 md:px-8 py-3.5 sm:py-5 md:py-6 text-left text-xs font-semibold text-slate-400 hidden lg:table-cell">Status</th>
+                                <th className="px-3 sm:px-6 md:px-8 py-3.5 sm:py-5 md:py-6 text-right text-xs font-semibold text-slate-400">
                                     {statusFilter === 'PENDING' ? 'Balance Due' : 'Total'}
                                 </th>
                                 <th className="px-3 sm:px-6 md:px-8 py-3.5 sm:py-5 md:py-6"></th>
@@ -674,7 +674,7 @@ export default function AdminOrdersPage() {
                 {filteredOrders.length === 0 && (
                     <div className="py-32 text-center">
                         <Package className="w-12 h-12 mx-auto mb-6 text-slate-100" strokeWidth={1} />
-                        <p className="text-[11px] font-black uppercase tracking-[0.5em] text-slate-300">No Orders Found</p>
+                        <p className="text-sm font-semibold text-slate-300">No Orders Found</p>
                     </div>
                 )}
             </div>
@@ -682,10 +682,10 @@ export default function AdminOrdersPage() {
             {/* 5. ARCHIVE NAVIGATION */}
             {totalPages > 1 && (
                 <div className="flex items-center justify-between py-12 border-t border-slate-50">
-                    <p className="text-[10px] font-black uppercase tracking-[0.4em] text-slate-300">
+                    <p className="text-xs font-semibold text-slate-300">
                         Page <span className="text-slate-950">{currentPage}</span> / {totalPages}
                     </p>
-                    <div className="flex gap-px bg-slate-100 border border-slate-100">
+                    <div className="flex gap-px bg-slate-100 border border-slate-200">
                         <button
                             onClick={() => {
                                 setLoading(true);
@@ -709,7 +709,7 @@ export default function AdminOrdersPage() {
                                         setLoading(true);
                                         setCurrentPage(pageNum);
                                     }}
-                                    className={`px-6 py-4 text-[10px] font-black uppercase tracking-widest transition-all ${currentPage === pageNum
+                                    className={`px-6 py-4 text-xs font-semibold transition-all ${currentPage === pageNum
                                         ? 'bg-slate-950 text-white'
                                         : 'bg-white text-slate-400 hover:text-slate-900'
                                     }`}

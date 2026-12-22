@@ -92,13 +92,13 @@ const OrderRow = React.memo(({
             </td>
             <td className="px-3 sm:px-6 md:px-8 py-3.5 sm:py-5 md:py-6">
                 <div className="flex items-center gap-2 sm:gap-4">
-                    <span className="font-mono text-[11px] sm:text-[12px] font-black tracking-tighter text-slate-900 dark:text-white">
+                    <span className="text-sm sm:text-[12px] font-semibold text-slate-900 dark:text-white">
                         #{order.order_number || order.id.slice(0, 8)}
                     </span>
                 </div>
             </td>
             <td className="px-3 sm:px-6 md:px-8 py-3.5 sm:py-5 md:py-6">
-                <div className="w-9 h-9 sm:w-12 sm:h-12 bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-lg overflow-hidden flex items-center justify-center relative group-hover:border-slate-900 dark:group-hover:border-slate-600 transition-all shrink-0">
+                <div className="w-9 h-9 sm:w-12 sm:h-12 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden flex items-center justify-center relative group-hover:border-slate-900 dark:group-hover:border-slate-600 transition-all shrink-0">
                     {order.thumbnail ? (
                         <Image 
                             src={getImageUrl(order.thumbnail)} 
@@ -113,38 +113,38 @@ const OrderRow = React.memo(({
             </td>
             <td className="px-3 sm:px-6 md:px-8 py-3.5 sm:py-5 md:py-6">
                 <div className="flex items-center gap-2 sm:gap-4">
-                    <div className="w-7 h-7 sm:w-8 sm:h-8 border border-slate-100 dark:border-slate-800 flex items-center justify-center text-[10px] font-black text-slate-400 group-hover:border-slate-900 dark:group-hover:border-slate-600 group-hover:text-slate-900 dark:group-hover:text-white transition-all shrink-0">
+                    <div className="w-7 h-7 sm:w-8 sm:h-8 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-xs font-semibold text-slate-400 group-hover:border-slate-900 dark:group-hover:border-slate-600 group-hover:text-slate-900 dark:group-hover:text-white transition-all shrink-0">
                         {order.customer.name.charAt(0).toUpperCase()}
                     </div>
                     <div className="min-w-0 max-w-[110px] sm:max-w-none">
-                        <p className="text-[11px] font-black uppercase tracking-widest truncate text-slate-950 dark:text-white">{order.customer.name}</p>
-                        <p className="text-[9px] font-bold text-slate-400 uppercase tracking-tighter truncate hidden sm:block italic">{order.customer.email}</p>
+                        <p className="text-sm font-semibold truncate text-slate-950 dark:text-white">{order.customer.name}</p>
+                        <p className="text-xs font-bold text-slate-400 truncate hidden sm:block">{order.customer.email}</p>
                     </div>
                 </div>
             </td>
             <td className="px-3 sm:px-6 md:px-8 py-3.5 sm:py-5 md:py-6 hidden lg:table-cell">
-                <p className="text-[10px] font-black text-slate-400 uppercase tabular-nums">
+                <p className="text-xs font-semibold text-slate-400 tabular-nums">
                     {new Date(order.created_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: '2-digit' }).toUpperCase()}
                 </p>
             </td>
             <td className="px-3 sm:px-6 md:px-8 py-3.5 sm:py-5 md:py-6 hidden lg:table-cell">
                 <div className="flex items-center gap-3">
-                    <span className={`text-[10px] font-black uppercase tracking-[0.3em] sm:tracking-[0.4em] ${getStatusColor(displayStatus)}`}>
+                    <span className={`text-xs font-semibold ${getStatusColor(displayStatus)}`}>
                         {statusLabel(displayStatus)}
                     </span>
                     <div className="w-1 h-1 rounded-full bg-slate-200 dark:bg-slate-700" />
-                    <span className={`text-[9px] font-black uppercase tracking-[0.2em] ${getPaymentColor(effectivePaymentStatus)}`}>
+                    <span className={`text-xs font-semibold ${getPaymentColor(effectivePaymentStatus)}`}>
                         {effectivePaymentStatus}
                     </span>
                 </div>
             </td>
             <td className="px-3 sm:px-6 md:px-8 py-3.5 sm:py-5 md:py-6 text-right">
                 <div className="flex flex-col items-end">
-                    <span className="text-[11px] sm:text-[12px] font-black text-slate-950 dark:text-white tabular-nums whitespace-nowrap">
+                    <span className="text-sm sm:text-[12px] font-semibold text-slate-950 dark:text-white tabular-nums whitespace-nowrap">
                         ₵{Number(order.total_amount).toLocaleString()}
                     </span>
                     {Number(order.balance_due) > 0 && (
-                        <span className="text-[9px] font-bold text-amber-600 dark:text-amber-400 tabular-nums whitespace-nowrap">
+                        <span className="text-xs font-bold text-amber-600 dark:text-amber-400 tabular-nums whitespace-nowrap">
                             Left: ₵{Number(order.balance_due).toLocaleString()}
                         </span>
                     )}
@@ -160,44 +160,44 @@ const OrderRow = React.memo(({
                                         e.stopPropagation();
                                         handleQuickUpdate(order.id, 'IN_TRANSIT', 'Ship to Ghana');
                                     }}
-                                    className="text-[8px] sm:text-[9px] font-black uppercase tracking-wider sm:tracking-widest px-2.5 sm:px-4 py-1.5 sm:py-2 border border-slate-900 dark:border-slate-400 text-slate-900 dark:text-white hover:bg-slate-900 hover:text-white dark:hover:bg-white dark:hover:text-slate-950 transition-all cursor-pointer shrink-0"
+                                    className="text-xs sm:text-xs font-semibold px-2.5 sm:px-4 py-1.5 sm:py-2 border border-slate-900 dark:border-slate-400 text-slate-900 dark:text-white hover:bg-slate-900 hover:text-white dark:hover:bg-white dark:hover:text-slate-950 transition-all cursor-pointer shrink-0"
                                 >
-                                    SHIP
+                                    Ship
                                 </button>
                                 <button 
                                     onClick={(e) => {
                                         e.stopPropagation();
                                         handleQuickUpdate(order.id, 'PENDING_PAYMENT', 'Mark as Unpaid');
                                     }}
-                                    className="text-[8px] sm:text-[9px] font-black uppercase tracking-wider sm:tracking-widest px-2 sm:px-3 py-1.5 sm:py-2 border border-rose-200 text-rose-600 hover:bg-rose-50 dark:border-rose-900/60 dark:text-rose-400 dark:hover:bg-rose-950/30 transition-all cursor-pointer whitespace-nowrap shadow-sm shrink-0"
+                                    className="text-xs sm:text-xs font-semibold px-2 sm:px-3 py-1.5 sm:py-2 border border-red-200 text-red-600 hover:bg-red-50 dark:border-red-900/60 dark:text-red-400 dark:hover:bg-red-950/30 transition-all cursor-pointer whitespace-nowrap shadow-sm shrink-0"
                                     title="Undo payment: reset to Unpaid (Pending Payment)"
                                 >
-                                    UNPAID
+                                    Unpaid
                                 </button>
                             </>
                         )}
                         {order.status === 'IN_TRANSIT' && (
                             <button 
                                 onClick={() => handleQuickUpdate(order.id, 'ARRIVED', 'Mark as Arrived in Ghana')}
-                                className="text-[8px] sm:text-[9px] font-black uppercase tracking-wider sm:tracking-widest px-2.5 sm:px-4 py-1.5 sm:py-2 border border-slate-900 dark:border-slate-400 text-slate-900 dark:text-white hover:bg-slate-900 hover:text-white dark:hover:bg-white dark:hover:text-slate-950 transition-all shrink-0"
+                                className="text-xs sm:text-xs font-semibold px-2.5 sm:px-4 py-1.5 sm:py-2 border border-slate-900 dark:border-slate-400 text-slate-900 dark:text-white hover:bg-slate-900 hover:text-white dark:hover:bg-white dark:hover:text-slate-950 transition-all shrink-0"
                             >
-                                ARRIVE
+                                Arrive
                             </button>
                         )}
                         {order.status === 'ARRIVED' && (
                             <button 
                                 onClick={() => handleQuickUpdate(order.id, 'OUT_FOR_DELIVERY', 'Ready for Delivery')}
-                                className="text-[8px] sm:text-[9px] font-black uppercase tracking-wider sm:tracking-widest px-2.5 sm:px-4 py-1.5 sm:py-2 border border-slate-900 dark:border-slate-400 text-slate-900 dark:text-white hover:bg-slate-900 hover:text-white dark:hover:bg-white dark:hover:text-slate-950 transition-all shrink-0"
+                                className="text-xs sm:text-xs font-semibold px-2.5 sm:px-4 py-1.5 sm:py-2 border border-slate-900 dark:border-slate-400 text-slate-900 dark:text-white hover:bg-slate-900 hover:text-white dark:hover:bg-white dark:hover:text-slate-950 transition-all shrink-0"
                             >
-                                DISPATCH
+                                Dispatch
                             </button>
                         )}
                         {order.status === 'OUT_FOR_DELIVERY' && (
                             <button 
                                 onClick={() => handleQuickUpdate(order.id, 'DELIVERED', 'Deliver Order')}
-                                className="text-[8px] sm:text-[9px] font-black uppercase tracking-wider sm:tracking-widest px-2.5 sm:px-4 py-1.5 sm:py-2 border border-slate-900 dark:border-slate-400 text-slate-900 dark:text-white hover:bg-slate-900 hover:text-white dark:hover:bg-white dark:hover:text-slate-950 transition-all shrink-0"
+                                className="text-xs sm:text-xs font-semibold px-2.5 sm:px-4 py-1.5 sm:py-2 border border-slate-900 dark:border-slate-400 text-slate-900 dark:text-white hover:bg-slate-900 hover:text-white dark:hover:bg-white dark:hover:text-slate-950 transition-all shrink-0"
                             >
-                                DELIVER
+                                Deliver
                             </button>
                         )}
                         <Link

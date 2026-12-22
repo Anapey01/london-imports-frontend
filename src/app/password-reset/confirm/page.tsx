@@ -148,7 +148,7 @@ function ResetForm() {
             <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full bg-gray-900 text-white py-3.5 rounded-full font-medium hover:bg-gray-800 transition-all flex items-center justify-center gap-2 group shadow-lg hover:shadow-xl active:scale-[0.98]"
+                className="group relative w-full h-12 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white transition-colors flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed font-semibold"
             >
                 {isLoading ? (
                     <>

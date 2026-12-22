@@ -114,19 +114,19 @@ export default function RegisterForm() {
                 <div className="relative z-10">
                     <div className="flex items-center gap-4 mb-16 opacity-80">
                         <div className="h-px w-12 bg-white" />
-                        <span className="text-[10px] font-black uppercase tracking-[0.5em] text-white">London&apos;s Imports / 2026 Edition</span>
+                        <span className="text-xs font-semibold text-white">London&apos;s Imports / 2026 Edition</span>
                     </div>
-                    <h2 className="text-5xl lg:text-7xl font-serif font-bold leading-[0.9] tracking-tighter mb-8 text-white">
-                        Direct From <br />
-                        <span className="italic font-light text-slate-300">Factory Floor.</span>
+                    <h2 className="text-3xl lg:text-3xl font-bold leading-tight mb-8 text-white">
+                        Direct from <br />
+                        <span className="text-slate-300">factory floor.</span>
                     </h2>
-                    <p className="max-w-xs text-sm font-medium text-slate-200 leading-relaxed italic border-l-2 border-brand-emerald pl-6">
+                    <p className="max-w-xs text-sm font-medium text-slate-200 leading-relaxed border-l-2 border-brand-emerald pl-6">
                         From trusted China factory lines straight to your loved ones in Ghana. Simple, transparent, and reliable.
                     </p>
                 </div>
                 
                 <div className="relative z-10 pt-16 border-t border-white/20">
-                      <span className="text-[9px] font-black uppercase tracking-widest block mb-2 text-brand-emerald">Real Smiles · Guaranteed Escrow</span>
+                      <span className="text-xs font-semibold block mb-2 text-brand-emerald">Real Smiles · Guaranteed Escrow</span>
                       <p className="text-xs font-medium text-slate-300">Every shipment is tracked and verified before payouts are released.</p>
                 </div>
             </div>
@@ -137,19 +137,19 @@ export default function RegisterForm() {
                     <header className="mb-16">
                         <div className="flex items-center gap-3 mb-8 opacity-40">
                              <ShieldCheck className="w-3 h-3 text-content-primary" />
-                              <span className="text-[9px] font-black uppercase tracking-widest text-content-primary">Join us</span>
+                              <span className="text-xs font-semibold text-content-primary">Join us</span>
                         </div>
-                        <h1 className="text-5xl font-serif font-bold text-content-primary mb-6 tracking-tighter leading-none">Create Account</h1>
-                        <p className="text-sm font-medium text-content-secondary italic">
+                        <h1 className="text-3xl font-bold text-content-primary mb-6 leading-tight">Create account</h1>
+                        <p className="text-sm font-medium text-content-secondary">
                             Sign up to start shopping directly from China and tracking your shipments.
                         </p>
                     </header>
 
                     <form onSubmit={handleSubmit} className="space-y-10">
                         {error && (
-                            <div className="p-6 bg-rose-500/10 border border-rose-500/20 flex items-start gap-4 rounded-2xl animate-in shake duration-500 mb-10" role="alert" aria-live="polite">
-                                <AlertCircle className="w-4 h-4 text-rose-500 mt-0.5" />
-                                <p className="text-xs font-black text-rose-500 leading-relaxed uppercase tracking-widest">{error}</p>
+                            <div className="p-6 bg-red-500/10 border border-red-500/20 flex items-start gap-4 rounded-2xl animate-in shake duration-500 mb-10" role="alert" aria-live="polite">
+                                <AlertCircle className="w-4 h-4 text-red-500 mt-0.5" />
+                                <p className="text-xs font-semibold text-red-500 leading-relaxed">{error}</p>
                             </div>
                         )}
 
@@ -158,9 +158,9 @@ export default function RegisterForm() {
                                 <div className="group">
                                     <label 
                                         htmlFor="reg-first-name"
-                                        className="block text-[10px] font-black uppercase tracking-[0.4em] text-content-secondary/80 dark:text-content-secondary/70 mb-2 transition-colors group-focus-within:text-brand-emerald"
+                                        className="block text-xs font-semibold text-content-secondary/80 dark:text-content-secondary/70 mb-2 transition-colors group-focus-within:text-brand-emerald"
                                     >
-                                        First Name
+                                        First name
                                     </label>
                                     <input
                                         id="reg-first-name"
@@ -177,9 +177,9 @@ export default function RegisterForm() {
                                 <div className="group">
                                     <label 
                                         htmlFor="reg-last-name"
-                                        className="block text-[10px] font-black uppercase tracking-[0.4em] text-content-secondary/80 dark:text-content-secondary/70 mb-2 transition-colors group-focus-within:text-brand-emerald"
+                                        className="block text-xs font-semibold text-content-secondary/80 dark:text-content-secondary/70 mb-2 transition-colors group-focus-within:text-brand-emerald"
                                     >
-                                        Last Name
+                                        Last name
                                     </label>
                                     <input
                                         id="reg-last-name"
@@ -198,9 +198,9 @@ export default function RegisterForm() {
                             <div className="group">
                                 <label 
                                     htmlFor="reg-email"
-                                    className="block text-[10px] font-black uppercase tracking-[0.4em] text-content-secondary/80 dark:text-content-secondary/70 mb-2 transition-colors group-focus-within:text-brand-emerald"
+                                    className="block text-xs font-semibold text-content-secondary/80 dark:text-content-secondary/70 mb-2 transition-colors group-focus-within:text-brand-emerald"
                                 >
-                                    Email Address
+                                    Email address
                                 </label>
                                 <input
                                     id="reg-email"
@@ -222,9 +222,9 @@ export default function RegisterForm() {
                             <div className="group">
                                 <label 
                                     htmlFor="reg-phone"
-                                    className="block text-[10px] font-black uppercase tracking-[0.4em] text-content-secondary/80 dark:text-content-secondary/70 mb-2 transition-colors group-focus-within:text-brand-emerald"
+                                    className="block text-xs font-semibold text-content-secondary/80 dark:text-content-secondary/70 mb-2 transition-colors group-focus-within:text-brand-emerald"
                                 >
-                                    Phone Number
+                                    Phone number
                                 </label>
                                 <input
                                     id="reg-phone"
@@ -243,9 +243,9 @@ export default function RegisterForm() {
                                 <div className="group">
                                     <label 
                                         htmlFor="reg-password"
-                                        className="block text-[10px] font-black uppercase tracking-[0.4em] text-content-secondary/80 dark:text-content-secondary/70 mb-2 transition-colors group-focus-within:text-brand-emerald"
+                                        className="block text-xs font-semibold text-content-secondary/80 dark:text-content-secondary/70 mb-2 transition-colors group-focus-within:text-brand-emerald"
                                     >
-                                        Create Password
+                                        Create password
                                     </label>
                                     <div className="relative">
                                         <input
@@ -276,7 +276,7 @@ export default function RegisterForm() {
                                             )}
                                         </button>
                                     </div>
-                                    <p id="password-hint" className="mt-2 text-[9px] font-bold text-content-secondary/70 dark:text-content-secondary/80 dark:text-content-secondary/70 uppercase tracking-widest italic">
+                                    <p id="password-hint" className="mt-2 text-xs font-bold text-content-secondary/70 dark:text-content-secondary/80 dark:text-content-secondary/70">
                                         Must be at least 8 characters.
                                     </p>
                                 </div>
@@ -284,9 +284,9 @@ export default function RegisterForm() {
                                 <div className="group">
                                     <label 
                                         htmlFor="reg-password-confirm"
-                                        className="block text-[10px] font-black uppercase tracking-[0.4em] text-content-secondary/80 dark:text-content-secondary/70 mb-2 transition-colors group-focus-within:text-brand-emerald"
+                                        className="block text-xs font-semibold text-content-secondary/80 dark:text-content-secondary/70 mb-2 transition-colors group-focus-within:text-brand-emerald"
                                     >
-                                        Confirm Password
+                                        Confirm password
                                     </label>
                                     <div className="relative">
                                         <input
@@ -322,12 +322,12 @@ export default function RegisterForm() {
                         <button
                             type="submit"
                             disabled={isLoading}
-                            className="group/btn relative w-full h-16 bg-content-primary rounded-xl transition-all hover:scale-[1.01] active:scale-[0.98] flex items-center justify-center gap-4 overflow-hidden shadow-2xl shadow-content-primary/10 mt-6"
+                            className="group/btn relative w-full h-12 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white transition-colors flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed mt-6"
                         >
-                            <span className="relative z-10 text-[11px] font-black text-surface uppercase tracking-[0.5em]">
-                                {isLoading ? 'Building Account...' : 'Continue'}
+                            <span className="relative z-10 text-sm font-semibold text-white">
+                                {isLoading ? 'Building account...' : 'Continue'}
                             </span>
-                            {!isLoading && <ArrowUpRight className="relative z-10 w-4 h-4 text-surface group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />}
+                            {!isLoading && <ArrowUpRight className="relative z-10 w-4 h-4 text-white group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />}
                         </button>
 
                         <div className="pt-4 border-t border-border-standard">
@@ -336,9 +336,9 @@ export default function RegisterForm() {
                     </form>
 
                     <footer className="mt-16 pt-12 border-t border-border-standard flex flex-col items-center gap-6">
-                         <p className="text-[10px] font-black text-content-secondary/70 dark:text-content-secondary/80 dark:text-content-secondary/70 uppercase tracking-widest">Already a member?</p>
-                         <Link href="/login" className="group/link inline-flex items-center gap-4 text-[11px] font-black text-content-primary hover:text-brand-emerald transition-all uppercase tracking-[0.3em] pb-1 border-b border-border-standard hover:border-brand-emerald">
-                            Sign In Instead
+                         <p className="text-xs font-semibold text-content-secondary/70 dark:text-content-secondary/80 dark:text-content-secondary/70">Already a member?</p>
+                         <Link href="/login" className="group/link inline-flex items-center gap-4 text-sm font-semibold text-content-primary hover:text-brand-emerald transition-all pb-1 border-b border-border-standard hover:border-brand-emerald">
+                            Sign in instead
                             <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover/link:translate-x-1" />
                          </Link>
                     </footer>

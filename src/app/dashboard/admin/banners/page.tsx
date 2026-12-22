@@ -132,7 +132,7 @@ export default function AdminBannersPage() {
         return (
             <div className="space-y-4 p-8">
                 {[...Array(3)].map((_, i) => (
-                    <div key={i} className="h-48 bg-slate-50 animate-pulse border border-slate-100"></div>
+                    <div key={i} className="h-48 bg-slate-50 animate-pulse border border-slate-200"></div>
                 ))}
             </div>
         );
@@ -143,48 +143,48 @@ export default function AdminBannersPage() {
             {/* 1. COMMAND HEADER */}
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 border-b border-slate-50 pb-12">
                 <div>
-                    <h1 className="text-4xl font-serif font-bold text-slate-950 tracking-tighter">Homepage Banners</h1>
+                    <h1 className="text-3xl font-bold text-slate-950">Homepage Banners</h1>
                     <div className="flex items-center gap-4 mt-4">
                         <div className="flex items-center gap-2">
                             <span className="w-1.5 h-1.5 rounded-full bg-slate-900" />
-                            <span className="text-[10px] font-black uppercase tracking-[0.4em] text-slate-900">{banners.length} BANNERS</span>
+                            <span className="text-xs font-semibold text-slate-900">{banners.length} BANNERS</span>
                         </div>
                     </div>
                 </div>
 
                 <Link
                     href="/dashboard/admin/banners/new"
-                    className="px-8 py-4 bg-slate-950 text-white text-[10px] font-black uppercase tracking-[0.3em] hover:bg-emerald-700 transition-all flex items-center gap-3"
+                    className="px-8 py-4 bg-slate-950 text-white text-xs font-semibold hover:bg-emerald-700 transition-all flex items-center gap-3"
                 >
                     <Plus className="w-4 h-4" />
-                    ADD BANNER
+                    Add banner
                 </Link>
             </div>
 
             {error && (
-                <div className="p-6 bg-red-50 border-l border-red-600 text-red-600 text-[10px] font-black uppercase tracking-widest flex items-center gap-4">
+                <div className="p-6 bg-red-50 border-l border-red-600 text-red-600 text-xs font-semibold flex items-center gap-4">
                     <AlertCircle className="w-5 h-5 flex-shrink-0" />
                     ERROR: {error}
                 </div>
             )}
 
             {/* 2. ASSET REGISTRY TABLE */}
-            <div className="bg-white border border-slate-100 overflow-hidden">
+            <div className="bg-white border border-slate-200 overflow-hidden">
                 <div className="overflow-x-auto">
                     <table className="w-full border-collapse">
                         <thead>
-                            <tr className="bg-slate-50/50 border-b border-slate-100">
-                                <th className="px-8 py-6 text-left text-[9px] font-black uppercase tracking-[0.4em] text-slate-400">Banner Preview</th>
-                                <th className="px-8 py-6 text-left text-[9px] font-black uppercase tracking-[0.4em] text-slate-400">Banner Details</th>
-                                <th className="px-8 py-6 text-left text-[9px] font-black uppercase tracking-[0.4em] text-slate-400">Visibility</th>
-                                <th className="px-8 py-6 text-right text-[9px] font-black uppercase tracking-[0.4em] text-slate-400">Actions</th>
+                            <tr className="bg-slate-50/50 border-b border-slate-200">
+                                <th className="px-8 py-6 text-left text-xs font-semibold text-slate-400">Banner Preview</th>
+                                <th className="px-8 py-6 text-left text-xs font-semibold text-slate-400">Banner Details</th>
+                                <th className="px-8 py-6 text-left text-xs font-semibold text-slate-400">Visibility</th>
+                                <th className="px-8 py-6 text-right text-xs font-semibold text-slate-400">Actions</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-slate-50">
                             {banners.map((banner) => (
                                 <tr key={banner.id} className="group hover:bg-slate-50/50 transition-all duration-500">
                                     <td className="px-8 py-8">
-                                        <div className="w-40 h-24 border border-slate-100 overflow-hidden relative group-hover:border-slate-900 transition-all">
+                                        <div className="w-40 h-24 border border-slate-200 overflow-hidden relative group-hover:border-slate-900 transition-all">
                                             <Image
                                                 src={banner.image}
                                                 alt={banner.title}
@@ -195,15 +195,15 @@ export default function AdminBannersPage() {
                                     </td>
                                     <td className="px-8 py-8">
                                         <div className="flex flex-col gap-2 max-w-xs">
-                                            <span className="text-[11px] font-black uppercase tracking-widest text-slate-950 truncate">
+                                            <span className="text-sm font-semibold text-slate-950 truncate">
                                                 {banner.title || 'Untitled'}
                                             </span>
-                                            <span className="text-[9px] font-bold text-slate-400 uppercase tracking-tighter line-clamp-2">
+                                            <span className="text-xs font-bold text-slate-400 line-clamp-2">
                                                 {banner.subtitle || 'No description'}
                                             </span>
                                             <div className="flex items-center gap-3 mt-2">
                                                 <ExternalLink className="w-3 h-3 text-slate-300" />
-                                                <span className="text-[8px] font-mono text-slate-300 truncate max-w-[150px]">{banner.cta_link}</span>
+                                                <span className="text-xs text-slate-300 truncate max-w-[150px]">{banner.cta_link}</span>
                                             </div>
                                         </div>
                                     </td>
@@ -211,13 +211,13 @@ export default function AdminBannersPage() {
                                         <div className="flex flex-col gap-3">
                                             <div className="flex items-center gap-3">
                                                 <div className={`w-1.5 h-1.5 rounded-full ${banner.is_active ? 'bg-emerald-500' : 'bg-slate-200'}`} />
-                                                <span className={`text-[9px] font-black uppercase tracking-[0.3em] ${banner.is_active ? 'text-slate-900' : 'text-slate-300'}`}>
+                                                <span className={`text-xs font-semibold ${banner.is_active ? 'text-slate-900' : 'text-slate-300'}`}>
                                                     {banner.is_active ? 'VISIBLE' : 'HIDDEN'}
                                                 </span>
                                             </div>
                                             <div className="flex items-center gap-3">
                                                 <Layers className="w-3.5 h-3.5 text-slate-200" />
-                                                <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest">Sort Order: {banner.order}</span>
+                                                <span className="text-xs font-semibold text-slate-400">Sort Order: {banner.order}</span>
                                             </div>
                                         </div>
                                     </td>
@@ -239,7 +239,7 @@ export default function AdminBannersPage() {
                                             </Link>
                                             <button
                                                 onClick={() => handleDelete(banner.id)}
-                                                className="p-3 border border-slate-100 text-slate-200 hover:border-red-600 hover:text-red-600 transition-all"
+                                                className="p-3 border border-slate-200 text-slate-200 hover:border-red-600 hover:text-red-600 transition-all"
                                                 title="Delete Banner"
                                             >
                                                 <Trash2 className="w-4 h-4" />
@@ -254,7 +254,7 @@ export default function AdminBannersPage() {
                 {banners.length === 0 && (
                     <div className="py-32 text-center">
                         <Layout className="w-12 h-12 mx-auto mb-6 text-slate-100" strokeWidth={1} />
-                        <p className="text-[11px] font-black uppercase tracking-[0.5em] text-slate-300">No Banners Found</p>
+                        <p className="text-sm font-semibold text-slate-300">No Banners Found</p>
                     </div>
                 )}
             </div>

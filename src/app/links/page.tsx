@@ -59,7 +59,7 @@ function LinksContent() {
 
   const secondaryLinks = [
     {
-      title: "Track My Order",
+      title: "Track my order",
       href: "/track",
       icon: Truck
     },
@@ -83,7 +83,7 @@ function LinksContent() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#FDFDFD] font-sans selection:bg-pink-100 selection:text-pink-900">
+    <div className="min-h-screen bg-[#FDFDFD] font-sans selection:bg-emerald-100 selection:text-emerald-900">
       <div className="max-w-xl mx-auto px-6 py-16 md:py-24">
         
         {/* Editorial Header */}
@@ -99,11 +99,11 @@ function LinksContent() {
             />
           </div>
           
-          <h1 className="font-serif text-4xl md:text-5xl font-medium tracking-tight text-gray-900 mb-2 italic">
+          <h1 className="text-3xl md:text-3xl font-medium tracking-tight text-gray-900 mb-2">
             London&apos;s Imports
           </h1>
-          <p className="font-sans text-xs uppercase tracking-[0.3em] text-gray-400 font-bold mb-4">
-            Curated Sourcing & Logistics
+          <p className="font-sans text-xs text-gray-400 font-bold mb-4">
+            Curated sourcing & logistics
           </p>
           <div className="h-px w-12 bg-gray-200 mt-2" />
         </header>
@@ -117,17 +117,17 @@ function LinksContent() {
               onClick={() => trackInteraction(link.title)}
               className="group block relative p-1 transition-all duration-300"
             >
-              <div className="relative border border-gray-100 bg-white p-6 rounded-xl hover:border-pink-200 hover:shadow-[0_20px_50px_rgba(0,0,0,0.04)] transition-all duration-500 overflow-hidden">
+              <div className="relative border border-gray-100 bg-white p-6 rounded-xl hover:border-emerald-200 hover:shadow-[0_20px_50px_rgba(0,0,0,0.04)] transition-all duration-500 overflow-hidden">
                 <div className="absolute top-0 right-0 p-4 opacity-0 group-hover:opacity-100 transition-opacity">
-                  <ExternalLink className="w-4 h-4 text-pink-300" strokeWidth={1.5} />
+                  <ExternalLink className="w-4 h-4 text-emerald-300" strokeWidth={1.5} />
                 </div>
                 
                 <div className="flex items-center gap-6">
-                  <div className="w-12 h-12 flex items-center justify-center rounded-full bg-gray-50 group-hover:bg-pink-50 transition-colors">
-                    <link.icon className="w-5 h-5 text-gray-400 group-hover:text-pink-500" strokeWidth={1.5} />
+                  <div className="w-12 h-12 flex items-center justify-center rounded-full bg-gray-50 group-hover:bg-emerald-50 transition-colors">
+                    <link.icon className="w-5 h-5 text-gray-400 group-hover:text-emerald-500" strokeWidth={1.5} />
                   </div>
                   <div>
-                    <h2 className="font-serif text-xl font-medium text-gray-900 group-hover:text-pink-600 transition-colors">
+                    <h2 className="text-xl font-medium text-gray-900 group-hover:text-emerald-600 transition-colors">
                       {link.title}
                     </h2>
                     <p className="text-sm text-gray-400 font-sans tracking-tight">
@@ -172,11 +172,11 @@ function LinksContent() {
                 onClick={() => trackInteraction(`Social: ${social.name}`)}
                 className="flex items-center gap-4 p-4 rounded-xl border border-transparent hover:border-gray-100 hover:bg-white hover:shadow-sm transition-all group"
               >
-                <div className="w-10 h-10 flex items-center justify-center rounded-lg bg-gray-50 group-hover:bg-pink-50 transition-colors">
-                  <social.icon className="w-4 h-4 text-gray-400 group-hover:text-pink-500" strokeWidth={1.5} />
+                <div className="w-10 h-10 flex items-center justify-center rounded-lg bg-gray-50 group-hover:bg-emerald-50 transition-colors">
+                  <social.icon className="w-4 h-4 text-gray-400 group-hover:text-emerald-500" strokeWidth={1.5} />
                 </div>
                 <div>
-                  <div className="text-[10px] uppercase tracking-widest text-gray-300 font-bold leading-none mb-1">
+                  <div className="text-xs text-gray-300 font-bold leading-tight mb-1">
                     {social.name}
                   </div>
                   <div className="text-sm font-medium text-gray-600 group-hover:text-gray-900">
@@ -192,10 +192,10 @@ function LinksContent() {
         <footer className="text-center">
           <Link 
             href="/"
-            onClick={() => trackInteraction('Back to Site')}
+            onClick={() => trackInteraction('Back to site')}
             className="inline-flex items-center gap-2 group opacity-40 hover:opacity-100 transition-opacity"
           >
-            <span className="font-sans text-[10px] uppercase tracking-[0.4em] font-bold text-gray-500">
+            <span className="font-sans text-xs font-bold text-gray-500">
               Back to londonsimports.com
             </span>
           </Link>
@@ -210,7 +210,7 @@ export default function LinksPage() {
   return (
     <Suspense fallback={
         <div className="min-h-screen bg-[#FDFDFD] flex items-center justify-center">
-           <div className="w-8 h-8 border-2 border-pink-500 border-t-transparent rounded-full animate-spin" />
+           <div className="w-8 h-8 border-2 border-emerald-500 border-t-transparent rounded-full animate-spin" />
         </div>
     }>
       <LinksContent />

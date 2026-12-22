@@ -49,7 +49,7 @@ function LoginFormContent() {
             case 'vendor': return 'Seller Portal';
             case 'partner': return 'Partner Portal';
             case 'admin': return 'Admin Dashboard';
-            default: return 'Welcome Back';
+            default: return 'Welcome back';
         }
     };
 
@@ -126,19 +126,19 @@ function LoginFormContent() {
                 <div className="relative z-10">
                     <div className="flex items-center gap-4 mb-16 opacity-80">
                         <div className="h-px w-12 bg-white" />
-                        <span className="text-[10px] font-black uppercase tracking-[0.5em] text-white">London&apos;s Imports / 2026 Edition</span>
+                        <span className="text-xs font-semibold text-white">London&apos;s Imports / 2026 Edition</span>
                     </div>
-                    <h2 className="text-5xl lg:text-7xl font-serif font-bold leading-[0.9] tracking-tighter mb-8 text-white">
-                        Direct to Your <br />
-                        <span className="italic font-light text-slate-300">Doorstep.</span>
+                    <h2 className="text-3xl lg:text-3xl font-bold leading-tight mb-8 text-white">
+                        Direct to your <br />
+                        <span className="text-slate-300">doorstep.</span>
                     </h2>
-                    <p className="max-w-xs text-sm font-medium text-slate-200 leading-relaxed italic border-l-2 border-brand-emerald pl-6">
+                    <p className="max-w-xs text-sm font-medium text-slate-200 leading-relaxed border-l-2 border-brand-emerald pl-6">
                         Secure, professional sourcing and logistics management for global trade in Ghana.
                     </p>
                 </div>
                 
                 <div className="relative z-10 pt-16 border-t border-white/20">
-                      <span className="text-[9px] font-black uppercase tracking-widest block mb-2 text-brand-emerald">Secure Access</span>
+                      <span className="text-xs font-semibold block mb-2 text-brand-emerald">Secure access</span>
                       <p className="text-xs font-medium text-slate-300">Your connection is encrypted and monitored for maximum transaction security.</p>
                 </div>
             </div>
@@ -149,25 +149,25 @@ function LoginFormContent() {
                     <header className="mb-20">
                         <div className="flex items-center gap-3 mb-8 opacity-40">
                              <Lock className="w-3 h-3 text-content-primary" />
-                             <span className="text-[9px] font-black uppercase tracking-widest text-content-primary">Sign In</span>
+                             <span className="text-xs font-semibold text-content-primary">Sign in</span>
                         </div>
-                        <h1 className="text-5xl font-serif font-bold text-content-primary mb-6 tracking-tighter leading-none">{getTitle()}</h1>
-                        <p className="text-sm font-medium text-content-secondary italic">
+                        <h1 className="text-3xl font-bold text-content-primary mb-6 leading-tight">{getTitle()}</h1>
+                        <p className="text-sm font-medium text-content-secondary">
                             {role ? `Enter your ${role} credentials to access the secure portal.` : 'Sign in to track your orders and shop from China.'}
                         </p>
                     </header>
 
                     <form onSubmit={handleSubmit} className="space-y-12">
                         {success && (
-                            <div className="p-6 bg-brand-emerald/10 border border-brand-emerald/20 flex items-start gap-4 rounded-none animate-in fade-in slide-in-from-top-2 duration-500">
+                            <div className="p-6 bg-brand-emerald/10 border border-brand-emerald/20 flex items-start gap-4 rounded-lg animate-in fade-in slide-in-from-top-2 duration-500">
                                 <CheckCircle2 className="w-4 h-4 text-brand-emerald mt-0.5" />
-                                <p className="text-xs font-black text-brand-emerald leading-relaxed uppercase tracking-widest">{success}</p>
+                                <p className="text-xs font-semibold text-brand-emerald leading-relaxed">{success}</p>
                             </div>
                         )}
                         {error && (
-                            <div className="p-6 bg-rose-500/10 border border-rose-500/20 flex items-start gap-4 rounded-none animate-in shake duration-500" role="alert" aria-live="polite">
-                                <AlertCircle className="w-4 h-4 text-rose-500 mt-0.5" />
-                                <p className="text-xs font-black text-rose-500 leading-relaxed uppercase tracking-widest">{error}</p>
+                            <div className="p-6 bg-red-500/10 border border-red-500/20 flex items-start gap-4 rounded-lg animate-in shake duration-500" role="alert" aria-live="polite">
+                                <AlertCircle className="w-4 h-4 text-red-500 mt-0.5" />
+                                <p className="text-xs font-semibold text-red-500 leading-relaxed">{error}</p>
                             </div>
                         )}
 
@@ -175,9 +175,9 @@ function LoginFormContent() {
                             <div className="group">
                                 <label 
                                     htmlFor="login-username"
-                                    className="block text-[10px] font-black uppercase tracking-[0.4em] text-content-secondary/80 dark:text-content-secondary/70 mb-4 group-focus-within:text-brand-emerald transition-colors"
+                                    className="block text-xs font-semibold text-content-secondary/80 dark:text-content-secondary/70 mb-4 group-focus-within:text-brand-emerald transition-colors"
                                 >
-                                    Email or Username
+                                    Email or username
                                 </label>
                                 <input
                                     id="login-username"
@@ -205,11 +205,11 @@ function LoginFormContent() {
                                 <div className="flex items-center justify-between mb-4">
                                     <label 
                                         htmlFor="login-password"
-                                        className="text-[10px] font-black uppercase tracking-[0.4em] text-content-secondary/80 dark:text-content-secondary/70 group-focus-within:text-brand-emerald transition-colors"
+                                        className="text-xs font-semibold text-content-secondary/80 dark:text-content-secondary/70 group-focus-within:text-brand-emerald transition-colors"
                                     >
-                                        Your Password
+                                        Your password
                                     </label>
-                                    <Link href="/password-reset" className="text-[9px] font-black text-content-secondary/70 dark:text-content-secondary/80 dark:text-content-secondary/70 hover:text-brand-emerald transition-colors uppercase tracking-widest border-b border-transparent hover:border-brand-emerald">
+                                    <Link href="/password-reset" className="text-xs font-semibold text-content-secondary/70 dark:text-content-secondary/80 dark:text-content-secondary/70 hover:text-brand-emerald transition-colors border-b border-transparent hover:border-brand-emerald">
                                         Forgot password?
                                     </Link>
                                 </div>
@@ -251,12 +251,12 @@ function LoginFormContent() {
                         <button
                             type="submit"
                             disabled={isLoading}
-                            className="group/btn relative w-full h-16 bg-content-primary rounded-none transition-all hover:scale-[1.01] active:scale-[0.98] flex items-center justify-center gap-4 overflow-hidden shadow-2xl shadow-content-primary/10 mt-6"
+                            className="group/btn relative w-full h-12 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white transition-colors flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed mt-6"
                         >
-                            <span className="relative z-10 text-[11px] font-black text-surface uppercase tracking-[0.5em]">
-                                {isLoading ? 'Checking...' : 'Sign In Now'}
+                            <span className="relative z-10 text-sm font-semibold text-white">
+                                {isLoading ? 'Checking...' : 'Sign in now'}
                             </span>
-                            {!isLoading && <ArrowUpRight className="relative z-10 w-4 h-4 text-surface group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />}
+                            {!isLoading && <ArrowUpRight className="relative z-10 w-4 h-4 text-white group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />}
                         </button>
 
                         <div className="pt-6 border-t border-border-standard">
@@ -265,9 +265,9 @@ function LoginFormContent() {
                     </form>
 
                     <footer className="mt-20 pt-16 border-t border-border-standard flex flex-col items-center gap-8">
-                         <p className="text-[10px] font-black text-content-secondary/70 dark:text-content-secondary/80 dark:text-content-secondary/70 uppercase tracking-widest">New to London&apos;s Imports?</p>
-                         <Link href="/register" className="group/link inline-flex items-center gap-4 text-[11px] font-black text-content-primary hover:text-brand-emerald transition-all uppercase tracking-[0.3em] pb-2 border-b border-border-standard hover:border-brand-emerald">
-                            Create Account
+                         <p className="text-xs font-semibold text-content-secondary/70 dark:text-content-secondary/80 dark:text-content-secondary/70">New to London&apos;s Imports?</p>
+                         <Link href="/register" className="group/link inline-flex items-center gap-4 text-sm font-semibold text-content-primary hover:text-brand-emerald transition-all pb-2 border-b border-border-standard hover:border-brand-emerald">
+                            Create account
                             <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover/link:translate-x-1" />
                          </Link>
                     </footer>

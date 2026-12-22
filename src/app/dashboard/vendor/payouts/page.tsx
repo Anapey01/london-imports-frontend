@@ -48,7 +48,7 @@ export default function VendorPayoutsPage() {
         <div className="space-y-6">
             <div>
                 <h1 className={`text-xl md:text-2xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
-                    Payouts & Disbursements
+                    Payouts & disbursements
                 </h1>
                 <p className={`text-xs ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
                     Track escrow settlement transfers disbursed to your designated account
@@ -60,14 +60,14 @@ export default function VendorPayoutsPage() {
             }`}>
                 <div className="overflow-x-auto">
                     <table className="w-full">
-                        <thead className={`text-[11px] uppercase font-semibold tracking-wider ${
-                            isDark ? 'bg-slate-950/60 text-slate-400 border-b border-slate-800' : 'bg-slate-50 text-slate-500 border-b border-slate-100'
+                        <thead className={`text-sm font-semibold ${
+                            isDark ? 'bg-slate-950/60 text-slate-400 border-b border-slate-800' : 'bg-slate-50 text-slate-500 border-b border-slate-200'
                         }`}>
                             <tr>
-                                <th className="px-6 py-3.5 text-left">Initiated Date</th>
-                                <th className="px-6 py-3.5 text-left">Net Amount</th>
-                                <th className="px-6 py-3.5 text-left">Disbursement Status</th>
-                                <th className="px-6 py-3.5 text-left">Settlement Reference</th>
+                                <th className="px-6 py-3.5 text-left">Initiated date</th>
+                                <th className="px-6 py-3.5 text-left">Net amount</th>
+                                <th className="px-6 py-3.5 text-left">Disbursement status</th>
+                                <th className="px-6 py-3.5 text-left">Settlement reference</th>
                             </tr>
                         </thead>
                         <tbody className={`divide-y text-sm ${isDark ? 'divide-slate-800/80' : 'divide-slate-100'}`}>
@@ -105,17 +105,17 @@ export default function VendorPayoutsPage() {
                                             GH₵ {parseFloat(payout.amount).toFixed(2)}
                                         </td>
                                         <td className="px-6 py-4">
-                                            <span className={`inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-semibold border ${
+                                            <span className={`inline-flex items-center px-2.5 py-0.5 rounded-md text-sm font-semibold border ${
                                                 payout.status === 'PROCESSED'
                                                     ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20'
                                                     : payout.status === 'FAILED'
-                                                        ? 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20'
+                                                        ? 'bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/20'
                                                         : 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20'
                                             }`}>
                                                 {payout.status}
                                             </span>
                                         </td>
-                                        <td className={`px-6 py-4 text-xs font-mono ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+                                        <td className={`px-6 py-4 text-xs ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
                                             {payout.reference || 'Auto-Escrow Settlement'}
                                         </td>
                                     </tr>

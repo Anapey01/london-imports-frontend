@@ -283,81 +283,81 @@ export default function AgentDashboardPage() {
         {/* Navigation / Header */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-border-standard pb-6 gap-4">
           <div className="space-y-1">
-            <h1 className="font-serif text-2xl sm:text-3xl font-extrabold text-content-primary tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-bold text-content-primary tracking-tight">
               {agent.store_name}
             </h1>
-            <p className="text-[9px] text-content-secondary uppercase font-black tracking-widest">
+            <p className="text-xs text-content-secondary font-semibold">
               Checker Reseller Partner &bull; Slug: {agent.slug}
             </p>
           </div>
           <button
             onClick={handleLogout}
-            className="border border-content-primary hover:bg-slate-50 text-content-primary px-5 py-2.5 rounded-none font-black text-[10px] uppercase tracking-widest transition-all"
+            className="border border-content-primary hover:bg-slate-50 text-content-primary px-5 py-2.5 rounded-lg font-semibold text-xs transition-all"
           >
-            Sign Out
+            Sign out
           </button>
         </div>
 
         {/* Metrics Section */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
           {/* Card 1: Balance */}
-          <div className="bg-surface border border-border-standard p-6 rounded-none relative">
-            <span className="text-[9px] text-content-secondary font-black uppercase tracking-widest block mb-2">
-              Withdrawable Wallet
+          <div className="bg-surface border border-border-standard p-6 rounded-lg relative">
+            <span className="text-xs text-content-secondary font-semibold block mb-2">
+              Withdrawable wallet
             </span>
-            <div className="font-mono text-2xl font-bold text-brand-emerald">
+            <div className="text-2xl font-bold text-brand-emerald">
               GH₵ {walletBalance.toFixed(2)}
             </div>
             <button
               onClick={() => setIsPayoutModalOpen(true)}
-              className="mt-4 w-full bg-content-primary text-surface py-2.5 px-4 rounded-none font-bold text-[9px] uppercase tracking-widest hover:bg-brand-emerald transition-colors"
+              className="mt-4 w-full bg-emerald-700 hover:bg-emerald-800 text-white py-2.5 px-4 rounded-full font-semibold text-sm transition-colors"
             >
-              Request Withdrawal
+              Request withdrawal
             </button>
           </div>
 
           {/* Card 2: Lifetime Earnings */}
-          <div className="bg-surface border border-border-standard p-6 rounded-none flex flex-col justify-between">
+          <div className="bg-surface border border-border-standard p-6 rounded-lg flex flex-col justify-between">
             <div>
-              <span className="text-[9px] text-content-secondary font-black uppercase tracking-widest block mb-2">
-                Lifetime Commission
+              <span className="text-xs text-content-secondary font-semibold block mb-2">
+                Lifetime commission
               </span>
-              <div className="font-mono text-2xl font-bold text-content-primary">
+              <div className="text-2xl font-bold text-content-primary">
                 GH₵ {lifetimeEarnings.toFixed(2)}
               </div>
             </div>
-            <p className="text-[9px] text-content-secondary uppercase font-semibold mt-4">
+            <p className="text-xs text-content-secondary font-semibold mt-4">
               All validated credit entries.
             </p>
           </div>
 
           {/* Card 3: Total Sold */}
-          <div className="bg-surface border border-border-standard p-6 rounded-none flex flex-col justify-between">
+          <div className="bg-surface border border-border-standard p-6 rounded-lg flex flex-col justify-between">
             <div>
-              <span className="text-[9px] text-content-secondary font-black uppercase tracking-widest block mb-2">
-                Total Checkers Sold
+              <span className="text-xs text-content-secondary font-semibold block mb-2">
+                Total checkers sold
               </span>
-              <div className="font-mono text-2xl font-bold text-content-primary">
+              <div className="text-2xl font-bold text-content-primary">
                 {totalSold} units
               </div>
             </div>
-            <p className="text-[9px] text-content-secondary uppercase font-semibold mt-4">
+            <p className="text-xs text-content-secondary font-semibold mt-4">
               WASSCE & BECE completed checks.
             </p>
           </div>
         </div>
 
         {/* Workspace / Dashboard Tabs */}
-        <div className="bg-surface border border-border-standard rounded-none overflow-hidden">
+        <div className="bg-surface border border-border-standard rounded-lg overflow-hidden">
           {/* Tab Headers */}
-          <div className="flex border-b border-border-standard text-[10px] font-black uppercase tracking-widest overflow-x-auto divide-x divide-border-standard bg-slate-50">
+          <div className="flex border-b border-border-standard text-xs font-semibold overflow-x-auto divide-x divide-border-standard bg-slate-50">
             <button
               onClick={() => setActiveTab('link')}
               className={`px-6 py-4 transition-colors focus:outline-none shrink-0 ${
                 activeTab === 'link' ? 'bg-surface text-brand-emerald border-t-2 border-t-brand-emerald' : 'text-content-secondary hover:text-content-primary'
               }`}
             >
-              Share Storefront
+              Share storefront
             </button>
             <button
               onClick={() => setActiveTab('pricing')}
@@ -365,7 +365,7 @@ export default function AgentDashboardPage() {
                 activeTab === 'pricing' ? 'bg-surface text-brand-emerald border-t-2 border-t-brand-emerald' : 'text-content-secondary hover:text-content-primary'
               }`}
             >
-              Price Manager
+              Price manager
             </button>
             <button
               onClick={() => setActiveTab('sales')}
@@ -373,7 +373,7 @@ export default function AgentDashboardPage() {
                 activeTab === 'sales' ? 'bg-surface text-brand-emerald border-t-2 border-t-brand-emerald' : 'text-content-secondary hover:text-content-primary'
               }`}
             >
-              Recent Sales
+              Recent sales
             </button>
             <button
               onClick={() => setActiveTab('wallet')}
@@ -381,7 +381,7 @@ export default function AgentDashboardPage() {
                 activeTab === 'wallet' ? 'bg-surface text-brand-emerald border-t-2 border-t-brand-emerald' : 'text-content-secondary hover:text-content-primary'
               }`}
             >
-              Wallet Logs
+              Wallet logs
             </button>
             <button
               onClick={() => setActiveTab('settings')}
@@ -389,7 +389,7 @@ export default function AgentDashboardPage() {
                 activeTab === 'settings' ? 'bg-surface text-brand-emerald border-t-2 border-t-brand-emerald' : 'text-content-secondary hover:text-content-primary'
               }`}
             >
-              Store Settings
+              Store settings
             </button>
           </div>
 

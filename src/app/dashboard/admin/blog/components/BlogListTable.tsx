@@ -30,10 +30,10 @@ export const BlogListTable: React.FC<BlogListTableProps> = ({
         <table className="w-full">
             <thead>
                 <tr className={isDark ? 'bg-slate-800/50' : 'bg-gray-50'}>
-                    <th className={`px-5 py-3 text-left text-xs font-medium uppercase tracking-wider ${isDark ? 'text-slate-400' : 'text-gray-500'}`}>Article</th>
-                    <th className={`px-5 py-3 text-left text-xs font-medium uppercase tracking-wider ${isDark ? 'text-slate-400' : 'text-gray-500'}`}>Status</th>
-                    <th className={`px-5 py-3 text-left text-xs font-medium uppercase tracking-wider ${isDark ? 'text-slate-400' : 'text-gray-500'}`}>SEO Health</th>
-                    <th className={`px-5 py-3 text-right text-xs font-medium uppercase tracking-wider ${isDark ? 'text-slate-400' : 'text-gray-500'}`}>Actions</th>
+                    <th className={`px-5 py-3 text-left text-xs font-medium ${isDark ? 'text-slate-400' : 'text-gray-500'}`}>Article</th>
+                    <th className={`px-5 py-3 text-left text-xs font-medium ${isDark ? 'text-slate-400' : 'text-gray-500'}`}>Status</th>
+                    <th className={`px-5 py-3 text-left text-xs font-medium ${isDark ? 'text-slate-400' : 'text-gray-500'}`}>SEO Health</th>
+                    <th className={`px-5 py-3 text-right text-xs font-medium ${isDark ? 'text-slate-400' : 'text-gray-500'}`}>Actions</th>
                 </tr>
             </thead>
             <tbody className={`divide-y ${isDark ? 'divide-slate-700/50' : 'divide-gray-100'}`}>
@@ -54,7 +54,7 @@ export const BlogListTable: React.FC<BlogListTableProps> = ({
                                 )}
                                 <div>
                                     <p className={`text-sm font-medium ${isDark ? 'text-white' : 'text-gray-900'}`}>{post.title}</p>
-                                    <span className={`text-[10px] uppercase font-bold px-1.5 py-0.5 rounded ${isDark ? 'bg-slate-700 text-slate-400' : 'bg-gray-100 text-gray-500'}`}>
+                                    <span className={`text-xs font-bold px-1.5 py-0.5 rounded ${isDark ? 'bg-slate-700 text-slate-400' : 'bg-gray-100 text-gray-500'}`}>
                                         {post.category}
                                     </span>
                                 </div>
@@ -76,7 +76,7 @@ export const BlogListTable: React.FC<BlogListTableProps> = ({
                                     { check: !!post.seo_title, label: 'Tag' },
                                     { check: !!post.seo_keywords, label: 'Key' }
                                 ].map((s, i) => (
-                                    <span key={i} className={`w-8 h-4 flex items-center justify-center rounded-[4px] text-[8px] font-bold ${
+                                    <span key={i} className={`w-8 h-4 flex items-center justify-center rounded-[4px] text-xs font-bold ${
                                         s.check ? 'bg-emerald-500/20 text-emerald-400' : 'bg-red-500/20 text-red-400'
                                     }`}>
                                         {s.label}

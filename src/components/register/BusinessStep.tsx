@@ -11,14 +11,14 @@ export const BusinessStep: React.FC<BusinessStepProps> = ({ formData, handleChan
     return (
         <div className="space-y-6">
             <div>
-                <h2 className="text-xl font-serif font-bold text-slate-900 dark:text-white">Business Verification</h2>
+                <h2 className="text-xl font-bold text-slate-900 dark:text-white">Business verification</h2>
                 <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
                     Tell us about your brand and provide compliance credentials for merchant approval.
                 </p>
             </div>
 
             <div className="space-y-1.5">
-                <label htmlFor="business_name" className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+                <label htmlFor="business_name" className="text-xs font-semibold text-slate-600 dark:text-slate-400">
                     Store / Business Name <span className="text-red-500">*</span>
                 </label>
                 <input
@@ -34,8 +34,8 @@ export const BusinessStep: React.FC<BusinessStepProps> = ({ formData, handleChan
             </div>
 
             <div className="space-y-1.5">
-                <label htmlFor="description" className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
-                    Business Description
+                <label htmlFor="description" className="text-xs font-semibold text-slate-600 dark:text-slate-400">
+                    Business description
                 </label>
                 <textarea
                     id="description"
@@ -49,8 +49,8 @@ export const BusinessStep: React.FC<BusinessStepProps> = ({ formData, handleChan
             </div>
 
             <div className="space-y-1.5">
-                <label htmlFor="whatsapp" className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
-                    WhatsApp Business Line
+                <label htmlFor="whatsapp" className="text-xs font-semibold text-slate-600 dark:text-slate-400">
+                    WhatsApp business line
                 </label>
                 <input
                     id="whatsapp"
@@ -65,7 +65,7 @@ export const BusinessStep: React.FC<BusinessStepProps> = ({ formData, handleChan
 
             <div className="border-t border-slate-200 dark:border-slate-800 pt-6 space-y-4">
                 <div>
-                    <h3 className="text-sm font-semibold text-slate-900 dark:text-white">KYC & Compliance Verification</h3>
+                    <h3 className="text-sm font-semibold text-slate-900 dark:text-white">KYC & compliance verification</h3>
                     <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                         These details are encrypted and reviewed exclusively by administrators for merchant verification.
                     </p>
@@ -73,7 +73,7 @@ export const BusinessStep: React.FC<BusinessStepProps> = ({ formData, handleChan
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-1.5">
-                        <label htmlFor="ghana_card_number" className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+                        <label htmlFor="ghana_card_number" className="text-xs font-semibold text-slate-600 dark:text-slate-400">
                             Ghana Card Number (National ID)
                         </label>
                         <input
@@ -83,11 +83,11 @@ export const BusinessStep: React.FC<BusinessStepProps> = ({ formData, handleChan
                             value={formData.ghana_card_number || ''}
                             onChange={handleChange}
                             placeholder="GHA-XXXXXXXXX-X"
-                            className="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900 dark:focus:ring-white focus:border-transparent transition-all text-sm uppercase"
+                            className="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900 dark:focus:ring-white focus:border-transparent transition-all text-sm"
                         />
                     </div>
                     <div className="space-y-1.5">
-                        <label htmlFor="business_certificate_number" className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+                        <label htmlFor="business_certificate_number" className="text-xs font-semibold text-slate-600 dark:text-slate-400">
                             Business Certificate No. (Optional)
                         </label>
                         <input

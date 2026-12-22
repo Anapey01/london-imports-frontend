@@ -37,13 +37,13 @@ export function OrderItemsList({
     }, []);
 
     return (
-        <section className={`border ${isDark ? 'bg-slate-900/40 border-slate-800' : 'bg-white border-slate-100 shadow-sm'}`}>
+        <section className={`border ${isDark ? 'bg-slate-900/40 border-slate-800' : 'bg-white border-slate-200 shadow-sm'}`}>
             <div className="p-4 sm:p-6 md:p-8 border-b border-inherit flex items-center justify-between">
                 <div className="flex items-center gap-4">
                     <FileText className="w-5 h-5 opacity-20" />
-                    <h2 className="text-[11px] font-black uppercase tracking-[0.4em] opacity-40">Order Items</h2>
+                    <h2 className="text-sm font-semibold opacity-40">Order Items</h2>
                 </div>
-                <span className="text-[10px] font-mono opacity-30 uppercase">{items.length} ITEMS TOTAL</span>
+                <span className="text-xs opacity-30">{items.length} ITEMS TOTAL</span>
             </div>
             
             <div className="divide-y divide-inherit">
@@ -58,15 +58,15 @@ export function OrderItemsList({
                             />
                         </div>
                         <div className="flex-1 min-w-0">
-                            <p className="text-base sm:text-lg md:text-xl font-serif font-bold tracking-tight mb-2 leading-tight">{item.product_name}</p>
+                            <p className="text-base sm:text-lg md:text-xl font-bold tracking-tight mb-2 leading-tight">{item.product_name}</p>
                             <div className="flex flex-wrap gap-x-4 gap-y-1">
-                                <span className="text-[10px] font-mono opacity-40 uppercase">COLOR: {item.color || 'STND'}</span>
-                                <span className="text-[10px] font-mono opacity-40 uppercase">SIZE: {item.size || 'STND'}</span>
+                                <span className="text-xs opacity-40">COLOR: {item.color || 'STND'}</span>
+                                <span className="text-xs opacity-40">SIZE: {item.size || 'STND'}</span>
                             </div>
                         </div>
                         <div className="w-full sm:w-auto text-left sm:text-right pt-3 sm:pt-0 border-t sm:border-t-0 border-inherit flex sm:block justify-between items-baseline">
-                            <p className="text-lg sm:text-xl md:text-2xl font-mono tracking-tighter mb-1">₵{parseFloat(item.price).toLocaleString()}</p>
-                            <p className="text-[10px] font-black uppercase tracking-widest opacity-20 italic">QUANTITY: {item.quantity}</p>
+                            <p className="text-lg sm:text-xl md:text-2xl mb-1">₵{parseFloat(item.price).toLocaleString()}</p>
+                            <p className="text-xs font-semibold opacity-20">QUANTITY: {item.quantity}</p>
                         </div>
                     </div>
                 ))}
@@ -76,30 +76,30 @@ export function OrderItemsList({
                 <div className="max-w-md sm:ml-auto space-y-6">
                     <div className="grid grid-cols-2 gap-4 pb-6 border-b border-dashed border-inherit">
                         <div className="space-y-1">
-                            <span className="text-[9px] font-black uppercase tracking-widest opacity-30">Subtotal</span>
-                            <p className="text-base sm:text-lg font-mono tracking-tighter">₵{parseFloat(subtotal).toLocaleString()}</p>
+                            <span className="text-xs font-semibold opacity-30">Subtotal</span>
+                            <p className="text-base sm:text-lg">₵{parseFloat(subtotal).toLocaleString()}</p>
                         </div>
                         <div className="space-y-1">
-                            <span className="text-[9px] font-black uppercase tracking-widest opacity-30">Shipping</span>
-                            <p className="text-base sm:text-lg font-mono tracking-tighter">₵{parseFloat(deliveryFee).toLocaleString()}</p>
+                            <span className="text-xs font-semibold opacity-30">Shipping</span>
+                            <p className="text-base sm:text-lg">₵{parseFloat(deliveryFee).toLocaleString()}</p>
                         </div>
                     </div>
                     
                     <div className="flex flex-col sm:flex-row justify-between sm:items-end gap-4">
                         <div>
-                            <span className="text-[10px] font-black uppercase tracking-[0.4em] text-pink-500 block mb-2">Total Amount</span>
-                            <h3 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold tracking-tighter leading-none">
+                            <span className="text-xs font-semibold text-emerald-500 block mb-2">Total Amount</span>
+                            <h3 className="text-3xl sm:text-3xl md:text-3xl font-bold leading-none">
                                 ₵{parseFloat(total).toLocaleString()}
                             </h3>
                         </div>
                         <div className="text-left sm:text-right space-y-2 border-t sm:border-t-0 pt-3 sm:pt-0 border-inherit">
                             <div className="flex items-center gap-3 justify-between sm:justify-end">
-                                <span className="text-[9px] font-black uppercase tracking-widest opacity-40">Paid:</span>
-                                <span className="text-sm font-mono text-emerald-500 font-bold">₵{parseFloat(amountPaid).toLocaleString()}</span>
+                                <span className="text-xs font-semibold opacity-40">Paid:</span>
+                                <span className="text-sm text-emerald-500 font-bold">₵{parseFloat(amountPaid).toLocaleString()}</span>
                             </div>
                             <div className="flex items-center gap-3 justify-between sm:justify-end">
-                                <span className="text-[9px] font-black uppercase tracking-widest opacity-40">Due:</span>
-                                <span className={`text-sm font-mono font-bold ${parseFloat(balanceDue) > 0 ? 'text-rose-500' : 'opacity-20'}`}>
+                                <span className="text-xs font-semibold opacity-40">Due:</span>
+                                <span className={`text-sm font-bold ${parseFloat(balanceDue) > 0 ? 'text-red-500' : 'opacity-20'}`}>
                                     ₵{parseFloat(balanceDue).toLocaleString()}
                                 </span>
                             </div>
@@ -115,12 +115,12 @@ export function OrderItemsList({
                         onClick={() => setIsPaymentsExpanded(!isPaymentsExpanded)}
                         className="w-full p-4 sm:p-6 md:p-8 flex items-center justify-between text-left cursor-pointer select-none group/header hover:bg-slate-500/5 transition-colors"
                     >
-                        <span className="text-[10px] font-black uppercase tracking-[0.25em] opacity-60 flex items-center gap-2">
+                        <span className="text-xs font-semibold opacity-60 flex items-center gap-2">
                             <CreditCard className="w-3.5 h-3.5 opacity-60" />
                             Payment Records & Deposits ({payments.length})
                         </span>
                         <div className="flex items-center gap-2">
-                            <span className="text-[9px] font-bold uppercase tracking-wider text-slate-400 lg:hidden">
+                            <span className="text-xs font-bold text-slate-400 lg:hidden">
                                 {isPaymentsExpanded ? 'Compress' : 'Expand'}
                             </span>
                             <motion.div
@@ -176,11 +176,11 @@ export function OrderItemsList({
                                                                     {methodLabel}
                                                                 </span>
                                                                 {p.payment_type && (
-                                                                    <span className="text-[10px] text-slate-400 dark:text-slate-500 font-medium lowercase">
+                                                                    <span className="text-xs text-slate-400 dark:text-slate-500 font-medium lowercase">
                                                                         ({p.payment_type.toLowerCase()})
                                                                     </span>
                                                                 )}
-                                                                <span className={`text-[9px] font-mono uppercase px-2 py-0.5 rounded border font-semibold shrink-0 ${
+                                                                <span className={`text-xs px-2 py-0.5 rounded border font-semibold shrink-0 ${
                                                                     isSuccess 
                                                                         ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20' 
                                                                         : isFailed 
@@ -190,7 +190,7 @@ export function OrderItemsList({
                                                                     {p.state}
                                                                 </span>
                                                             </div>
-                                                            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] text-slate-400 font-mono">
+                                                            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-400">
                                                                 <span>{dateStr}</span>
                                                                 {p.reference && (
                                                                     <span className="text-slate-500 dark:text-slate-400 truncate max-w-full select-all">
@@ -199,13 +199,13 @@ export function OrderItemsList({
                                                                 )}
                                                             </div>
                                                             {p.notes && (
-                                                                <p className="text-[11px] text-slate-600 dark:text-slate-300 italic bg-slate-100/60 dark:bg-slate-800/40 border border-inherit rounded px-2 py-1 mt-1">
+                                                                <p className="text-sm text-slate-600 dark:text-slate-300 bg-slate-100/60 dark:bg-slate-800/40 border border-inherit rounded px-2 py-1 mt-1">
                                                                     &quot;{p.notes}&quot;
                                                                 </p>
                                                             )}
                                                         </div>
                                                     </div>
-                                                    <div className={`text-right shrink-0 whitespace-nowrap font-mono pt-0.5 ${
+                                                    <div className={`text-right shrink-0 whitespace-nowrap pt-0.5 ${
                                                         isSuccess 
                                                             ? 'font-bold text-sm sm:text-base text-emerald-600 dark:text-emerald-400' 
                                                             : isFailed 

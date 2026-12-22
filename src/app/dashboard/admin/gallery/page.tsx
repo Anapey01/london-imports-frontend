@@ -141,10 +141,10 @@ export default function AdminGalleryPage() {
     if (isLoading) {
         return (
             <div className="space-y-6 p-8">
-                <div className="h-20 bg-slate-50 animate-pulse border border-slate-100 rounded-none"></div>
+                <div className="h-20 bg-slate-50 animate-pulse border border-slate-200 rounded-lg"></div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                     {[...Array(6)].map((_, i) => (
-                        <div key={i} className="h-64 bg-slate-50 animate-pulse border border-slate-100 rounded-none"></div>
+                        <div key={i} className="h-64 bg-slate-50 animate-pulse border border-slate-200 rounded-lg"></div>
                     ))}
                 </div>
             </div>
@@ -156,26 +156,26 @@ export default function AdminGalleryPage() {
             {/* 1. COMMAND HEADER */}
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 border-b border-slate-50 pb-12">
                 <div>
-                    <h1 className="text-4xl font-serif font-bold text-slate-950 tracking-tighter">Delivery Gallery</h1>
+                    <h1 className="text-3xl font-bold text-slate-950">Delivery Gallery</h1>
                     <div className="flex items-center gap-4 mt-4">
                         <div className="flex items-center gap-2">
                             <span className="w-1.5 h-1.5 rounded-full bg-slate-900" />
-                            <span className="text-[10px] font-black uppercase tracking-[0.4em] text-slate-900">{photos.length} ASSETS</span>
+                            <span className="text-xs font-semibold text-slate-900">{photos.length} ASSETS</span>
                         </div>
                     </div>
                 </div>
 
                 <button
                     onClick={handleOpenAdd}
-                    className="px-8 py-4 bg-slate-950 text-white text-[10px] font-black uppercase tracking-[0.3em] hover:bg-emerald-700 transition-all flex items-center gap-3"
+                    className="px-8 py-4 bg-slate-950 text-white text-xs font-semibold hover:bg-emerald-700 transition-all flex items-center gap-3"
                 >
                     <Plus className="w-4 h-4" />
-                    ADD PHOTO / VIDEO
+                    Add photo / video
                 </button>
             </div>
 
             {error && (
-                <div className="p-6 bg-red-50 border-l border-red-600 text-red-600 text-[10px] font-black uppercase tracking-widest flex items-center gap-4">
+                <div className="p-6 bg-red-50 border-l border-red-600 text-red-600 text-xs font-semibold flex items-center gap-4">
                     <AlertCircle className="w-5 h-5 flex-shrink-0" />
                     ERROR: {error}
                 </div>
@@ -187,7 +187,7 @@ export default function AdminGalleryPage() {
                     <div 
                         key={photo.id} 
                         className={`group bg-white border transition-all duration-500 flex flex-col justify-between ${
-                            photo.is_active ? 'border-slate-100' : 'border-slate-100 opacity-60'
+                            photo.is_active ? 'border-slate-200' : 'border-slate-200 opacity-60'
                         } hover:border-slate-900`}
                     >
                         {/* Media block */}
@@ -214,13 +214,13 @@ export default function AdminGalleryPage() {
                             )}
                             
                             {/* Sort order tag */}
-                            <div className="absolute top-4 left-4 bg-slate-950/80 backdrop-blur-md px-2.5 py-1 text-[8px] font-mono text-white tracking-widest flex items-center gap-2">
+                            <div className="absolute top-4 left-4 bg-slate-950/80 backdrop-blur-md px-2.5 py-1 text-xs text-white flex items-center gap-2">
                                 <Layers className="w-3 h-3 text-emerald-400" />
                                 ORDER: {photo.order}
                             </div>
 
                             {/* Category Badge */}
-                            <div className="absolute top-4 right-4 bg-slate-950/80 backdrop-blur-md px-2.5 py-1 text-[8px] font-mono text-white tracking-widest uppercase">
+                            <div className="absolute top-4 right-4 bg-slate-950/80 backdrop-blur-md px-2.5 py-1 text-xs text-white">
                                 {photo.category === 'DELIVERY' ? 'DELIVERY PROOF' :
                                  photo.category === 'TEAM' ? 'OUR TEAM' :
                                  photo.category === 'OFFICE' ? 'OUR OFFICE' :
@@ -257,12 +257,12 @@ export default function AdminGalleryPage() {
 
                         {/* Caption Block */}
                         <div className="p-6 space-y-3">
-                            <p className="text-[11px] font-black uppercase tracking-wider text-slate-900 line-clamp-1">
-                                {photo.caption || <span className="italic text-slate-300 font-bold">No caption</span>}
+                            <p className="text-sm font-semibold text-slate-900 line-clamp-1">
+                                {photo.caption || <span className="text-slate-300 font-bold">No caption</span>}
                             </p>
-                            <div className="flex items-center justify-between text-[8px] font-bold text-slate-400 tracking-widest uppercase">
+                            <div className="flex items-center justify-between text-xs font-bold text-slate-400">
                                 <span>ADDED: {new Date(photo.created_at).toLocaleDateString()}</span>
-                                <span className={photo.is_active ? 'text-emerald-500 font-black' : 'text-slate-400 font-black'}>
+                                <span className={photo.is_active ? 'text-emerald-500 font-semibold' : 'text-slate-400 font-semibold'}>
                                     {photo.is_active ? 'VISIBLE' : 'HIDDEN'}
                                 </span>
                             </div>
@@ -271,9 +271,9 @@ export default function AdminGalleryPage() {
                 ))}
 
                 {photos.length === 0 && (
-                    <div className="col-span-full py-32 text-center border border-dashed border-slate-100">
+                    <div className="col-span-full py-32 text-center border border-dashed border-slate-200">
                         <ImageIcon className="w-12 h-12 mx-auto mb-6 text-slate-100" strokeWidth={1} />
-                        <p className="text-[11px] font-black uppercase tracking-[0.5em] text-slate-300">No Gallery Photos</p>
+                        <p className="text-sm font-semibold text-slate-300">No Gallery Photos</p>
                     </div>
                 )}
             </div>
@@ -436,11 +436,11 @@ function GalleryMediaModal({ isOpen, photo, defaultOrder, onClose, onSaveSuccess
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95, y: 20 }}
                 transition={{ type: "spring", duration: 0.4 }}
-                className="w-full max-w-lg bg-white border border-slate-100 relative z-10 shadow-diffusion-lg flex flex-col max-h-[90vh] overflow-hidden my-auto"
+                className="w-full max-w-lg bg-white border border-slate-200 relative z-10 shadow-diffusion-lg flex flex-col max-h-[90vh] overflow-hidden my-auto"
             >
                 {/* Fixed Header */}
-                <div className="flex items-center justify-between border-b border-slate-100 px-6 py-4 shrink-0 bg-white">
-                    <h2 className="text-xl font-serif font-bold text-slate-950 tracking-tighter">
+                <div className="flex items-center justify-between border-b border-slate-200 px-6 py-4 shrink-0 bg-white">
+                    <h2 className="text-xl font-bold text-slate-950">
                         {photo ? 'Edit Media Details' : 'Add Gallery Photo / Video'}
                     </h2>
                     <button 
@@ -454,7 +454,7 @@ function GalleryMediaModal({ isOpen, photo, defaultOrder, onClose, onSaveSuccess
 
                 {/* Error Banner */}
                 {error && (
-                    <div className="px-6 py-3 bg-red-50 border-b border-red-100 text-red-600 text-[10px] font-black uppercase tracking-wider flex items-center gap-2 shrink-0">
+                    <div className="px-6 py-3 bg-red-50 border-b border-red-100 text-red-600 text-xs font-semibold flex items-center gap-2 shrink-0">
                         <AlertCircle className="w-4 h-4 flex-shrink-0" />
                         <span>ERROR: {error}</span>
                     </div>
@@ -464,7 +464,7 @@ function GalleryMediaModal({ isOpen, photo, defaultOrder, onClose, onSaveSuccess
                 <form id="gallery-form" onSubmit={handleSave} className="overflow-y-auto px-6 py-5 space-y-6 flex-1 min-h-0">
                     {/* Media Uploader */}
                     <div className="space-y-2">
-                        <label className="block text-[9px] font-black uppercase tracking-[0.3em] text-slate-400">
+                        <label className="block text-xs font-semibold text-slate-400">
                             Photo / Video Media
                         </label>
                         <div className="relative aspect-video sm:aspect-[4/3] max-h-64 border border-dashed border-slate-200 flex flex-col items-center justify-center overflow-hidden transition-all duration-300 hover:border-slate-900 bg-slate-50/50">
@@ -509,12 +509,12 @@ function GalleryMediaModal({ isOpen, photo, defaultOrder, onClose, onSaveSuccess
                                         htmlFor="gallery-photo-upload"
                                         className="cursor-pointer flex flex-col items-center gap-3 px-6 text-center py-8"
                                     >
-                                        <div className="w-10 h-10 flex items-center justify-center bg-white border border-slate-100">
+                                        <div className="w-10 h-10 flex items-center justify-center bg-white border border-slate-200">
                                             <Upload className="w-5 h-5 text-slate-400" />
                                         </div>
                                         <div className="space-y-1">
-                                            <p className="text-[11px] font-black uppercase tracking-wider text-slate-900">Upload Delivery Proof</p>
-                                            <p className="text-[9px] text-slate-400 leading-relaxed font-bold uppercase tracking-tight">
+                                            <p className="text-sm font-semibold text-slate-900">Upload Delivery Proof</p>
+                                            <p className="text-xs text-slate-400 leading-relaxed font-bold tracking-tight">
                                                 Photos or Videos (MP4, MOV, WEBP, PNG, JPG). Max 50MB.
                                             </p>
                                         </div>
@@ -526,14 +526,14 @@ function GalleryMediaModal({ isOpen, photo, defaultOrder, onClose, onSaveSuccess
 
                     {/* Category */}
                     <div className="space-y-2">
-                        <label htmlFor="category" className="block text-[9px] font-black uppercase tracking-[0.3em] text-slate-400">
+                        <label htmlFor="category" className="block text-xs font-semibold text-slate-400">
                             Asset Category
                         </label>
                         <select
                             id="category"
                             value={category}
                             onChange={(e) => setCategory(e.target.value)}
-                            className="w-full px-4 py-3 border border-slate-100 focus:border-slate-900 text-xs font-bold text-slate-900 uppercase tracking-wider bg-white transition-colors"
+                            className="w-full px-4 py-3 border border-slate-200 focus:border-slate-900 text-xs font-bold text-slate-900 bg-white transition-colors"
                         >
                             <option value="DELIVERY">Delivery Proof (Homepage)</option>
                             <option value="TEAM">Our Team (About Page)</option>
@@ -546,7 +546,7 @@ function GalleryMediaModal({ isOpen, photo, defaultOrder, onClose, onSaveSuccess
 
                     {/* Caption */}
                     <div className="space-y-2">
-                        <label htmlFor="caption" className="block text-[9px] font-black uppercase tracking-[0.3em] text-slate-400">
+                        <label htmlFor="caption" className="block text-xs font-semibold text-slate-400">
                             Caption / Location
                         </label>
                         <input
@@ -555,14 +555,14 @@ function GalleryMediaModal({ isOpen, photo, defaultOrder, onClose, onSaveSuccess
                             value={caption}
                             onChange={(e) => setCaption(e.target.value)}
                             placeholder="e.g. Accra Warehouse Sourcing Batch 10"
-                            className="w-full px-4 py-3 border border-slate-100 focus:border-slate-900 text-xs font-bold text-slate-900 placeholder:text-slate-300 uppercase tracking-wider transition-colors"
+                            className="w-full px-4 py-3 border border-slate-200 focus:border-slate-900 text-xs font-bold text-slate-900 placeholder:text-slate-300 transition-colors"
                         />
                     </div>
 
                     {/* Order & Active */}
                     <div className="grid grid-cols-2 gap-6">
                         <div className="space-y-2">
-                            <label htmlFor="order" className="block text-[9px] font-black uppercase tracking-[0.3em] text-slate-400">
+                            <label htmlFor="order" className="block text-xs font-semibold text-slate-400">
                                 Sort Order
                             </label>
                             <input
@@ -570,7 +570,7 @@ function GalleryMediaModal({ isOpen, photo, defaultOrder, onClose, onSaveSuccess
                                 id="order"
                                 value={order}
                                 onChange={(e) => setOrder(parseInt(e.target.value) || 0)}
-                                className="w-full px-4 py-3 border border-slate-100 focus:border-slate-900 text-xs font-bold text-slate-900 transition-colors"
+                                className="w-full px-4 py-3 border border-slate-200 focus:border-slate-900 text-xs font-bold text-slate-900 transition-colors"
                             />
                         </div>
 
@@ -580,39 +580,39 @@ function GalleryMediaModal({ isOpen, photo, defaultOrder, onClose, onSaveSuccess
                                     type="checkbox"
                                     checked={isActive}
                                     onChange={(e) => setIsActive(e.target.checked)}
-                                    className="w-4 h-4 border-slate-200 accent-emerald-500 rounded-none focus:ring-0 focus:ring-offset-0"
+                                    className="w-4 h-4 border-slate-200 accent-emerald-500 rounded-lg focus:ring-0 focus:ring-offset-0"
                                 />
-                                <span className="text-[10px] font-black uppercase tracking-widest text-slate-900">PUBLISH LIVE</span>
+                                <span className="text-xs font-semibold text-slate-900">Publish live</span>
                             </label>
                         </div>
                     </div>
                 </form>
 
                 {/* Fixed Sticky Footer - Always Visible Without Zooming Out */}
-                <div className="flex items-center justify-end gap-3 border-t border-slate-100 px-6 py-4 bg-slate-50 shrink-0">
+                <div className="flex items-center justify-end gap-3 border-t border-slate-200 px-6 py-4 bg-slate-50 shrink-0">
                     <button
                         type="button"
                         onClick={onClose}
                         disabled={isSaving}
-                        className="px-6 py-2.5 border border-slate-200 hover:border-slate-900 text-[10px] font-black uppercase tracking-widest text-slate-900 transition-all disabled:opacity-40"
+                        className="px-6 py-2.5 border border-slate-200 hover:border-slate-900 text-xs font-semibold text-slate-900 transition-all disabled:opacity-40"
                     >
-                        CANCEL
+                        Cancel
                     </button>
                     <button
                         type="submit"
                         form="gallery-form"
                         disabled={isSaving}
-                        className="px-8 py-2.5 bg-slate-950 text-white text-[10px] font-black uppercase tracking-widest hover:bg-emerald-700 transition-all flex items-center gap-2 disabled:opacity-50"
+                        className="px-8 py-2.5 bg-slate-950 text-white text-xs font-semibold hover:bg-emerald-700 transition-all flex items-center gap-2 disabled:opacity-50"
                     >
                         {isSaving ? (
                             <>
                                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                                SAVING...
+                                Saving...
                             </>
                         ) : (
                             <>
                                 <Save className="w-3.5 h-3.5" />
-                                SAVE ASSET
+                                Save asset
                             </>
                         )}
                     </button>

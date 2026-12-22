@@ -53,12 +53,12 @@ export default function VariantSelector({
             <div className="flex items-center justify-between">
                 <label 
                     id={`label-${label}`}
-                    className="text-[10px] font-black nuclear-text opacity-40 uppercase tracking-[0.2em]"
+                    className="text-xs font-semibold nuclear-text opacity-40"
                 >
                     {label}
                 </label>
                 {selected && (
-                    <span className="text-[10px] font-bold nuclear-text uppercase tracking-tight">
+                    <span className="text-xs font-bold nuclear-text tracking-tight">
                         {clean(selected)}
                     </span>
                 )}
@@ -118,7 +118,7 @@ export default function VariantSelector({
                             aria-checked="false"
                             onClick={() => onSelect(option)}
                             className={`
-                                min-w-[3.5rem] h-10 px-4 flex items-center justify-center rounded-xl text-[10px] uppercase font-black tracking-widest transition-all duration-300
+                                min-w-[3.5rem] h-10 px-4 flex items-center justify-center rounded-xl text-xs font-semibold transition-all duration-300
                                 ${isSelected 
                                     ? 'bg-emerald-500 text-white shadow-lg shadow-emerald-500/20' 
                                     : 'bg-primary-surface/40 nuclear-text opacity-40 border border-primary-surface/40 hover:opacity-100 hover:bg-primary-surface/60 hover:border-primary-surface/60'

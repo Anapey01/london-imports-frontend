@@ -79,7 +79,7 @@ export default function VendorDashboardLayout({
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
                         </svg>
                     </button>
-                    <span className="font-semibold text-xs tracking-wider uppercase text-slate-500 dark:text-slate-400">Vendor Portal</span>
+                    <span className="font-semibold text-xs text-slate-500 dark:text-slate-400">Vendor portal</span>
                 </div>
                 {/* User Avatar Mini */}
                 <div className="flex items-center gap-2">
@@ -99,7 +99,7 @@ export default function VendorDashboardLayout({
                     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                         <div>
                             <div className="flex items-center gap-2 mb-1">
-                                <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold tracking-wider uppercase bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                                <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
                                     Storefront
                                 </span>
                             </div>

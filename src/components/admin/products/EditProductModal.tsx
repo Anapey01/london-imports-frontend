@@ -86,21 +86,21 @@ const EditProductModal = ({
                         <div>
                             <label htmlFor="edit-date" className={`block text-sm font-medium mb-1.5 ${isDark ? 'text-slate-300' : 'text-gray-700'}`}>Pre-order Cutoff Date</label>
                             <input id="edit-date" type="date" value={selectedProduct.expectedDate || ''} onChange={(e) => setSelectedProduct({ ...selectedProduct, expectedDate: e.target.value })} className={`w-full px-4 py-2.5 rounded-lg border ${isDark ? 'bg-slate-800 border-slate-700 text-white' : 'bg-white border-gray-200'}`} />
-                            <p className="text-[11px] mt-1 text-slate-500">When pre-orders close</p>
+                            <p className="text-sm mt-1 text-slate-500">When pre-orders close</p>
                         </div>
                         <div>
                             <label htmlFor="edit-weeks" className={`block text-sm font-medium mb-1.5 ${isDark ? 'text-slate-300' : 'text-gray-700'}`}>Delivery Time (Weeks)</label>
                             <input id="edit-weeks" type="number" min="1" max="52" value={selectedProduct.estimatedWeeks || 3} onChange={(e) => setSelectedProduct({ ...selectedProduct, estimatedWeeks: parseInt(e.target.value) || 3 })} className={`w-full px-4 py-2.5 rounded-lg border ${isDark ? 'bg-slate-800 border-slate-700 text-white' : 'bg-white border-gray-200'}`} />
-                            <p className="text-[11px] mt-1 text-slate-500">Weeks after cutoff</p>
+                            <p className="text-sm mt-1 text-slate-500">Weeks after cutoff</p>
                         </div>
                     </div>
                     <div className={`flex items-center gap-6 py-2 px-4 rounded-lg ${isDark ? 'bg-slate-800/50' : 'bg-gray-50'}`}>
                         <label htmlFor="edit-preorder" className="flex items-center gap-2 cursor-pointer">
-                            <input id="edit-preorder" type="checkbox" checked={selectedProduct.preOrder} onChange={(e) => setSelectedProduct({ ...selectedProduct, preOrder: e.target.checked })} className="w-4 h-4 rounded border-gray-300 text-pink-500 focus:ring-pink-500" />
+                            <input id="edit-preorder" type="checkbox" checked={selectedProduct.preOrder} onChange={(e) => setSelectedProduct({ ...selectedProduct, preOrder: e.target.checked })} className="w-4 h-4 rounded border-gray-300 text-emerald-500 focus:ring-emerald-500" />
                             <span className={`text-sm ${isDark ? 'text-slate-300' : 'text-gray-700'}`}>Pre-Order</span>
                         </label>
                         <label className="flex items-center gap-2 cursor-pointer">
-                            <input type="checkbox" checked={selectedProduct.featured} onChange={(e) => setSelectedProduct({ ...selectedProduct, featured: e.target.checked })} className="w-4 h-4 rounded border-gray-300 text-pink-500 focus:ring-pink-500" />
+                            <input type="checkbox" checked={selectedProduct.featured} onChange={(e) => setSelectedProduct({ ...selectedProduct, featured: e.target.checked })} className="w-4 h-4 rounded border-gray-300 text-emerald-500 focus:ring-emerald-500" />
                             <span className={`text-sm ${isDark ? 'text-slate-300' : 'text-gray-700'}`}>Featured</span>
                         </label>
                     </div>
@@ -110,7 +110,7 @@ const EditProductModal = ({
                     <button onClick={onClose} className={`flex-1 py-2.5 rounded-lg border font-medium transition-colors ${isDark ? 'border-slate-700 text-slate-400 hover:bg-slate-800' : 'border-gray-200 text-gray-600 hover:bg-gray-50'}`}>
                         Cancel
                     </button>
-                    <button onClick={onSave} className="flex-1 py-2.5 rounded-lg bg-pink-500 text-white font-medium hover:bg-pink-600 transition-colors">
+                    <button onClick={onSave} className="flex-1 py-2.5 rounded-lg bg-emerald-500 text-white font-medium hover:bg-emerald-600 transition-colors">
                         Save Changes
                     </button>
                 </div>

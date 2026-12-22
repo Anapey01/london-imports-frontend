@@ -11,7 +11,7 @@ export const AccountStep: React.FC<AccountStepProps> = ({ formData, handleChange
     return (
         <div className="space-y-6">
             <div>
-                <h2 className="text-xl font-serif font-bold text-slate-900 dark:text-white">Account Credentials</h2>
+                <h2 className="text-xl font-bold text-slate-900 dark:text-white">Account credentials</h2>
                 <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
                     Your personal login credentials to access the vendor portal.
                 </p>
@@ -19,8 +19,8 @@ export const AccountStep: React.FC<AccountStepProps> = ({ formData, handleChange
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                    <label htmlFor="first_name" className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
-                        First Name <span className="text-red-500">*</span>
+                    <label htmlFor="first_name" className="text-xs font-semibold text-slate-600 dark:text-slate-400">
+                        First name <span className="text-red-500">*</span>
                     </label>
                     <input
                         id="first_name"
@@ -34,8 +34,8 @@ export const AccountStep: React.FC<AccountStepProps> = ({ formData, handleChange
                     />
                 </div>
                 <div className="space-y-1.5">
-                    <label htmlFor="last_name" className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
-                        Last Name <span className="text-red-500">*</span>
+                    <label htmlFor="last_name" className="text-xs font-semibold text-slate-600 dark:text-slate-400">
+                        Last name <span className="text-red-500">*</span>
                     </label>
                     <input
                         id="last_name"
@@ -51,7 +51,7 @@ export const AccountStep: React.FC<AccountStepProps> = ({ formData, handleChange
             </div>
 
             <div className="space-y-1.5">
-                <label htmlFor="email" className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+                <label htmlFor="email" className="text-xs font-semibold text-slate-600 dark:text-slate-400">
                     Business / Owner Email <span className="text-red-500">*</span>
                 </label>
                 <input
@@ -67,8 +67,8 @@ export const AccountStep: React.FC<AccountStepProps> = ({ formData, handleChange
             </div>
 
             <div className="space-y-1.5">
-                <label htmlFor="phone" className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
-                    Phone Number <span className="text-red-500">*</span>
+                <label htmlFor="phone" className="text-xs font-semibold text-slate-600 dark:text-slate-400">
+                    Phone number <span className="text-red-500">*</span>
                 </label>
                 <input
                     id="phone"
@@ -84,7 +84,7 @@ export const AccountStep: React.FC<AccountStepProps> = ({ formData, handleChange
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                    <label htmlFor="password" className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+                    <label htmlFor="password" className="text-xs font-semibold text-slate-600 dark:text-slate-400">
                         Password <span className="text-red-500">*</span>
                     </label>
                     <input
@@ -99,8 +99,8 @@ export const AccountStep: React.FC<AccountStepProps> = ({ formData, handleChange
                     />
                 </div>
                 <div className="space-y-1.5">
-                    <label htmlFor="password_confirm" className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
-                        Confirm Password <span className="text-red-500">*</span>
+                    <label htmlFor="password_confirm" className="text-xs font-semibold text-slate-600 dark:text-slate-400">
+                        Confirm password <span className="text-red-500">*</span>
                     </label>
                     <input
                         id="password_confirm"

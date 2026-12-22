@@ -35,8 +35,8 @@ export const TrackScreen: React.FC<TrackScreenProps> = ({ activeStep }) => {
     return (
         <div key="track" className="h-full p-6 flex flex-col relative bg-white text-slate-900">
             <header className="border-b border-slate-900 pb-6 mb-8">
-                <div className="text-[10px] font-black uppercase tracking-[0.4em] text-slate-300 mb-2 italic">Order Tracking #LI-0847</div>
-                <div className="text-xl font-serif font-black text-slate-900 tracking-tight">iPhone 15 Pro Max</div>
+                <div className="text-xs font-semibold text-slate-300 mb-2">Order Tracking #LI-0847</div>
+                <div className="text-xl font-semibold text-slate-900 tracking-tight">iPhone 15 Pro Max</div>
             </header>
 
             <div className="flex-1 space-y-6">
@@ -56,11 +56,11 @@ export const TrackScreen: React.FC<TrackScreenProps> = ({ activeStep }) => {
                         </div>
                         <div className="flex-1">
                              <div className="flex justify-between items-baseline mb-1">
-                                <span className={`text-[9px] font-black uppercase tracking-widest ${i < completedSteps ? 'text-slate-400' : 'text-slate-200'}`}>
+                                <span className={`text-xs font-semibold ${i < completedSteps ? 'text-slate-400' : 'text-slate-200'}`}>
                                     {s.id}
                                 </span>
                                 {i === completedSteps - 1 && i < 3 && (
-                                    <span className="text-[9px] font-black uppercase tracking-widest text-emerald-500 italic animate-pulse">Just now</span>
+                                    <span className="text-xs font-semibold text-emerald-500 animate-pulse">Just now</span>
                                 )}
                              </div>
                              <span className={`text-sm font-bold tracking-tight ${i < completedSteps ? 'text-slate-900' : 'text-slate-300'}`}>
@@ -81,14 +81,14 @@ export const TrackScreen: React.FC<TrackScreenProps> = ({ activeStep }) => {
                             </svg>
                         </div>
                         <div className="flex-1 min-w-0">
-                            <div className="text-[9px] font-black uppercase tracking-[0.3em] text-emerald-400 mb-1 leading-none">ORDER UPDATE</div>
-                            <div className="text-[10px] font-bold text-white leading-tight uppercase tracking-tight">Your order #LI-0847 has reached the Accra Center.</div>
+                            <div className="text-xs font-semibold text-emerald-400 mb-1 leading-tight">Order update</div>
+                            <div className="text-xs font-bold text-white leading-tight tracking-tight">Your order #LI-0847 has reached the Accra Center.</div>
                         </div>
                     </div>
                 </div>
             )}
 
-            <div className="border border-slate-100 p-3 text-center text-[9px] font-black uppercase tracking-widest mt-6 bg-slate-50 text-slate-400 italic">
+            <div className="border border-slate-200 p-3 text-center text-xs font-semibold mt-6 bg-slate-50 text-slate-400">
                 📍 Scheduled Arrival: Tomorrow, 14:00
             </div>
         </div>

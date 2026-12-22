@@ -48,7 +48,7 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({
                     {!hasVariants ? (
                         <div className="grid grid-cols-2 gap-4">
                             <div>
-                                <label htmlFor="price" className={`block text-xs font-semibold uppercase tracking-wider mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                                <label htmlFor="price" className={`block text-xs font-semibold mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
                                     Price (GH₵)
                                 </label>
                                 <input
@@ -64,7 +64,7 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({
                                 />
                             </div>
                             <div>
-                                <label htmlFor="stock_quantity" className={`block text-xs font-semibold uppercase tracking-wider mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                                <label htmlFor="stock_quantity" className={`block text-xs font-semibold mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
                                     In-Stock Units
                                 </label>
                                 <input
@@ -82,7 +82,7 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({
                     ) : (
                         <div className="space-y-4">
                             <div className={`p-4 rounded-xl border ${isDark ? 'bg-slate-800/60 border-slate-700' : 'bg-slate-50 border-slate-200'}`}>
-                                <h4 className={`text-xs font-bold uppercase tracking-wider mb-3 ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>Product Variations</h4>
+                                <h4 className={`text-xs font-bold mb-3 ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>Product Variations</h4>
                                 <div className="space-y-2.5">
                                     {variants.map((variant, index) => (
                                         <div key={index} className="flex gap-2 items-start">
@@ -131,7 +131,7 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({
                                                         setVariants(newVariants);
                                                     }
                                                 }}
-                                                className="p-2 text-rose-500 hover:bg-rose-500/10 rounded-lg transition-colors"
+                                                className="p-2 text-red-500 hover:bg-red-500/10 rounded-lg transition-colors"
                                             >
                                                 <X className="w-4 h-4" />
                                             </button>
@@ -151,7 +151,7 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({
                 </div>
 
                 <div>
-                    <label htmlFor="category_id" className={`block text-xs font-semibold uppercase tracking-wider mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                    <label htmlFor="category_id" className={`block text-xs font-semibold mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
                         Category
                     </label>
                     <select
@@ -192,7 +192,7 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({
                 </div>
 
                 <div>
-                    <label htmlFor="preorder_status" className={`block text-xs font-semibold uppercase tracking-wider mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                    <label htmlFor="preorder_status" className={`block text-xs font-semibold mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
                         Availability Mode
                     </label>
                     <select
@@ -214,7 +214,7 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({
                 <div className="col-span-1 sm:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-6">
                     {!hasVariants ? (
                         <div>
-                            <label htmlFor="sizes" className={`block text-xs font-semibold uppercase tracking-wider mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                            <label htmlFor="sizes" className={`block text-xs font-semibold mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
                                 Available Sizes (optional, comma-separated)
                             </label>
                             <input
@@ -235,7 +235,7 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({
                         </div>
                     )}
                     <div>
-                        <label htmlFor="colors" className={`block text-xs font-semibold uppercase tracking-wider mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                        <label htmlFor="colors" className={`block text-xs font-semibold mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
                             Available Colors (optional, comma-separated)
                         </label>
                         <input
@@ -251,7 +251,7 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({
 
                     {/* Shipping Origin */}
                     <div className="col-span-1 sm:col-span-2">
-                        <label htmlFor="shipping_origin" className={`block text-xs font-semibold uppercase tracking-wider mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                        <label htmlFor="shipping_origin" className={`block text-xs font-semibold mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
                             Dispatch Location / Origin
                         </label>
                         <input

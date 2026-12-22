@@ -41,12 +41,12 @@ export function ProductImageUploader({
 
     return (
         <div className={`p-6 rounded-2xl border ${isDark ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200/80 shadow-sm'} space-y-6`}>
-            <h3 className={`text-base font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>Product Media</h3>
+            <h3 className={`text-base font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>Product media</h3>
 
             {/* Main Image */}
             <div>
-                <label className={`block text-xs font-semibold uppercase tracking-wider mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
-                    Primary Cover Photo
+                <label className={`block text-xs font-semibold mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                    Primary cover photo
                 </label>
 
                 <div className={`border-2 border-dashed rounded-2xl p-8 flex flex-col items-center justify-center cursor-pointer transition-colors ${
@@ -74,7 +74,7 @@ export function ProductImageUploader({
                                     <span className="text-white text-xs font-semibold px-3 py-1.5 rounded-lg bg-black/60">
                                         Click to replace photo
                                     </span>
-                                    <span className="text-white/80 text-[11px] truncate max-w-[80%]">{formDataImage.name}</span>
+                                    <span className="text-white/80 text-sm truncate max-w-[80%]">{formDataImage.name}</span>
                                 </div>
                             </div>
                         ) : productImage ? (
@@ -106,8 +106,8 @@ export function ProductImageUploader({
 
             {/* Additional Images */}
             <div>
-                <label className={`block text-xs font-semibold uppercase tracking-wider mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
-                    Gallery Photos
+                <label className={`block text-xs font-semibold mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                    Gallery photos
                 </label>
 
                 {/* Existing Gallery Images */}
@@ -162,7 +162,7 @@ export function ProductImageUploader({
                                     alt={file.name}
                                     className="w-full h-full object-cover"
                                 />
-                                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-1.5 text-[10px] text-white truncate">
+                                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-1.5 text-xs text-white truncate">
                                     {file.name}
                                 </div>
                                 <button
@@ -170,7 +170,7 @@ export function ProductImageUploader({
                                     title="Remove image"
                                     aria-label="Remove image"
                                     onClick={() => onRemoveGalleryImage(index)}
-                                    className="absolute top-1.5 right-1.5 p-1.5 bg-rose-600 hover:bg-rose-700 text-white rounded-lg shadow-sm transition-colors cursor-pointer"
+                                    className="absolute top-1.5 right-1.5 p-1.5 bg-red-600 hover:bg-red-700 text-white rounded-lg shadow-sm transition-colors cursor-pointer"
                                 >
                                     <X className="w-3.5 h-3.5" />
                                 </button>
@@ -182,7 +182,7 @@ export function ProductImageUploader({
 
             {/* Product Video Section */}
             <div className="pt-2 border-t border-slate-200 dark:border-slate-800">
-                <label className={`block text-xs font-semibold uppercase tracking-wider mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                <label className={`block text-xs font-semibold mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
                     Product Video (Optional)
                 </label>
                 <div className={`border-2 border-dashed rounded-2xl p-6 flex flex-col items-center justify-center transition-colors mb-3 ${
@@ -208,7 +208,7 @@ export function ProductImageUploader({
                             <button
                                 type="button"
                                 onClick={onRemoveVideo}
-                                className="text-rose-500 hover:text-rose-700 p-1"
+                                className="text-red-500 hover:text-red-700 p-1"
                                 title="Remove video"
                             >
                                 <X className="w-4 h-4" />
@@ -219,7 +219,7 @@ export function ProductImageUploader({
                             <div className="flex items-center gap-2 truncate">
                                 <Video className="w-4 h-4 text-emerald-500 shrink-0" />
                                 <span className="text-xs font-medium text-slate-800 dark:text-slate-200 truncate">
-                                    Current Video Uploaded
+                                    Current video uploaded
                                 </span>
                             </div>
                             <label htmlFor="edit-video-upload" className="cursor-pointer text-xs font-semibold text-slate-900 dark:text-white underline">
@@ -242,7 +242,7 @@ export function ProductImageUploader({
                 </div>
 
                 <div>
-                    <label htmlFor="edit_video_url" className={`block text-xs font-semibold uppercase tracking-wider mb-1.5 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                    <label htmlFor="edit_video_url" className={`block text-xs font-semibold mb-1.5 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
                         Or Video Link (YouTube / Vimeo)
                     </label>
                     <input

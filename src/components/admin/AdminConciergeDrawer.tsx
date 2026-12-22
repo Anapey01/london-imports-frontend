@@ -145,8 +145,8 @@ export default function AdminConciergeDrawer() {
                             )}
                         </div>
                         <div>
-                            <h2 className="text-sm font-bold tracking-tight text-slate-900 dark:text-white uppercase">Miss London</h2>
-                            <p className="text-[11px] text-slate-500 dark:text-slate-400">Store Operations Concierge</p>
+                            <h2 className="text-sm font-bold tracking-tight text-slate-900 dark:text-white">Miss London</h2>
+                            <p className="text-sm text-slate-500 dark:text-slate-400">Store Operations Concierge</p>
                         </div>
                     </div>
                     <div className="flex items-center gap-1.5">
@@ -214,7 +214,7 @@ export default function AdminConciergeDrawer() {
                         <ShieldCheck className="w-3.5 h-3.5" />
                         Claims
                         {pendingClaimsCount > 0 && (
-                            <span className="px-1.5 py-0.2 rounded-full text-[9px] font-bold bg-slate-900 dark:bg-white text-white dark:text-slate-950">
+                            <span className="px-1.5 py-0.2 rounded-full text-xs font-bold bg-slate-900 dark:bg-white text-white dark:text-slate-950">
                                 {pendingClaimsCount}
                             </span>
                         )}

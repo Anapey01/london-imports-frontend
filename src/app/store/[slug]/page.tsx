@@ -79,7 +79,7 @@ export default async function VendorStorePage({ params }: Props) {
             <header className="bg-white dark:bg-slate-900/90 border-b border-slate-200 dark:border-slate-800 relative overflow-hidden">
                 {/* Background Decorative Watermark Initial */}
                 <div 
-                    className="absolute top-1/2 left-1/4 -translate-y-1/2 -translate-x-1/2 text-[20vw] font-black text-slate-500/[0.03] dark:text-white/[0.02] select-none pointer-events-none uppercase"
+                    className="absolute top-1/2 left-1/4 -translate-y-1/2 -translate-x-1/2 text-[20vw] font-semibold text-slate-500/[0.03] dark:text-white/[0.02] select-none pointer-events-none"
                     aria-hidden="true"
                 >
                     {vendor.business_name.charAt(0)}
@@ -87,16 +87,16 @@ export default async function VendorStorePage({ params }: Props) {
 
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16 relative z-10">
                     {/* Minimalist Breadcrumbs */}
-                    <nav className="flex items-center text-[9px] font-bold uppercase tracking-[0.3em] text-slate-400 dark:text-slate-500 mb-6 overflow-x-auto whitespace-nowrap no-scrollbar">
+                    <nav className="flex items-center text-xs font-bold text-slate-400 dark:text-slate-500 mb-6 overflow-x-auto whitespace-nowrap no-scrollbar">
                         <Link href="/" className="hover:text-slate-900 dark:hover:text-white transition-colors">
-                            HOME
+                            Home
                         </Link>
                         <div className="w-1 h-1 rounded-full bg-slate-200 dark:bg-slate-700 mx-3 shrink-0" />
                         <Link href="/products" className="hover:text-slate-900 dark:hover:text-white transition-colors">
-                            MERCHANTS
+                            Merchants
                         </Link>
                         <div className="w-1 h-1 rounded-full bg-slate-200 dark:bg-slate-700 mx-3 shrink-0" />
-                        <span className="text-slate-900 dark:text-white font-black truncate max-w-[200px]">
+                        <span className="text-slate-900 dark:text-white font-semibold truncate max-w-[200px]">
                             {vendor.business_name}
                         </span>
                     </nav>
@@ -117,12 +117,12 @@ export default async function VendorStorePage({ params }: Props) {
                                     </div>
                                 )}
                                 <div>
-                                    <h1 className="text-3xl sm:text-4xl md:text-6xl font-serif font-black tracking-tight text-slate-950 dark:text-white leading-[1.05]">
+                                    <h1 className="text-3xl sm:text-3xl md:text-3xl font-semibold tracking-tight text-slate-950 dark:text-white leading-[1.05]">
                                         {vendor.business_name}
                                     </h1>
-                                    <div className="mt-1 text-base md:text-xl font-light text-slate-400 dark:text-slate-500 tracking-normal italic flex items-center gap-2">
+                                    <div className="mt-1 text-base md:text-xl font-light text-slate-400 dark:text-slate-500 tracking-normal flex items-center gap-2">
                                         <div className="h-px w-6 bg-slate-200 dark:bg-slate-700" />
-                                        <span>Curated Merchant Collection</span>
+                                        <span>Curated merchant collection</span>
                                     </div>
                                 </div>
                             </div>
@@ -146,7 +146,7 @@ export default async function VendorStorePage({ params }: Props) {
                             )}
 
                             {bannerText && (
-                                <p className="text-xs text-slate-500 dark:text-slate-400 italic">
+                                <p className="text-xs text-slate-500 dark:text-slate-400">
                                     &ldquo;{bannerText}&rdquo;
                                 </p>
                             )}
@@ -162,12 +162,12 @@ export default async function VendorStorePage({ params }: Props) {
                     <>
                         {/* Refined Stats Bar */}
                         <div className="flex items-center gap-3 mb-8 border-b border-slate-200 dark:border-slate-800 pb-4">
-                            <div className="px-3 py-1 bg-slate-900 text-white dark:bg-white dark:text-slate-950 text-[10px] font-black tracking-widest uppercase rounded-full">
+                            <div className="px-3 py-1 bg-slate-900 text-white dark:bg-white dark:text-slate-950 text-xs font-semibold rounded-full">
                                 {products.length} {products.length === 1 ? 'PRODUCT' : 'PRODUCTS'}
                             </div>
                             <div className="hidden sm:block h-px flex-1 bg-slate-200 dark:bg-slate-800" />
-                            <div className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em]">
-                                OFFICIAL MERCHANT CATALOG
+                            <div className="text-xs font-bold text-slate-400">
+                                Official merchant catalog
                             </div>
                         </div>
 
@@ -198,8 +198,8 @@ export default async function VendorStorePage({ params }: Props) {
                         <div className="w-16 h-16 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center mx-auto mb-6">
                             <Package className="w-7 h-7 text-slate-400" strokeWidth={1.5} />
                         </div>
-                        <h2 className="text-xl font-bold font-serif text-slate-950 dark:text-white mb-3 tracking-tight">
-                            Boutique Catalog In Preparation
+                        <h2 className="text-xl font-bold text-slate-950 dark:text-white mb-3 tracking-tight">
+                            Boutique catalog in preparation
                         </h2>
                         <p className="text-slate-500 dark:text-slate-400 mb-8 leading-relaxed text-sm max-w-md mx-auto">
                             <span className="font-semibold text-slate-900 dark:text-white">{vendor.business_name}</span> is currently curating their catalog inventory for London&apos;s Imports.
@@ -207,9 +207,9 @@ export default async function VendorStorePage({ params }: Props) {
                         <div className="flex flex-col sm:flex-row gap-3 justify-center items-center">
                             <Link
                                 href="/products"
-                                className="bg-slate-900 text-white dark:bg-white dark:text-slate-950 px-6 py-3 rounded-xl font-bold hover:bg-slate-800 dark:hover:bg-slate-100 transition-all text-xs tracking-wider uppercase shadow-xs"
+                                className="bg-slate-900 text-white dark:bg-white dark:text-slate-950 px-6 py-3 rounded-xl font-bold hover:bg-slate-800 dark:hover:bg-slate-100 transition-all text-xs shadow-xs"
                             >
-                                Browse All London&apos;s Imports
+                                Browse all London&apos;s Imports
                             </Link>
                         </div>
                     </div>

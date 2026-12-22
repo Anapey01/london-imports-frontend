@@ -119,11 +119,11 @@ export default function ReconcileHubtelModal({ isOpen, onClose, onSuccess }: Rec
                 onClick={(e) => e.stopPropagation()}
             >
                 {/* Header */}
-                <div className="px-6 py-5 border-b border-slate-100 flex items-center justify-between bg-slate-50/80">
+                <div className="px-6 py-5 border-b border-slate-200 flex items-center justify-between bg-slate-50/80">
                     <div>
                         <div className="flex items-center gap-2">
                             <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-                            <h2 className="text-sm font-black uppercase tracking-wider text-slate-900">
+                            <h2 className="text-sm font-semibold text-slate-900">
                                 Check &amp; Credit Hubtel Payments
                             </h2>
                         </div>
@@ -146,9 +146,9 @@ export default function ReconcileHubtelModal({ isOpen, onClose, onSuccess }: Rec
                     <button
                         onClick={() => { setActiveTab('auto'); setResult(null); setErrorMessage(''); }}
                         disabled={isScanning}
-                        className={`py-3.5 text-xs font-bold uppercase tracking-wider border-b-2 transition-all cursor-pointer ${
+                        className={`py-3.5 text-xs font-bold border-b-2 transition-all cursor-pointer ${
                             activeTab === 'auto'
-                                ? 'border-slate-950 text-slate-950 font-black'
+                                ? 'border-slate-950 text-slate-950 font-semibold'
                                 : 'border-transparent text-slate-400 hover:text-slate-600'
                         }`}
                     >
@@ -157,9 +157,9 @@ export default function ReconcileHubtelModal({ isOpen, onClose, onSuccess }: Rec
                     <button
                         onClick={() => { setActiveTab('manual'); setResult(null); setErrorMessage(''); }}
                         disabled={isScanning}
-                        className={`py-3.5 text-xs font-bold uppercase tracking-wider border-b-2 transition-all cursor-pointer ${
+                        className={`py-3.5 text-xs font-bold border-b-2 transition-all cursor-pointer ${
                             activeTab === 'manual'
-                                ? 'border-slate-950 text-slate-950 font-black'
+                                ? 'border-slate-950 text-slate-950 font-semibold'
                                 : 'border-transparent text-slate-400 hover:text-slate-600'
                         }`}
                     >
@@ -171,11 +171,11 @@ export default function ReconcileHubtelModal({ isOpen, onClose, onSuccess }: Rec
                 <div className="p-6 overflow-y-auto space-y-5 flex-1 text-slate-800">
                     {/* Error Banner */}
                     {errorMessage && (
-                        <div className="p-4 bg-rose-50 border border-rose-200 rounded-xl text-rose-800 text-xs flex items-start gap-3 animate-in fade-in">
-                            <AlertCircle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
+                        <div className="p-4 bg-red-50 border border-red-200 rounded-xl text-red-800 text-xs flex items-start gap-3 animate-in fade-in">
+                            <AlertCircle className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
                             <div className="space-y-1">
                                 <p className="font-bold">Error during reconciliation:</p>
-                                <p className="text-rose-700">{errorMessage}</p>
+                                <p className="text-red-700">{errorMessage}</p>
                             </div>
                         </div>
                     )}
@@ -185,7 +185,7 @@ export default function ReconcileHubtelModal({ isOpen, onClose, onSuccess }: Rec
                         <div className="p-6 bg-blue-50/70 border border-blue-100 rounded-xl text-center space-y-3 animate-pulse">
                             <RefreshCw className="w-8 h-8 text-blue-600 animate-spin mx-auto" />
                             <div className="space-y-1">
-                                <p className="text-xs font-black uppercase tracking-wider text-blue-900">
+                                <p className="text-xs font-semibold text-blue-900">
                                     Scanning Orders in Progress...
                                 </p>
                                 <p className="text-xs text-blue-700">
@@ -201,11 +201,11 @@ export default function ReconcileHubtelModal({ isOpen, onClose, onSuccess }: Rec
                             <div className="flex items-center justify-between pb-3 border-b border-slate-200">
                                 <div className="flex items-center gap-2">
                                     <CheckCircle2 className="w-5 h-5 text-emerald-600" />
-                                    <span className="text-xs font-black uppercase tracking-wider text-slate-900">
+                                    <span className="text-xs font-semibold text-slate-900">
                                         Scan Finished ({result.period})
                                     </span>
                                 </div>
-                                <span className="text-xs font-mono font-bold text-slate-600">
+                                <span className="text-xs font-bold text-slate-600">
                                     {result.orders_scanned} orders checked
                                 </span>
                             </div>
@@ -213,23 +213,23 @@ export default function ReconcileHubtelModal({ isOpen, onClose, onSuccess }: Rec
                             {/* Stat Boxes */}
                             <div className="grid grid-cols-3 gap-3 text-center">
                                 <div className="p-3 bg-white border border-slate-200 rounded-lg shadow-sm">
-                                    <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Already Paid</p>
-                                    <p className="text-xl font-black text-slate-700 mt-1">{result.already_paid_count}</p>
+                                    <p className="text-xs font-bold text-slate-400">Already Paid</p>
+                                    <p className="text-xl font-semibold text-slate-700 mt-1">{result.already_paid_count}</p>
                                 </div>
                                 <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-lg shadow-sm">
-                                    <p className="text-[10px] font-black uppercase tracking-wider text-emerald-700">Fixed &amp; Paid</p>
-                                    <p className="text-xl font-black text-emerald-600 mt-1">{result.reconciled_count}</p>
+                                    <p className="text-xs font-semibold text-emerald-700">Fixed &amp; Paid</p>
+                                    <p className="text-xl font-semibold text-emerald-600 mt-1">{result.reconciled_count}</p>
                                 </div>
                                 <div className="p-3 bg-white border border-slate-200 rounded-lg shadow-sm">
-                                    <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Still Unpaid</p>
-                                    <p className="text-xl font-black text-slate-500 mt-1">{result.still_unpaid_count}</p>
+                                    <p className="text-xs font-bold text-slate-400">Still Unpaid</p>
+                                    <p className="text-xl font-semibold text-slate-500 mt-1">{result.still_unpaid_count}</p>
                                 </div>
                             </div>
 
                             {/* Reconciled list */}
                             {result.reconciled_orders.length > 0 && (
                                 <div className="space-y-2 pt-2">
-                                    <p className="text-xs font-black uppercase tracking-wider text-emerald-800 flex items-center gap-1.5">
+                                    <p className="text-xs font-semibold text-emerald-800 flex items-center gap-1.5">
                                         <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                                         {result.reconciled_orders.length} Orders Successfully Credited:
                                     </p>
@@ -237,7 +237,7 @@ export default function ReconcileHubtelModal({ isOpen, onClose, onSuccess }: Rec
                                         {result.reconciled_orders.map((o) => (
                                             <div key={o.order_number} className="p-2.5 bg-white border border-emerald-200 rounded-lg text-xs flex items-center justify-between shadow-xs">
                                                 <div>
-                                                    <span className="font-mono font-bold text-slate-900">#{o.order_number}</span>
+                                                    <span className="font-bold text-slate-900">#{o.order_number}</span>
                                                     <span className="text-slate-500 ml-2 font-medium">({o.customer})</span>
                                                 </div>
                                                 <span className="font-bold text-emerald-600">₵{o.amount.toLocaleString()}</span>
@@ -273,32 +273,32 @@ export default function ReconcileHubtelModal({ isOpen, onClose, onSuccess }: Rec
                     {/* Tab 1: Automatic Date Range Scan */}
                     {activeTab === 'auto' && !isScanning && (
                         <div className="space-y-4">
-                            <div className="p-4 bg-slate-50 border border-slate-100 rounded-xl text-xs text-slate-600 leading-relaxed">
+                            <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-600 leading-relaxed">
                                 <p className="font-bold text-slate-800 mb-1">How this works:</p>
                                 The system scans all unpaid orders created between <strong>August 1, 2026</strong> and <strong>September 30, 2026</strong>. Any order with a matching Hubtel payment or webhook notification will automatically be marked as <strong>Paid</strong> and assigned to the active shipping batch.
                             </div>
 
                             <div className="grid grid-cols-2 gap-4">
                                 <div>
-                                    <label className="block text-[10px] font-black uppercase tracking-wider text-slate-500 mb-1.5">
+                                    <label className="block text-xs font-semibold text-slate-500 mb-1.5">
                                         Start Date
                                     </label>
                                     <input
                                         type="date"
                                         value={startDate}
                                         onChange={(e) => setStartDate(e.target.value)}
-                                        className="w-full p-3 bg-white border border-slate-200 rounded-lg text-xs font-mono outline-none focus:border-slate-900 focus:ring-1 focus:ring-slate-900"
+                                        className="w-full p-3 bg-white border border-slate-200 rounded-lg text-xs outline-none focus:border-slate-900 focus:ring-1 focus:ring-slate-900"
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-[10px] font-black uppercase tracking-wider text-slate-500 mb-1.5">
+                                    <label className="block text-xs font-semibold text-slate-500 mb-1.5">
                                         End Date
                                     </label>
                                     <input
                                         type="date"
                                         value={endDate}
                                         onChange={(e) => setEndDate(e.target.value)}
-                                        className="w-full p-3 bg-white border border-slate-200 rounded-lg text-xs font-mono outline-none focus:border-slate-900 focus:ring-1 focus:ring-slate-900"
+                                        className="w-full p-3 bg-white border border-slate-200 rounded-lg text-xs outline-none focus:border-slate-900 focus:ring-1 focus:ring-slate-900"
                                     />
                                 </div>
                             </div>
@@ -321,7 +321,7 @@ export default function ReconcileHubtelModal({ isOpen, onClose, onSuccess }: Rec
                     {/* Tab 2: Manual Reference Paste */}
                     {activeTab === 'manual' && !isScanning && (
                         <div className="space-y-4">
-                            <div className="p-4 bg-slate-50 border border-slate-100 rounded-xl text-xs text-slate-600 leading-relaxed">
+                            <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-600 leading-relaxed">
                                 <p className="font-bold text-slate-800 mb-1">Paste Hubtel Statements / Codes:</p>
                                 Copy any Transaction IDs, Client References, or Order Numbers from your Hubtel Merchant portal, MoMo statement, or SMS, and paste them here (separated by spaces, commas, or new lines).
                             </div>
@@ -331,7 +331,7 @@ export default function ReconcileHubtelModal({ isOpen, onClose, onSuccess }: Rec
                                 onChange={(e) => setPastedReferences(e.target.value)}
                                 placeholder="Paste Hubtel transaction IDs or order numbers here...&#10;e.g.&#10;LI-20260904-26300&#10;hubtel-txn-998877&#10;LI-20260815-12345"
                                 rows={6}
-                                className="w-full p-3.5 bg-white border border-slate-200 rounded-xl text-xs font-mono outline-none focus:border-slate-900 focus:ring-1 focus:ring-slate-900 resize-none"
+                                className="w-full p-3.5 bg-white border border-slate-200 rounded-xl text-xs outline-none focus:border-slate-900 focus:ring-1 focus:ring-slate-900 resize-none"
                             />
 
                             <div className="flex items-center gap-2 pt-1">
@@ -355,7 +355,7 @@ export default function ReconcileHubtelModal({ isOpen, onClose, onSuccess }: Rec
                     <button
                         onClick={onClose}
                         disabled={isScanning}
-                        className="px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-500 hover:text-slate-800 transition-colors cursor-pointer"
+                        className="px-5 py-2.5 text-xs font-bold text-slate-500 hover:text-slate-800 transition-colors cursor-pointer"
                     >
                         Close
                     </button>
@@ -363,7 +363,7 @@ export default function ReconcileHubtelModal({ isOpen, onClose, onSuccess }: Rec
                     <button
                         onClick={() => handleRunScan()}
                         disabled={isScanning || (activeTab === 'manual' && !pastedReferences.trim())}
-                        className="px-6 py-3 bg-slate-950 text-white hover:bg-emerald-600 text-xs font-black uppercase tracking-wider rounded-xl transition-all flex items-center gap-2 shadow-md cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                        className="px-6 py-3 bg-slate-950 text-white hover:bg-emerald-600 text-xs font-semibold rounded-xl transition-all flex items-center gap-2 shadow-md cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                     >
                         {isScanning ? (
                             <>

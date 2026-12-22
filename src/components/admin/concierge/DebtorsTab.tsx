@@ -58,11 +58,11 @@ export default function DebtorsTab({ orders, isLoading, onSelectForWhatsApp }: D
             {/* Header KPIs */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xs">
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500 block">
+                    <span className="text-xs text-slate-500 block">
                         Total Outstanding Debt
                     </span>
                     <div className="mt-1 flex items-baseline gap-2">
-                        <span className="text-2xl font-bold font-mono text-slate-900 dark:text-white">
+                        <span className="text-2xl font-bold text-slate-900 dark:text-white">
                             GH₵ {totalOutstanding.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                         </span>
                         <span className="text-xs text-slate-400">
@@ -72,11 +72,11 @@ export default function DebtorsTab({ orders, isLoading, onSelectForWhatsApp }: D
                 </div>
 
                 <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xs">
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500 block">
+                    <span className="text-xs text-slate-500 block">
                         Partially Paid Accounts
                     </span>
                     <div className="mt-1 flex items-baseline gap-2">
-                        <span className="text-2xl font-bold font-mono text-slate-900 dark:text-white">
+                        <span className="text-2xl font-bold text-slate-900 dark:text-white">
                             {partiallyPaid.length}
                         </span>
                         <span className="text-xs text-slate-400">
@@ -95,7 +95,7 @@ export default function DebtorsTab({ orders, isLoading, onSelectForWhatsApp }: D
                         placeholder="Search debtor name, phone, or order number..."
                         value={debtorSearch}
                         onChange={(e) => setDebtorSearch(e.target.value)}
-                        className="w-full text-xs pl-8 pr-3.5 py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-slate-900 dark:focus:border-slate-100 font-mono shadow-2xs"
+                        className="w-full text-xs pl-8 pr-3.5 py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-slate-900 dark:focus:border-slate-200 shadow-2xs"
                     />
                 </div>
 
@@ -166,35 +166,35 @@ export default function DebtorsTab({ orders, isLoading, onSelectForWhatsApp }: D
                                             <span className="font-semibold text-sm text-slate-900 dark:text-white">
                                                 {debtor.customerName}
                                             </span>
-                                            <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
+                                            <span className="text-xs text-slate-500 dark:text-slate-400">
                                                 #{debtor.orderNumber}
                                             </span>
                                         </div>
                                         <div className="text-xs text-slate-500 dark:text-slate-400 mt-1 flex items-center gap-2">
                                             <span className="font-mono">{debtor.customerPhone || 'No phone on file'}</span>
                                             <span>•</span>
-                                            <span className="px-1.5 py-0.5 rounded text-[10px] font-mono uppercase bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                                            <span className="px-1.5 py-0.5 rounded text-xs bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
                                                 {debtor.state}
                                             </span>
                                         </div>
                                     </div>
 
                                     <div className="text-left sm:text-right">
-                                        <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500 block">
+                                        <span className="text-xs text-slate-500 block">
                                             Remaining Balance
                                         </span>
-                                        <span className="text-base font-bold font-mono text-slate-900 dark:text-white">
+                                        <span className="text-base font-bold text-slate-900 dark:text-white">
                                             GH₵ {debtor.balanceDue.toFixed(2)}
                                         </span>
                                     </div>
                                 </div>
 
-                                <div className="flex items-center justify-between text-xs px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-950/60 border border-slate-100 dark:border-slate-800/80">
+                                <div className="flex items-center justify-between text-xs px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800/80">
                                     <span className="text-slate-600 dark:text-slate-400">
-                                        Total: <strong className="font-mono text-slate-900 dark:text-white">GH₵ {debtor.total.toFixed(2)}</strong>
+                                        Total: <strong className="text-slate-900 dark:text-white">GH₵ {debtor.total.toFixed(2)}</strong>
                                     </span>
                                     <span className="text-slate-600 dark:text-slate-400">
-                                        Paid: <strong className="font-mono text-slate-900 dark:text-white">GH₵ {debtor.amountPaid.toFixed(2)}</strong>
+                                        Paid: <strong className="text-slate-900 dark:text-white">GH₵ {debtor.amountPaid.toFixed(2)}</strong>
                                     </span>
                                 </div>
 

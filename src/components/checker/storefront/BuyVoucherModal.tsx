@@ -45,7 +45,7 @@ export default function BuyVoucherModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/80 animate-fade-in">
-      <div className="bg-surface border border-slate-200 dark:border-slate-800 rounded-none w-full max-w-lg shadow-2xl relative animate-elite-entrance">
+      <div className="bg-surface border border-slate-200 dark:border-slate-800 rounded-lg w-full max-w-lg shadow-2xl relative animate-elite-entrance">
         <button
           onClick={onClose}
           className="absolute top-4 right-4 text-content-secondary hover:text-content-primary focus:outline-none p-1 transition-all cursor-pointer"
@@ -57,19 +57,19 @@ export default function BuyVoucherModal({
         </button>
 
         <div className="p-4 sm:p-6 max-h-[90vh] overflow-y-auto">
-          <h3 className="font-serif text-lg sm:text-xl font-bold text-content-primary mb-4 pr-8">
-            Purchase Results Checker
+          <h3 className="text-lg sm:text-xl font-bold text-content-primary mb-4 pr-8">
+            Purchase results checker
           </h3>
 
           {/* Pricing breakdown info */}
-          <div className="border border-slate-200 dark:border-slate-800 mb-4 p-3 bg-slate-50 dark:bg-slate-900 text-xs font-semibold text-slate-900 dark:text-white uppercase tracking-wider space-y-1.5">
+          <div className="border border-slate-200 dark:border-slate-800 mb-4 p-3 bg-slate-50 dark:bg-slate-900 text-xs font-semibold text-slate-900 dark:text-white space-y-1.5">
             <div className="flex justify-between">
               <span>BECE Checker price:</span>
-              <span className="font-mono text-brand-emerald">GH₵ {becePrice.toFixed(2)}</span>
+              <span className="text-brand-emerald">GH₵ {becePrice.toFixed(2)}</span>
             </div>
             <div className="flex justify-between">
               <span>WASSCE Checker price:</span>
-              <span className="font-mono text-brand-emerald">GH₵ {wasscePrice.toFixed(2)}</span>
+              <span className="text-brand-emerald">GH₵ {wasscePrice.toFixed(2)}</span>
             </div>
           </div>
 
@@ -77,12 +77,12 @@ export default function BuyVoucherModal({
             {/* Select Type */}
             <div>
               <label className="block text-xs font-bold text-content-primary mb-1.5">
-                Select Checker Type <span className="text-red-500">*</span>
+                Select checker type <span className="text-red-500">*</span>
               </label>
               <select
                 value={checkerType}
                 onChange={(e) => setCheckerType(e.target.value as 'BECE' | 'WASSCE')}
-                className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-none px-4 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-emerald/20 focus:border-brand-emerald transition-all"
+                className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-lg px-4 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-emerald/20 focus:border-brand-emerald transition-all"
               >
                 <option value="WASSCE" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white">WASSCE, SSCE, ABCE</option>
                 <option value="BECE" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white">BECE (School & Private)</option>
@@ -95,7 +95,7 @@ export default function BuyVoucherModal({
                 <label className="block text-xs font-bold text-content-primary mb-1.5">
                   Quantity <span className="text-red-500">*</span>
                 </label>
-                <div className="flex items-center border border-slate-200 dark:border-slate-700 rounded-none bg-slate-50 dark:bg-slate-900 h-[42px]">
+                <div className="flex items-center border border-slate-200 dark:border-slate-700 rounded-lg bg-slate-50 dark:bg-slate-900 h-[42px]">
                   <button
                     type="button"
                     onClick={() => setQuantity(q => Math.max(1, q - 1))}
@@ -128,10 +128,10 @@ export default function BuyVoucherModal({
 
               <div>
                 <label className="block text-xs font-bold text-content-primary mb-1.5">
-                  Total Cost
+                  Total cost
                 </label>
-                <div className="h-[42px] flex items-center justify-between px-3 border border-slate-200 dark:border-slate-700 rounded-none bg-slate-50 dark:bg-slate-900 font-bold text-brand-emerald text-sm">
-                  <span className="font-mono text-sm ml-auto">GH₵ {totalPrice.toFixed(2)}</span>
+                <div className="h-[42px] flex items-center justify-between px-3 border border-slate-200 dark:border-slate-700 rounded-lg bg-slate-50 dark:bg-slate-900 font-bold text-brand-emerald text-sm">
+                  <span className="text-sm ml-auto">GH₵ {totalPrice.toFixed(2)}</span>
                 </div>
               </div>
             </div>
@@ -139,14 +139,14 @@ export default function BuyVoucherModal({
             {/* Email Delivery */}
             <div>
               <label className="block text-xs font-bold text-content-primary mb-1.5">
-                Delivery Email Address <span className="text-red-500">*</span>
+                Delivery email address <span className="text-red-500">*</span>
               </label>
               <input
                 ref={emailRef}
                 type="email"
                 required
                 placeholder="Enter email to receive vouchers"
-                className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 rounded-none px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-emerald/20 focus:border-brand-emerald transition-all"
+                className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-emerald/20 focus:border-brand-emerald transition-all"
               />
               <p className="mt-1.5 text-xs text-content-secondary font-normal">
                 Vouchers are displayed on screen and sent to this email.
@@ -169,7 +169,7 @@ export default function BuyVoucherModal({
 
             {/* Error Banner */}
             {error && (
-              <div className="p-3 bg-red-500/10 border border-red-500/20 text-red-600 rounded-none text-xs font-bold uppercase tracking-wide">
+              <div className="p-3 bg-red-500/10 border border-red-500/20 text-red-600 rounded-lg text-xs font-bold tracking-wide">
                 {error}
               </div>
             )}
@@ -178,7 +178,7 @@ export default function BuyVoucherModal({
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-content-primary text-surface py-3 px-6 rounded-none font-bold text-sm tracking-wide hover:bg-brand-emerald transition-colors duration-200 disabled:bg-slate-100 disabled:text-slate-400 disabled:cursor-not-allowed flex items-center justify-center cursor-pointer"
+              className="w-full bg-emerald-700 hover:bg-emerald-800 text-white py-3 px-6 rounded-full font-semibold text-sm transition-colors duration-200 disabled:bg-slate-100 disabled:text-slate-400 disabled:cursor-not-allowed flex items-center justify-center cursor-pointer"
             >
               {loading ? (
                 <div className="flex items-center gap-2">

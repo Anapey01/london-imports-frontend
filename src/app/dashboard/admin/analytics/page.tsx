@@ -7,7 +7,7 @@
 import { useEffect, useState, useRef } from 'react';
 import { useTheme } from '@/providers/ThemeProvider';
 import { adminAPI } from '@/lib/api';
-import { TrendingUp, Sparkles, ArrowUpRight } from 'lucide-react';
+import { TrendingUp, Lightbulb, ArrowUpRight } from 'lucide-react';
 
 interface CategoryMetric {
     name: string;
@@ -147,9 +147,9 @@ export default function AdminAnalyticsPage() {
         return (
             <div className="relative h-[220px] sm:h-[300px] w-full mt-4 min-w-0 overflow-hidden">
                 <div className="absolute left-0 top-0 bottom-0 flex flex-col justify-between text-right pr-2 sm:pr-4 pointer-events-none z-10">
-                    <span className={`text-[8px] sm:text-[10px] font-mono opacity-50 ${isDark ? 'text-slate-300' : 'text-slate-500'}`}>₵{max.toLocaleString()}</span>
-                    <span className={`text-[8px] sm:text-[10px] font-mono opacity-50 ${isDark ? 'text-slate-300' : 'text-slate-500'}`}>₵{Math.round(max / 2).toLocaleString()}</span>
-                    <span className={`text-[8px] sm:text-[10px] font-mono opacity-50 ${isDark ? 'text-slate-300' : 'text-slate-500'}`}>₵0</span>
+                    <span className={`text-xs sm:text-xs opacity-50 ${isDark ? 'text-slate-300' : 'text-slate-500'}`}>₵{max.toLocaleString()}</span>
+                    <span className={`text-xs sm:text-xs opacity-50 ${isDark ? 'text-slate-300' : 'text-slate-500'}`}>₵{Math.round(max / 2).toLocaleString()}</span>
+                    <span className={`text-xs sm:text-xs opacity-50 ${isDark ? 'text-slate-300' : 'text-slate-500'}`}>₵0</span>
                 </div>
 
                 <div className="pl-8 sm:pl-12 h-full w-full">
@@ -167,7 +167,7 @@ export default function AdminAnalyticsPage() {
                         <path d={linePath} fill="none" stroke={isDark ? '#818cf8' : '#6366f1'} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
                 </div>
-                <div className="flex justify-between mt-2 pl-8 sm:pl-12 text-[9px] sm:text-[10px] uppercase tracking-wider font-medium text-slate-400">
+                <div className="flex justify-between mt-2 pl-8 sm:pl-12 text-xs sm:text-xs font-medium text-slate-400">
                     {chartData.filter((_, i) => i % Math.ceil(chartData.length / 6) === 0).map((d, i) => (
                         <span key={i}>{d.day}</span>
                     ))}
@@ -188,7 +188,7 @@ export default function AdminAnalyticsPage() {
             <div className={`h-1.5 w-full rounded-full ${isDark ? 'bg-slate-800' : 'bg-slate-100'}`}>
                 <div 
                     ref={barRef}
-                    className="h-full bg-indigo-500 rounded-full transition-all duration-1000 ease-out w-0" 
+                    className="h-full bg-sky-500 rounded-full transition-all duration-1000 ease-out w-0" 
                 />
             </div>
         );
@@ -248,7 +248,7 @@ export default function AdminAnalyticsPage() {
                         onClick={handleExport}
                         disabled={exporting}
                         className={`inline-flex items-center justify-center gap-2 px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
-                            isDark ? 'bg-indigo-600 hover:bg-indigo-500 text-white' : 'bg-slate-900 hover:bg-slate-800 text-white'
+                            isDark ? 'bg-sky-600 hover:bg-sky-500 text-white' : 'bg-slate-900 hover:bg-slate-800 text-white'
                         } disabled:opacity-50 flex-1 sm:flex-initial`}
                     >
                         {exporting ? 'Generating...' : 'Download CSV'}
@@ -259,7 +259,7 @@ export default function AdminAnalyticsPage() {
                             <button
                                 key={p}
                                 onClick={() => setPeriod(p)}
-                                className={`px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-md text-[11px] sm:text-xs font-semibold transition-all cursor-pointer ${period === p
+                                className={`px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-md text-sm sm:text-xs font-semibold transition-all cursor-pointer ${period === p
                                     ? (isDark ? 'bg-slate-700 text-white shadow-sm' : 'bg-white text-slate-900 shadow-sm ring-1 ring-black/5')
                                     : (isDark ? 'text-slate-400 hover:text-white' : 'text-slate-500 hover:text-slate-900')
                                     }`}
@@ -276,18 +276,18 @@ export default function AdminAnalyticsPage() {
                 {statCards.map((stat, i) => (
                     <div key={i} className={`p-4 sm:p-6 rounded-xl border transition-all ${isDark ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200 shadow-sm'}`}>
                         <div className="flex justify-between items-start mb-3 sm:mb-4">
-                            <span className={`text-[10px] sm:text-[11px] font-bold uppercase tracking-wider ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+                            <span className={`text-xs sm:text-sm font-bold ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
                                 {stat.label}
                             </span>
                             <div className="flex flex-col items-end gap-1">
-                                <span className={`flex items-center text-[9px] sm:text-[10px] font-bold tabular-nums px-1.5 py-0.5 rounded ${stat.change >= 0
+                                <span className={`flex items-center text-xs sm:text-xs font-bold tabular-nums px-1.5 py-0.5 rounded ${stat.change >= 0
                                     ? (isDark ? 'bg-emerald-900/30 text-emerald-400' : 'bg-emerald-50 text-emerald-700')
                                     : (isDark ? 'bg-red-900/30 text-red-400' : 'bg-red-50 text-red-700')
                                     }`}>
                                     {stat.change >= 0 ? '+' : ''}{stat.change}% vs Prev
                                 </span>
                                 {stat.yoy !== undefined && (
-                                    <span className={`text-[9px] sm:text-[10px] font-bold ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>
+                                    <span className={`text-xs sm:text-xs font-bold ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>
                                         {stat.yoy >= 0 ? '+' : ''}{stat.yoy}% YoY
                                     </span>
                                 )}
@@ -295,7 +295,7 @@ export default function AdminAnalyticsPage() {
                         </div>
 
                         <div className="flex items-end justify-between gap-2">
-                            <div className={`text-2xl sm:text-3xl font-bold font-mono tracking-tight truncate ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                            <div className={`text-2xl sm:text-3xl font-bold tracking-tight truncate ${isDark ? 'text-white' : 'text-slate-900'}`}>
                                 {stat.value}
                             </div>
                             <div className="mb-1 shrink-0">
@@ -310,15 +310,15 @@ export default function AdminAnalyticsPage() {
             <div className={`p-4 sm:p-6 rounded-xl border transition-all ${isDark ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200 shadow-sm'}`}>
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-gray-100 dark:border-slate-800">
                     <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500/20 to-purple-500/20 border border-amber-500/30 flex items-center justify-center text-amber-500 dark:text-amber-400 shrink-0">
-                            <Sparkles className="w-5 h-5" />
+                        <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500/20 to-sky-500/20 border border-amber-500/30 flex items-center justify-center text-amber-500 dark:text-amber-400 shrink-0">
+                            <Lightbulb className="w-5 h-5" />
                         </div>
                         <div>
                             <div className="flex items-center gap-2">
                                 <h3 className={`text-sm sm:text-base font-bold tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
                                     Miss London AI Concierge Conversion
                                 </h3>
-                                <span className="px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
+                                <span className="px-2 py-0.5 rounded-full text-xs sm:text-xs font-bold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
                                     ROI Intelligence
                                 </span>
                             </div>
@@ -345,38 +345,38 @@ export default function AdminAnalyticsPage() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-5">
                     {/* Metric 1: Shoppers Engaged */}
-                    <div className={`p-4 rounded-xl border ${isDark ? 'bg-slate-800/50 border-slate-800' : 'bg-slate-50 border-slate-100'}`}>
-                        <span className={`text-[10px] sm:text-[11px] font-bold uppercase tracking-wider block mb-1 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+                    <div className={`p-4 rounded-xl border ${isDark ? 'bg-slate-800/50 border-slate-800' : 'bg-slate-50 border-slate-200'}`}>
+                        <span className={`text-xs sm:text-sm font-bold block mb-1 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
                             Shoppers Engaged
                         </span>
-                        <div className={`text-xl sm:text-2xl font-bold font-mono ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                        <div className={`text-xl sm:text-2xl font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>
                             {(data?.assistantStats?.total_engaged || 0).toLocaleString()}
                         </div>
-                        <p className="text-[10px] text-slate-400 mt-1">Unique shoppers assisted by AI</p>
+                        <p className="text-xs text-slate-400 mt-1">Unique shoppers assisted by AI</p>
                     </div>
 
                     {/* Metric 2: Converted Orders */}
-                    <div className={`p-4 rounded-xl border ${isDark ? 'bg-slate-800/50 border-slate-800' : 'bg-slate-50 border-slate-100'}`}>
-                        <span className={`text-[10px] sm:text-[11px] font-bold uppercase tracking-wider block mb-1 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+                    <div className={`p-4 rounded-xl border ${isDark ? 'bg-slate-800/50 border-slate-800' : 'bg-slate-50 border-slate-200'}`}>
+                        <span className={`text-xs sm:text-sm font-bold block mb-1 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
                             Assisted Orders
                         </span>
-                        <div className="text-xl sm:text-2xl font-bold font-mono text-indigo-500 dark:text-indigo-400">
+                        <div className="text-xl sm:text-2xl font-bold text-sky-500 dark:text-sky-400">
                             {(data?.assistantStats?.converted_orders || 0).toLocaleString()}
                         </div>
-                        <p className="text-[10px] text-slate-400 mt-1">Completed purchases from chat</p>
+                        <p className="text-xs text-slate-400 mt-1">Completed purchases from chat</p>
                     </div>
 
                     {/* Metric 3: AI Conversion Rate */}
-                    <div className={`p-4 rounded-xl border ${isDark ? 'bg-slate-800/50 border-slate-800' : 'bg-slate-50 border-slate-100'}`}>
+                    <div className={`p-4 rounded-xl border ${isDark ? 'bg-slate-800/50 border-slate-800' : 'bg-slate-50 border-slate-200'}`}>
                         <div className="flex items-center justify-between mb-1">
-                            <span className={`text-[10px] sm:text-[11px] font-bold uppercase tracking-wider ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+                            <span className={`text-xs sm:text-sm font-bold ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
                                 AI Conversion Rate
                             </span>
-                            <span className="text-[10px] font-bold text-emerald-500 font-mono">
+                            <span className="text-xs font-bold text-emerald-500">
                                 {data?.assistantStats?.conversion_rate ?? 0}%
                             </span>
                         </div>
-                        <div className="text-xl sm:text-2xl font-bold font-mono text-emerald-500">
+                        <div className="text-xl sm:text-2xl font-bold text-emerald-500">
                             {data?.assistantStats?.conversion_rate ?? 0}%
                         </div>
                         <div className="w-full bg-slate-200 dark:bg-slate-700 h-1.5 rounded-full overflow-hidden mt-2">
@@ -388,14 +388,14 @@ export default function AdminAnalyticsPage() {
                     </div>
 
                     {/* Metric 4: Revenue Influenced */}
-                    <div className={`p-4 rounded-xl border ${isDark ? 'bg-slate-800/50 border-slate-800' : 'bg-slate-50 border-slate-100'}`}>
-                        <span className={`text-[10px] sm:text-[11px] font-bold uppercase tracking-wider block mb-1 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+                    <div className={`p-4 rounded-xl border ${isDark ? 'bg-slate-800/50 border-slate-800' : 'bg-slate-50 border-slate-200'}`}>
+                        <span className={`text-xs sm:text-sm font-bold block mb-1 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
                             Revenue Influenced
                         </span>
-                        <div className={`text-xl sm:text-2xl font-bold font-mono ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                        <div className={`text-xl sm:text-2xl font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>
                             ₵{(data?.assistantStats?.revenue_influenced || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                         </div>
-                        <p className="text-[10px] text-slate-400 mt-1">
+                        <p className="text-xs text-slate-400 mt-1">
                             Avg Value: ₵{(data?.assistantStats?.avg_order_value || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                         </p>
                     </div>
@@ -408,7 +408,7 @@ export default function AdminAnalyticsPage() {
                     <div className="flex justify-between items-center mb-8">
                         <h3 className={`font-semibold ${isDark ? 'text-white' : 'text-slate-900'}`}>Sales Growth Over Time</h3>
                         {data?.revenue?.total === 0 && (
-                            <span className="text-[10px] font-bold text-amber-500 bg-amber-500/10 px-2 py-1 rounded tracking-tight">
+                            <span className="text-xs font-bold text-amber-500 bg-amber-500/10 px-2 py-1 rounded tracking-tight">
                                 NO PAID ACTIVITY IN {period.toUpperCase()}
                             </span>
                         )}
@@ -417,7 +417,7 @@ export default function AdminAnalyticsPage() {
                         <div className={`h-[300px] flex flex-col items-center justify-center text-center ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>
                             <TrendingUp className="w-8 h-8 mb-3 opacity-20" />
                             <p className="text-sm font-medium">No paid revenue recorded for this period.</p>
-                            <p className="text-[10px] mt-1 opacity-60">Try selecting a longer period (30D/90D) or check your open orders.</p>
+                            <p className="text-xs mt-1 opacity-60">Try selecting a longer period (30D/90D) or check your open orders.</p>
                         </div>
                     ) : (
                         <AreaChart chartData={data?.revenueChart || []} />
@@ -433,10 +433,10 @@ export default function AdminAnalyticsPage() {
                                     isDark ? 'bg-slate-800 group-hover:bg-slate-700' : 'bg-slate-50 group-hover:bg-slate-100'
                                 }`}>
                                     <div className="flex flex-col">
-                                        <span className={`text-xs font-bold uppercase tracking-wider ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>{step.label}</span>
+                                        <span className={`text-xs font-bold ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>{step.label}</span>
                                         <span className={`text-xl font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>{step.count}</span>
                                     </div>
-                                    <div className={`text-xs font-medium px-2 py-1 rounded bg-indigo-500/10 text-indigo-400`}>
+                                    <div className={`text-xs font-medium px-2 py-1 rounded bg-sky-500/10 text-sky-400`}>
                                         In Stack
                                     </div>
                                 </div>
@@ -455,19 +455,19 @@ export default function AdminAnalyticsPage() {
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 {/* Inventory Health */}
                 <div className={`rounded-xl border overflow-hidden ${isDark ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200 shadow-sm'}`}>
-                    <div className={`px-6 py-4 border-b flex justify-between items-center ${isDark ? 'border-slate-800' : 'border-slate-100'}`}>
+                    <div className={`px-6 py-4 border-b flex justify-between items-center ${isDark ? 'border-slate-800' : 'border-slate-200'}`}>
                         <h3 className={`font-semibold ${isDark ? 'text-white' : 'text-slate-900'}`}>Inventory Hot List</h3>
-                        <span className="text-[10px] font-bold uppercase tracking-widest text-emerald-500">Sell-Through Rate</span>
+                        <span className="text-xs font-bold text-emerald-500">Sell-Through Rate</span>
                     </div>
                     <div className="space-y-4 p-6">
                         {data?.inventoryHealth?.map((p, i) => (
                             <div key={i} className="space-y-2">
                                 <div className="flex justify-between text-xs font-medium">
                                     <span className={isDark ? 'text-slate-300' : 'text-slate-700'}>{p.name}</span>
-                                    <span className="text-indigo-400">{p.rate}%</span>
+                                    <span className="text-sky-400">{p.rate}%</span>
                                 </div>
                                 <ProgressBar rate={p.rate} isDark={isDark} />
-                                <div className="flex justify-between text-[10px] text-slate-500 opacity-60">
+                                <div className="flex justify-between text-xs text-slate-500 opacity-60">
                                     <span>Sold: {p.sold}</span>
                                     <span>In Stock: {p.stock}</span>
                                 </div>
@@ -478,10 +478,10 @@ export default function AdminAnalyticsPage() {
 
                 {/* Geography */}
                 <div className={`rounded-xl border overflow-hidden ${isDark ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200 shadow-sm'}`}>
-                    <div className={`px-6 py-4 border-b flex items-center justify-between ${isDark ? 'border-slate-800' : 'border-slate-100'}`}>
+                    <div className={`px-6 py-4 border-b flex items-center justify-between ${isDark ? 'border-slate-800' : 'border-slate-200'}`}>
                         <h3 className={`font-semibold ${isDark ? 'text-white' : 'text-slate-900'}`}>Regional Growth</h3>
                         {data?.geographicBreakdownIsAllTime && (
-                            <span className="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-500/10 text-slate-400 border border-slate-500/20">
+                            <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-slate-500/10 text-slate-400 border border-slate-500/20">
                                 All-Time
                             </span>
                         )}
@@ -492,18 +492,18 @@ export default function AdminAnalyticsPage() {
                                 <div key={i} className="space-y-1.5">
                                     <div className="flex items-center justify-between text-xs">
                                         <span className={`font-medium ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>{r.region || 'Other'}</span>
-                                        <span className={`font-mono font-bold ${isDark ? 'text-indigo-400' : 'text-indigo-600'}`}>
+                                        <span className={`font-bold ${isDark ? 'text-sky-400' : 'text-sky-600'}`}>
                                             ₵{r.revenue.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                         </span>
                                     </div>
                                     <div className="w-full bg-slate-100 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
                                         <div 
-                                            className="bg-indigo-500/80 h-full rounded-full transition-all" 
+                                            className="bg-sky-500/80 h-full rounded-full transition-all" 
                                             style={{ width: `${Math.min(100, Math.max(r.percentage || 0, 4))}%` }} 
                                         />
                                     </div>
                                     {r.percentage !== undefined && (
-                                        <div className="flex justify-end text-[10px] text-slate-400 font-mono">
+                                        <div className="flex justify-end text-xs text-slate-400">
                                             <span>{r.percentage}% of sales</span>
                                         </div>
                                     )}
@@ -517,14 +517,14 @@ export default function AdminAnalyticsPage() {
 
                 {/* Categories */}
                 <div className={`rounded-xl border overflow-hidden ${isDark ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200 shadow-sm'}`}>
-                    <div className={`px-6 py-4 border-b flex items-center justify-between ${isDark ? 'border-slate-800' : 'border-slate-100'}`}>
+                    <div className={`px-6 py-4 border-b flex items-center justify-between ${isDark ? 'border-slate-800' : 'border-slate-200'}`}>
                         <h3 className={`font-semibold ${isDark ? 'text-white' : 'text-slate-900'}`}>Category Revenue</h3>
                         {data?.categoryBreakdownIsAllTime ? (
-                            <span className="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-500 border border-amber-500/20" title="No sales in selected period; showing all-time performance">
+                            <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-500 border border-amber-500/20" title="No sales in selected period; showing all-time performance">
                                 All-Time
                             </span>
                         ) : (
-                            <span className="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-500 border border-indigo-500/20">
+                            <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-sky-500/10 text-sky-500 border border-sky-500/20">
                                 Share of Sales
                             </span>
                         )}
@@ -532,32 +532,32 @@ export default function AdminAnalyticsPage() {
                     <div className="p-6 space-y-4">
                         {data?.categoryBreakdown && data.categoryBreakdown.length > 0 && data.categoryBreakdown.some(c => c.value > 0 || (c.units_sold && c.units_sold > 0)) ? (
                             data.categoryBreakdown.map((c, i) => (
-                                <div key={i} className="space-y-1.5 p-3 rounded-xl border border-slate-100 dark:border-slate-800/60 bg-slate-50/50 dark:bg-slate-800/20">
+                                <div key={i} className="space-y-1.5 p-3 rounded-xl border border-slate-200 dark:border-slate-800/60 bg-slate-50/50 dark:bg-slate-800/20">
                                     <div className="flex items-center justify-between text-xs">
                                         <span className={`font-semibold ${isDark ? 'text-slate-200' : 'text-slate-800'}`}>{c.name}</span>
-                                        <span className={`font-mono font-bold ${isDark ? 'text-indigo-400' : 'text-indigo-600'}`}>
+                                        <span className={`font-bold ${isDark ? 'text-sky-400' : 'text-sky-600'}`}>
                                             ₵{c.value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                         </span>
                                     </div>
                                     <div className="w-full bg-slate-200 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
                                         <div 
-                                            className="bg-indigo-600 dark:bg-indigo-500 h-full rounded-full transition-all" 
+                                            className="bg-sky-600 dark:bg-sky-500 h-full rounded-full transition-all" 
                                             style={{ width: `${Math.min(100, Math.max(c.percentage || 0, 4))}%` }} 
                                         />
                                     </div>
-                                    <div className="flex items-center justify-between text-[10px] text-slate-500 dark:text-slate-400">
+                                    <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
                                         <span>{c.units_sold ?? 0} units sold{c.orders_count ? ` · ${c.orders_count} orders` : ''}</span>
-                                        <span className="font-mono font-medium">{c.percentage ?? 0}%</span>
+                                        <span className="font-medium">{c.percentage ?? 0}%</span>
                                     </div>
                                 </div>
                             ))
                         ) : (
                             <div className="text-center py-8 px-4 space-y-2">
-                                <div className="w-9 h-9 mx-auto rounded-xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center">
+                                <div className="w-9 h-9 mx-auto rounded-xl bg-sky-500/10 text-sky-500 flex items-center justify-center">
                                     <TrendingUp className="w-4 h-4 opacity-70" />
                                 </div>
                                 <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">No category sales in this period</p>
-                                <p className="text-[11px] text-slate-400 max-w-xs mx-auto">
+                                <p className="text-sm text-slate-400 max-w-xs mx-auto">
                                     Top categories, revenue share, and unit volumes will populate once customer orders are placed.
                                 </p>
                             </div>

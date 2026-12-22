@@ -28,11 +28,11 @@ async function MarketplaceGrid() {
     if (products.length === 0) {
         return (
             <div className="text-center py-24 px-4 max-w-xl mx-auto">
-                <p className="text-[10px] font-black uppercase tracking-[0.4em] text-content-secondary mb-3">
+                <p className="text-xs font-semibold text-content-secondary mb-3">
                     [ Inventory In Rotation ]
                 </p>
-                <h2 className="text-2xl sm:text-3xl font-serif font-bold text-content-primary mb-3">
-                    All Local Stock Allocated
+                <h2 className="text-2xl sm:text-3xl font-bold text-content-primary mb-3">
+                    All local stock allocated
                 </h2>
                 <p className="text-xs text-content-secondary mb-8 leading-relaxed">
                     Verified Ghanaian vendors are replenishing their ready-to-ship inventory. You can preorder directly from China factory suppliers on our main storefront.
@@ -41,7 +41,7 @@ async function MarketplaceGrid() {
                     href={process.env.NODE_ENV === 'production' ? siteConfig.baseUrl : '/'}
                     className="inline-flex items-center gap-2 px-6 py-3 bg-slate-950 dark:bg-white text-white dark:text-slate-950 text-xs font-semibold rounded-full hover:opacity-90 transition-opacity"
                 >
-                    <span>Browse China Preorders</span>
+                    <span>Browse China preorders</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
                 </Link>
             </div>
@@ -72,11 +72,11 @@ export default function MarketplacePage() {
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
                         <div className="space-y-2 max-w-2xl">
-                            <span className="text-[10px] font-black uppercase tracking-[0.4em] text-content-secondary block">
+                            <span className="text-xs font-semibold text-content-secondary block">
                                 Marketplace &middot; Ghana In-Stock
                             </span>
-                            <h1 className="text-3xl sm:text-4xl font-serif font-bold tracking-tight text-content-primary">
-                                Local Market
+                            <h1 className="text-3xl sm:text-3xl font-bold tracking-tight text-content-primary">
+                                Local market
                             </h1>
                             <p className="text-xs sm:text-sm text-content-secondary leading-relaxed pt-1">
                                 Ready-to-ship products from verified independent Ghanaian merchants. Immediate dispatch within Accra, Kumasi, and Tema.

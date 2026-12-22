@@ -18,12 +18,12 @@ export default function TermsPage() {
                     <div className="w-12 h-px bg-slate-900 dark:bg-white mb-10" />
                     <div className="flex flex-col md:flex-row justify-between items-end gap-10">
                         <div className="max-w-2xl">
-                            <span className="text-[10px] font-black uppercase tracking-[0.4em] text-slate-300 dark:text-slate-500 block mb-4">Legal Information / Terms</span>
-                            <h1 className="text-5xl md:text-7xl font-serif font-bold text-slate-900 dark:text-white tracking-tighter leading-none">
-                                Terms <span className="italic font-normal">& Conditions.</span>
+                            <span className="text-xs font-semibold text-slate-300 dark:text-slate-500 block mb-4">Legal Information / Terms</span>
+                            <h1 className="text-3xl md:text-3xl font-bold text-slate-900 dark:text-white leading-tight">
+                                Terms <span className="font-normal">& Conditions.</span>
                             </h1>
                         </div>
-                        <p className="text-slate-400 dark:text-slate-500 text-[10px] uppercase tracking-[0.3em] max-w-sm leading-relaxed text-right font-black">
+                        <p className="text-slate-400 dark:text-slate-500 text-xs max-w-sm leading-relaxed text-right font-semibold">
                             London&apos;s Imports: How we work. <br /> Transparency and security guaranteed.
                         </p>
                     </div>
@@ -33,26 +33,26 @@ export default function TermsPage() {
             <div className="max-w-4xl mx-auto px-10 py-24">
                 <div className="space-y-12 text-slate-900 dark:text-white">
                     <div className="border-l-[3px] border-emerald-500/20 dark:border-emerald-500/40 pl-8">
-                        <p className="text-xl font-serif italic text-slate-500 dark:text-slate-400 font-medium">Welcome to London&apos;s Imports. By using our website and services, you agree to our terms.</p>
+                        <p className="text-xl text-slate-500 dark:text-slate-400 font-medium">Welcome to London&apos;s Imports. By using our website and services, you agree to our terms.</p>
                     </div>
 
                     <section className="space-y-6">
-                        <h2 className="text-2xl font-serif font-bold tracking-tight">1. Pre-Ordering</h2>
+                        <h2 className="text-2xl font-bold tracking-tight">1. Pre-Ordering</h2>
                         <p className="text-slate-500 dark:text-slate-400 leading-relaxed font-medium">All items are subject to availability. Pre-order delivery times are estimated transit times (typically 30–60 business days for sea freight, or 7–14 business days for air freight from Guangzhou, China to Accra, Ghana).</p>
                     </section>
 
                     <section className="space-y-6">
-                        <h2 className="text-2xl font-serif font-bold tracking-tight">2. Payments</h2>
+                        <h2 className="text-2xl font-bold tracking-tight">2. Payments</h2>
                         <p className="text-slate-500 dark:text-slate-400 leading-relaxed font-medium">We accept Mobile Money and Cards via our secure payment gateway partner Hubtel (online checkout and USSD shortcode *713*7453#). Full payment is required for immediate purchases. Pre-orders may require a deposit.</p>
                     </section>
 
                     <section className="space-y-6">
-                        <h2 className="text-2xl font-serif font-bold tracking-tight">3. Returns & <span className="italic font-normal">Refunds</span></h2>
+                        <h2 className="text-2xl font-bold tracking-tight">3. Returns & <span className="font-normal">Refunds</span></h2>
                         <p className="text-slate-500 dark:text-slate-400 leading-relaxed font-medium">Returns are accepted for defective items within 7 days of delivery. Change of mind returns are subject to a restocking fee.</p>
                     </section>
 
                     <section className="space-y-6">
-                        <h2 className="text-2xl font-serif font-bold tracking-tight">4. Customer <span className="italic font-normal">Responsibility</span></h2>
+                        <h2 className="text-2xl font-bold tracking-tight">4. Customer <span className="font-normal">Responsibility</span></h2>
                         <p className="text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
                             Customers using our sourcing and import services assume full responsibility for:
                         </p>
@@ -64,14 +64,14 @@ export default function TermsPage() {
                     </section>
 
                     <section className="space-y-6">
-                        <h2 className="text-2xl font-serif font-bold tracking-tight">5. Supplier & <span className="italic font-normal">Manufacturer Status</span></h2>
+                        <h2 className="text-2xl font-bold tracking-tight">5. Supplier & <span className="font-normal">Manufacturer status</span></h2>
                         <p className="text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
                             London&apos;s Imports is a logistics and sourcing coordination business. We are not the manufacturer, creator, or producer of the products listed or sourced. All warranties, quality concerns, and product specifications are the sole representation of the third-party suppliers in China.
                         </p>
                     </section>
 
                     <section className="space-y-6">
-                        <h2 className="text-2xl font-serif font-bold tracking-tight">6. Limitation <span className="italic font-normal">of Liability</span></h2>
+                        <h2 className="text-2xl font-bold tracking-tight">6. Limitation <span className="font-normal">of Liability</span></h2>
                         <p className="text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
                             To the maximum extent permitted by law, London&apos;s Imports shall not be held liable for:
                         </p>
@@ -83,11 +83,11 @@ export default function TermsPage() {
                     </section>
 
                     <section className="space-y-6">
-                        <h2 className="text-2xl font-serif font-bold tracking-tight">7. Support <span className="italic font-normal">Channels</span></h2>
+                        <h2 className="text-2xl font-bold tracking-tight">7. Support <span className="font-normal">Channels</span></h2>
                         <p className="text-slate-500 dark:text-slate-400 leading-relaxed font-medium">For any inquiries, please contact our support team via our verified WhatsApp or business email.</p>
                     </section>
 
-                    <p className="text-[10px] font-black uppercase tracking-[0.4em] text-slate-300 dark:text-slate-600 mt-20 border-t border-slate-50 dark:border-slate-900 pt-10">Last updated: January 2026</p>
+                    <p className="text-xs font-semibold text-slate-300 dark:text-slate-600 mt-20 border-t border-slate-50 dark:border-slate-900 pt-10">Last updated: January 2026</p>
                 </div>
             </div>
         </div>

@@ -37,7 +37,7 @@ const faqs = [
     {
         id: "LOG-01",
         question: "How do I track my order?",
-        answer: "Log in to your account and visit 'My Orders' to see real-time status updates. You'll also receive SMS/WhatsApp notifications at each milestone."
+        answer: "Log in to your account and visit 'My orders' to see real-time status updates. You'll also receive SMS/WhatsApp notifications at each milestone."
     },
     {
         id: "PRO-01",
@@ -77,12 +77,12 @@ export default function FAQPage() {
                     <div className="w-12 h-px bg-slate-900 dark:bg-white mb-10" />
                     <div className="flex flex-col md:flex-row justify-between items-end gap-10">
                         <div className="max-w-2xl">
-                            <span className="text-[10px] font-black uppercase tracking-[0.4em] text-slate-300 dark:text-slate-500 block mb-4">Help Center / FAQ</span>
-                            <h1 className="text-5xl md:text-7xl font-serif font-bold text-slate-900 dark:text-white tracking-tighter leading-none">
-                                FAQ <span className="italic font-normal">Help Center.</span>
+                            <span className="text-xs font-semibold text-slate-300 dark:text-slate-500 block mb-4">Help Center / FAQ</span>
+                            <h1 className="text-3xl md:text-3xl font-bold text-slate-900 dark:text-white leading-tight">
+                                FAQ <span className="font-normal">Help center.</span>
                             </h1>
                         </div>
-                        <p className="text-slate-400 dark:text-slate-500 text-[10px] uppercase tracking-[0.3em] max-w-sm leading-relaxed text-right font-black">
+                        <p className="text-slate-400 dark:text-slate-500 text-xs max-w-sm leading-relaxed text-right font-semibold">
                             Transparent, professional, and direct. <br /> Our shipping process explained in detail.
                         </p>
                     </div>
@@ -102,10 +102,10 @@ export default function FAQPage() {
                                 className="w-full py-10 flex items-center justify-between text-left group"
                             >
                                 <div className="flex gap-12 items-baseline">
-                                    <span className="text-[9px] font-black text-slate-200 dark:text-slate-800 uppercase tracking-widest shrink-0">
+                                    <span className="text-xs font-semibold text-slate-200 dark:text-slate-800 shrink-0">
                                         {faq.id}
                                     </span>
-                                    <span className={`text-xl md:text-2xl font-serif font-bold transition-all duration-500 ${openIndex === index ? 'text-slate-900 dark:text-white italic pl-4' : 'text-slate-400 dark:text-slate-600 group-hover:text-slate-900 dark:group-hover:text-white group-hover:pl-2'}`}>
+                                    <span className={`text-xl md:text-2xl font-bold transition-all duration-500 ${openIndex === index ? 'text-slate-900 dark:text-white pl-4' : 'text-slate-400 dark:text-slate-600 group-hover:text-slate-900 dark:group-hover:text-white group-hover:pl-2'}`}>
                                         {faq.question}
                                     </span>
                                 </div>
@@ -114,7 +114,7 @@ export default function FAQPage() {
                                         <ChevronDown className="w-4 h-4 text-slate-950 dark:text-white" strokeWidth={1.5} />
                                     </div>
                                 ) : (
-                                    <div className="w-8 h-8 rounded-full border border-slate-100 dark:border-slate-800 flex items-center justify-center group-hover:border-slate-900 dark:group-hover:border-white transition-all">
+                                    <div className="w-8 h-8 rounded-full border border-slate-200 dark:border-slate-800 flex items-center justify-center group-hover:border-slate-900 dark:group-hover:border-white transition-all">
                                         <ChevronDown className="w-4 h-4 text-slate-300 dark:text-slate-700 group-hover:text-slate-900 dark:group-hover:text-white" strokeWidth={1.5} />
                                     </div>
                                 )}
@@ -124,7 +124,7 @@ export default function FAQPage() {
                                 className={`overflow-hidden transition-all duration-700 ease-in-out ${openIndex === index ? 'max-h-[500px]' : 'max-h-0'}`}
                             >
                                 <div className="pb-12 pt-2 border-l-[3px] border-emerald-500/20 dark:border-emerald-500/40 ml-24 pl-12 max-w-2xl">
-                                    <p className="text-sm text-slate-500 dark:text-slate-400 font-medium leading-relaxed italic">
+                                    <p className="text-sm text-slate-500 dark:text-slate-400 font-medium leading-relaxed">
                                         {faq.answer}
                                     </p>
                                 </div>
@@ -136,10 +136,10 @@ export default function FAQPage() {
                 <div className="mt-32 border border-slate-50 dark:border-slate-900 grid md:grid-cols-2">
                     <div className="bg-white dark:bg-slate-900/50 p-12 md:p-16 flex flex-col justify-between group">
                         <div>
-                            <span className="text-[10px] font-black uppercase tracking-[0.4em] text-slate-300 dark:text-slate-600 mb-8 block font-sans">Contact Support</span>
-                            <h3 className="text-3xl md:text-4xl font-serif font-bold text-slate-900 dark:text-white mb-8 tracking-tighter leading-tight">
+                            <span className="text-xs font-semibold text-slate-300 dark:text-slate-600 mb-8 block font-sans">Contact support</span>
+                            <h3 className="text-3xl md:text-3xl font-bold text-slate-900 dark:text-white mb-8 leading-tight">
                                 Still have <br /> 
-                                <span className="italic font-normal">Questions?</span>
+                                <span className="font-normal">Questions?</span>
                             </h3>
                         </div>
                         <p className="text-sm text-slate-400 dark:text-slate-500 font-medium leading-relaxed mb-12 max-w-xs">
@@ -147,26 +147,26 @@ export default function FAQPage() {
                         </p>
                         <Link 
                             href="/contact" 
-                            className="group/link inline-flex items-center gap-6 text-[10px] font-black text-slate-900 dark:text-white border-b-2 border-slate-900 dark:border-white pb-3 self-start hover:pr-8 transition-all uppercase tracking-[0.4em]"
+                            className="group/link inline-flex items-center gap-6 text-xs font-semibold text-slate-900 dark:text-white border-b-2 border-slate-900 dark:border-white pb-3 self-start hover:pr-8 transition-all"
                         >
-                            Contact Support Team
+                            Contact support team
                             <ArrowUpRight className="w-4 h-4 transition-transform group-hover/link:translate-x-1 group-hover/link:-translate-y-1" />
                         </Link>
                     </div>
  
-                    <div className="bg-slate-50 dark:bg-slate-950/50 p-12 md:p-16 flex flex-col justify-center border-l border-slate-100 dark:border-slate-900">
+                    <div className="bg-slate-50 dark:bg-slate-950/50 p-12 md:p-16 flex flex-col justify-center border-l border-slate-200 dark:border-slate-900">
                          <div className="flex flex-col gap-8 opacity-40">
                              <div className="flex items-center gap-4 border-b border-slate-900/5 dark:border-white/5 pb-4">
-                                <span className="text-[9px] font-black uppercase tracking-widest text-slate-900 dark:text-white">MTN MOMO</span>
-                                <span className="text-[9px] font-black uppercase tracking-widest text-slate-900 dark:text-white">SECURE</span>
+                                <span className="text-xs font-semibold text-slate-900 dark:text-white">MTN MoMo</span>
+                                <span className="text-xs font-semibold text-slate-900 dark:text-white">Secure</span>
                              </div>
                              <div className="flex items-center gap-4 border-b border-slate-900/5 dark:border-white/5 pb-4">
-                                <span className="text-[9px] font-black uppercase tracking-widest text-slate-900 dark:text-white">ACCRA LOCATION</span>
-                                <span className="text-[9px] font-black uppercase tracking-widest text-slate-900 dark:text-white">ACTIVE</span>
+                                <span className="text-xs font-semibold text-slate-900 dark:text-white">Accra location</span>
+                                <span className="text-xs font-semibold text-slate-900 dark:text-white">Active</span>
                              </div>
                              <div className="flex items-center gap-4">
-                                <span className="text-[9px] font-black uppercase tracking-widest text-slate-900 dark:text-white">TEMA CUSTOMS</span>
-                                <span className="text-[9px] font-black uppercase tracking-widest text-slate-900 dark:text-white">LIVE</span>
+                                <span className="text-xs font-semibold text-slate-900 dark:text-white">Tema Customs</span>
+                                <span className="text-xs font-semibold text-slate-900 dark:text-white">Live</span>
                              </div>
                          </div>
                     </div>

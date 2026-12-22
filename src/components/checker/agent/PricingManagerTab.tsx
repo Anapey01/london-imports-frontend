@@ -34,8 +34,8 @@ export default function PricingManagerTab({
   return (
     <div className="space-y-6 max-w-xl">
       <div className="space-y-2">
-        <h3 className="font-serif text-lg font-bold text-content-primary">
-          Price Customization
+        <h3 className="text-lg font-bold text-content-primary">
+          Price customization
         </h3>
         <p className="text-content-secondary text-xs leading-relaxed font-normal">
           Configure your selling price for each results checker. The margin profit represents your commission per item sold (Selling Price minus locked Base Price).
@@ -45,9 +45,9 @@ export default function PricingManagerTab({
       <form onSubmit={handlePricingSave} className="space-y-5">
         {/* BECE Override */}
         <div className="border border-border-standard p-4 space-y-3 bg-slate-50">
-          <div className="flex justify-between items-center text-[10px] font-black uppercase tracking-widest text-content-secondary">
-            <span>BECE Checker Pricing</span>
-            <span className="text-brand-emerald font-black">Base price: GH₵ 16.50</span>
+          <div className="flex justify-between items-center text-xs font-semibold text-content-secondary">
+            <span>BECE checker pricing</span>
+            <span className="text-brand-emerald font-semibold">Base price: GH₵ 16.50</span>
           </div>
           <div className="grid grid-cols-2 gap-4 items-center">
             <div>
@@ -67,14 +67,14 @@ export default function PricingManagerTab({
                     setBecePrice(parsed);
                   }
                 }}
-                className="w-full bg-surface border border-slate-200 rounded-none px-3 py-2 text-sm font-semibold focus:outline-none"
+                className="w-full bg-surface border border-slate-200 rounded-lg px-3 py-2 text-sm font-semibold focus:outline-none"
               />
             </div>
             <div>
-              <span className="block text-[10px] font-black uppercase text-content-secondary mb-1">
-                Your Profit Margin
+              <span className="block text-xs font-semibold text-content-secondary mb-1">
+                Your profit margin
               </span>
-              <div className="font-mono text-sm font-bold text-brand-emerald h-[38px] flex items-center">
+              <div className="text-sm font-bold text-brand-emerald h-[38px] flex items-center">
                 + GH₵ {(becePrice - 16.50).toFixed(2)} / sale
               </div>
             </div>
@@ -83,9 +83,9 @@ export default function PricingManagerTab({
 
         {/* WASSCE Override */}
         <div className="border border-border-standard p-4 space-y-3 bg-slate-50">
-          <div className="flex justify-between items-center text-[10px] font-black uppercase tracking-widest text-content-secondary">
+          <div className="flex justify-between items-center text-xs font-semibold text-content-secondary">
             <span>WASSCE / SSCE Pricing</span>
-            <span className="text-brand-emerald font-black">Base price: GH₵ 16.50</span>
+            <span className="text-brand-emerald font-semibold">Base price: GH₵ 16.50</span>
           </div>
           <div className="grid grid-cols-2 gap-4 items-center">
             <div>
@@ -105,14 +105,14 @@ export default function PricingManagerTab({
                     setWasscePrice(parsed);
                   }
                 }}
-                className="w-full bg-surface border border-slate-200 rounded-none px-3 py-2 text-sm font-semibold focus:outline-none"
+                className="w-full bg-surface border border-slate-200 rounded-lg px-3 py-2 text-sm font-semibold focus:outline-none"
               />
             </div>
             <div>
-              <span className="block text-[10px] font-black uppercase text-content-secondary mb-1">
-                Your Profit Margin
+              <span className="block text-xs font-semibold text-content-secondary mb-1">
+                Your profit margin
               </span>
-              <div className="font-mono text-sm font-bold text-brand-emerald h-[38px] flex items-center">
+              <div className="text-sm font-bold text-brand-emerald h-[38px] flex items-center">
                 + GH₵ {(wasscePrice - 16.50).toFixed(2)} / sale
               </div>
             </div>
@@ -120,13 +120,13 @@ export default function PricingManagerTab({
         </div>
 
         {pricingSuccess && (
-          <div className="p-3 bg-brand-emerald/10 border border-brand-emerald/20 text-brand-emerald font-bold rounded-none text-xs uppercase tracking-wide">
+          <div className="p-3 bg-brand-emerald/10 border border-brand-emerald/20 text-brand-emerald font-bold rounded-lg text-xs tracking-wide">
             Selling prices saved successfully!
           </div>
         )}
 
         {pricingError && (
-          <div className="p-3 bg-red-500/10 border border-red-500/20 text-red-600 rounded-none text-xs font-bold uppercase tracking-wide">
+          <div className="p-3 bg-red-500/10 border border-red-500/20 text-red-600 rounded-lg text-xs font-bold tracking-wide">
             {pricingError}
           </div>
         )}
@@ -134,9 +134,9 @@ export default function PricingManagerTab({
         <button
           type="submit"
           disabled={pricingLoading}
-          className="bg-content-primary text-surface py-3 px-6 rounded-none font-bold text-xs uppercase tracking-widest hover:bg-brand-emerald transition-colors"
+          className="bg-emerald-700 hover:bg-emerald-800 text-white py-3 px-6 rounded-full font-semibold text-sm transition-colors"
         >
-          {pricingLoading ? 'Saving changes...' : 'Save Selling Prices'}
+          {pricingLoading ? 'Saving changes...' : 'Save selling prices'}
         </button>
       </form>
     </div>

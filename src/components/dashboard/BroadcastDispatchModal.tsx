@@ -56,8 +56,8 @@ function getCohortMeta(targetKey: string, defaultAudienceLabel: string) {
                 badge: 'Loaded Batch Only',
                 title: 'Smart Container Loaded Cohort Active',
                 desc: 'This broadcast is strictly restricted to customers whose orders have been packed and loaded into the current container batch.',
-                themeClass: 'border-indigo-500/30 bg-indigo-500/5 text-indigo-600 dark:text-indigo-400',
-                badgeClass: 'text-indigo-600 dark:text-indigo-400'
+                themeClass: 'border-sky-500/30 bg-sky-500/5 text-sky-600 dark:text-sky-400',
+                badgeClass: 'text-sky-600 dark:text-sky-400'
             };
         case 'state:IN_TRANSIT':
             return {
@@ -88,8 +88,8 @@ function getCohortMeta(targetKey: string, defaultAudienceLabel: string) {
                 badge: 'Delivered Orders Only',
                 title: 'Smart Delivered Orders Cohort Active',
                 desc: 'This broadcast is strictly restricted to customers whose orders have been successfully delivered or collected.',
-                themeClass: 'border-purple-500/30 bg-purple-500/5 text-purple-600 dark:text-purple-400',
-                badgeClass: 'text-purple-600 dark:text-purple-400'
+                themeClass: 'border-sky-500/30 bg-sky-500/5 text-sky-600 dark:text-sky-400',
+                badgeClass: 'text-sky-600 dark:text-sky-400'
             };
         case 'customers':
             return {
@@ -191,15 +191,15 @@ export function BroadcastDispatchModal({
                         className="relative z-10 w-full max-w-xl bg-white dark:bg-slate-950 border border-slate-900 dark:border-slate-800 shadow-2xl p-6 sm:p-10 my-auto text-left"
                     >
                         {/* Header */}
-                        <div className="flex items-start justify-between border-b border-slate-100 dark:border-slate-900 pb-5 mb-6">
+                        <div className="flex items-start justify-between border-b border-slate-200 dark:border-slate-900 pb-5 mb-6">
                             <div>
                                 <div className="flex items-center gap-2 mb-1.5">
-                                    <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse" />
-                                    <span className="text-[9px] font-black uppercase tracking-[0.35em] text-slate-400 dark:text-slate-500">
+                                    <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
+                                    <span className="text-xs font-semibold text-slate-400 dark:text-slate-500">
                                         OUTBOUND {channel.toUpperCase()} DISPATCH
                                     </span>
                                 </div>
-                                <h3 className="text-2xl font-serif font-bold text-slate-950 dark:text-white tracking-tight">
+                                <h3 className="text-2xl font-bold text-slate-950 dark:text-white tracking-tight">
                                     Confirm {channel === 'sms' ? 'SMS Broadcast' : 'Email Broadcast'}
                                 </h3>
                             </div>
@@ -216,23 +216,23 @@ export function BroadcastDispatchModal({
 
                         {/* Cohort & Delivery Metrics */}
                         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-6">
-                            <div className="p-3.5 border border-slate-100 dark:border-slate-900 bg-slate-50/50 dark:bg-slate-900/30">
-                                <p className="text-[8px] font-black uppercase tracking-[0.25em] text-slate-400 mb-1">
+                            <div className="p-3.5 border border-slate-200 dark:border-slate-900 bg-slate-50/50 dark:bg-slate-900/30">
+                                <p className="text-xs font-semibold text-slate-400 mb-1">
                                     Audience
                                 </p>
                                 <p className="text-xs font-bold text-slate-900 dark:text-white truncate">
                                     {audienceLabel}
                                 </p>
-                                <span className={`inline-block mt-1 text-[8px] font-black uppercase tracking-wider ${cohortMeta.badgeClass}`}>
+                                <span className={`inline-block mt-1 text-xs font-semibold ${cohortMeta.badgeClass}`}>
                                     {cohortMeta.badge}
                                 </span>
                             </div>
 
-                            <div className="p-3.5 border border-slate-100 dark:border-slate-900 bg-slate-50/50 dark:bg-slate-900/30">
-                                <p className="text-[8px] font-black uppercase tracking-[0.25em] text-slate-400 mb-1">
+                            <div className="p-3.5 border border-slate-200 dark:border-slate-900 bg-slate-50/50 dark:bg-slate-900/30">
+                                <p className="text-xs font-semibold text-slate-400 mb-1">
                                     Total Recipients
                                 </p>
-                                <p className="text-xs font-bold font-mono text-slate-900 dark:text-white">
+                                <p className="text-xs font-bold text-slate-900 dark:text-white">
                                     {loadingCount ? (
                                         <span className="text-slate-400 animate-pulse">Calculating...</span>
                                     ) : recipientCount !== null ? (
@@ -241,19 +241,19 @@ export function BroadcastDispatchModal({
                                         'Pending query'
                                     )}
                                 </p>
-                                <span className="inline-block mt-1 text-[8px] font-mono text-slate-400 uppercase">
+                                <span className="inline-block mt-1 text-xs text-slate-400">
                                     De-duplicated
                                 </span>
                             </div>
 
-                            <div className="p-3.5 border border-slate-100 dark:border-slate-900 bg-slate-50/50 dark:bg-slate-900/30 col-span-2 sm:col-span-1">
-                                <p className="text-[8px] font-black uppercase tracking-[0.25em] text-slate-400 mb-1">
+                            <div className="p-3.5 border border-slate-200 dark:border-slate-900 bg-slate-50/50 dark:bg-slate-900/30 col-span-2 sm:col-span-1">
+                                <p className="text-xs font-semibold text-slate-400 mb-1">
                                     {channel === 'sms' ? 'Length & Segments' : 'Gateway'}
                                 </p>
-                                <p className="text-xs font-bold font-mono text-slate-900 dark:text-white">
+                                <p className="text-xs font-bold text-slate-900 dark:text-white">
                                     {channel === 'sms' ? `${smsCharCount}c · ${smsSegments} seg` : 'Resend API'}
                                 </p>
-                                <span className="inline-block mt-1 text-[8px] font-mono text-slate-400 uppercase">
+                                <span className="inline-block mt-1 text-xs text-slate-400">
                                     {channel === 'sms' ? 'Sender: LondonsImp' : 'TLS Encrypted'}
                                 </span>
                             </div>
@@ -262,11 +262,11 @@ export function BroadcastDispatchModal({
                         {/* Live Personalized Sample Preview */}
                         <div className="space-y-2 mb-6">
                             <div className="flex items-center justify-between">
-                                <p className="text-[9px] font-black uppercase tracking-[0.3em] text-slate-400 dark:text-slate-500">
+                                <p className="text-xs font-semibold text-slate-400 dark:text-slate-500">
                                     Live Sample Delivery Preview
                                 </p>
                                 {sampleRecipient && (
-                                    <span className="text-[9px] font-mono text-slate-400 truncate max-w-[200px]">
+                                    <span className="text-xs text-slate-400 truncate max-w-[200px]">
                                         Sample: {sampleRecipient.name} ({sampleRecipient.order_number || 'Cohort'})
                                     </span>
                                 )}
@@ -275,11 +275,11 @@ export function BroadcastDispatchModal({
                             <div className="p-4 border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50 space-y-2">
                                 {channel === 'email' && subject && (
                                     <div className="pb-2 mb-2 border-b border-slate-200 dark:border-slate-800">
-                                        <span className="text-[9px] font-black uppercase tracking-wider text-slate-400">Subject: </span>
+                                        <span className="text-xs font-semibold text-slate-400">Subject: </span>
                                         <span className="text-xs font-bold text-slate-900 dark:text-white">{previewSubject}</span>
                                     </div>
                                 )}
-                                <div className="text-xs font-mono text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-wrap max-h-44 overflow-y-auto pr-1">
+                                <div className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-wrap max-h-44 overflow-y-auto pr-1">
                                     {previewMessage}
                                 </div>
                             </div>
@@ -289,22 +289,22 @@ export function BroadcastDispatchModal({
                         <div className={`p-3.5 mb-8 border ${cohortMeta.themeClass} flex items-start gap-3`}>
                             <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5" />
                             <div className="space-y-0.5">
-                                <p className="text-[10px] font-black uppercase tracking-wider">
+                                <p className="text-xs font-semibold">
                                     {cohortMeta.title}
                                 </p>
-                                <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-snug">
+                                <p className="text-sm text-slate-600 dark:text-slate-400 leading-snug">
                                     {cohortMeta.desc}
                                 </p>
                             </div>
                         </div>
 
                         {/* Actions */}
-                        <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-100 dark:border-slate-900">
+                        <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-200 dark:border-slate-900">
                             <button
                                 type="button"
                                 onClick={onClose}
                                 disabled={sending}
-                                className="px-6 py-3 border border-slate-200 dark:border-slate-800 text-[10px] font-black uppercase tracking-widest text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer disabled:opacity-50"
+                                className="px-6 py-3 border border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer disabled:opacity-50"
                             >
                                 Cancel
                             </button>
@@ -313,7 +313,7 @@ export function BroadcastDispatchModal({
                                 type="button"
                                 onClick={onConfirm}
                                 disabled={sending || (recipientCount !== null && recipientCount === 0)}
-                                className="px-8 py-3 bg-slate-950 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-200 text-white dark:text-slate-950 text-[10px] font-black uppercase tracking-widest transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+                                className="px-8 py-3 bg-slate-950 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-200 text-white dark:text-slate-950 text-xs font-semibold transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
                             >
                                 {sending ? (
                                     <>

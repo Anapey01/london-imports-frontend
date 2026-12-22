@@ -19,14 +19,14 @@ export default function CustomsEstimatorPage() {
             <header className="relative z-10 pt-24 pb-16 px-6 max-w-7xl mx-auto border-b border-slate-50">
                 <div className="flex items-center gap-4 mb-12">
                     <span className="h-px w-12 bg-slate-900" />
-                    <span className="text-[10px] font-black tracking-[0.4em] uppercase text-slate-400">
+                    <span className="text-xs font-semibold text-slate-400">
                         Duty Calculator / London&apos;s
                     </span>
                 </div>
                 
-                <h1 className="text-5xl md:text-8xl lg:text-9xl font-serif font-bold leading-[0.85] tracking-tighter text-slate-900 mb-16">
+                <h1 className="text-3xl md:text-3xl lg:text-3xl font-bold leading-tight text-slate-900 mb-16">
                     Duty <br />
-                    Estimates <span className="italic font-light text-slate-400">&amp;</span> <br />
+                    Estimates <span className="text-slate-500">&amp;</span> <br />
                     Calculations.
                 </h1>
 
@@ -44,7 +44,7 @@ export default function CustomsEstimatorPage() {
                         
                         <div className="mt-12 flex items-start gap-6 p-8 bg-slate-50/50 border-l border-slate-200">
                             <AlertCircle className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" strokeWidth={1.5} />
-                            <p className="text-[11px] text-slate-400 font-medium leading-relaxed max-w-4xl italic">
+                            <p className="text-sm text-slate-400 font-medium leading-relaxed max-w-4xl">
                                 This tool provides estimates based on official GRA valuation guidelines. 
                                 Final port assessments depend on current official exchange rates and physical customs inspection.
                             </p>
@@ -53,36 +53,35 @@ export default function CustomsEstimatorPage() {
                 </section>
 
                 {/* 3. EXPERT NOTES */}
-                <section className="pt-24 border-t border-slate-100">
-                    <div className="grid md:grid-cols-2 gap-px bg-slate-100 border border-slate-100 mb-24">
+                <section className="pt-24 border-t border-slate-200">
+                    <div className="grid md:grid-cols-2 gap-px bg-slate-100 border border-slate-200 mb-24">
                         
                         <div className="bg-white p-12 md:p-20 group">
                             <div className="flex items-center gap-3 mb-10">
                                 <Zap className="w-5 h-5 text-emerald-500 fill-emerald-500" strokeWidth={1} />
-                                <span className="text-[10px] font-black uppercase tracking-[0.4em] text-emerald-700 dark:text-emerald-500">Cost Savings / Consolidation</span>
+                                <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-500">Cost Savings / Consolidation</span>
                             </div>
-                            <h3 className="text-4xl font-serif font-bold text-slate-900 mb-8 tracking-tighter leading-[0.9]">
-                                Individual taxes & <br />
-                                <span className="italic font-light text-slate-200">Business Obstacles.</span>
+                            <h3 className="text-3xl font-bold text-slate-900 mb-8 leading-tight">
+                                Individual taxes & <span className="text-slate-500 dark:text-slate-400">business obstacles.</span>
                             </h3>
                             <p className="text-sm text-slate-400 leading-relaxed font-medium mb-12 max-w-md">
-                                When you ship alone, you pay the full burden of VAT and Duties. Our commercial-grade clearing platform allows you to group shipments to slash liabilities.
+                                When you ship alone, you pay the full burden of VAT and duties. Our commercial-grade clearing platform allows you to group shipments to slash liabilities.
                             </p>
-                            <Link href="/products" className="group/link inline-flex items-center gap-4 text-[11px] font-black text-slate-900 border-b border-black pb-2 hover:opacity-60 transition-all">
-                                Explore Sourcing Logic
+                            <Link href="/products" className="group/link inline-flex items-center gap-4 text-sm font-semibold text-slate-900 border-b border-black pb-2 hover:opacity-60 transition-all">
+                                Explore sourcing logic
                                 <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
                             </Link>
                         </div>
 
-                        <div className="bg-white p-12 md:p-20 grid grid-rows-2 gap-px border-l border-slate-100">
+                        <div className="bg-white p-12 md:p-20 grid grid-rows-2 gap-px border-l border-slate-200">
                              <div className="pb-12 border-b border-slate-50">
                                 <Scale className="w-8 h-8 text-slate-100 mb-6" strokeWidth={1} />
-                                <h4 className="text-xl font-serif font-bold text-slate-900 mb-2 tracking-tight">GH CET Compliance</h4>
+                                <h4 className="text-xl font-bold text-slate-900 mb-2 tracking-tight">GH CET Compliance</h4>
                                 <p className="text-sm text-slate-400 font-medium">Data is derived from the official 2026/27 Common External Tariff bands for West Africa.</p>
                              </div>
                              <div className="pt-12">
                                 <ShieldCheck className="w-8 h-8 text-slate-100 mb-6" strokeWidth={1} />
-                                <h4 className="text-xl font-serif font-bold text-slate-900 mb-2 tracking-tight">Port Valuation Sync</h4>
+                                <h4 className="text-xl font-bold text-slate-900 mb-2 tracking-tight">Port valuation sync</h4>
                                 <p className="text-sm text-slate-400 font-medium">Projections utilize standard valuation curves linked to current Ghana port data.</p>
                              </div>
                         </div>
@@ -90,10 +89,10 @@ export default function CustomsEstimatorPage() {
                 </section>
 
                 {/* 4. REGULATORY FRAMEWORK (Clean Horizontal Grid) */}
-                <div className="mb-48 pt-24 border-t border-slate-100">
+                <div className="mb-48 pt-24 border-t border-slate-200">
                     <div className="flex items-center gap-4 mb-24 justify-center">
-                        <span className="text-[10px] font-black tracking-[0.5em] text-slate-300 uppercase">
-                            The Regulatory Framework
+                        <span className="text-xs font-semibold text-slate-300">
+                            The regulatory framework
                         </span>
                     </div>
 
@@ -113,10 +112,10 @@ export default function CustomsEstimatorPage() {
                             }
                         ].map((item, i) => (
                             <div key={i} className="flex flex-col gap-6 group">
-                                <h5 className="text-2xl font-serif font-bold text-slate-900 tracking-tighter leading-tight group-hover:text-emerald-700 dark:text-emerald-500 transition-colors">
+                                <h5 className="text-2xl font-bold text-slate-900 leading-tight group-hover:text-emerald-700 dark:text-emerald-500 transition-colors">
                                     {item.q}
                                 </h5>
-                                <p className="text-sm text-slate-400 font-medium leading-relaxed italic border-l border-slate-100 pl-6">
+                                <p className="text-sm text-slate-400 font-medium leading-relaxed border-l border-slate-200 pl-6">
                                     {item.a}
                                 </p>
                             </div>

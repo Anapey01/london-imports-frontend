@@ -102,19 +102,19 @@ export default function SuccessClient() {
   if (loading) {
     return (
       <div className="min-h-screen bg-transparent py-12 px-4 sm:px-6 lg:px-8 flex flex-col justify-center font-sans">
-        <div className="max-w-md mx-auto w-full bg-surface border border-border-standard rounded-none p-6 sm:p-8 shadow-diffusion-lg text-center space-y-6">
+        <div className="max-w-md mx-auto w-full bg-surface border border-border-standard rounded-lg p-6 sm:p-8 shadow-diffusion-lg text-center space-y-6">
           <div className="w-12 h-12 border border-brand-emerald text-brand-emerald flex items-center justify-center mx-auto">
-            <div className="w-6 h-6 border-2 border-brand-emerald/20 border-t-brand-emerald rounded-none animate-spin" />
+            <div className="w-6 h-6 border-2 border-brand-emerald/20 border-t-brand-emerald rounded-lg animate-spin" />
           </div>
           <div className="space-y-2">
-            <h2 className="font-serif text-xl sm:text-2xl font-black text-content-primary uppercase">
-              Verifying Payment
+            <h2 className="text-xl sm:text-2xl font-semibold text-content-primary">
+              Verifying payment
             </h2>
-            <p className="text-content-secondary text-xs uppercase tracking-widest font-semibold">
+            <p className="text-content-secondary text-xs font-semibold">
               Checking status with Hubtel. Please do not close or reload this page...
             </p>
           </div>
-          <div className="text-[10px] uppercase tracking-widest text-content-secondary font-black">
+          <div className="text-xs text-content-secondary font-semibold">
             Ref: {clientRef} (Attempt {retryCountRef.current + 1} of {maxRetries})
           </div>
         </div>
@@ -127,52 +127,52 @@ export default function SuccessClient() {
       <div className="max-w-md mx-auto w-full">
         {status === 'COMPLETED' ? (
           /* ================= SUCCESS STATE ================= */
-          <div className="print-card bg-surface border border-border-standard rounded-none p-5 sm:p-6 shadow-diffusion-lg space-y-5 animate-elite-entrance">
+          <div className="print-card bg-surface border border-border-standard rounded-lg p-5 sm:p-6 shadow-diffusion-lg space-y-5 animate-elite-entrance">
             <div className="text-center space-y-2">
               <div className="w-10 h-10 border border-brand-emerald text-brand-emerald flex items-center justify-center mx-auto mb-2">
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                 </svg>
               </div>
-              <h2 className="font-serif text-lg sm:text-xl font-black text-content-primary uppercase tracking-tight">
-                Payment Confirmed!
+              <h2 className="text-lg sm:text-xl font-semibold text-content-primary tracking-tight">
+                Payment confirmed!
               </h2>
-              <p className="text-content-secondary text-[10px] uppercase tracking-widest font-semibold">
+              <p className="text-content-secondary text-xs font-semibold">
                 Your checker vouchers are ready and have been emailed to you.
               </p>
             </div>
 
             {/* Vouchers Container */}
             <div className="space-y-2.5 print:space-y-2.5">
-              <div className="flex justify-between items-center text-[8px] font-black text-content-secondary uppercase tracking-widest border-b border-border-standard pb-1">
+              <div className="flex justify-between items-center text-xs font-semibold text-content-secondary border-b border-border-standard pb-1">
                 <span>Vouchers</span>
-                <span className="font-mono text-[8px]">REF: {clientRef}</span>
+                <span className="text-xs">REF: {clientRef}</span>
               </div>
 
               <div className="border border-border-standard bg-surface divide-y divide-border-standard">
                 {vouchers.map((voucher, idx) => (
                   <div
                     key={idx}
-                    className={`p-2.5 items-center justify-between gap-3 font-mono text-[11px] sm:text-xs print:border-slate-300 print:bg-white ${
+                    className={`p-2.5 items-center justify-between gap-3 text-sm sm:text-xs print:border-slate-300 print:bg-white ${
                       idx >= 5 && !showAll ? 'hidden print:flex' : 'flex'
                     }`}
                   >
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                      <span className="text-content-secondary font-sans text-[9px] font-black uppercase">
+                      <span className="text-content-secondary font-sans text-xs font-semibold">
                         #{idx + 1}
                       </span>
                       <div className="flex items-center gap-1">
-                        <span className="text-content-secondary text-[9px] font-sans font-bold">S/N:</span>
+                        <span className="text-content-secondary text-xs font-sans font-bold">S/N:</span>
                         <span className="font-bold select-all">{voucher.serial}</span>
                       </div>
                       <div className="flex items-center gap-1">
-                        <span className="text-content-secondary text-[9px] font-sans font-bold">PIN:</span>
-                        <span className="font-black text-brand-emerald select-all print:text-slate-900">{voucher.pin}</span>
+                        <span className="text-content-secondary text-xs font-sans font-bold">PIN:</span>
+                        <span className="font-semibold text-brand-emerald select-all print:text-slate-900">{voucher.pin}</span>
                       </div>
                     </div>
                     <button
                       onClick={() => copySingleVoucher(voucher.serial, voucher.pin, idx)}
-                      className="text-[9px] text-content-secondary hover:text-brand-emerald font-sans font-black uppercase tracking-widest transition-all shrink-0 print:hidden"
+                      className="text-xs text-content-secondary hover:text-brand-emerald font-sans font-semibold transition-all shrink-0 print:hidden"
                     >
                       {copiedIdx === idx ? 'Copied' : 'Copy'}
                     </button>
@@ -195,24 +195,24 @@ export default function SuccessClient() {
             <div className="grid grid-cols-2 gap-2 pt-3 border-t border-border-standard print:hidden">
               <button
                 onClick={copyAllVouchers}
-                className="bg-content-primary text-surface py-2.5 px-3 rounded-none font-black text-[10px] uppercase tracking-[0.15em] hover:bg-brand-emerald transition-colors duration-200"
+                className="bg-emerald-700 hover:bg-emerald-800 text-white py-2.5 px-3 rounded-full font-semibold text-sm transition-colors duration-200"
               >
-                {copied ? 'All Copied ✓' : 'Copy All Vouchers'}
+                {copied ? 'All Copied ✓' : 'Copy all vouchers'}
               </button>
               <a
                 href="https://ghana.waecdirect.org"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-brand-emerald hover:bg-brand-emerald-dark text-white py-2.5 px-3 rounded-none font-black text-[10px] uppercase tracking-[0.15em] transition-all flex items-center justify-center gap-1"
+                className="bg-brand-emerald hover:bg-brand-emerald-dark text-white py-2.5 px-3 rounded-lg font-semibold text-xs transition-all flex items-center justify-center gap-1"
               >
-                Check Results
+                Check results
                 <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
                 </svg>
               </a>
             </div>
             
-            <div className="flex items-center justify-between text-[8px] font-black uppercase tracking-widest text-content-secondary print:hidden">
+            <div className="flex items-center justify-between text-xs font-semibold text-content-secondary print:hidden">
               <Link href="/checker" className="hover:text-brand-emerald">
                 ← Back to Checker Portal
               </Link>
@@ -252,17 +252,17 @@ export default function SuccessClient() {
           </div>
         ) : (
           /* ================= FAILURE/WARNING STATE ================= */
-          <div className="bg-surface border-2 border-content-primary rounded-none p-6 sm:p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,0.15)] text-center space-y-6 animate-elite-entrance">
+          <div className="bg-surface border-2 border-content-primary rounded-lg p-6 sm:p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,0.15)] text-center space-y-6 animate-elite-entrance">
             <div className="w-16 h-16 border border-red-500 text-red-500 flex items-center justify-center mx-auto">
               <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
               </svg>
             </div>
             <div className="space-y-2">
-              <h2 className="font-serif text-2xl font-black text-content-primary uppercase">
-                Fulfillment Pending or Failed
+              <h2 className="text-2xl font-semibold text-content-primary">
+                Fulfillment pending or failed
               </h2>
-              <p className="text-content-secondary text-xs uppercase tracking-widest font-semibold leading-relaxed max-w-sm mx-auto">
+              <p className="text-content-secondary text-xs font-semibold leading-relaxed max-w-sm mx-auto">
                 {errorMessage || 'Your payment verification is taking longer than usual or has failed. If you received a debit, the pins will be sent to your email.'}
               </p>
             </div>
@@ -270,15 +270,15 @@ export default function SuccessClient() {
             <div className="pt-4 border-t border-border-standard flex flex-col gap-3">
               <button
                 onClick={() => window.location.reload()}
-                className="w-full bg-content-primary text-surface py-3.5 px-6 rounded-none font-black text-xs uppercase tracking-[0.2em] hover:bg-brand-emerald transition-colors duration-200"
+                className="w-full bg-emerald-700 hover:bg-emerald-800 text-white py-3.5 px-6 rounded-full font-semibold text-sm transition-colors duration-200"
               >
-                Refresh Page to Check Status
+                Refresh page to check status
               </button>
               <Link
                 href="/checker"
-                className="w-full bg-surface text-content-primary border border-content-primary py-3.5 px-6 rounded-none font-black text-xs uppercase tracking-[0.2em] hover:bg-secondary-surface transition-colors duration-200"
+                className="w-full bg-surface text-content-primary border border-content-primary py-3.5 px-6 rounded-lg font-semibold text-xs hover:bg-secondary-surface transition-colors duration-200"
               >
-                Back to Checker Portal
+                Back to checker portal
               </Link>
             </div>
           </div>

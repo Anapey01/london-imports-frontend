@@ -110,12 +110,12 @@ export default function ClaimsAuditTab({ claims, isLoading, onRefresh }: ClaimsA
                                             <span className="font-semibold text-sm text-slate-900 dark:text-white">
                                                 Order #{claim.order_number}
                                             </span>
-                                            <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
-                                                PENDING AUDIT
+                                            <span className="text-xs font-bold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                                                Pending audit
                                             </span>
                                         </div>
                                         <div className="text-xs text-slate-500 dark:text-slate-400 mt-1 flex items-center gap-2">
-                                            <span>Txn ID: <code className="font-mono text-slate-800 dark:text-slate-200">{claim.transaction_id}</code></span>
+                                            <span>Txn ID: <code className="text-slate-800 dark:text-slate-200">{claim.transaction_id}</code></span>
                                             <button
                                                 type="button"
                                                 onClick={() => handleCopy(claim.transaction_id, claim.id)}
@@ -128,29 +128,29 @@ export default function ClaimsAuditTab({ claims, isLoading, onRefresh }: ClaimsA
                                     </div>
 
                                     <div className="text-left sm:text-right">
-                                        <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500 block">
+                                        <span className="text-xs text-slate-500 block">
                                             Claimed Amount
                                         </span>
-                                        <span className="text-base font-bold font-mono text-slate-900 dark:text-white">
+                                        <span className="text-base font-bold text-slate-900 dark:text-white">
                                             GH₵ {(claim.claimed_amount || claim.order_balance).toFixed(2)}
                                         </span>
                                     </div>
                                 </div>
 
-                                <div className="grid grid-cols-2 gap-3 text-xs bg-slate-50 dark:bg-slate-950/60 p-3 rounded-lg border border-slate-100 dark:border-slate-800/80">
+                                <div className="grid grid-cols-2 gap-3 text-xs bg-slate-50 dark:bg-slate-950/60 p-3 rounded-lg border border-slate-200 dark:border-slate-800/80">
                                     <div>
-                                        <span className="text-slate-500 block text-[10px] uppercase font-mono tracking-wider">
+                                        <span className="text-slate-500 block text-xs">
                                             Balance Due
                                         </span>
-                                        <span className="font-mono font-semibold text-slate-900 dark:text-white">
+                                        <span className="font-semibold text-slate-900 dark:text-white">
                                             GH₵ {claim.order_balance.toFixed(2)}
                                         </span>
                                     </div>
                                     <div>
-                                        <span className="text-slate-500 block text-[10px] uppercase font-mono tracking-wider">
+                                        <span className="text-slate-500 block text-xs">
                                             Customer Phone
                                         </span>
-                                        <span className="font-mono font-semibold text-slate-900 dark:text-white">
+                                        <span className="font-semibold text-slate-900 dark:text-white">
                                             {claim.customer_phone || 'None provided'}
                                         </span>
                                     </div>
@@ -172,7 +172,7 @@ export default function ClaimsAuditTab({ claims, isLoading, onRefresh }: ClaimsA
                                         placeholder={`₵ ${(claim.claimed_amount || claim.order_balance).toFixed(2)}`}
                                         value={customAmounts[claim.id] || ''}
                                         onChange={(e) => setCustomAmounts({ ...customAmounts, [claim.id]: e.target.value })}
-                                        className="w-full sm:w-32 px-3 py-1.5 text-xs bg-white dark:bg-slate-950 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-800 rounded-lg font-mono focus:outline-none focus:border-slate-900 dark:focus:border-slate-100"
+                                        className="w-full sm:w-32 px-3 py-1.5 text-xs bg-white dark:bg-slate-950 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-800 rounded-lg focus:outline-none focus:border-slate-900 dark:focus:border-slate-200"
                                     />
                                     <button
                                         type="button"

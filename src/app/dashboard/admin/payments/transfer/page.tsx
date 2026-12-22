@@ -139,13 +139,13 @@ export default function PaymentTransferPage() {
     const OrderListItem = ({ order, onSelect }: { order: Order, onSelect: () => void }) => (
         <button
             onClick={onSelect}
-            className={`w-full group flex flex-col p-4 rounded-none border-b transition-all ${
+            className={`w-full group flex flex-col p-4 rounded-lg border-b transition-all ${
                 isDark ? 'border-slate-800 hover:bg-white/5' : 'border-gray-100 hover:bg-gray-50'
             }`}
         >
             <div className="flex justify-between items-start mb-1">
-                <span className="font-mono text-xs tracking-wider opacity-60">#{order.order_number}</span>
-                <span className="text-[10px] font-black uppercase tracking-widest text-emerald-500">₵{Number(order.amount_paid).toLocaleString()}</span>
+                <span className="text-xs opacity-60">#{order.order_number}</span>
+                <span className="text-xs font-semibold text-emerald-500">₵{Number(order.amount_paid).toLocaleString()}</span>
             </div>
             <p className={`text-sm font-bold text-left truncate ${isDark ? 'text-white' : 'text-gray-900'}`}>{order.customer.name}</p>
         </button>
@@ -167,23 +167,23 @@ export default function PaymentTransferPage() {
             </button>
             <div className="flex flex-col gap-6">
                 <div className="flex items-center gap-3">
-                    <div className={`w-2 h-2 rounded-full ${type === 'source' ? 'bg-pink-500' : 'bg-blue-500'}`} />
-                    <span className="text-[10px] font-black uppercase tracking-[0.3em] opacity-40">
+                    <div className={`w-2 h-2 rounded-full ${type === 'source' ? 'bg-emerald-500' : 'bg-blue-500'}`} />
+                    <span className="text-xs font-semibold opacity-40">
                         {type === 'source' ? 'Account Sending Money' : 'Account Receiving Money'}
                     </span>
                 </div>
                 <div>
-                    <h3 className="font-mono text-3xl tracking-tighter mb-1">#{order.order_number}</h3>
+                    <h3 className="text-3xl mb-1">#{order.order_number}</h3>
                     <p className={`text-sm font-bold ${isDark ? 'text-slate-400' : 'text-gray-500'}`}>{order.customer.name}</p>
                 </div>
                 <div className="grid grid-cols-2 border-t border-dashed border-slate-800/20 dark:border-white/10 pt-6 gap-8">
                     <div>
-                        <p className="text-[9px] font-black uppercase tracking-widest opacity-40 mb-2">Available Funds</p>
-                        <p className="text-xl font-mono text-emerald-500">₵{Number(order.amount_paid).toLocaleString()}</p>
+                        <p className="text-xs font-semibold opacity-40 mb-2">Available Funds</p>
+                        <p className="text-xl text-emerald-500">₵{Number(order.amount_paid).toLocaleString()}</p>
                     </div>
                     <div>
-                        <p className="text-[9px] font-black uppercase tracking-widest opacity-40 mb-2">Order Status</p>
-                        <p className="text-[10px] font-bold uppercase px-2 py-1 bg-slate-100 dark:bg-slate-800 w-fit rounded">
+                        <p className="text-xs font-semibold opacity-40 mb-2">Order Status</p>
+                        <p className="text-xs font-bold px-2 py-1 bg-slate-100 dark:bg-slate-800 w-fit rounded">
                             {order.status.replace(/_/g, ' ')}
                         </p>
                     </div>
@@ -199,12 +199,12 @@ export default function PaymentTransferPage() {
                 <header className="mb-16 md:mb-24 flex flex-col md:flex-row md:items-end justify-between gap-12">
                     <div className="max-w-2xl space-y-6">
                         <div className="flex items-center gap-4">
-                            <span className="px-3 py-1 bg-pink-500 text-white text-[9px] font-black uppercase tracking-widest">Administrative</span>
-                            <span className="text-[9px] font-black uppercase tracking-[0.4em] opacity-40">Payment Transfer</span>
+                            <span className="px-3 py-1 bg-emerald-500 text-white text-xs font-semibold">Administrative</span>
+                            <span className="text-xs font-semibold opacity-40">Payment Transfer</span>
                         </div>
-                        <h1 className="text-5xl md:text-7xl font-serif font-bold tracking-tighter leading-tight">
+                        <h1 className="text-3xl md:text-3xl font-bold leading-tight">
                             Payment <br />
-                            <span className="italic text-pink-500">Transfer</span> Hub.
+                            <span className="text-emerald-500">Transfer</span> Hub.
                         </h1>
                         <p className="text-lg opacity-60 leading-relaxed font-medium">
                             Transfer payments and balances between orders for the same customer to handle balance adjustments and credit transfers.
@@ -214,10 +214,10 @@ export default function PaymentTransferPage() {
                     <div className="hidden lg:block space-y-4">
                         <div className="flex items-center gap-3 justify-end">
                             <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                            <span className="text-[10px] font-black uppercase tracking-[0.3em]">Account Ready</span>
+                            <span className="text-xs font-semibold">Account Ready</span>
                         </div>
                         <div className="w-64 h-[1px] bg-border-standard opacity-20" />
-                        <p className="text-[10px] font-black uppercase tracking-widest opacity-40 text-right">
+                        <p className="text-xs font-semibold opacity-40 text-right">
                             {new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'long', year: 'numeric' })}
                         </p>
                     </div>
@@ -227,25 +227,25 @@ export default function PaymentTransferPage() {
                     {/* Left Column: Source */}
                     <div className="border-r border-border-standard p-8 md:p-12 space-y-8">
                         <div className="flex items-center justify-between">
-                            <h2 className="text-[11px] font-black uppercase tracking-[0.4em] opacity-40">01. Select Source</h2>
+                            <h2 className="text-sm font-semibold opacity-40">01. Select Source</h2>
                             {searchingSource && <Loader2 className="w-4 h-4 animate-spin opacity-20" />}
                         </div>
                         
                         {!selectedSource ? (
                             <div className="space-y-6">
-                                <div className="relative border-b-2 border-slate-800/10 dark:border-white/10 group focus-within:border-pink-500 transition-all">
+                                <div className="relative border-b-2 border-slate-800/10 dark:border-white/10 group focus-within:border-emerald-500 transition-all">
                                     <Search className="absolute left-0 top-1/2 -translate-y-1/2 w-4 h-4 opacity-30" />
                                     <input
                                         placeholder="SEARCH ORDER OR CUSTOMER"
                                         value={sourceSearch}
                                         onChange={(e) => setSourceSearch(e.target.value)}
-                                        className="w-full pl-8 py-4 bg-transparent outline-none text-sm font-bold uppercase tracking-widest placeholder:opacity-20"
+                                        className="w-full pl-8 py-4 bg-transparent outline-none text-sm font-bold placeholder:opacity-20"
                                     />
                                 </div>
                                 <div className="max-h-[400px] overflow-y-auto custom-scrollbar">
                                     {sourceOrders.map(o => <OrderListItem key={o.id} order={o} onSelect={() => setSelectedSource(o)} />)}
                                     {sourceSearch && sourceOrders.length === 0 && !searchingSource && (
-                                        <p className="py-12 text-center text-[10px] font-black uppercase tracking-widest opacity-20 italic">Empty Dataset</p>
+                                        <p className="py-12 text-center text-xs font-semibold opacity-20">Empty Dataset</p>
                                     )}
                                 </div>
                             </div>
@@ -257,7 +257,7 @@ export default function PaymentTransferPage() {
                     {/* Right Column: Target */}
                     <div className="p-8 md:p-12 space-y-8">
                         <div className="flex items-center justify-between">
-                            <h2 className="text-[11px] font-black uppercase tracking-[0.4em] opacity-40">02. Select Destination</h2>
+                            <h2 className="text-sm font-semibold opacity-40">02. Select Destination</h2>
                             {searchingTarget && <Loader2 className="w-4 h-4 animate-spin opacity-20" />}
                         </div>
 
@@ -269,13 +269,13 @@ export default function PaymentTransferPage() {
                                         placeholder="SEARCH ORDER OR CUSTOMER"
                                         value={targetSearch}
                                         onChange={(e) => setTargetSearch(e.target.value)}
-                                        className="w-full pl-8 py-4 bg-transparent outline-none text-sm font-bold uppercase tracking-widest placeholder:opacity-20"
+                                        className="w-full pl-8 py-4 bg-transparent outline-none text-sm font-bold placeholder:opacity-20"
                                     />
                                 </div>
                                 <div className="max-h-[400px] overflow-y-auto custom-scrollbar">
                                     {targetOrders.map(o => <OrderListItem key={o.id} order={o} onSelect={() => setSelectedTarget(o)} />)}
                                     {targetSearch && targetOrders.length === 0 && !searchingTarget && (
-                                        <p className="py-12 text-center text-[10px] font-black uppercase tracking-widest opacity-20 italic">Empty Dataset</p>
+                                        <p className="py-12 text-center text-xs font-semibold opacity-20">Empty Dataset</p>
                                     )}
                                 </div>
                             </div>
@@ -290,25 +290,25 @@ export default function PaymentTransferPage() {
             <div className="fixed bottom-0 left-0 md:left-64 right-0 bg-white dark:bg-slate-900 border-t border-border-standard z-50 transition-all">
                 <div className="max-w-[1400px] mx-auto grid grid-cols-1 md:grid-cols-3">
                     <div className="border-r border-border-standard p-6 md:p-10 flex flex-col justify-center">
-                        <label className="text-[9px] font-black uppercase tracking-[0.3em] opacity-40 mb-3 block">Amount to Transfer</label>
+                        <label className="text-xs font-semibold opacity-40 mb-3 block">Amount to Transfer</label>
                         <div className="flex items-baseline gap-4">
-                            <span className="text-2xl font-serif italic text-pink-500">₵</span>
+                            <span className="text-2xl text-emerald-500">₵</span>
                             <input
                                 type="number"
                                 value={amount}
                                 onChange={(e) => setAmount(parseFloat(e.target.value) || 0)}
-                                className="bg-transparent text-5xl font-mono tracking-tighter outline-none w-full"
+                                className="bg-transparent text-3xl outline-none w-full"
                                 placeholder="0.00"
                             />
                         </div>
                     </div>
                     
                     <div className="border-r border-border-standard p-6 md:p-10 flex flex-col justify-center">
-                        <label className="text-[9px] font-black uppercase tracking-[0.3em] opacity-40 mb-3 block">Audit Log Reason</label>
+                        <label className="text-xs font-semibold opacity-40 mb-3 block">Audit Log Reason</label>
                         <input
                             value={reason}
                             onChange={(e) => setReason(e.target.value)}
-                            className="bg-transparent text-sm font-bold outline-none w-full uppercase tracking-widest placeholder:opacity-10"
+                            className="bg-transparent text-sm font-bold outline-none w-full placeholder:opacity-10"
                             placeholder="Enter justification..."
                         />
                     </div>
@@ -320,12 +320,12 @@ export default function PaymentTransferPage() {
                             className={`w-full group h-20 md:h-24 flex items-center justify-between px-10 transition-all ${
                                 loading || !selectedSource || !selectedTarget || amount <= 0
                                     ? 'bg-slate-100 dark:bg-slate-800 text-slate-400 cursor-not-allowed opacity-50'
-                                    : 'bg-pink-600 text-white hover:bg-black active:scale-95'
+                                    : 'bg-emerald-600 text-white hover:bg-black active:scale-95'
                             }`}
                         >
                             <div className="text-left">
-                                <span className="text-[9px] font-black uppercase tracking-[0.3em] block mb-1 opacity-60">Confirm Transfer</span>
-                                <span className="text-xl font-bold uppercase tracking-widest">Send Money Now</span>
+                                <span className="text-xs font-semibold block mb-1 opacity-60">Confirm Transfer</span>
+                                <span className="text-xl font-bold">Send Money Now</span>
                             </div>
                             {loading ? <Loader2 className="w-8 h-8 animate-spin" /> : <ArrowRight className="w-8 h-8 group-hover:translate-x-2 transition-transform" />}
                         </button>
@@ -337,15 +337,15 @@ export default function PaymentTransferPage() {
                     <div className="flex gap-8">
                         <div className="flex items-center gap-2">
                             <CheckCircle2 className="w-3 h-3 text-emerald-500" />
-                            <span className="text-[8px] font-black uppercase tracking-[0.3em] opacity-40">Atomic Consistency</span>
+                            <span className="text-xs font-semibold opacity-40">Atomic Consistency</span>
                         </div>
                         <div className="flex items-center gap-2">
                             <History className="w-3 h-3 text-blue-500" />
-                            <span className="text-[8px] font-black uppercase tracking-[0.3em] opacity-40">Version Control</span>
+                            <span className="text-xs font-semibold opacity-40">Version Control</span>
                         </div>
                     </div>
                     {selectedSource && selectedTarget && (
-                        <div className={`text-[8px] font-black uppercase tracking-[0.3em] px-3 py-1 border ${
+                        <div className={`text-xs font-semibold px-3 py-1 border ${
                             selectedSource.customer.email === selectedTarget.customer.email ? 'border-emerald-500/50 text-emerald-500' : 'border-red-500/50 text-red-500'
                         }`}>
                             {selectedSource.customer.email === selectedTarget.customer.email ? 'Identity Integrity Verified' : 'Security Warning: Identity Mismatch'}

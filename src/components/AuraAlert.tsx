@@ -12,7 +12,7 @@ interface AuraAlertProps {
 
 const icons = {
     success: <CheckCircle2 className="w-5 h-5 text-emerald-400" />,
-    error: <AlertCircle className="w-5 h-5 text-rose-400" />,
+    error: <AlertCircle className="w-5 h-5 text-red-400" />,
     warning: <AlertTriangle className="w-5 h-5 text-amber-400" />,
     info: <Info className="w-5 h-5 text-sky-400" />,
     processing: <Loader2 className="w-5 h-5 text-white animate-spin" />,
@@ -20,7 +20,7 @@ const icons = {
 
 const styles = {
     success: 'border-emerald-500/20 bg-[#0a0a0b]/80',
-    error: 'border-rose-500/20 bg-[#0a0a0b]/80',
+    error: 'border-red-500/20 bg-[#0a0a0b]/80',
     warning: 'border-amber-500/20 bg-[#0a0a0b]/80',
     info: 'border-sky-500/20 bg-[#0a0a0b]/80',
     processing: 'border-white/10 bg-[#0a0a0b]/80',
@@ -54,7 +54,7 @@ export function AuraAlert({ id, message, type, onClose }: AuraAlertProps) {
         <div
             className={`
                 relative flex items-center gap-4 px-6 py-4 
-                rounded-none border backdrop-blur-2xl
+                rounded-lg border backdrop-blur-2xl
                 ${styles[type]} ${shadows[type]}
                 pointer-events-auto cursor-pointer group
                 max-w-[400px] w-full mx-auto mb-3
@@ -89,7 +89,7 @@ export function AuraAlert({ id, message, type, onClose }: AuraAlertProps) {
             {/* Subtle Progress Bar for Auto-close */}
             {type !== 'processing' && (
                 <div
-                    className={`absolute bottom-0 left-0 right-0 h-[2px] opacity-30 ${type === 'success' ? 'bg-emerald-400' : 'bg-rose-400'} animate-toast-progress`}
+                    className={`absolute bottom-0 left-0 right-0 h-[2px] opacity-30 ${type === 'success' ? 'bg-emerald-400' : 'bg-red-400'} animate-toast-progress`}
                 />
             )}
         </div>

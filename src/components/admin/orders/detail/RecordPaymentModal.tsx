@@ -106,22 +106,22 @@ export function RecordPaymentModal({
                 exit={{ opacity: 0, scale: 0.96, y: 12 }}
                 transition={{ duration: 0.15 }}
                 className={`relative z-10 w-full max-w-lg border rounded-2xl shadow-2xl flex flex-col max-h-[92dvh] overflow-hidden transform-gpu will-change-transform ${
-                    isDark ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-100 text-slate-900'
+                    isDark ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'
                 }`}
             >
                 {/* Fixed Modal Header */}
                 <div className={`px-5 py-4 sm:px-6 sm:py-5 border-b flex items-center justify-between shrink-0 ${
-                    isDark ? 'border-slate-800 bg-slate-900' : 'border-slate-100 bg-white'
+                    isDark ? 'border-slate-800 bg-slate-900' : 'border-slate-200 bg-white'
                 }`}>
                     <div className="flex items-center gap-3 min-w-0">
-                        <div className="p-2 sm:p-2.5 rounded-xl bg-purple-500/10 text-purple-500 shrink-0">
+                        <div className="p-2 sm:p-2.5 rounded-xl bg-sky-500/10 text-sky-500 shrink-0">
                             <CreditCard className="w-4 h-4 sm:w-5 sm:h-5" />
                         </div>
                         <div className="min-w-0">
-                            <h2 className="text-xl sm:text-2xl font-serif font-bold tracking-tight truncate">
+                            <h2 className="text-xl sm:text-2xl font-bold tracking-tight truncate">
                                 Record Payment
                             </h2>
-                            <p className="text-[10px] font-black uppercase tracking-[0.2em] opacity-40 truncate">
+                            <p className="text-xs font-semibold opacity-40 truncate">
                                 Order #{order.order_number}
                             </p>
                         </div>
@@ -143,26 +143,26 @@ export function RecordPaymentModal({
                             isDark ? 'bg-slate-950/60 border-slate-800' : 'bg-slate-50 border-slate-200/60'
                         }`}>
                             <div className="min-w-0">
-                                <span className="text-[8px] sm:text-[9px] font-black uppercase tracking-wider opacity-40 block mb-0.5 sm:mb-1 truncate">
+                                <span className="text-xs sm:text-xs font-semibold opacity-40 block mb-0.5 sm:mb-1 truncate">
                                     Total Order
                                 </span>
-                                <p className="text-sm sm:text-base font-mono font-bold tracking-tight truncate">
+                                <p className="text-sm sm:text-base font-bold tracking-tight truncate">
                                     ₵{total.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                 </p>
                             </div>
                             <div className="min-w-0">
-                                <span className="text-[8px] sm:text-[9px] font-black uppercase tracking-wider opacity-40 block mb-0.5 sm:mb-1 truncate">
+                                <span className="text-xs sm:text-xs font-semibold opacity-40 block mb-0.5 sm:mb-1 truncate">
                                     Paid to Date
                                 </span>
-                                <p className="text-sm sm:text-base font-mono font-bold text-emerald-500 tracking-tight truncate">
+                                <p className="text-sm sm:text-base font-bold text-emerald-500 tracking-tight truncate">
                                     ₵{amountPaid.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                 </p>
                             </div>
                             <div className="min-w-0">
-                                <span className="text-[8px] sm:text-[9px] font-black uppercase tracking-wider opacity-40 block mb-0.5 sm:mb-1 truncate">
+                                <span className="text-xs sm:text-xs font-semibold opacity-40 block mb-0.5 sm:mb-1 truncate">
                                     Balance Due
                                 </span>
-                                <p className={`text-sm sm:text-base font-mono font-bold tracking-tight truncate ${balanceDue > 0 ? 'text-rose-500' : 'text-slate-400'}`}>
+                                <p className={`text-sm sm:text-base font-bold tracking-tight truncate ${balanceDue > 0 ? 'text-red-500' : 'text-slate-400'}`}>
                                     ₵{balanceDue.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                 </p>
                             </div>
@@ -171,18 +171,18 @@ export function RecordPaymentModal({
                         {/* Amount Input */}
                         <div className="space-y-2">
                             <div className="flex justify-between items-center">
-                                <label className="text-[10px] font-black uppercase tracking-widest opacity-50">
-                                    Payment Amount (GHS) <span className="text-rose-500">*</span>
+                                <label className="text-xs font-semibold opacity-50">
+                                    Payment Amount (GHS) <span className="text-red-500">*</span>
                                 </label>
                                 {balanceDue > 0 && (
-                                    <span className="text-[9px] font-mono opacity-40">
+                                    <span className="text-xs opacity-40">
                                         Max: ₵{balanceDue.toFixed(2)}
                                     </span>
                                 )}
                             </div>
 
                             <div className="relative">
-                                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-2xl font-serif italic opacity-40">₵</span>
+                                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-2xl opacity-40">₵</span>
                                 <input
                                     type="number"
                                     step="0.01"
@@ -196,10 +196,10 @@ export function RecordPaymentModal({
                                     placeholder="0.00"
                                     autoFocus
                                     required
-                                    className={`w-full p-3.5 sm:p-4 pl-11 sm:pl-12 border text-xl sm:text-2xl font-mono font-bold tracking-tight outline-none rounded-xl transition-colors duration-150 ${
+                                    className={`w-full p-3.5 sm:p-4 pl-11 sm:pl-12 border text-xl sm:text-2xl font-bold tracking-tight outline-none rounded-xl transition-colors duration-150 ${
                                     isOverpaying 
-                                        ? 'border-rose-500 focus:border-rose-500 bg-rose-500/5' 
-                                        : 'focus:border-purple-500'
+                                        ? 'border-red-500 focus:border-red-500 bg-red-500/5' 
+                                        : 'focus:border-sky-500'
                                 } ${isDark ? 'bg-slate-950/40 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'}`}
                                 />
                             </div>
@@ -221,16 +221,16 @@ export function RecordPaymentModal({
                                                 onClick={() => handleQuickAmount(item.pct)}
                                                 className={`py-2 px-1 rounded-lg border flex flex-col items-center justify-center transition-all cursor-pointer ${
                                                     isCurrent
-                                                        ? 'border-purple-500 bg-purple-500/10 text-purple-600 dark:text-purple-400 font-bold'
+                                                        ? 'border-sky-500 bg-sky-500/10 text-sky-600 dark:text-sky-400 font-bold'
                                                         : isDark 
                                                             ? 'border-slate-800 hover:bg-white/5 text-slate-300' 
                                                             : 'border-slate-200 hover:bg-slate-100 text-slate-700'
                                                 }`}
                                             >
-                                                <span className="text-[11px] sm:text-xs font-mono font-bold leading-tight">
+                                                <span className="text-sm sm:text-xs font-bold leading-tight">
                                                     {item.label}
                                                 </span>
-                                                <span className="text-[8px] sm:text-[9px] font-mono opacity-60 truncate max-w-full leading-tight mt-0.5">
+                                                <span className="text-xs sm:text-xs opacity-60 truncate max-w-full leading-tight mt-0.5">
                                                     {item.sub}
                                                 </span>
                                             </button>
@@ -244,7 +244,7 @@ export function RecordPaymentModal({
                                 <motion.div 
                                     initial={{ opacity: 0, y: -4 }}
                                     animate={{ opacity: 1, y: 0 }}
-                                    className={`p-3 rounded-xl text-xs font-mono border flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-3 ${
+                                    className={`p-3 rounded-xl text-xs border flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-3 ${
                                         isFullPayment 
                                             ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-600 dark:text-emerald-400' 
                                             : 'bg-amber-500/10 border-amber-500/20 text-amber-700 dark:text-amber-400'
@@ -252,14 +252,14 @@ export function RecordPaymentModal({
                                 >
                                     <div className="flex items-center gap-2 min-w-0">
                                         <CheckCircle2 className="w-4 h-4 shrink-0" />
-                                        <span className="text-[11px] sm:text-xs font-medium leading-tight">
+                                        <span className="text-sm sm:text-xs font-medium leading-tight">
                                             {isFullPayment 
                                                 ? 'Full clearance: Order transitions to PAID' 
                                                 : `Deposit: ₵${remainingBalance.toFixed(2)} remaining balance`
                                             }
                                         </span>
                                     </div>
-                                    <span className="text-[11px] sm:text-xs font-bold shrink-0 self-end sm:self-auto">
+                                    <span className="text-sm sm:text-xs font-bold shrink-0 self-end sm:self-auto">
                                         New Paid: ₵{newPaidTotal.toFixed(2)}
                                     </span>
                                 </motion.div>
@@ -268,8 +268,8 @@ export function RecordPaymentModal({
 
                         {/* Payment Method Selector */}
                         <div className="space-y-2">
-                            <label className="text-[10px] font-black uppercase tracking-widest opacity-50">
-                                Payment Method <span className="text-rose-500">*</span>
+                            <label className="text-xs font-semibold opacity-50">
+                                Payment Method <span className="text-red-500">*</span>
                             </label>
                             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                                 {[
@@ -287,14 +287,14 @@ export function RecordPaymentModal({
                                             onClick={() => setPaymentMethod(method.id)}
                                             className={`p-2.5 sm:p-3 rounded-xl border flex flex-col items-center justify-center gap-1.5 text-center transition-all cursor-pointer ${
                                                 isSelected 
-                                                    ? 'border-purple-500 bg-purple-500/10 text-purple-600 dark:text-purple-400 shadow-sm ring-1 ring-purple-500/30' 
+                                                    ? 'border-sky-500 bg-sky-500/10 text-sky-600 dark:text-sky-400 shadow-sm ring-1 ring-sky-500/30' 
                                                     : isDark 
                                                         ? 'border-slate-800 bg-slate-950/40 text-slate-400 hover:text-white' 
                                                         : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'
                                             }`}
                                         >
                                             <Icon className="w-4 h-4 shrink-0" />
-                                            <span className="text-[9px] sm:text-[10px] font-bold leading-tight uppercase tracking-wider truncate max-w-full">
+                                            <span className="text-xs sm:text-xs font-bold leading-tight truncate max-w-full">
                                                 {method.label}
                                             </span>
                                         </button>
@@ -305,14 +305,14 @@ export function RecordPaymentModal({
 
                         {/* Transaction Reference */}
                         <div className="space-y-1.5">
-                            <label className="text-[10px] font-black uppercase tracking-widest opacity-50">
+                            <label className="text-xs font-semibold opacity-50">
                                 Transaction Reference / Momo ID (Optional)
                             </label>
                             <input
                                 ref={referenceRef}
                                 type="text"
                                 placeholder="e.g. 8291471029 or CASH-REC-01"
-                                className={`w-full p-3 border text-xs font-mono tracking-wider outline-none rounded-xl transition-colors duration-150 focus:border-purple-500 ${
+                                className={`w-full p-3 border text-xs outline-none rounded-xl transition-colors duration-150 focus:border-sky-500 ${
                                     isDark ? 'bg-slate-950/40 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'
                                 }`}
                             />
@@ -320,14 +320,14 @@ export function RecordPaymentModal({
 
                         {/* Notes */}
                         <div className="space-y-1.5">
-                            <label className="text-[10px] font-black uppercase tracking-widest opacity-50">
+                            <label className="text-xs font-semibold opacity-50">
                                 Internal Note (Optional)
                             </label>
                             <textarea
                                 ref={notesRef}
                                 placeholder="e.g. Customer deposited cash at Accra shop; balance to be paid on delivery."
                                 rows={2}
-                                className={`w-full p-3 border text-xs outline-none rounded-xl transition-colors duration-150 focus:border-purple-500 resize-none ${
+                                className={`w-full p-3 border text-xs outline-none rounded-xl transition-colors duration-150 focus:border-sky-500 resize-none ${
                                     isDark ? 'bg-slate-950/40 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'
                                 }`}
                             />
@@ -339,16 +339,16 @@ export function RecordPaymentModal({
                                 type="checkbox"
                                 checked={notifyCustomer}
                                 onChange={(e) => setNotifyCustomer(e.target.checked)}
-                                className="w-4 h-4 mt-0.5 rounded text-purple-600 focus:ring-purple-500 shrink-0"
+                                className="w-4 h-4 mt-0.5 rounded text-sky-600 focus:ring-sky-500 shrink-0"
                             />
-                            <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider opacity-75 leading-tight">
+                            <span className="text-xs sm:text-sm font-bold opacity-75 leading-tight">
                                 Send receipt SMS / notification to customer
                             </span>
                         </label>
 
                         {/* Error message */}
                         {error && (
-                            <div className="p-3 bg-rose-500/10 border border-rose-500/20 rounded-xl text-rose-500 text-xs flex items-center gap-2">
+                            <div className="p-3 bg-red-500/10 border border-red-500/20 rounded-xl text-red-500 text-xs flex items-center gap-2">
                                 <AlertCircle className="w-4 h-4 shrink-0" />
                                 <span>{error}</span>
                             </div>
@@ -357,20 +357,20 @@ export function RecordPaymentModal({
 
                     {/* Fixed / Sticky Modal Footer */}
                     <div className={`p-4 sm:px-6 sm:py-4 border-t flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2 sm:gap-3 shrink-0 ${
-                        isDark ? 'border-slate-800 bg-slate-900' : 'border-slate-100 bg-white'
+                        isDark ? 'border-slate-800 bg-slate-900' : 'border-slate-200 bg-white'
                     }`}>
                         <button
                             type="button"
                             onClick={onClose}
                             disabled={updating}
-                            className="w-full sm:w-auto px-5 py-3 text-[10px] font-black uppercase tracking-widest opacity-45 hover:opacity-100 transition-opacity cursor-pointer text-center"
+                            className="w-full sm:w-auto px-5 py-3 text-xs font-semibold opacity-45 hover:opacity-100 transition-opacity cursor-pointer text-center"
                         >
                             Cancel
                         </button>
                         <button
                             type="submit"
                             disabled={updating || numAmount <= 0 || isOverpaying}
-                            className="w-full sm:w-auto px-6 py-3.5 bg-purple-600 hover:bg-purple-500 text-white text-[10px] sm:text-[11px] font-black uppercase tracking-widest rounded-xl transition-all shadow-lg hover:shadow-purple-500/20 disabled:opacity-40 flex items-center justify-center gap-2 cursor-pointer"
+                            className="w-full sm:w-auto px-6 py-3.5 bg-sky-600 hover:bg-sky-500 text-white text-xs sm:text-sm font-semibold rounded-xl transition-all shadow-lg hover:shadow-sky-500/20 disabled:opacity-40 flex items-center justify-center gap-2 cursor-pointer"
                         >
                             {updating ? (
                                 <>

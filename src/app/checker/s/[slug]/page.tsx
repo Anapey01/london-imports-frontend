@@ -51,7 +51,7 @@ export default async function AgentStorePage({ params }: Props) {
       <div className="min-h-screen bg-transparent flex items-center justify-center">
         <div className="flex flex-col items-center gap-4">
           <div className="w-10 h-10 border-4 border-emerald-500/20 border-t-emerald-500 rounded-full animate-spin" />
-          <p className="text-xs text-content-secondary font-bold uppercase tracking-widest">Loading Storefront...</p>
+          <p className="text-xs text-content-secondary font-bold">Loading storefront...</p>
         </div>
       </div>
     }>

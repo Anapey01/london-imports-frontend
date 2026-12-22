@@ -128,23 +128,23 @@ export default function ProductImageGallery({
                         </svg>
                     </div>
                     <div className="space-y-1">
-                        <p className="text-xs sm:text-sm font-black nuclear-text tracking-tight">
+                        <p className="text-xs sm:text-sm font-semibold nuclear-text tracking-tight">
                             {preorderStatus === 'READY_TO_SHIP' ? 'Available Now' : deliveryWindowText}
                         </p>
-                        <p className="text-[10px] nuclear-text opacity-40 uppercase tracking-[0.2em] font-bold">Delivery</p>
+                        <p className="text-xs nuclear-text opacity-40 font-bold">Delivery</p>
                     </div>
                 </div>
 
                 {/* Category Unit */}
                 <div className="flex flex-col items-center text-center gap-3 group">
                     <div className={`w-12 h-12 rounded-full flex items-center justify-center shadow-lg shadow-emerald-500/20 border border-emerald-500/40 transition-transform duration-500 group-hover:scale-110 ${preorderStatus === 'READY_TO_SHIP' ? 'bg-emerald-700' : 'bg-primary-surface'}`}>
-                        <span className={`text-[11px] font-black tracking-tighter ${preorderStatus === 'READY_TO_SHIP' ? 'text-white' : 'text-slate-900 dark:text-white'}`}>
+                        <span className={`text-sm font-semibold ${preorderStatus === 'READY_TO_SHIP' ? 'text-white' : 'text-slate-900 dark:text-white'}`}>
                             {preorderStatus === 'READY_TO_SHIP' ? 'AVL' : 'PRE'}
                         </span>
                     </div>
                     <div className="space-y-1">
-                        <p className="text-xs sm:text-sm font-black nuclear-text tracking-tight line-clamp-1">{categoryName}</p>
-                        <p className="text-[10px] nuclear-text opacity-40 uppercase tracking-[0.2em] font-bold">Category</p>
+                        <p className="text-xs sm:text-sm font-semibold nuclear-text tracking-tight line-clamp-1">{categoryName}</p>
+                        <p className="text-xs nuclear-text opacity-40 font-bold">Category</p>
                     </div>
                 </div>
 
@@ -158,8 +158,8 @@ export default function ProductImageGallery({
                                 </svg>
                             </div>
                             <div className="space-y-1">
-                                <p className="text-xs sm:text-sm font-black nuclear-text tracking-tight">In Stock</p>
-                                <p className="text-[10px] nuclear-text opacity-40 uppercase tracking-[0.2em] font-bold text-center">Available</p>
+                                <p className="text-xs sm:text-sm font-semibold nuclear-text tracking-tight">In stock</p>
+                                <p className="text-xs nuclear-text opacity-40 font-bold text-center">Available</p>
                             </div>
                         </>
                     ) : (
@@ -170,8 +170,8 @@ export default function ProductImageGallery({
                                 </svg>
                             </div>
                             <div className="space-y-1">
-                                <p className="text-xs sm:text-sm font-black nuclear-text tracking-tight">{reservationsCount}+</p>
-                                <p className="text-[10px] nuclear-text opacity-40 uppercase tracking-[0.2em] font-bold text-center">Reserved</p>
+                                <p className="text-xs sm:text-sm font-semibold nuclear-text tracking-tight">{reservationsCount}+</p>
+                                <p className="text-xs nuclear-text opacity-40 font-bold text-center">Reserved</p>
                             </div>
                         </>
                     )}
@@ -181,7 +181,7 @@ export default function ProductImageGallery({
             {/* Video Section */}
             {(video || videoUrl) && (
                 <div className="mt-8">
-                    <h3 className="text-lg font-bold nuclear-text mb-4">Product Video</h3>
+                    <h3 className="text-lg font-bold nuclear-text mb-4">Product video</h3>
                     <div className="relative aspect-video rounded-2xl overflow-hidden bg-black shadow-lg group">
                         {!isPlaying ? (
                             <button

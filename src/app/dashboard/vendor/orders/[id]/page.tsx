@@ -79,7 +79,7 @@ export default function VendorOrderDetailPage() {
     if (!order) {
         return (
             <div className="text-center py-20">
-                <h2 className={`text-xl font-bold mb-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>Order Not Found</h2>
+                <h2 className={`text-xl font-bold mb-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>Order not found</h2>
                 <p className="text-sm text-slate-500 mb-6">The requested order could not be found or you do not have permission to inspect it.</p>
                 <Link
                     href="/dashboard/vendor/orders"
@@ -88,7 +88,7 @@ export default function VendorOrderDetailPage() {
                     }`}
                 >
                     <ArrowLeft className="w-4 h-4" />
-                    Return to Orders
+                    Return to orders
                 </Link>
             </div>
         );
@@ -104,7 +104,7 @@ export default function VendorOrderDetailPage() {
                         className={`p-2 rounded-xl border transition-colors ${
                             isDark ? 'border-slate-800 hover:bg-slate-800 text-slate-400' : 'border-slate-200 hover:bg-slate-100 text-slate-600'
                         }`}
-                        aria-label="Back to Orders"
+                        aria-label="Back to orders"
                     >
                         <ArrowLeft className="w-4 h-4" />
                     </Link>
@@ -113,11 +113,11 @@ export default function VendorOrderDetailPage() {
                             <h1 className={`text-xl md:text-2xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
                                 Order #{order.order_number}
                             </h1>
-                            <span className={`inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-semibold border ${
+                            <span className={`inline-flex items-center px-2.5 py-0.5 rounded-md text-sm font-semibold border ${
                                 order.state === 'DELIVERED'
                                     ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20'
                                     : order.state === 'CANCELLED'
-                                        ? 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20'
+                                        ? 'bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/20'
                                         : 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700'
                             }`}>
                                 {order.state.replace(/_/g, ' ')}
@@ -137,8 +137,8 @@ export default function VendorOrderDetailPage() {
                     <div className={`rounded-2xl border shadow-sm overflow-hidden ${
                         isDark ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200/80'
                     }`}>
-                        <div className={`p-5 border-b flex items-center justify-between ${isDark ? 'border-slate-800' : 'border-slate-100'}`}>
-                            <h2 className={`font-bold text-base ${isDark ? 'text-white' : 'text-slate-900'}`}>Purchased Items</h2>
+                        <div className={`p-5 border-b flex items-center justify-between ${isDark ? 'border-slate-800' : 'border-slate-200'}`}>
+                            <h2 className={`font-bold text-base ${isDark ? 'text-white' : 'text-slate-900'}`}>Purchased items</h2>
                             <span className={`text-xs font-semibold px-2.5 py-1 rounded-lg ${
                                 isDark ? 'bg-slate-800 text-slate-300' : 'bg-slate-100 text-slate-600'
                             }`}>
@@ -178,7 +178,7 @@ export default function VendorOrderDetailPage() {
                                         <div className={`font-bold text-sm ${isDark ? 'text-white' : 'text-slate-900'}`}>
                                             GH₵ {parseFloat(item.items_total).toFixed(2)}
                                         </div>
-                                        <div className={`text-[11px] ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>
+                                        <div className={`text-sm ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>
                                             GH₵ {parseFloat(item.unit_price).toFixed(2)} each
                                         </div>
                                     </div>
@@ -195,11 +195,11 @@ export default function VendorOrderDetailPage() {
                     }`}>
                         {/* Customer Contact */}
                         <div>
-                            <h3 className={`text-xs font-bold uppercase tracking-wider mb-3 flex items-center gap-2 ${
+                            <h3 className={`text-xs font-bold mb-3 flex items-center gap-2 ${
                                 isDark ? 'text-slate-400' : 'text-slate-600'
                             }`}>
                                 <User className="w-4 h-4 text-slate-400" />
-                                Customer Contact
+                                Customer contact
                             </h3>
                             <div className={`p-4 rounded-xl border text-sm space-y-2.5 ${
                                 isDark ? 'bg-slate-800/60 border-slate-700/60 text-slate-300' : 'bg-slate-50 border-slate-200 text-slate-700'
@@ -239,11 +239,11 @@ export default function VendorOrderDetailPage() {
                         </div>
 
                         <div>
-                            <h3 className={`text-xs font-bold uppercase tracking-wider mb-4 flex items-center gap-2 ${
+                            <h3 className={`text-xs font-bold mb-4 flex items-center gap-2 ${
                                 isDark ? 'text-slate-400' : 'text-slate-600'
                             }`}>
                                 <MapPin className="w-4 h-4 text-emerald-500" />
-                                Delivery Destination
+                                Delivery destination
                             </h3>
                             <div className={`p-4 rounded-xl border text-sm space-y-1.5 ${
                                 isDark ? 'bg-slate-800/60 border-slate-700/60 text-slate-300' : 'bg-slate-50 border-slate-200 text-slate-700'
@@ -256,14 +256,14 @@ export default function VendorOrderDetailPage() {
                         </div>
 
                         {order.customer_notes && (
-                            <div className={`pt-6 border-t ${isDark ? 'border-slate-800' : 'border-slate-100'}`}>
-                                <h3 className={`text-xs font-bold uppercase tracking-wider mb-3 flex items-center gap-2 ${
+                            <div className={`pt-6 border-t ${isDark ? 'border-slate-800' : 'border-slate-200'}`}>
+                                <h3 className={`text-xs font-bold mb-3 flex items-center gap-2 ${
                                     isDark ? 'text-slate-400' : 'text-slate-600'
                                 }`}>
                                     <FileText className="w-4 h-4 text-slate-400" />
-                                    Customer Instructions
+                                    Customer instructions
                                 </h3>
-                                <p className={`text-xs italic p-3.5 rounded-xl border ${
+                                <p className={`text-xs p-3.5 rounded-xl border ${
                                     isDark ? 'bg-slate-800/40 border-slate-800 text-slate-300' : 'bg-slate-50 border-slate-200/80 text-slate-600'
                                 }`}>
                                     &ldquo;{order.customer_notes}&rdquo;

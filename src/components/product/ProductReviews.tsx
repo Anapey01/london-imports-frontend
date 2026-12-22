@@ -169,28 +169,28 @@ export default function ProductReviews({
                     <div className="lg:w-1/3">
                         <div className="sticky top-32">
                             <div className="mb-10">
-                                <h2 className="text-3xl font-black nuclear-text tracking-tight mb-2">Customer Feedback</h2>
-                                <p className="text-sm nuclear-text opacity-40 font-black uppercase tracking-widest">Real reviews from our community.</p>
+                                <h2 className="text-3xl font-semibold nuclear-text tracking-tight mb-2">Customer feedback</h2>
+                                <p className="text-sm nuclear-text opacity-40 font-semibold">Real reviews from our community.</p>
                             </div>
                             
                             <div className="bg-primary-surface p-6 sm:p-10 rounded-[1.5rem] border border-primary-surface relative overflow-hidden shadow-diffusion-lg">
                                 <div className="relative z-10">
                                     <div className="pb-8 border-b border-primary-surface/40 flex items-center justify-between">
                                         <div className="flex items-center gap-4">
-                                            <div className="text-4xl sm:text-5xl font-black nuclear-text leading-none tracking-tighter">
+                                            <div className="text-3xl sm:text-3xl font-semibold nuclear-text leading-tight">
                                                 {Number(effectiveRating || 0).toFixed(1)}
                                             </div>
                                             <div className="flex flex-col gap-1">
                                                 <StarRating initialRating={Number(effectiveRating || 0)} readOnly size="xs" />
-                                                <span className="text-[9px] font-black nuclear-text opacity-40 uppercase tracking-widest">{effectiveCount} Verified Reviews</span>
+                                                <span className="text-xs font-semibold nuclear-text opacity-40">{effectiveCount} Verified Reviews</span>
                                             </div>
                                         </div>
                                         
                                         <button 
                                             onClick={() => setShowDetails(!showDetails)}
-                                            className="text-[9px] font-black nuclear-text uppercase tracking-widest border-b border-nuclear-text py-1 opacity-40 hover:opacity-100 transition-all"
+                                            className="text-xs font-semibold nuclear-text border-b border-nuclear-text py-1 opacity-40 hover:opacity-100 transition-all"
                                         >
-                                            {showDetails ? 'Hide Details' : 'View Details'}
+                                            {showDetails ? 'Hide details' : 'View details'}
                                         </button>
                                     </div>
                                 </div>
@@ -208,8 +208,8 @@ export default function ProductReviews({
                                                 {distribution.map((item) => (
                                                     <div key={item.star} className="group/bar">
                                                         <div className="flex items-center justify-between mb-1.5">
-                                                            <span className="text-[10px] font-black nuclear-text opacity-30 uppercase tracking-widest">{item.star} Stars</span>
-                                                            <span className="text-[10px] font-black nuclear-text">{Math.round(item.percentage)}%</span>
+                                                            <span className="text-xs font-semibold nuclear-text opacity-30">{item.star} Stars</span>
+                                                            <span className="text-xs font-semibold nuclear-text">{Math.round(item.percentage)}%</span>
                                                         </div>
                                                         <div className="h-1.5 bg-primary-surface/40 rounded-full overflow-hidden border border-primary-surface">
                                                             <motion.div 
@@ -232,9 +232,9 @@ export default function ProductReviews({
                                     {!showForm && (
                                         <button 
                                             onClick={handleShareClick}
-                                            className="w-full flex items-center justify-center gap-2 py-4 bg-emerald-700 text-white rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-emerald-500 transition-all active:scale-[0.98] group/btn shadow-xl shadow-emerald-500/10"
+                                            className="w-full flex items-center justify-center gap-2 py-4 bg-emerald-700 text-white rounded-xl text-xs font-semibold hover:bg-emerald-500 transition-all active:scale-[0.98] group/btn shadow-xl shadow-emerald-500/10"
                                         >
-                                            Post Experience
+                                            Post experience
                                             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                                         </button>
                                     )}
@@ -263,20 +263,20 @@ export default function ProductReviews({
                                     </button>
 
                                     <div className="mb-10">
-                                        <h3 className="text-2xl font-black nuclear-text">Your Opinion Matters</h3>
+                                        <h3 className="text-2xl font-semibold nuclear-text">Your opinion matters</h3>
                                         <p className="text-sm nuclear-text opacity-40 mt-1.5">How was your overall experience with this item?</p>
                                     </div>
 
                                     <form onSubmit={handleSubmit} className="space-y-8">
                                         {!isAuthenticated && (
                                             <div className="p-6 bg-red-500/10 rounded-2xl border border-red-500/40 flex flex-col sm:flex-row items-center justify-between gap-4">
-                                                <p className="text-sm text-red-500 font-black">Authentication Required</p>
-                                                <Link href="/login" className="px-6 py-2.5 bg-red-500 text-white text-[10px] font-black uppercase tracking-widest rounded-lg hover:bg-black transition-colors">Login Now</Link>
+                                                <p className="text-sm text-red-500 font-semibold">Authentication required</p>
+                                                <Link href="/login" className="px-6 py-2.5 bg-red-500 text-white text-xs font-semibold rounded-lg hover:bg-black transition-colors">Login now</Link>
                                             </div>
                                         )}
 
                                         <div className="space-y-3">
-                                            <label className="text-[11px] font-black nuclear-text uppercase tracking-widest opacity-40">Select Rating</label>
+                                            <label className="text-sm font-semibold nuclear-text opacity-40">Select rating</label>
                                             <div className="pt-1">
                                                 <StarRating 
                                                     initialRating={Number(newRating)} 
@@ -289,8 +289,8 @@ export default function ProductReviews({
 
                                         <div className="space-y-3">
                                             <div className="flex justify-between items-end">
-                                                <label className="text-[11px] font-black nuclear-text uppercase tracking-widest opacity-40">Write Detail</label>
-                                                <span className={`text-[10px] font-black ${comment.length > 500 ? 'text-red-500' : 'nuclear-text opacity-20'}`}>
+                                                <label className="text-sm font-semibold nuclear-text opacity-40">Write detail</label>
+                                                <span className={`text-xs font-semibold ${comment.length > 500 ? 'text-red-500' : 'nuclear-text opacity-20'}`}>
                                                     {comment.length} / 500
                                                 </span>
                                             </div>
@@ -304,16 +304,16 @@ export default function ProductReviews({
                                                 className="w-full px-6 py-5 bg-primary-surface/20 border border-primary-surface/40 focus:border-emerald-500 focus:bg-primary-surface/30 rounded-2xl outline-none transition-all text-base nuclear-text placeholder:nuclear-text placeholder:opacity-20"
                                             />
                                             {comment && (
-                                                <p className="text-[9px] nuclear-text opacity-30 italic">Draft saved automatically.</p>
+                                                <p className="text-xs nuclear-text opacity-30">Draft saved automatically.</p>
                                             )}
                                         </div>
 
                                         <button
                                             type="submit"
                                             disabled={isSubmitting || comment.length < 5 || !isAuthenticated}
-                                            className="w-full py-5 bg-emerald-700 text-white rounded-xl font-black text-xs uppercase tracking-[0.2em] hover:bg-emerald-500 transition-all disabled:opacity-20 active:scale-[0.98] shadow-xl shadow-emerald-500/20"
+                                            className="w-full py-5 bg-emerald-700 text-white rounded-xl font-semibold text-xs hover:bg-emerald-500 transition-all disabled:opacity-20 active:scale-[0.98] shadow-xl shadow-emerald-500/20"
                                         >
-                                            {isSubmitting ? 'Posting...' : 'Submit Review'}
+                                            {isSubmitting ? 'Posting...' : 'Submit review'}
                                         </button>
                                     </form>
                                 </motion.div>
@@ -340,11 +340,11 @@ export default function ProductReviews({
                                                     </div>
                                                     <div>
                                                         <div className="flex items-center gap-3 mb-1">
-                                                            <h4 className="font-black nuclear-text text-base">
+                                                            <h4 className="font-semibold nuclear-text text-base">
                                                                 {review.user_name || 'Verified Customer'}
                                                             </h4>
                                                             {review.is_verified && (
-                                                                <span className="text-[8px] font-black text-white bg-emerald-700 px-2 py-0.5 rounded-sm uppercase tracking-wider border border-emerald-500/40 shadow-sm">
+                                                                <span className="text-xs font-semibold text-white bg-emerald-700 px-2 py-0.5 rounded-sm border border-emerald-500/40 shadow-sm">
                                                                     Verified
                                                                 </span>
                                                             )}
@@ -352,12 +352,12 @@ export default function ProductReviews({
                                                         <StarRating initialRating={review.rating} readOnly size="xs" />
                                                     </div>
                                                 </div>
-                                                <span className="text-[10px] font-black nuclear-text opacity-20 uppercase tracking-widest pt-1">
+                                                <span className="text-xs font-semibold nuclear-text opacity-20 pt-1">
                                                     {new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).format(new Date(review.created_at))}
                                                 </span>
                                             </div>
                                             
-                                            <p className="nuclear-text opacity-60 leading-relaxed text-base italic ml-16">
+                                            <p className="nuclear-text opacity-60 leading-relaxed text-base ml-16">
                                                 &quot;{review.comment}&quot;
                                             </p>
                                         </motion.div>
@@ -368,14 +368,14 @@ export default function ProductReviews({
                                     <div className="w-12 h-12 bg-primary-surface/40 rounded-full flex items-center justify-center mx-auto mb-4 border border-primary-surface/60">
                                         <MessageSquare className="w-5 h-5 nuclear-text opacity-20" />
                                     </div>
-                                    <h3 className="text-lg font-black nuclear-text mb-1">Be the First to Spark!</h3>
-                                    <p className="text-sm nuclear-text opacity-40 max-w-[200px] mx-auto mb-6 leading-relaxed uppercase tracking-widest text-[9px] font-black">Feedback helps shoppers choose better.</p>
+                                    <h3 className="text-lg font-semibold nuclear-text mb-1">Be the first to spark!</h3>
+                                    <p className="text-sm nuclear-text opacity-40 max-w-[200px] mx-auto mb-6 leading-relaxed text-xs font-semibold">Feedback helps shoppers choose better.</p>
                                     {!showForm && (
                                         <button 
                                             onClick={handleShareClick}
-                                            className="px-8 py-3 bg-emerald-700 text-white text-[10px] font-black uppercase tracking-[0.2em] rounded-full hover:bg-emerald-500 transition-all shadow-lg shadow-emerald-500/10"
+                                            className="px-8 py-3 bg-emerald-700 text-white text-xs font-semibold rounded-full hover:bg-emerald-500 transition-all shadow-lg shadow-emerald-500/10"
                                         >
-                                            Drop a Review
+                                            Drop a review
                                         </button>
                                     )}
                                 </div>

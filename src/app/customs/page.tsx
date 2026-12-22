@@ -18,14 +18,14 @@ export default function CustomsPage() {
             <header className="relative z-10 pt-24 pb-16 px-6 max-w-7xl mx-auto border-b border-slate-50">
                 <div className="flex items-center gap-4 mb-12">
                     <span className="h-px w-12 bg-slate-900" />
-                    <span className="text-[10px] font-black tracking-[0.4em] uppercase text-slate-400">
+                    <span className="text-xs font-semibold text-slate-400">
                         Customs & Clearance / London&apos;s
                     </span>
                 </div>
                 
-                <h1 className="text-5xl md:text-8xl lg:text-9xl font-serif font-bold leading-[0.85] tracking-tighter text-slate-900 mb-16">
+                <h1 className="text-3xl md:text-3xl lg:text-3xl font-bold leading-tight text-slate-900 mb-16">
                     Customs <br />
-                    <span className="italic font-light text-slate-400">Simplified</span>.
+                    <span className="text-slate-500">Simplified</span>.
                 </h1>
 
                 <p className="max-w-2xl text-xl md:text-2xl text-slate-500 font-medium leading-relaxed">
@@ -39,19 +39,19 @@ export default function CustomsPage() {
                     
                     {/* 2. THE COMPLIANCE LEDGER (Left Column) */}
                     <div className="lg:col-span-8">
-                        <div className="grid md:grid-cols-2 gap-px bg-slate-100 border border-slate-100 mb-20">
+                        <div className="grid md:grid-cols-2 gap-px bg-slate-100 border border-slate-200 mb-20">
                             <div className="bg-white p-12 flex flex-col gap-6">
                                 <AlertTriangle className="w-8 h-8 text-slate-200" strokeWidth={1} />
-                                <h3 className="text-xl font-serif font-bold text-slate-900 tracking-tight">The Challenge</h3>
+                                <h3 className="text-xl font-bold text-slate-900 tracking-tight">The challenge</h3>
                                 <p className="text-sm text-slate-400 leading-relaxed font-medium">
-                                    Import Duty, VAT, NHIL, GetFund, and other statutory levies. Calculating total clearance fees in Ghana can be confusing.
+                                    Import duty, VAT, NHIL, GetFund, and other statutory levies. Calculating total clearance fees in Ghana can be confusing.
                                 </p>
                             </div>
-                            <div className="bg-white p-12 flex flex-col gap-6 border-l border-slate-100">
+                            <div className="bg-white p-12 flex flex-col gap-6 border-l border-slate-200">
                                 <div className="w-8 h-8 rounded-full border border-emerald-500 flex items-center justify-center">
                                     <div className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" />
                                 </div>
-                                <h3 className="text-xl font-serif font-bold text-slate-900 tracking-tight">Our Solution</h3>
+                                <h3 className="text-xl font-bold text-slate-900 tracking-tight">Our solution</h3>
                                 <p className="text-sm text-slate-400 leading-relaxed font-medium">
                                     By consolidating shipments in groupage containers, we clear cargo efficiently at commercial bulk rates. You pay one simple flat rate.
                                 </p>
@@ -82,8 +82,8 @@ export default function CustomsPage() {
                                         <item.icon className="w-full h-full" strokeWidth={1} />
                                     </div>
                                     <div className="pt-2">
-                                        <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400 mb-4">Step 0{i+1}</h4>
-                                        <h5 className="text-2xl font-serif font-bold text-slate-900 mb-4 tracking-tighter">{item.title}</h5>
+                                        <h4 className="text-xs font-semibold text-slate-400 mb-4">Step 0{i+1}</h4>
+                                        <h5 className="text-2xl font-bold text-slate-900 mb-4">{item.title}</h5>
                                         <p className="text-sm text-slate-400 font-medium leading-relaxed max-w-lg">{item.text}</p>
                                     </div>
                                 </div>
@@ -94,24 +94,24 @@ export default function CustomsPage() {
                     {/* 3. THE ANALYTICAL SUMMARY (Right Column) */}
                     <div className="lg:col-span-4 lg:sticky lg:top-32 space-y-12">
                         <div className="bg-slate-50 px-10 py-16 flex flex-col">
-                            <span className="text-[10px] font-black text-slate-300 uppercase tracking-[0.4em] mb-12">Estimated Customs Charges</span>
+                            <span className="text-xs font-semibold text-slate-300 mb-12">Estimated customs charges</span>
                             
                             <div className="space-y-8 flex-1">
-                                <div className="flex justify-between items-baseline border-b border-slate-100 pb-6">
-                                    <span className="text-[11px] font-black uppercase tracking-widest text-slate-900">Standard Duty</span>
-                                    <span className="text-2xl font-serif font-bold text-slate-900 tabular-nums">20.0%</span>
+                                <div className="flex justify-between items-baseline border-b border-slate-200 pb-6">
+                                    <span className="text-sm font-semibold text-slate-900">Standard duty</span>
+                                    <span className="text-2xl font-bold text-slate-900 tabular-nums">20.0%</span>
                                 </div>
-                                <div className="flex justify-between items-baseline border-b border-slate-100 pb-6">
-                                    <span className="text-[11px] font-black uppercase tracking-widest text-slate-900">Import VAT</span>
-                                    <span className="text-2xl font-serif font-bold text-slate-900 tabular-nums">15.0%</span>
+                                <div className="flex justify-between items-baseline border-b border-slate-200 pb-6">
+                                    <span className="text-sm font-semibold text-slate-900">Import VAT</span>
+                                    <span className="text-2xl font-bold text-slate-900 tabular-nums">15.0%</span>
                                 </div>
-                                <div className="flex justify-between items-baseline border-b border-slate-100 pb-6">
-                                    <span className="text-[11px] font-black uppercase tracking-widest text-slate-900">Consolidated Levies</span>
-                                    <span className="text-2xl font-serif font-bold text-slate-900 tabular-nums">6.0%</span>
+                                <div className="flex justify-between items-baseline border-b border-slate-200 pb-6">
+                                    <span className="text-sm font-semibold text-slate-900">Consolidated levies</span>
+                                    <span className="text-2xl font-bold text-slate-900 tabular-nums">6.0%</span>
                                 </div>
                             </div>
 
-                            <p className="text-[9px] text-slate-400 font-bold uppercase tracking-[0.2em] leading-relaxed mt-12 bg-white p-6 border border-slate-100 italic">
+                            <p className="text-xs text-slate-400 font-bold leading-relaxed mt-12 bg-white p-6 border border-slate-200">
                                 *All these are included in your London&apos;s Imports flat-rate. ZERO extra Cent at pick-up.
                             </p>
                         </div>
@@ -120,25 +120,25 @@ export default function CustomsPage() {
                         <div className="flex flex-col gap-6 pt-8 border-t border-slate-50">
                             <Link 
                                 href="/customs-estimator" 
-                                className="group/link flex items-center justify-between w-full h-12 text-[10px] font-black uppercase tracking-[0.3em] text-slate-900 border-b border-slate-900 transition-all hover:opacity-60"
+                                className="group/link flex items-center justify-between w-full h-12 text-xs font-semibold text-slate-900 border-b border-slate-900 transition-all hover:opacity-60"
                             >
-                                <span>Calculate Customs Duty</span>
+                                <span>Calculate customs duty</span>
                                 <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
                             </Link>
                             
                             <Link 
                                 href="/shipping" 
-                                className="group/link flex items-center justify-between w-full h-12 text-[10px] font-black uppercase tracking-[0.3em] text-slate-900 border-b border-slate-900 transition-all hover:opacity-60"
+                                className="group/link flex items-center justify-between w-full h-12 text-xs font-semibold text-slate-900 border-b border-slate-900 transition-all hover:opacity-60"
                             >
-                                <span>View Shipping Flat Rates</span>
+                                <span>View shipping flat rates</span>
                                 <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
                             </Link>
 
                             <Link 
                                 href="/contact" 
-                                className="w-full h-16 bg-slate-900 text-white flex items-center justify-center text-[11px] font-black uppercase tracking-[0.3em] hover:bg-slate-800 transition-colors"
+                                className="w-full h-16 bg-slate-900 text-white flex items-center justify-center text-sm font-semibold hover:bg-slate-800 transition-colors"
                             >
-                                Ask a Customs Question
+                                Ask a customs question
                             </Link>
                         </div>
                     </div>
