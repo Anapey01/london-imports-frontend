@@ -31,14 +31,11 @@ export type HeroCard =
 /** Card colours, in display order. The first one is also the CSS default (see globals.css). */
 export const HERO_PALETTE = ['#E8D5BC', '#D81B72', '#0B5D43', '#D7C6F4', '#BFE0F5', '#F7C948', '#F4A28C'];
 
-interface Collection { id: string | number; name: string; products: HeroProduct[] }
-
 interface Sources {
     ready: HeroProduct[];
     trending: HeroProduct[];
     newest: HeroProduct[];
     featured: HeroProduct[];
-    collections: Collection[];
     /** Category shelves, each becomes a card of four */
     categories: { slug: string; title: string; products: HeroProduct[] }[];
     under100: HeroProduct[];
@@ -87,15 +84,6 @@ export function buildHeroCards(s: Sources): HeroCard[] {
             kind: 'spotlight', id: 'newest', href: `/products/${newest.slug}`,
             title: 'Just landed from China', subtitle: cleanProductName(newest),
             image: newest.image!,
-        });
-    }
-
-    for (const c of s.collections || []) {
-        const items = fresh(c.products, 4);
-        if (items.length < 4) continue;
-        cards.push({
-            kind: 'grid', id: `collection-${c.id}`, href: '/products',
-            title: c.name, tiles: items.map(p => tile(p)),
         });
     }
 

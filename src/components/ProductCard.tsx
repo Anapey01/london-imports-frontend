@@ -3,7 +3,7 @@
 import { useCartStore, Product } from '@/stores/cartStore';
 import { useState } from 'react';
 import { useWishlistStore } from '@/stores/wishlistStore';
-import { Heart, ShoppingBag, ArrowUpRight } from 'lucide-react';
+import { Heart, ShoppingBag } from 'lucide-react';
 import { formatPrice, cleanProductName } from '@/lib/format';
 import { trackAddToCart, trackSelectItem, trackAddToWishlist } from '@/lib/analytics';
 import Image from 'next/image';
@@ -16,8 +16,6 @@ interface ProductCardProps {
     product: Product;
     priority?: boolean;
     variant?: 'default' | 'compact';
-    hideRating?: boolean;
-    hideProgress?: boolean;
     /** Phones: no card, the product sits straight on the page background */
     bare?: boolean;
 }
@@ -26,8 +24,6 @@ export default function ProductCard({
     product, 
     priority = false, 
     variant = 'default',
-    hideRating = false,
-    hideProgress = false,
     bare = false,
 }: ProductCardProps) {
     const [status, setStatus] = useState<'idle' | 'adding' | 'success'>('idle');
@@ -128,7 +124,7 @@ export default function ProductCard({
                         />
                     ) : (
                         <div className="w-full h-full flex items-center justify-center text-content-secondary">
-                             <span className="text-[10px] font-black uppercase tracking-widest">[ IMAGE_PENDING ]</span>
+                             <span className="text-sm">Image coming soon</span>
                         </div>
                     )}
                 </NextLink>
@@ -172,14 +168,6 @@ export default function ProductCard({
                 }}
             >
                 <div>
-                     {!hideProgress && (
-                         <div className="flex items-start justify-between gap-4 mb-2">
-                            <span className="text-[9px] font-bold uppercase tracking-[0.25em] text-content-secondary line-clamp-1 max-w-[200px]">
-                                {product.vendor_name || (product.preorder_status === 'READY_TO_SHIP' ? 'In Stock' : 'China Preorder')}
-                            </span>
-                            <ArrowUpRight className="w-3 h-3 text-content-secondary group-hover/link:translate-x-1 group-hover/link:-translate-y-1 transition-all" />
-                         </div>
-                     )}
                      <h3 className={`product-name-weight text-content-primary tracking-tight leading-tight line-clamp-2 ${variant === 'compact' ? 'text-xs' : 'text-sm'}`}>
                          {cleanProductName(product)}
                      </h3>
@@ -194,11 +182,6 @@ export default function ProductCard({
                     <div className={`font-semibold text-content-primary tracking-tighter ${variant === 'compact' ? 'text-lg' : 'text-xl sm:text-2xl'}`}>
                         {formatPrice(product.price)}
                     </div>
-                    {!hideRating && product.preorder_status === 'READY_TO_SHIP' && (
-                        <span className="text-[10px] font-bold uppercase tracking-[0.2em] transition-colors whitespace-nowrap text-emerald-600 dark:text-emerald-400">
-                            In Stock
-                        </span>
-                    )}
                 </div>
             </NextLink>
         </div>

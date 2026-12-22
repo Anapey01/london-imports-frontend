@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 import { siteConfig } from '@/config/site';
 import TrustStrip from '@/components/home/TrustStrip';
 import CategoryFeatureCards from '@/components/home/CategoryFeatureCards';
-import { getProducts, getActiveCollections } from '@/lib/fetchers';
+import { getProducts } from '@/lib/fetchers';
 import MobileHomeHero from '@/components/home/mobile/MobileHomeHero';
 import { buildHeroCards } from '@/components/home/mobile/heroCards';
 import RecommendedForYou from '@/components/home/mobile/RecommendedForYou';
@@ -59,7 +59,7 @@ export default async function HomePage() {
     fashionRes, bagsRes, lifestyleRes, kitchenRes,
     beautyRes, shoesRes, readyRes, featuredRes,
     trendingRes, newArrivalsRes, perfumesRes,
-    activeCollections, under100Res, videoRes, stealsRes, appliancesRes
+    under100Res, videoRes, stealsRes, appliancesRes
   ] = await Promise.all([
     getProducts({ category: 'womens-fashion', limit: '15' }).catch(() => ({ results: [] })),
     getProducts({ category: 'womens-bags-handbags', limit: '15' }).catch(() => ({ results: [] })),
@@ -72,7 +72,6 @@ export default async function HomePage() {
     getProducts({ ordering: '-reservations_count', limit: '24' }).catch(() => ({ results: [] })),
     getProducts({ ordering: '-created_at', limit: '24' }).catch(() => ({ results: [] })),
     getProducts({ category: 'fragrances', limit: '15' }).catch(() => ({ results: [] })),
-    getActiveCollections().catch(() => []),
     getProducts({ max_price: '100', ordering: '-reservations_count', limit: '12' }).catch(() => ({ results: [] })),
     getProducts({ has_video: 'true', ordering: '-created_at', limit: '12' }).catch(() => ({ results: [] })),
     getProducts({ category: 'womens-fashion', max_price: '150', ordering: '-reservations_count', limit: '9' }).catch(() => ({ results: [] })),
@@ -86,7 +85,6 @@ export default async function HomePage() {
     trending: trendingRes?.results || [],
     newest: newArrivalsRes?.results || [],
     featured: featuredRes?.results || [],
-    collections: activeCollections || [],
     categories: [
       { slug: 'womens-fashion', title: "Women's fashion", products: fashionRes?.results || [] },
       { slug: 'beauty-personal-care', title: 'Beauty & skincare', products: beautyRes?.results || [] },

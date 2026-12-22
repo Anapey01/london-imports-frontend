@@ -118,8 +118,8 @@ export default function CheckerClient({ initialPricingData }: { initialPricingDa
           <p>© {new Date().getFullYear()} London&apos;s Imports Ghana. All rights reserved.</p>
           <p>
             For support, contact us at{' '}
-            <a href="mailto:gabriel.anapey@raredevs.tech" className="underline font-semibold hover:text-brand-emerald transition-colors">
-              gabriel.anapey@raredevs.tech
+            <a href="mailto:info@londonsimports.com" className="underline font-semibold hover:text-brand-emerald transition-colors">
+              info@londonsimports.com
             </a>
             {' '}&bull;{' '}
             <a href="tel:0545142658" className="underline font-semibold hover:text-brand-emerald transition-colors">

@@ -3,8 +3,9 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { Instagram, Facebook, Star, MapPin, Phone } from 'lucide-react';
+import { Instagram, Facebook, Star, MapPin, Phone, Mail, ChevronDown } from 'lucide-react';
 import { siteConfig } from '@/config/site';
+import { isBottomNavHidden } from '@/components/MobileBottomNav';
 
 const columns: { title: string; links: [string, string][] }[] = [
     {
@@ -43,7 +44,7 @@ const columns: { title: string; links: [string, string][] }[] = [
     },
 ];
 
-const socialClass = 'w-9 h-9 rounded-full border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-slate-900 hover:border-slate-400 dark:hover:text-white transition-colors';
+const socialClass = 'w-11 h-11 md:w-9 md:h-9 rounded-full border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-slate-900 hover:border-slate-400 dark:hover:text-white transition-colors';
 
 const Footer = () => {
     const pathname = usePathname();
@@ -53,9 +54,14 @@ const Footer = () => {
         return null;
     }
 
+    // Checkout keeps its own pay bar on phones, so the footer stays desktop-only there
+    const mobileHidden = pathname?.startsWith('/checkout');
+    // Room for the fixed bottom nav on phones
+    const navGap = isBottomNavHidden(pathname) ? 'pb-6' : 'pb-24';
+
     return (
-        <footer className="hidden md:block bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 font-sans">
-            <div className="max-w-7xl mx-auto px-6 lg:px-8 py-12">
+        <footer className={`${mobileHidden ? 'hidden md:block' : ''} bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 font-sans`}>
+            <div className={`max-w-7xl mx-auto px-5 md:px-6 lg:px-8 pt-10 md:py-12 ${navGap}`}>
                 <div className="grid grid-cols-12 gap-8">
                     {/* Brand + contact */}
                     <div className="col-span-12 lg:col-span-3 space-y-5">
@@ -87,8 +93,29 @@ const Footer = () => {
                         </div>
                     </div>
 
+                    {/* Phones: link groups fold away */}
+                    <div className="col-span-12 md:hidden border-t border-slate-200 dark:border-slate-800">
+                        {columns.map((col) => (
+                            <details key={col.title} className="group border-b border-slate-200 dark:border-slate-800">
+                                <summary className="flex items-center justify-between py-4 text-base font-semibold text-slate-900 dark:text-white cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+                                    {col.title}
+                                    <ChevronDown className="w-5 h-5 text-slate-500 transition-transform group-open:rotate-180" />
+                                </summary>
+                                <ul className="pb-4 space-y-1">
+                                    {col.links.map(([href, label]) => (
+                                        <li key={href}>
+                                            <Link href={href} className="block py-2 text-[15px] text-slate-600 dark:text-slate-400">
+                                                {label}
+                                            </Link>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </details>
+                        ))}
+                    </div>
+
                     {columns.map((col) => (
-                        <nav key={col.title} aria-label={col.title} className="col-span-4 lg:col-span-2">
+                        <nav key={col.title} aria-label={col.title} className="hidden md:block col-span-4 lg:col-span-2">
                             <h2 className="text-[15px] font-bold text-slate-900 dark:text-white mb-3">{col.title}</h2>
                             <ul className="space-y-2">
                                 {col.links.map(([href, label]) => (
@@ -120,14 +147,18 @@ const Footer = () => {
                                 <span className="text-slate-600 dark:text-slate-400">Order help:</span>
                                 <a href={`https://wa.me/${siteConfig.concierge}`} target="_blank" rel="noopener" className="font-semibold text-sky-800 dark:text-sky-300 hover:underline">+{siteConfig.concierge}</a>
                             </p>
-                            <Link href="/contact" className="mt-1 inline-flex h-10 px-5 items-center rounded-full bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold">
+                            <p className="flex items-center gap-2">
+                                <Mail className="w-4 h-4 shrink-0 text-slate-500" />
+                                <a href={`mailto:${siteConfig.supportEmail}`} className="font-semibold text-sky-800 dark:text-sky-300 hover:underline break-all">{siteConfig.supportEmail}</a>
+                            </p>
+                            <Link href="/contact" className="mt-1 flex md:inline-flex h-11 md:h-10 px-5 items-center justify-center rounded-full bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold">
                                 Contact us
                             </Link>
                         </div>
                     </div>
                 </div>
 
-                <div className="mt-10 pt-6 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-6 text-sm text-slate-500 dark:text-slate-400">
+                <div className="mt-8 md:mt-10 pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-col-reverse md:flex-row md:items-center justify-between gap-2 md:gap-6 text-sm text-slate-500 dark:text-slate-400">
                     <p>&copy; {new Date().getFullYear()} London&apos;s Imports. All rights reserved.</p>
                     <p>Pay with MTN MoMo, Visa / Mastercard or Hubtel.</p>
                 </div>

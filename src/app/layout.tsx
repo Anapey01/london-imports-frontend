@@ -245,7 +245,7 @@ export default async function RootLayout({
             <PWAUpdater />
             <PushNotificationManager />
             <NavbarWrapper />
-            <main id="main-content" className="flex-grow pb-20 md:pb-0 outline-none w-full overflow-x-hidden">{children}</main>
+            <main id="main-content" className="flex-grow outline-none w-full overflow-x-hidden">{children}</main>
             <FooterWrapper />
             <MobileBottomNavWrapper />
             <ConciergeDrawerWrapper />

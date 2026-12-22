@@ -48,8 +48,6 @@ export default function RecentlyViewed() {
                             <ProductCard 
                                 product={product} 
                                 variant="compact"
-                                hideRating
-                                hideProgress
                             />
                         </div>
                     ))}
